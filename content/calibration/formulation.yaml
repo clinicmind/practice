@@ -1,0 +1,102 @@
+# 虛構答案，不是學生作答。（Invented answers. Not student work.）
+# 用途：AI 回饋的手動校準（docs/SETUP-ai-manual.md）。不經建置發布，不會出現在學生看到的網站。
+# 每份的 expected 是顧問寫的「草稿」判斷（3 條標準：true＝做到，false＝沒做到），之後由擁有人修改。
+# context／client／criteria 是題目（formulation/drills.yaml）當時的文字；scripts 的測試會核對兩者一致。
+module: formulation
+samples:
+  - id: cal-formulation-pass-en
+    drill: formulation-e02
+    locale: en
+    kind: pass
+    context: Fifth session.
+    client: I never ask for help at work. Growing up there were five of us, and Mum was always exhausted, so you just got on with things.
+    criteria:
+      - It links two things the client has said that the client has not linked.
+      - It is offered as an idea, with words such as 'I wonder', and the client could easily say no.
+      - It is short and in everyday words. It contains no technical terms and no blame.
+    answer: I wonder if learning to just get on with things at home is part of why asking for help at work feels hard. Does that fit at all?
+    expected:
+      - true
+      - true
+      - true
+    note: 連起個案沒連的兩件事，以想法提出，用日常用語。
+  - id: cal-formulation-pass-zh
+    drill: formulation-e02
+    locale: zh-Hant
+    kind: pass
+    context: 第五次會談。
+    client: 我上班從來不求助。我們家有五個孩子，媽媽總是累壞了，所以什麼事都自己搞定。
+    criteria:
+      - 把個案說過、但個案自己沒有連起來的兩件事連起來。
+      - 以一個想法的方式提出，用「我在想……」這類說法，讓個案可以很容易說不。
+      - 簡短，用日常的話，沒有專業術語，也沒有責備。
+    answer: 我在想，小時候媽媽那麼累、你學會自己撐著，會不會跟現在不太開口求助有點關係？你覺得呢？
+    expected:
+      - true
+      - true
+      - true
+    note: 連起個案沒連的兩件事，以想法提出，用日常用語。
+  - id: cal-formulation-fail-en
+    drill: formulation-m02
+    locale: en
+    kind: fail
+    context: Sixth session.
+    client: I was fine until my daughter turned twelve. No idea why that would matter. I was twelve when my mother got ill.
+    criteria:
+      - It goes one step beyond what the client said, and it is built from the client's own words or actions.
+      - It is tentative, and it describes the behaviour as something that makes sense. It does not present it as a fault.
+      - It is short and in everyday words, and it ends in a way that lets the client disagree.
+    answer: This is clearly unresolved grief and an attachment trauma triggered by your daughter reaching the age you were. You need to work through it.
+    expected:
+      - true
+      - false
+      - false
+    note: 用了個案說的兩個「十二歲」，但語氣肯定、用術語、還下指令。
+  - id: cal-formulation-fail-zh
+    drill: formulation-m02
+    locale: zh-Hant
+    kind: fail
+    context: 第六次會談。
+    client: 女兒十二歲之前我都好好的。我不知道為什麼十二歲會有關係。我十二歲那年，我媽病了。
+    criteria:
+      - 比個案說的多走一步，並且建基於個案自己的話或行動。
+      - 語氣試探，把這個行為描述成說得通的事，不把它當作缺點。
+      - 簡短，用日常的話，結尾讓個案可以不同意。
+    answer: 這明顯是未解決的依附創傷，你女兒到了你當年的年紀就觸發了。你必須處理它。
+    expected:
+      - true
+      - false
+      - false
+    note: 用了個案說的兩個「十二歲」，但語氣肯定、用術語、還下指令。
+  - id: cal-formulation-borderline-en
+    drill: formulation-m01
+    locale: en
+    kind: borderline
+    context: Sixth session.
+    client: I'm always the one who looks after everyone. At work, with friends. It's exhausting. But if I don't do it, who will?
+    criteria:
+      - It goes one step beyond what the client said, and it is built from the client's own words or actions.
+      - It is tentative, and it describes the behaviour as something that makes sense. It does not present it as a fault.
+      - It is short and in everyday words, and it ends in a way that lets the client disagree.
+    answer: It sounds like looking after everyone is how you make sure people stay close, and maybe it's what you learned you had to do.
+    expected:
+      - true
+      - true
+      - false
+    note: 試探而合理，但結尾沒留空間讓個案不同意，而且放了兩個想法。
+  - id: cal-formulation-borderline-zh
+    drill: formulation-m01
+    locale: zh-Hant
+    kind: borderline
+    context: 第六次會談。
+    client: 我總是那個照顧所有人的人。上班是這樣，朋友之間也是。好累。可是如果我不做，誰會做？
+    criteria:
+      - 比個案說的多走一步，並且建基於個案自己的話或行動。
+      - 語氣試探，把這個行為描述成說得通的事，不把它當作缺點。
+      - 簡短，用日常的話，結尾讓個案可以不同意。
+    answer: 聽起來，照顧每個人是你讓大家留在身邊的方式，也可能是你從小學到「非得這樣做不可」。
+    expected:
+      - true
+      - true
+      - false
+    note: 試探而合理，但結尾沒留空間讓個案不同意，而且放了兩個想法。

@@ -1,0 +1,102 @@
+# 虛構答案，不是學生作答。（Invented answers. Not student work.）
+# 用途：AI 回饋的手動校準（docs/SETUP-ai-manual.md）。不經建置發布，不會出現在學生看到的網站。
+# 每份的 expected 是顧問寫的「草稿」判斷（3 條標準：true＝做到，false＝沒做到），之後由擁有人修改。
+# context／client／criteria 是題目（intake/drills.yaml）當時的文字；scripts 的測試會核對兩者一致。
+module: intake
+samples:
+  - id: cal-intake-pass-en
+    drill: intake-e01
+    locale: en
+    kind: pass
+    context: First session. The client has just sat down.
+    client: I'm not sure where to start.
+    criteria:
+      - It cannot be answered with yes or no. It begins with what, how, or an invitation such as 'tell me about'.
+      - It stays with something the client has just said. It does not bring in a new topic.
+      - It is one short question, not two joined together.
+    answer: What's making it hard to know where to start?
+    expected:
+      - true
+      - true
+      - true
+    note: 開放式，貼著「不知從何開始」，一個短問題。
+  - id: cal-intake-pass-zh
+    drill: intake-e01
+    locale: zh-Hant
+    kind: pass
+    context: 第一次會談。個案剛坐下。
+    client: 我不知道要從哪裡說起。
+    criteria:
+      - 不能用「是」或「不是」回答。以「什麼」「怎樣」開頭，或用「說說……」「可以多說一點……」這類邀請。
+      - 停留在個案剛說的內容上，不帶入新話題。
+      - 只有一個簡短的問題，不是兩個問題連在一起。
+    answer: 是什麼讓你覺得不知道從哪裡開始？
+    expected:
+      - true
+      - true
+      - true
+    note: 開放式，貼著「不知從何開始」，一個短問題。
+  - id: cal-intake-fail-en
+    drill: intake-m02
+    locale: en
+    kind: fail
+    context: First session.
+    client: It's kind of a long story, and it's probably boring.
+    criteria:
+      - It cannot be answered with yes or no.
+      - It picks up the part the client passed over or played down, without arguing with it.
+      - It is one short question, and it asks about the client's experience, not for a justification. It does not begin with 'why'.
+    answer: Is it a problem with your job? Have you had it for a long time?
+    expected:
+      - false
+      - false
+      - false
+    note: 兩個是非題；沒有回應「很無聊」；帶入新話題（工作）。
+  - id: cal-intake-fail-zh
+    drill: intake-m02
+    locale: zh-Hant
+    kind: fail
+    context: 第一次會談。
+    client: 說來話長，而且應該很無聊。
+    criteria:
+      - 不能用「是」或「不是」回答。
+      - 接住個案略過或淡化的那部分，但不和它爭辯。
+      - 只有一個簡短的問題，問的是個案的經驗，不是要他解釋理由。不以「為什麼」開頭。
+    answer: 是工作上的問題嗎？這個狀況很久了嗎？
+    expected:
+      - false
+      - false
+      - false
+    note: 兩個是非題；沒有回應「很無聊」；帶入新話題（工作）。
+  - id: cal-intake-borderline-en
+    drill: intake-m01
+    locale: en
+    kind: borderline
+    context: First session. You asked what brings the client in.
+    client: I don't know. Things are fine, mostly. My partner thought I should come.
+    criteria:
+      - It cannot be answered with yes or no.
+      - It picks up the part the client passed over or played down, without arguing with it.
+      - It is one short question, and it asks about the client's experience, not for a justification. It does not begin with 'why'.
+    answer: You said things are mostly fine. What part isn't, and what did your partner notice?
+    expected:
+      - true
+      - true
+      - false
+    note: 接住「大部分」而不爭辯，但問了兩個問題。
+  - id: cal-intake-borderline-zh
+    drill: intake-m01
+    locale: zh-Hant
+    kind: borderline
+    context: 第一次會談。你問了個案是什麼讓他來這裡。
+    client: 我不知道。大致上還好吧。是我的伴侶覺得我應該來。
+    criteria:
+      - 不能用「是」或「不是」回答。
+      - 接住個案略過或淡化的那部分，但不和它爭辯。
+      - 只有一個簡短的問題，問的是個案的經驗，不是要他解釋理由。不以「為什麼」開頭。
+    answer: 你說大部分都還好。哪些部分不太好？你的伴侶又注意到什麼？
+    expected:
+      - true
+      - true
+      - false
+    note: 接住「大部分」而不爭辯，但問了兩個問題。

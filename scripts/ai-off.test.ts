@@ -12,6 +12,9 @@ const root = join(__dirname, '..');
 const walk = (dir: string): string[] =>
   readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 
+/** The manual-calibration files that may import the shared prompt and evidence code. They are a separate chunk, loaded only when the AI switch is on. */
+const MANUAL_IMPORTS = new Set(['src/aiManual/exportPrompt.ts', 'src/aiManual/exportPrompt.test.ts', 'src/aiManual/importResult.ts']);
+
 /** The only site files that may name the function or the new tables. Adding one here is a decision, not a habit. */
 const ALLOWED = new Set([
   'src/ai/cloudApi.ts', 'src/ai/cloudApi.test.ts', // the student's client for the function (a separate chunk)
@@ -20,6 +23,8 @@ const ALLOWED = new Set([
   'src/main.tsx',                                     // loads the two above behind build-time switches
   'src/supervisor/api.ts', 'src/supervisor/aiUsage.ts', 'src/supervisor/AiUsagePanel.tsx', // the supervisor's reads
   'src/routes/supervisor/AiSupervisor.test.tsx', 'src/test/fakeDb.ts',
+  // Manual calibration (invented answers, supervisor page). They reuse the prompt text and the evidence rule from packages/ai-feedback.
+  ...[...MANUAL_IMPORTS],
 ]);
 
 describe('the site does not reach the AI feedback code', () => {
@@ -33,9 +38,9 @@ describe('the site does not reach the AI feedback code', () => {
     const hits = rendered.filter((f) => /ai-feedback|ai_feedback|ai_usage|ai_budget|ai_disagreements|ai_enabled|functions\/v1\/ai/.test(readFileSync(f, 'utf8')));
     expect(hits.map((f) => relative(root, f))).toEqual([]);
   });
-  test('the site does not import from packages/ai-feedback or supabase/functions', () => {
+  test('the site does not import from packages/ai-feedback or supabase/functions (except the manual-calibration files)', () => {
     const hits = siteFiles.filter((f) => /from ['"][^'"]*(packages\/ai-feedback|supabase\/functions)/.test(readFileSync(f, 'utf8')));
-    expect(hits.map((f) => relative(root, f))).toEqual([]);
+    expect(hits.map((f) => relative(root, f)).filter((f) => !MANUAL_IMPORTS.has(f))).toEqual([]);
   });
   test('the page security headers still allow only what they did (no new host)', () => {
     const headers = readFileSync(join(root, 'public', '_headers'), 'utf8');

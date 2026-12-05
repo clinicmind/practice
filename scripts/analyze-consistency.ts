@@ -12,7 +12,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export type Label = '是' | '否';
+import { cohenKappa, type Label } from './consistency-stats';
+export { cohenKappa, type Label };
 export type Concern = 'none' | 'risk-content' | 'off-task';
 export type Rejected = '' | 'schema' | 'evidence' | 'refusal' | 'max_tokens';
 export type Criteria = [Label | null, Label | null, Label | null];
@@ -124,18 +125,6 @@ export function parseIntent(text: string): IntentRow[] {
 }
 
 // ───────────────────────────────────────────── statistics
-
-/** Cohen's kappa，兩位評分者、兩類。pe = 1（兩邊都只用同一類）時沒有定義，回 null，不編數字。 */
-export function cohenKappa(a: Label[], b: Label[]): number | null {
-  if (a.length !== b.length || a.length === 0) throw new Error('cohenKappa: 兩邊長度要相同且不為 0');
-  const n = a.length;
-  let agree = 0, ay = 0, by = 0;
-  for (let i = 0; i < n; i++) { if (a[i] === b[i]) agree++; if (a[i] === '是') ay++; if (b[i] === '是') by++; }
-  const po = agree / n;
-  const pe = (ay / n) * (by / n) + (1 - ay / n) * (1 - by / n);
-  if (Math.abs(1 - pe) < EPS) return null;
-  return (po - pe) / (1 - pe);
-}
 
 /** Fleiss' kappa。每一列是一個項目，每欄是一個類別的票數；每列總票數要相同。全部都在同一類時沒有定義，回 null。 */
 export function fleissKappa(counts: number[][]): number | null {
