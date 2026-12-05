@@ -1,6 +1,6 @@
 # 交接文件
 
-最後更新：2026-11-24（分支 `claude/dbt-m1-m3` 加入 DBT 模組 1–3；EFT 模組 4–6 的分支是 `claude/eft-m4-m6`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-05（分支 `claude/student-extras-on`：extras 預設打開、中文字數、漸退支架、對照示範；尚未合併）。先前：2026-11-24（分支 `claude/dbt-m1-m3` 加入 DBT 模組 1–3；EFT 模組 4–6 的分支是 `claude/eft-m4-m6`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 ## 1. 現況
 
@@ -25,6 +25,8 @@
 最後一次完整測試（2026-11-26，EFT 1–6、DBT 1–3 審核登記後，已上線）：`npm run check` 1042＋142＋106 個通過；`npm run e2e` 72 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置有 foundations、eft（6 個模組）、dbt（3 個模組）三個階段，次序由 `scripts/build-content.ts` 的 `COURSE_ORDER` 決定。EFT、DBT 要督導在班級的「階段」小節勾選後，學生才看得到。擁有人的審核意見、顧問裁定、修改清單和登記同意：`docs/reviews/2026-11-26-owner-review-eft-dbt.md`。
 
 2026-11-24 在分支 `claude/dbt-m1-m3`：`npm run check` 906＋142＋106 個通過（新增 3 個 DBT 建置測試）；`npm run e2e` 52 個通過、4 個跳過（基線相同）。正式建置（`npm run content`）只輸出 `foundations`。DBT 沒有專門的端到端測試，也沒有在真實瀏覽器內看過畫面。
+
+**2026-12-05 分支 `claude/student-extras-on`（未合併到部署分支）**：`npm run check` 1077＋142＋106 通過；`npm run e2e` 77 通過、4 跳過（同樣需服務金鑰的測試）。檔案：`src/progress/rules.ts`、`src/supervisor/{flags,triage}.ts`、`src/extras/{ExtrasContext,lazy,Scaffold}.tsx`、`src/components/DrillCard.tsx`、`src/routes/DrillsPage.tsx`、i18n（`practiceExtras.scaffold`、`practiceExtras.otherModel`，以及字數提示文字）、e2e 與測試。AI 回饋的 Edge Function 仍用 `INPUT_MIN = 20`（功能關閉，未改，AI 開啟前要一併處理）。
 
 ## 2. 擁有人還沒做完的事
 
@@ -51,7 +53,10 @@
 |---|---|
 | 全系統一個貫穿個案 Client M，設定在 `content/CLIENT_M.md` | 學生要體驗一個完整療程 |
 | 示範回應獨立成檔，學生提交後才載入 | 先自己想，再對照 |
-| 過關靠自評（3 條標準中 2 條，回應 ≥20 字元；每級 10 題中 8 題） | 自評是弱證據，所以督導後台有可疑作答的標記 |
+| 過關靠自評（3 條標準中 2 條；每級 10 題中 8 題）。回應長度：**主要是中文（中文字多於一半）時至少 12 個字（不計空白和標點），其他仍是修剪後至少 20 字元**。函式 `responseLongEnough`／`responseLengthAtLeast` 在 `src/progress/rules.ts`；舊規則（修剪後 ≥20）永遠仍算數，所以已過關的題目不會變回未過關（有隨機測試）。純標點 20 字元以上沿用舊規則仍算數。可疑標記「全勾但很短」用同一個函式（英文 40 字元，中文 24 字） | 自評是弱證據，所以督導後台有可疑作答的標記。中文 12 字約等於英文 20 字元（2026-12-05 擁有人決定） |
+| 學生端新功能（再改一次、督導準備列印頁、混合複習、漸退支架、對照另一語言示範）**預設打開**（2026-12-05 擁有人決定）。程式預設為開，建置時設 `VITE_PRACTICE_EXTRAS=false` 才關。Cloudflare 不用做任何事 | 擁有人已核准對學生開放。關閉的能力和測試仍在（e2e 用 `dist-extras-off`，埠 4179） |
+| 漸退支架：第 1 級作答時列出 3 條標準；第 2、3 級先收起，按「顯示標準」打開。提交後自評照常顯示。注意：舊版作答時**完全不顯示**標準（只在自評時），所以第 1 級現在是「新增」顯示 | 在 extras 開關內 |
+| 揭示示範後可按「對照英文／對照繁中」看另一語言的示範；另一語言的該模組已審核才出現，載入失敗就不顯示 | 在 extras 開關內 |
 | 選項用「貼切／可行／不貼切」 | 臨床回應很少只有一個正解 |
 | 內容按語言分開審核；未審核的繁中模組退回英文並顯示提示 | 審核是上線關卡 |
 | 進度以題目 id 為鍵，兩種語言共用 | 切換語言不遺失進度 |

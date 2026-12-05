@@ -24,7 +24,7 @@ export const zhHant: Strings = {
     selfCheckLegend: '自我檢核：勾選你的回應已符合的標準',
     saveSelfCheck: '儲存自我檢核',
     saving: '儲存中…',
-    needHint: '勾選至少 2 項標準，並寫下至少 20 個字元，這一題才算達標。',
+    needHint: '勾選至少 2 項標準，並寫下至少 12 個字（中文，不計空白和標點；用英文寫則至少 20 個字元），這一題才算達標。',
     saveError: '無法儲存這次作答。你寫的內容還在，請再試一次。',
     sessionExpired:
       '你的登入已過期，所以這次作答沒有儲存。你的回應保留在這部裝置上。請重新登入，之後會回到這一題。',
@@ -668,6 +668,14 @@ export const zhHant: Strings = {
   },
 
   practiceExtras: {
+    scaffold: { heading: '評分標準', show: '顯示標準', hide: '收起標準' },
+    otherModel: {
+      compareEn: '對照英文示範',
+      compareZh: '對照繁中示範',
+      headingEn: '英文示範回應',
+      headingZh: '繁中示範回應',
+      hide: '收起對照',
+    },
     clientBar: { fold: '收合個案的話', unfold: '展開個案的話' },
     selfCheck: { heading: '你的自我檢查', ticked: '已勾選', notTicked: '未勾選' },
     revise: {
@@ -690,7 +698,7 @@ export const zhHant: Strings = {
       itemsHeading: '已完成的題目',
       itemsCount: (n) => `已選 ${n} / 3 題`,
       itemsFull: '你已選了 3 題。要換題，先取消一題。',
-      noItems: '你還沒有已完成的題目。勾選至少 2 條標準、並寫至少 20 個字，這題才算完成。',
+      noItems: '你還沒有已完成的題目。勾選至少 2 條標準、並寫至少 12 個字（中文，不計空白和標點；用英文寫則至少 20 個字元），這題才算完成。',
       reflectionsHeading: '反思',
       noReflections: '你還沒有寫過反思。',
       noReflectionChoice: '單子上不放反思',

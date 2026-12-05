@@ -15,6 +15,19 @@ const MODEL = "It sounds like starting feels overwhelming; where would you like 
 const models = { 'intake-e01': { model_response: MODEL } };
 const R = 'Same words both times, long enough to count as a real answer.';
 
+describe('flagAttempts: Chinese responses use the same length measure as passing', () => {
+  const reasons = (response: string) =>
+    flagAttempts([att({ criteriaMet: [true, true, true], response })], {}).map((f) => f.reason);
+  test('a Chinese response of 24 characters or more is not "very short"; fewer is', () => {
+    expect(reasons('我聽到你說你很累而且想停下來所以想先問你現在最需要什麼')).toEqual([]); // 25 characters
+    expect(reasons('我聽到你說你很累，所以想先問你需要什麼。')).toEqual(['all-met-but-short']); // 18 characters
+  });
+  test('English is unchanged: under 40 characters is flagged', () => {
+    expect(reasons('x'.repeat(39))).toEqual(['all-met-but-short']);
+    expect(reasons('x'.repeat(40))).toEqual([]);
+  });
+});
+
 describe('flagAttempts', () => {
   test.each([
     [[att({ criteriaMet: [true, true, true], response: 'ok fine' })], 'all-met-but-short'],

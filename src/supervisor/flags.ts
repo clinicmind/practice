@@ -1,9 +1,12 @@
+import { responseLengthAtLeast } from '../progress/rules';
 import type { Attempt } from '../progress/types';
 
 export type FlagReason = 'all-met-but-short' | 'identical-to-previous' | 'copied-model';
 export type Flag = { attemptId: string; reason: FlagReason };
 
 export const SHORT_RESPONSE = 40;
+/** The same limit for a mostly-Chinese response, in characters without spaces and punctuation (40 x 12/20). */
+export const SHORT_RESPONSE_ZH = 24;
 
 const CJK = String.raw`\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}`;
 const CJK_GAP = new RegExp(`(?<=[${CJK}])\\s+|\\s+(?=[${CJK}])`, 'gu');
@@ -42,7 +45,7 @@ export function flagAttempts(
 
   const flags: Flag[] = [];
   for (const a of attempts) {
-    if (a.criteriaMet.length === 3 && a.criteriaMet.every(Boolean) && a.response.trim().length < SHORT_RESPONSE) {
+    if (a.criteriaMet.length === 3 && a.criteriaMet.every(Boolean) && !responseLengthAtLeast(a.response, SHORT_RESPONSE, SHORT_RESPONSE_ZH)) {
       flags.push({ attemptId: a.id, reason: 'all-met-but-short' });
     }
     const p = prev.get(a.id);

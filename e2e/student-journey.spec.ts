@@ -57,7 +57,9 @@ test('models.json is never requested before the first saved attempt', async ({ p
   await page.getByRole('button', { name: /save self-check/i }).click();
   await responded;
   await expect(page.getByText('Example response')).toBeVisible();
-  expect(hits).toHaveLength(1);
+  // One request for the example in the page's language. The extras may add one more, for the other language's example.
+  await expect.poll(() => hits.filter((u) => u.includes('/content/en/'))).toHaveLength(1);
+  expect(hits.length).toBeLessThanOrEqual(2);
 });
 
 test('progress survives a reload', async ({ page }) => {

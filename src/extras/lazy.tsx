@@ -1,12 +1,12 @@
 import { lazy } from 'react';
 
 /**
- * The extras screens are loaded only in builds that switch them on (VITE_PRACTICE_EXTRAS), and in tests.
- * In the normal production build this is a build-time `false`, so the bundler drops the dynamic imports
+ * The extras screens are loaded in every build except one made with VITE_PRACTICE_EXTRAS=false, and in tests.
+ * In a build with the extras switched off this is a build-time `false`, so the bundler drops the dynamic imports
  * below and none of the extras code is part of the shipped files.
  */
 export const EXTRAS_IN_BUILD: boolean =
-  import.meta.env.VITE_PRACTICE_EXTRAS === 'true' || import.meta.env.MODE === 'test';
+  import.meta.env.VITE_PRACTICE_EXTRAS !== 'false' || import.meta.env.MODE === 'test';
 
 export const LazyReviseOnce = EXTRAS_IN_BUILD
   ? lazy(() => import('./ReviseOnce').then((m) => ({ default: m.ReviseOnce })))
@@ -19,4 +19,10 @@ export const LazyReviewPage = EXTRAS_IN_BUILD
   : null;
 export const LazyHomeCards = EXTRAS_IN_BUILD
   ? lazy(() => import('./HomeCards').then((m) => ({ default: m.HomeCards })))
+  : null;
+export const LazyCriteriaPeek = EXTRAS_IN_BUILD
+  ? lazy(() => import('./Scaffold').then((m) => ({ default: m.CriteriaPeek })))
+  : null;
+export const LazyOtherModel = EXTRAS_IN_BUILD
+  ? lazy(() => import('./Scaffold').then((m) => ({ default: m.OtherLanguageModel })))
   : null;

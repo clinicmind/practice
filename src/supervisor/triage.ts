@@ -1,5 +1,5 @@
 import { LEVELS, type Drill, type Level } from '../content/schema';
-import { levelPassed, MIN_RESPONSE } from '../progress/rules';
+import { levelPassed, responseLongEnough } from '../progress/rules';
 import type { Attempt } from '../progress/types';
 import { flagAttempts, type FlagReason } from './flags';
 
@@ -158,7 +158,7 @@ export function discussionPicks(
   const order = [...students].map((s) => s.id).sort();
   const usable = (userId: string): CohortAttempt | undefined =>
     (byUser.get(userId) ?? [])
-      .filter((a) => recent(a, now) && !flaggedIds.has(a.id) && a.response.trim().length >= MIN_RESPONSE)
+      .filter((a) => recent(a, now) && !flaggedIds.has(a.id) && responseLongEnough(a.response))
       .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : b.id.localeCompare(a.id)))[0];
 
   const rotation: DiscussionPick[] = [];

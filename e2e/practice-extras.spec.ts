@@ -2,9 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 import { readdirSync, readFileSync, statSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Port 4173 is the normal build: the live site as students get it (fixes on, extras off).
-// Port 4178 has VITE_PRACTICE_EXTRAS=true. All text below is fictional.
+// Port 4173 is the normal build: the live site as students get it (fixes on, extras on by default).
+// Port 4178 has VITE_PRACTICE_EXTRAS=true; port 4179 has VITE_PRACTICE_EXTRAS=false. All text below is fictional.
 const ON = 'http://127.0.0.1:4178';
+const OFF = 'http://127.0.0.1:4179';
 const LONG = 'A response that is long enough to count.';
 const SHOTS = process.env.SHOT_DIR;
 
@@ -89,16 +90,34 @@ test.describe('fixes at 360px', () => {
   });
 });
 
-test.describe('extras are off in the normal build', () => {
+test.describe('the normal build has the extras on, with nothing set', () => {
+  test('extras code is shipped, and the home page, revise box and review page are there', async ({ page }) => {
+    const all = js('dist').map((f) => readFileSync(f, 'utf8')).join('\n');
+    for (const m of MARKERS) expect(all).toContain(m);
+    await page.goto('/m/intake/drills/easy');
+    await answer(page);
+    await expect(page.getByRole('heading', { name: 'Revise once more (optional)' })).toBeVisible();
+    await page.goto('/review');
+    await expect(page.getByRole('heading', { name: /page not found/i })).toHaveCount(0);
+    await page.goto('/supervision-prep');
+    await expect(page.getByRole('heading', { name: 'Supervision prep sheet', level: 1 })).toBeVisible();
+  });
+});
+
+test.describe('extras can still be switched off (VITE_PRACTICE_EXTRAS=false build)', () => {
+  test.use({ baseURL: OFF });
   test('no extras code in the shipped files, no extras page, no revise box, nothing stored', async ({ page }) => {
-    for (const f of js('dist')) {
+    for (const f of js('dist-extras-off')) {
       const text = readFileSync(f, 'utf8');
       for (const m of MARKERS) expect(text, `${f} contains ${m}`).not.toContain(m);
     }
     const requested: string[] = [];
     page.on('request', (r) => requested.push(r.url()));
     await page.goto('/m/intake/drills/easy');
+    // Level 1 shows no criteria while writing in this build; the self-check comes after submitting.
+    await expect(page.getByRole('list', { name: 'What to aim for' })).toHaveCount(0);
     await answer(page);
+    await expect(page.getByRole('button', { name: /compare with the/i })).toHaveCount(0);
     await expect(page.getByText('Revise once more')).toHaveCount(0);
     await page.goto('/');
     await expect(page.getByRole('link', { name: /supervision prep/i })).toHaveCount(0);
@@ -205,4 +224,75 @@ test.describe('extras on (VITE_PRACTICE_EXTRAS=true build)', () => {
     const log = JSON.parse((await page.evaluate(() => localStorage.getItem('cm.review.v1')))!);
     expect(log.map((e: { kind: string }) => e.kind)).toEqual(['done', 'skipped', 'skipped']);
   });
+});
+
+// Level 2 opens once 8 of the 10 level 1 questions are met.
+async function openLevelTwo(page: Page) {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('cm.practice.v1')) return;
+    const at = new Date(Date.now() - 86_400_000).toISOString();
+    const attempts = Array.from({ length: 8 }, (_, i) => {
+      const id = `intake-e${String(i + 1).padStart(2, '0')}`;
+      return { id: `a-${id}`, itemId: id, response: `Earlier answer for ${id}, long enough.`, criteriaMet: [true, true, false], createdAt: at };
+    });
+    localStorage.setItem('cm.practice.v1', JSON.stringify({ version: 1, attempts, decisions: [], reflections: [] }));
+  });
+}
+
+test.describe('fading support, other-language example and Chinese length (normal build)', () => {
+  for (const [label, viewport] of [['desktop', { width: 1100, height: 800 }], ['360', { width: 360, height: 740 }]] as const) {
+    test(`English, ${label}: level 1 lists criteria, level 2 folds them; the self-check shows them; Chinese example on request`, async ({ page }) => {
+      await openLevelTwo(page);
+      await page.setViewportSize(viewport);
+      await page.goto('/m/intake/drills/easy');
+      await expect(page.getByRole('list', { name: 'What to aim for' }).locator('li')).toHaveCount(3);
+      await expect(page.getByRole('button', { name: 'Show criteria' })).toHaveCount(0);
+      await noOverflow(page);
+      await shot(page, `scaffold-${label}-en-level1`);
+      await page.goto('/m/intake/drills/medium');
+      await expect(page.getByRole('list', { name: 'What to aim for' })).toHaveCount(0);
+      await page.getByRole('button', { name: 'Show criteria' }).click();
+      await expect(page.getByRole('list', { name: 'What to aim for' }).locator('li')).toHaveCount(3);
+      await page.getByRole('button', { name: 'Hide criteria' }).click();
+      await shot(page, `scaffold-${label}-en-level2`);
+      await page.getByRole('textbox', { name: /your response/i }).fill(LONG);
+      await page.getByRole('button', { name: /submit response/i }).click();
+      await expect(page.getByRole('checkbox')).toHaveCount(3);
+      await page.getByRole('checkbox').nth(0).check();
+      await page.getByRole('checkbox').nth(1).check();
+      await page.getByRole('button', { name: /save self-check/i }).click();
+      await expect(page.getByText('Example response')).toBeVisible();
+      await page.getByRole('button', { name: 'Compare with the Traditional Chinese example' }).click();
+      const region = page.getByRole('region', { name: 'Example response in Traditional Chinese' });
+      await expect(region).toContainText('測試用示範回應（intake-m01）');
+      await noOverflow(page);
+      await shot(page, `scaffold-${label}-en-compare`);
+    });
+
+    test(`Traditional Chinese, ${label}: 12 Chinese characters count; English example on request`, async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem('cm.practice.locale', 'zh-Hant'));
+      await openLevelTwo(page);
+      await page.setViewportSize(viewport);
+      await page.goto('/m/intake/drills/medium');
+      await expect(page.getByRole('list', { name: '評分標準' })).toHaveCount(0);
+      await page.getByRole('button', { name: '顯示標準' }).click();
+      await expect(page.getByRole('list', { name: '評分標準' }).locator('li')).toHaveCount(3);
+      await shot(page, `scaffold-${label}-zh-level2`);
+      await page.getByRole('textbox', { name: '你的回應' }).fill('我聽到你很累，想先停一下。'); // 11 characters: not enough
+      await page.getByRole('button', { name: '送出回應' }).click();
+      await page.getByRole('checkbox').nth(0).check();
+      await page.getByRole('checkbox').nth(1).check();
+      await expect(page.getByText(/至少 12 個字/)).toBeVisible(); // two ticked, but the response is too short
+      await page.getByRole('button', { name: '修改回應' }).click();
+      await page.getByRole('textbox', { name: '你的回應' }).fill('我聽到你很累，所以想先停一下。'); // 13 characters
+      await page.getByRole('button', { name: '送出回應' }).click();
+      await expect(page.getByText(/至少 12 個字/)).toHaveCount(0); // the ticks are kept, and 13 characters are enough
+      await page.getByRole('button', { name: '儲存自我檢核' }).click();
+      await expect(page.getByText('已算達標。')).toBeVisible();
+      await page.getByRole('button', { name: '對照英文示範' }).click();
+      await expect(page.getByRole('region', { name: '英文示範回應' })).toContainText('Fixture demonstration for intake-m01.');
+      await noOverflow(page);
+      await shot(page, `scaffold-${label}-zh-compare`);
+    });
+  }
 });

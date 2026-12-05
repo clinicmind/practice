@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { rememberReturnTo } from '../auth/returnTo';
 import { DrillCard } from '../components/DrillCard';
-import { loadModels, loadModule } from '../content/client';
+import { loadModels, loadModule, loadStage } from '../content/client';
 import { LEVELS, type Level, type ModuleBundle } from '../content/schema';
 import { useT } from '../i18n';
 import { loadDraft } from '../progress/drafts';
@@ -106,6 +106,14 @@ export function DrillsPage() {
               const m = models[drill.id];
               if (!m) throw new Error('missing model');
               return m;
+            }}
+            getOtherModel={async () => {
+              // Extras: the example in the other language, only if that language's module is reviewed.
+              const other = contentLocale === 'en' ? 'zh-Hant' : 'en';
+              const entry = (await loadStage(other, stage)).modules.find((m) => m.slug === slug);
+              if (!entry?.reviewed) return null;
+              const m = (await loadModels(slug, other, stage))[drill.id];
+              return m ? { locale: other, model: m } : null;
             }}
             onNext={() => setIndex((i) => i + 1)}
             onReauth={() => void reauth()}

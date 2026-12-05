@@ -32,7 +32,7 @@ const enStrings = {
     saveSelfCheck: 'Save self-check',
     saving: 'Saving…',
     needHint:
-      'A response counts as met when you tick at least 2 criteria and write at least 20 characters.',
+      'A response counts as met when you tick at least 2 criteria and write at least 20 characters (12 if you write in Chinese, not counting spaces and punctuation).',
     saveError: 'Could not save your attempt. Your response is still here; please try again.',
     sessionExpired:
       'Your sign-in has expired, so this attempt was not saved. Your response is kept on this device. Sign in again and you will return to this question.',
@@ -681,6 +681,14 @@ const enStrings = {
 
   // Phone and accessibility fixes, plus the optional student extras (VITE_PRACTICE_EXTRAS). New text goes under this key.
   practiceExtras: {
+    scaffold: { heading: 'What to aim for', show: 'Show criteria', hide: 'Hide criteria' },
+    otherModel: {
+      compareEn: 'Compare with the English example',
+      compareZh: 'Compare with the Traditional Chinese example',
+      headingEn: 'Example response in English',
+      headingZh: 'Example response in Traditional Chinese',
+      hide: 'Hide the comparison',
+    },
     clientBar: { fold: "Fold the client's words", unfold: "Show the client's words" },
     selfCheck: { heading: 'Your self-check', ticked: 'Ticked', notTicked: 'Not ticked' },
     revise: {
@@ -703,7 +711,7 @@ const enStrings = {
       itemsHeading: 'Finished questions',
       itemsCount: (n: number) => `${n} of 3 chosen`,
       itemsFull: 'You have chosen 3. Clear one to choose another.',
-      noItems: 'You have no finished questions yet. A question is finished once you ticked at least 2 criteria and wrote at least 20 characters.',
+      noItems: 'You have no finished questions yet. A question is finished once you ticked at least 2 criteria and wrote at least 20 characters (12 if you wrote in Chinese, not counting spaces and punctuation).',
       reflectionsHeading: 'Reflection',
       noReflections: 'You have not written a reflection yet.',
       noReflectionChoice: 'No reflection on the sheet',

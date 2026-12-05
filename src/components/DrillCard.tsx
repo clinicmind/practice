@@ -1,11 +1,12 @@
 import { Suspense, useEffect, useId, useRef, useState } from 'react';
 import { LazyAiFeedbackPanel } from '../ai/lazy';
 import { useExtrasEnabled } from '../extras/ExtrasContext';
-import { LazyReviseOnce } from '../extras/lazy';
+import { LazyCriteriaPeek, LazyOtherModel, LazyReviseOnce } from '../extras/lazy';
+import type { OtherModel } from '../extras/Scaffold';
 import type { Drill, Model } from '../content/schema';
 import { useT } from '../i18n';
 import { clearDraft, loadDraft, saveDraft } from '../progress/drafts';
-import { MIN_CRITERIA, MIN_RESPONSE } from '../progress/rules';
+import { MIN_CRITERIA, responseLongEnough } from '../progress/rules';
 import type { Attempt, NewAttempt } from '../progress/types';
 
 type Phase = 'writing' | 'rating' | 'review';
@@ -18,12 +19,14 @@ interface Props {
   onSubmit: (a: NewAttempt) => Promise<Attempt | void>;
   /** Called only after an attempt has been saved (spec §3.1). */
   getModel: () => Promise<Model>;
+  /** Extras only: the same example in the other language, or null when that language is not reviewed. */
+  getOtherModel?: () => Promise<OtherModel | null>;
   onNext?: () => void;
   /** Called by "Sign in again" when the cloud session has expired. */
   onReauth?: () => void;
 }
 
-export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, onNext, onReauth }: Props) {
+export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, getOtherModel, onNext, onReauth }: Props) {
   const s = useT();
   const t = s.drill;
   const x = s.practiceExtras;
@@ -70,7 +73,7 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, onN
 
   const blank = text.trim().length === 0;
   const ticked = ticks.filter(Boolean).length;
-  const wouldMeet = ticked >= MIN_CRITERIA && text.trim().length >= MIN_RESPONSE;
+  const wouldMeet = ticked >= MIN_CRITERIA && responseLongEnough(text);
 
   async function fetchModel() {
     setModelError(false);
@@ -146,6 +149,11 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, onN
             readOnly={phase === 'rating'}
             onChange={(e) => setText(e.target.value)}
           />
+          {extras && LazyCriteriaPeek && phase === 'writing' && (
+            <Suspense fallback={null}>
+              <LazyCriteriaPeek criteria={drill.criteria} fold={drill.level !== 'easy'} />
+            </Suspense>
+          )}
         </div>
       )}
 
@@ -247,6 +255,11 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, onN
             </section>
           )}
           </div>
+          {extras && LazyOtherModel && getOtherModel && model && (
+            <Suspense fallback={null}>
+              <LazyOtherModel key={contentKey} load={getOtherModel} />
+            </Suspense>
+          )}
           {extras && LazyReviseOnce && model && (
             <Suspense fallback={null}>
               <LazyReviseOnce criteria={drill.criteria} firstVersion={saved.response} />

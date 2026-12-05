@@ -1,9 +1,47 @@
 import { LEVELS, isDecision, type Drill, type Level, type Session } from '../content/schema';
 import type { Attempt, Decision } from './types';
 
+/** Shortest response that counts: 20 characters, or 12 when the response is mostly Chinese. */
 export const MIN_RESPONSE = 20;
+export const MIN_RESPONSE_ZH = 12;
 export const MIN_CRITERIA = 2;
 export const PASS_THRESHOLD = 8;
+
+const NOT_COUNTED = /[\s\p{P}]/u;
+const HAN = /\p{Script=Han}/u;
+
+/** Letters and characters only: spaces, line breaks and punctuation (any script) are not counted. */
+export function countResponseChars(text: string): number {
+  let n = 0;
+  for (const ch of text) if (!NOT_COUNTED.test(ch)) n++;
+  return n;
+}
+
+/** True when more than half of the counted characters are Chinese characters. */
+export function isChineseResponse(text: string): boolean {
+  let all = 0;
+  let han = 0;
+  for (const ch of text) {
+    if (NOT_COUNTED.test(ch)) continue;
+    all++;
+    if (HAN.test(ch)) han++;
+  }
+  return all > 0 && han * 2 > all;
+}
+
+/**
+ * One measure of "long enough", used for passing and for the supervisor's "very short" flag.
+ * Latin-script responses: the trimmed length, as it has always been.
+ * Mostly Chinese responses: `zhMin` characters, not counting spaces and punctuation.
+ * A response that was long enough under the old rule (trimmed length >= `latinMin`) always stays long enough,
+ * so progress already earned is never lost.
+ */
+export function responseLengthAtLeast(text: string, latinMin: number, zhMin: number): boolean {
+  if (text.trim().length >= latinMin) return true;
+  return isChineseResponse(text) && countResponseChars(text) >= zhMin;
+}
+
+export const responseLongEnough = (text: string): boolean => responseLengthAtLeast(text, MIN_RESPONSE, MIN_RESPONSE_ZH);
 
 /** Latest attempt wins (by createdAt; ties resolved by list order). */
 function latest(attempts: Attempt[], itemId: string): Attempt | undefined {
@@ -19,7 +57,7 @@ export function itemMet(attempts: Attempt[], itemId: string): boolean {
   const a = latest(attempts, itemId);
   if (!a) return false;
   return (
-    a.criteriaMet.filter(Boolean).length >= MIN_CRITERIA && a.response.trim().length >= MIN_RESPONSE
+    a.criteriaMet.filter(Boolean).length >= MIN_CRITERIA && responseLongEnough(a.response)
   );
 }
 
