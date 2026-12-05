@@ -1,0 +1,35 @@
+slug: dbt-dialectics
+version: 1.0.0
+title: "Holding acceptance and change together"
+intro: >-
+  A DBT therapist keeps two things true at once: the client is doing the best
+  she can with what she has, and she needs to change. When you lean too far
+  towards accepting her, therapy goes round in circles. When you lean too far
+  towards change, she hears that she is not good enough, and she leaves. This
+  module is about how you speak when both sides need to be in the room. It
+  teaches two skills. Dialectical balance is saying both sides in one reply and
+  joining them with 'and', not 'but', and moving your weight towards the side
+  that has been left out. Irreverent communication is a plain, direct, sometimes
+  unexpected way of talking that can break a stuck pattern, such as a small
+  exaggeration, an honest remark about a plan or a light joke at your own
+  expense. It is always about a pattern or a plan, never about her as a
+  person. It is never sarcasm and never mockery. Use it only when the
+  relationship is steady and she is not hurt, say it warmly, check how it
+  landed, and stop the moment she looks hurt. A line that works one week may
+  sound like her family the next, so read her face before and after. If she is
+  hurt, go back to validating and leave the change for later. In this module you
+  follow J when she says 'If you want me to change, then I'm not okay now', and
+  when she arrives hurt after her sister cancels. The practice items are
+  standalone situations, not necessarily J's story. This stage does not cover
+  how to assess or respond to life-threatening behaviour. Learn that in
+  supervision, following your placement's protocol.
+skills:
+  - dialectical-balance
+  - irreverent-communication
+reflection_prompts:
+  - id: dbt-dialectics-r1
+    text: "When J said 'If you want me to change, then I'm not okay now', which side did you want to hurry to, acceptance or change? What made that side feel safer to you?"
+  - id: dbt-dialectics-r2
+    text: "Think of a time when someone held both sides for you: they accepted you as you were and they still wanted something to be different. What did they say, and what did it feel like?"
+  - id: dbt-dialectics-r3
+    text: "A plain, direct remark from you can sound like someone in J's family. What would you watch for in her face before you say one? What would you do if you saw it afterwards?"

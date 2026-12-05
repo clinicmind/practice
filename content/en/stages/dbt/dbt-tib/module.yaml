@@ -1,0 +1,36 @@
+slug: dbt-tib
+version: 1.0.0
+title: "When the client's behaviour gets in the way of therapy"
+intro: >-
+  Sometimes what gets in the way of treatment is the client's behaviour in the
+  therapy itself: missing a session without a word, arriving late, sending long
+  messages in the middle of the night, or deciding that the treatment is
+  useless and leaving. In DBT this is treated as a target like any other. You
+  do not take it as an attack, and you do not ignore it. You look at it with
+  her, step by step, to find where something could go differently. This module
+  teaches two skills. Targeting therapy-interfering behaviour is naming it
+  plainly and without blame, saying that the aim is to understand it and solve
+  it together, and asking whether she is willing. Contingency clarification is
+  telling her plainly what you can and cannot do, and what follows what, as your
+  own limit, with its purpose. A limit is about what you can do well. It is
+  not a comment on her, and it is never a punishment or a threat. Hold your
+  limits and negotiate what is open to negotiation, so that she takes part in
+  the agreement and does not simply receive it. When she is hurt, or when you
+  have said something sharp, repair first and return to the behaviour later.
+  The arrangements in this module are made up for teaching. Use your
+  placement's real policy for missed sessions and messages between sessions.
+  In this module you follow J when she misses a session, comes back and says
+  she wants to stop therapy, and then works out with you what she can send and
+  when. The practice items are standalone situations, not necessarily J's
+  story. This stage does not cover how to assess or respond to life-threatening
+  behaviour. Learn that in supervision, following your placement's protocol.
+skills:
+  - tib-targeting
+  - contingency-clarification
+reflection_prompts:
+  - id: dbt-tib-r1
+    text: "In session 11 you were irritated, and it showed in what you said. Where in your body did you feel it? What would you have wanted to say instead, and what would have helped you say that?"
+  - id: dbt-tib-r2
+    text: "Which of your limits as a therapist is hardest to say aloud: when you reply, how often, what you can and cannot do? What would J hear in the way you say it?"
+  - id: dbt-tib-r3
+    text: "J says she wants to stop therapy. What do you want to happen? How would that wish show in your voice if you pushed?"

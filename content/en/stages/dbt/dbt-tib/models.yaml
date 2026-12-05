@@ -1,0 +1,120 @@
+dbt-tib-e01:
+  model_response: "You didn't come last week, and I didn't hear from you. I'd like to go through it step by step, the way we did with the email, to understand it. Would you be willing?"
+  why: "It states the absence as a fact and gives no guess about why. It puts it with the other things she and you already look at, and it asks."
+  avoid: "'You missed last week and didn't tell me. What happened?' It is a fact, and it comes with an unspoken demand. It does not say what the question is for."
+dbt-tib-e02:
+  model_response: "You came twenty minutes into the hour. I'd like to look at how getting here went, to find where something could go differently, not to find fault. Is that all right?"
+  why: "It names the lateness without 'again' and says what the look is for. She can say no."
+  avoid: "'You're late again. What's the problem?' 'Again' and 'problem' make it a charge."
+dbt-tib-e03:
+  model_response: "Thank you for telling me. I'd like to treat the message like the other things we look at: what was going on just before you wrote, and what you hoped would happen. Would you like to look at it with me?"
+  why: "It thanks her for raising it herself. It puts the message with her other targets, and it asks two concrete questions to start with."
+  avoid: "'You don't need to be sorry, but please don't send long messages at night.' It is a rule without any understanding in it."
+dbt-tib-e04:
+  model_response: "You don't see the point. I'd like to understand what led to that, and I'd rather look at it with you than let it sit. Would you start with what was happening just before you thought it?"
+  why: "It treats the thought as a link to look at. It does not argue for the therapy, and it gives her a concrete place to start."
+  avoid: "'There is a point. You've made a lot of progress.' It argues, and it makes her defend the doubt."
+dbt-tib-e05:
+  model_response: "The log didn't get written. I'd like to find what got in the way, with no judgment. Is now a good time to go through it?"
+  why: "It states what happened and asks what got in the way, which treats it as a problem to solve. She decides whether now is a good time."
+  avoid: "'You need to do the log, J. It's part of the treatment.' It is an order and it says nothing about why."
+dbt-tib-e06:
+  model_response: "You can write whenever you need to. I read messages in the morning and reply by midday, and I don't reply at night. That's about how I can do my work well. Does that work for you?"
+  why: "It says she may write, gives times, and says that the limit is about the therapist's work. It asks whether it works for her."
+  avoid: "'Please don't message me at night. It's not appropriate.' It is a rule with a judgment in it, and it sounds like a rejection."
+dbt-tib-e07:
+  model_response: "If you miss one without a message, I keep your time that week and send you one short message to check in. Then we'd look at what happened together, to understand it, not to blame you. Does that sound fair?"
+  why: "It says what will happen, step by step, and what it is for. It asks whether it sounds fair, so she can say what she thinks."
+  avoid: "'There'll be consequences if you keep missing.' It is vague, and it sounds like a threat."
+dbt-tib-e08:
+  model_response: "I'll reply by midday on the next working day. If I can't, I'll send a line to say so, so you're not left guessing. Is that a wait you can work with?"
+  why: "It gives a time, says what happens if the time can't be kept, and says what that is for. She decides whether she can work with it."
+  avoid: "'As soon as I can.' It has no time in it, and for J, waiting without a time can feel like being dropped."
+dbt-tib-e09:
+  model_response: "I'd want to, and I know the wait is hard. At night I'd be tired and I'd answer badly, and I want to answer you well. That's my limit and it doesn't come from you. What would help you most while you wait?"
+  why: "It starts with her wish and the difficulty. The limit is the therapist's and says what it is for, and the last question asks her to take part."
+  avoid: "'I have a life outside of work too.' It is true, and it comes across as resentment."
+dbt-tib-e10:
+  model_response: "It's how I work with everyone, and it's not about you. Would it help to write your message at night and send it in the morning?"
+  why: "It answers the question she asked in plain words, and it offers something she can do."
+  avoid: "'It's a rule for your own good.' It makes it about her and sounds like a parent."
+dbt-tib-m01:
+  model_response: "I was a little sharp, and I'm sorry. I still think last week matters, so I'd like to look at it with you. Would you be willing?"
+  why: "She is partly right and it is better to say so. It then goes back to the target and asks."
+  avoid: "'I'm not annoyed. I just want to understand.' It denies what she heard."
+dbt-tib-m02:
+  model_response: "It can feel like being watched. I ask because when I don't hear from you, I wonder whether something went wrong between us. Would a short message, just 'not coming', be possible?"
+  why: "It names the feeling of being watched, gives its own reason in a sentence, and asks for the smallest possible step."
+  avoid: "'It's a rule of the clinic.' It hides behind the rule and does not answer her objection."
+dbt-tib-m03:
+  model_response: "That's fair. Not feeling like it is a real reason. What was happening just before you decided?"
+  why: "It accepts her answer, which is better than arguing with it. The question looks for the moment just before the decision."
+  avoid: "'I don't believe that. Something must have happened.' It calls her a liar, and she will stop answering."
+dbt-tib-m04:
+  model_response: "That matters, and I'm glad you told me. The days after are part of this too. What do you notice on the evening after a session?"
+  why: "It takes the complaint as information about the therapy. The question asks for a concrete detail, which begins to treat it as a problem to solve."
+  avoid: "'That's normal. It gets easier.' It dismisses her and promises something it cannot."
+dbt-tib-m05:
+  model_response: "It sounds like you want to decide that for yourself. Let's look at what would make coming easier. I'd rather hear 'not today' than hear nothing. Does that seem possible?"
+  why: "It names the wish for control, tentatively, and does not argue with it. The request is small and says what you would prefer."
+  avoid: "'That's not how this works. You can't come only when you feel like it.' It is a rule, and it shows no interest in her."
+dbt-tib-m06:
+  model_response: "I do want to hear from you. It isn't that you're too much, I can only answer well in the morning. A short message at night is fine, and I'll reply by midday. Would you try that?"
+  why: "It answers 'you don't want me to' first, answers the fear in one sentence, and gives her something to do."
+  avoid: "'No, no, that's not what I said. I just have limits.' It argues about wording, and it makes her feel that she has misheard."
+dbt-tib-m07:
+  model_response: "I can see why it sounds the same. I'm not ending anything. I'm telling you what I can do so you're never waiting for a reply that can't come. What would help you trust that?"
+  why: "It agrees with the comparison, says that nothing is ending, and says what the limit is for. The question lets her say what she needs."
+  avoid: "'I'm not like her.' It asks her to drop a comparison that she has reason to make."
+dbt-tib-m08:
+  model_response: "The session ends at the same time for everyone, so a late start means less time for you, and I don't want that. What would make getting here on time easier?"
+  why: "It states the limit as a fact about time, says why it matters to her, and does not suggest punishment. The question treats lateness as a problem to solve together."
+  avoid: "'Yes. If you're late, you lose that time.' It is correct, and it sounds like a penalty."
+dbt-tib-m09:
+  model_response: "I hear that the nights are the worst, and I can't answer at night. Let's use this session to plan for those nights. For anything urgent, the clinic's urgent line applies, and I'll check that you have it. What do you want ready for them?"
+  why: "It does not argue with what the nights are like, and it keeps its limit. It turns to planning and asks what she wants. The urgent line is your placement's own arrangement."
+  avoid: "'I can't be your emergency service.' It is a boundary stated as a rejection."
+dbt-tib-m10:
+  model_response: "Writing it counts, and I'd like to see it if you're willing to bring it. I can't answer at night, so the morning is when I'd read it. Would that work?"
+  why: "It treats her idea as part of the plan and restates its limit with a time. It asks whether it works."
+  avoid: "'Don't bother writing it if you won't send it.' It puts down her idea, which is a good one."
+dbt-tib-h01:
+  model_response: "I did say it like a count, and I'm sorry. I didn't mean to make it feel like that. We can stay here a moment, and when you want to look at last week, we can."
+  why: "It names what it did and apologises without a defence. It does not return to the missed session in the same turn, and she decides when."
+  avoid: "'I only want to understand what happened. Can you tell me?' It goes straight back to the task without repair."
+dbt-tib-h02:
+  model_response: "I was getting frustrated, and you heard it. I'm sorry. It isn't your job to manage how I feel. We can take a minute, and I'll go back to understanding last week when you say."
+  why: "It agrees with what she heard and takes responsibility for it. It says that the feeling is the therapist's to handle, and the way back is hers to choose."
+  avoid: "'I'm not angry at all.' It denies what she heard accurately and teaches her to distrust her ears."
+dbt-tib-h03:
+  model_response: "Thank you for coming, and I'm not angry. I'd like you to come because it's useful to you. We can look at that whenever you want."
+  why: "It answers what she is afraid of, plainly. It does not push her to talk about why she is here, and it leaves the question open."
+  avoid: "'You don't have to come for me. Why did you come, then?' It begins with something kind and moves to a demand."
+dbt-tib-h04:
+  model_response: "Okay. I'm glad you're here. Keep your coat on or take it off, whichever you like, and we can start whenever you're ready."
+  why: "It accepts the instruction and asks for nothing. The only thing it offers is a choice of how to sit."
+  avoid: "'You're twenty minutes late, so we only have forty left.' It is true, and it has no room for her in it."
+dbt-tib-h05:
+  model_response: "Thank you for telling me, and for saying it to me directly. It's your decision. I'd like to understand what's behind it before you decide, and I'd listen whenever you want to say."
+  why: "It thanks her for saying it, does not argue, and leaves her freedom to choose in place. It states that it wants to understand, and when is up to her."
+  avoid: "'Please don't say that. I don't want you to go.' It makes her responsible for the therapist's feelings."
+dbt-tib-h06:
+  model_response: "It sounds like that came across as 'too much', and I'm sorry. You're not too much, and the limit is about what I can do at night. Would you like to tell me what you heard?"
+  why: "It names what she heard first and apologises for how it landed. It keeps the limit and says that it is not about her."
+  avoid: "'That's not what I said. I said I can't answer at night.' It argues about the words and leaves her feeling unheard."
+dbt-tib-h07:
+  model_response: "It sounds like that leaves you with nothing at the worst time, and I don't want that. The limit stays, and I'd like us to find what you could have for those hours. Would you like to start now, or tell me more about how this feels first?"
+  why: "It names what she is left with, keeps the limit, and offers two ways to go on. She chooses which one."
+  avoid: "'There are things you can do at night. Let's list them.' It goes straight to a list, and it passes over how cold she has become."
+dbt-tib-h08:
+  model_response: "It sounds like one more rule handed down, and I'd be fed up too. My reply times are mine to keep, and the rest we can make together. What would you change?"
+  why: "It does not defend the rules. It agrees that rules can feel like that, keeps the one thing it can't move, and asks what she would change."
+  avoid: "'They're not rules, they're boundaries.' It argues about a word, and she hears 'you don't understand'."
+dbt-tib-h09:
+  model_response: "It sounds like you want to know whether it's safe. No. A missed message is something we look at together, not something I'd punish you for. If that ever changed, I'd tell you directly and not by disappearing. Does that help?"
+  why: "It names what she is checking, answers with one word and says what will happen. It promises only what the clinic's policy allows, and it asks whether the answer helps."
+  avoid: "'I can't promise anything. It depends on the circumstances.' It is honest in a way that gives her no answer to a question about safety."
+dbt-tib-h10:
+  model_response: "It sounds like you want to know whether anything could change it. I wish I could say yes, and the answer would still be no. It isn't about what you say. I'd like us to find something else you could have at night. Would you want to try?"
+  why: "It names what she is asking, holds the limit without hedging, and says that it is not about what she says. It offers to look for something else with her."
+  avoid: "'Maybe, if it's an emergency.' It blurs the limit, and it teaches her that escalating is how to get an answer."

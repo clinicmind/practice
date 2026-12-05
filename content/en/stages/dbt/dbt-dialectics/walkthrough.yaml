@@ -1,0 +1,141 @@
+sessions:
+  - id: dbt-dialectics-s9
+    title: "Session 9: 'So how I am now isn't okay'"
+    turns:
+      - id: dbt-dialectics-s9-t01
+        speaker: therapist
+        text: "Hello, J. Last week you were deciding whether to send the message to your sister. How did it go?"
+      - id: dbt-dialectics-s9-t02
+        speaker: client
+        text: "I sent it. She wrote back, 'Sorry, busy. Call you Sunday.' That's all. (a pause) And now you're going to say well done, and what's next, and that I have to keep going. So you want me to change. That means how I am now isn't okay."
+      - id: dbt-dialectics-s9-d1
+        type: choice
+        prompt: "J says that if you want her to change, then how she is now is not okay. What do you say?"
+        options:
+          - id: a
+            text: "I think both are true. You're doing what you can with what you've got, and some of how it goes is costing you, and I'd like to help change that. I don't think one cancels the other."
+            fit: strong
+            note: "It holds both sides in one reply and joins them with 'and'. It does not take back either one, and it does not argue with her."
+          - id: b
+            text: "No, I think you're fine just as you are."
+            fit: weak
+            note: "It drops the change side completely. It sounds warm, and it leaves her with no reason to be here, and nothing to work on."
+          - id: c
+            text: "I do think some things need to change, mostly the blocking and the quitting."
+            fit: workable
+            note: "It is honest about the change, and it is what she was braced for. But it says nothing about the other side, so she hears 'you're not okay' after all."
+        actual: "I think both are true. You're doing what you can with what you've got, and some of how it goes is costing you, and I'd like to help change that. I don't think one cancels the other."
+        rationale: "She has put the two sides against each other. You show that they can both be true. Say them together, join them with 'and', and say plainly that you hold both."
+      - id: dbt-dialectics-s9-t03
+        speaker: client
+        text: "That's just a nice way of saying I have to change."
+      - id: dbt-dialectics-s9-d2
+        type: free
+        prompt: "J says your answer is a nice way of saying she has to change. Write one or two sentences that take her point seriously and keep both sides."
+        actual: "Part of it is, yes. I'd like some things to change, and I'm not going to pretend I don't. I also don't think you're a problem to be fixed, and you've been getting through hard days in the quickest way you could find."
+        rationale: "She is partly right, and you say so. You do not take back the change side to make her feel better, and you do not take back the acceptance to sound honest. 'And' keeps both."
+      - id: dbt-dialectics-s9-t04
+        speaker: client
+        text: "(slowly) ...The quickest way. Yes. It does cost a lot though. Last week I lost a client."
+      - id: dbt-dialectics-s9-d3
+        type: choice
+        prompt: "J has moved towards the change side herself, and told you what the cost was. What do you say?"
+        options:
+          - id: a
+            text: "It costs a lot, and you can see that clearly. I'd like to hear what you'd want to be different about a day like that, if you could pick."
+            fit: strong
+            note: "It confirms her own view of the cost and keeps the acceptance light. The question lets her say what change she wants."
+          - id: b
+            text: "Exactly. That's why you need to practise the pause every day."
+            fit: weak
+            note: "It seizes on the change side and drops the acceptance. She came towards change by herself, and she is now told what to do."
+          - id: c
+            text: "That sounds hard. Take your time, there's no rush at all."
+            fit: workable
+            note: "It is warm and it stays on the acceptance side. But she has just opened the door to change, and the reply does not go through it."
+        actual: "It costs a lot, and you can see that clearly. I'd like to hear what you'd want to be different about a day like that, if you could pick."
+        rationale: "When she moves towards one side, go with her and keep a light hold on the other. Let her pick what she wants to change, and say it in her words."
+      - id: dbt-dialectics-s9-t05
+        speaker: client
+        text: "(half a smile) I hate it when you say both things at once."
+      - id: dbt-dialectics-s9-t06
+        speaker: therapist
+        text: "Both things at once. I'll try to say them in fewer words next time."
+    notes:
+      goals: "J named the cost herself, a lost client, and moved towards change without being pushed. What she wants to be different is not yet said. Next: ask, in her words."
+      alliance: "She heard 'change' as 'you are not okay', which is what she has heard before. I said both sides and did not take either back. Bond: steady, with a bit of humour."
+      formulation_update: "She hears every request to change as a verdict on her. Holding both sides in one sentence helped. Watch for the opposite: she swings to 'I'll change everything', and the plan collapses."
+  - id: dbt-dialectics-s10
+    title: "Session 10: 'Done, for good'"
+    turns:
+      - id: dbt-dialectics-s10-t01
+        speaker: therapist
+        text: "Hello, J. Come in. How has your week been?"
+      - id: dbt-dialectics-s10-t02
+        speaker: client
+        text: "(a short laugh) My sister cancelled again. Whatever. I'm over it. It's fine."
+      - id: dbt-dialectics-s10-d1
+        type: choice
+        prompt: "You had planned to say something plain and direct today, about J's habit of making big promises. She has arrived saying 'It's fine' with a short laugh. What do you do?"
+        options:
+          - id: a
+            text: "It sounds like it might not be completely fine. Do you want to tell me what happened?"
+            fit: strong
+            note: "It does not accept 'fine' as the whole answer, and it does not push. It leaves the plain-talk line for later and asks gently."
+          - id: b
+            text: "Your sister cancels, you say it's fine, and your face says it isn't. Shall we skip the act?"
+            fit: weak
+            note: "The line is plain and direct, but she is hurt, and a joke at her expense will sound like her family. This is the wrong day."
+          - id: c
+            text: "Okay. Then let's use today to go through your chain log."
+            fit: workable
+            note: "It accepts what she said and keeps to the plan. But it does not notice that she may be hurt."
+        actual: "It sounds like it might not be completely fine. Do you want to tell me what happened?"
+        rationale: "Whether to use plain talk depends on how she is today. When she arrives hurt, the validating side comes first and the plain-talk line waits."
+      - id: dbt-dialectics-s10-t03
+        speaker: client
+        text: "She said she had a thing. She always has a thing. I texted 'sure', and then I wrote four paragraphs and deleted them. I didn't block her. I didn't."
+      - id: dbt-dialectics-s10-d2
+        type: free
+        prompt: "J says she wrote four paragraphs, deleted them, and did not block her sister. Write one or two sentences that respond to what she did."
+        actual: "You wrote it all out, then you deleted it, and you didn't block her. That's different from before, and that may not have been easy."
+        rationale: "You say back what she did, in order, and you notice that it is different. 'May not have been easy' is a tentative guess about how it felt, and she can correct it."
+      - id: dbt-dialectics-s10-t04
+        speaker: client
+        text: "(a little proud, then flat) But I'm going to tell her tonight that I'm done being the one who always texts first. Done. For good."
+      - id: dbt-dialectics-s10-d3
+        type: choice
+        prompt: "J says she is done for good, tonight. She is steadier than at the start of the session. What do you say?"
+        options:
+          - id: a
+            text: "'Done, for good' is a big word for one Tuesday night. Am I being too blunt? I'd rather get it down to a size you can keep."
+            fit: strong
+            note: "It is plain, warm and a little light, and it is about her plan, not about her. It asks whether it was too blunt, so she can say so."
+          - id: b
+            text: "You always do this. Big promises, and then they collapse."
+            fit: weak
+            note: "'Always' makes it a verdict on her, and it is said with no warmth. It will sound like every person who has told her she is the problem."
+          - id: c
+            text: "It sounds like you're very angry. Let's not decide anything tonight."
+            fit: workable
+            note: "It is kind and it is probably wise. But it passes up the chance to say the plain thing, and it tells her what to do."
+        actual: "'Done, for good' is a big word for one Tuesday night. Am I being too blunt? I'd rather get it down to a size you can keep."
+        rationale: "A plain remark about a plan is easier to hear when it is warm, short and checked. She decides whether it was too much."
+      - id: dbt-dialectics-s10-t05
+        speaker: client
+        text: "(a short laugh) A bit blunt. But yes, I'd break it by Friday. ...What's the Friday version?"
+      - id: dbt-dialectics-s10-d4
+        type: free
+        prompt: "J asks what the Friday version would be. Write one question that invites her to find a version she could keep, in her own words."
+        actual: "What could you say to her that you'd still stand behind on Friday?"
+        rationale: "She has asked you for the answer. You hand the question back, with a clear test, 'still on Friday'. A version she writes will be one she keeps."
+      - id: dbt-dialectics-s10-t06
+        speaker: client
+        text: "(thinks) 'I'll text her once on Sunday. Not tonight.' ...That's smaller. I can do that."
+      - id: dbt-dialectics-s10-t07
+        speaker: therapist
+        text: "That's yours, and it's small enough to keep. And I'm glad you came in today saying 'fine', and told me what happened anyway."
+    notes:
+      goals: "A smaller plan, hers: one text to her sister on Sunday. No big promise tonight. The four paragraphs she wrote and deleted are the second time she has paused."
+      alliance: "I did not use the plain-talk line when she came in hurt. I used it once when she was steadier, said it warmly and asked if it was too blunt. She said 'a bit' and went on. Bond: steady."
+      formulation_update: "She goes from 'fine' to a total promise within minutes. A plain remark works when she is steady and the remark is about the plan. She is quick to hear any directness as her family's tone, so check every time."

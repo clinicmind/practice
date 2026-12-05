@@ -1,0 +1,181 @@
+sessions:
+  - id: dbt-tib-s11
+    title: "Session 11: 'Go on, say it'"
+    turns:
+      - id: dbt-tib-s11-t01
+        speaker: therapist
+        text: "Hello, J. Come in."
+      - id: dbt-tib-s11-t02
+        speaker: client
+        text: "(still standing near the door) Are you going to tell me you want me to stop coming? Go on."
+      - id: dbt-tib-s11-d1
+        type: choice
+        prompt: "J missed last week's session without a message. She arrives braced for the worst, and she asks you straight out. What do you say?"
+        options:
+          - id: a
+            text: "No. I'm glad you came today. I did notice you weren't here last week, and I'd like to find out what happened, when you're ready."
+            fit: strong
+            note: "It answers her question first, in one word. It then names the absence plainly, as something it noticed and wants to understand, and she decides when."
+          - id: b
+            text: "Of course not! You know I would never say that. Sit down."
+            fit: weak
+            note: "It denies the fear before hearing it, and 'sit down' is an order. She asked a real question and is told it was silly."
+          - id: c
+            text: "That's a big question to arrive with. What brought it up?"
+            fit: workable
+            note: "It takes the question seriously. But it answers a question with a question, and she may hear that as a yes."
+        actual: "No. I'm glad you came today. I did notice you weren't here last week, and I'd like to find out what happened, when you're ready."
+        rationale: "She has been left before, in a way that fits her fear. Answer the question she asked. Then name the absence as a fact, with no blame, and let her choose the moment to talk about it."
+      - id: dbt-tib-s11-t03
+        speaker: client
+        text: "(sits) I didn't come because I wrote you four paragraphs at one in the morning, and you wrote back, 'I'll look at it tomorrow.' I figured you were sick of me. So I didn't come."
+      - id: dbt-tib-s11-t04
+        speaker: therapist
+        text: "J, that's the second time you've missed a session without telling me. I kept the time for you and waited. And I can't answer messages at one in the morning. You need to tell me beforehand."
+      - id: dbt-tib-s11-t05
+        speaker: client
+        text: "(stands up) There it is. I knew it."
+      - id: dbt-tib-s11-d2
+        type: choice
+        prompt: "J told you what your short reply meant to her, and you answered with a count and a rule. She has stood up. You see what you did. What do you do?"
+        options:
+          - id: a
+            text: "I'm sorry. You told me something that mattered, that my reply sounded like I was sick of you, and I answered with rules. I was irritated, and it showed. Can I start again? I'd like to hear more about that reply."
+            fit: strong
+            note: "It names what it did and why, without a defence, and it says that what she said mattered. It asks to start again, so the choice is hers."
+          - id: b
+            text: "I'm not angry with you. I'm only explaining how things work here."
+            fit: weak
+            note: "It denies what she heard, which she heard correctly. She will trust her ears less, and you less."
+          - id: c
+            text: "Please sit down, and we can talk it through."
+            fit: workable
+            note: "It asks her to stay, which is right. But it does not say what you did, so the thing she noticed stays between you."
+        actual: "I'm sorry. You told me something that mattered, that my reply sounded like I was sick of you, and I answered with rules. I was irritated, and it showed. Can I start again? I'd like to hear more about that reply."
+        rationale: "You will sometimes be irritated by an absence, and J will hear it. A repair says plainly what you did, takes the blame for the tone and returns to what she said. The behaviour can wait until she is back."
+      - id: dbt-tib-s11-t06
+        speaker: client
+        text: "(slowly sits) ...You were annoyed. I could hear it. (a pause) I wrote at one because that's when it's the worst. It always is."
+      - id: dbt-tib-s11-d3
+        type: free
+        prompt: "J is sitting again. You want to treat the missed session and the night messages as a problem to solve together. Write one or two sentences that propose it, without blame and without making it about her or about you."
+        actual: "I'd like to look at last week the way we looked at the Wednesday email, step by step, to find where something could go differently. It isn't about who was wrong. Would you be willing?"
+        rationale: "You offer the same method she already knows, applied to a new event, and you say that it is not about fault. You ask whether she is willing, and you do not tell her she has to."
+      - id: dbt-tib-s11-t07
+        speaker: client
+        text: "...Okay. But honestly, I think I'll stop therapy. It makes me feel like a problem."
+      - id: dbt-tib-s11-d4
+        type: choice
+        prompt: "J says she thinks she will stop therapy, because it makes her feel like a problem. What do you say?"
+        options:
+          - id: a
+            text: "It's your decision, and I'd rather you tell me than disappear. I'd like to know what here makes you feel like a problem, before you decide."
+            fit: strong
+            note: "It respects her choice, says that it prefers to hear it, and asks what is behind the feeling. It does not argue for the therapy."
+          - id: b
+            text: "You can't stop now. We're only just getting started."
+            fit: weak
+            note: "It is a push, and it overrules her. She hears 'you may not leave', and that fits what she fears about being kept or dropped."
+          - id: c
+            text: "It's your choice. Can we agree to talk about it next week before you decide?"
+            fit: workable
+            note: "It respects her choice and asks for a pause, which is reasonable. But it moves to an agreement before it has heard what she just said."
+        actual: "It's your decision, and I'd rather you tell me than disappear. I'd like to know what here makes you feel like a problem, before you decide."
+        rationale: "You treat the wish to leave as something to understand, as you would any target. The freedom to choose stays with her, and you ask what is behind it."
+      - id: dbt-tib-s11-t08
+        speaker: client
+        text: "(after a pause) The reply. 'I'll look at it tomorrow.' Like I was a task. ...I'll come next week. I'm not promising more than that."
+      - id: dbt-tib-s11-t09
+        speaker: therapist
+        text: "That's enough for me. I'm glad you said it to my face."
+    notes:
+      goals: "Two targets now: the missed session without a message, and the long night messages. The chain: a message at one in the morning, a short reply the next day, the thought 'sick of me', then not coming. She is not promising more than next week."
+      alliance: "I was irritated, said 'the second time' and 'you need to', and she stood up. I repaired it by naming what I did and asking to start again. She came back. This goes to supervision."
+      formulation_update: "She reads a short reply as 'you're sick of me', which is what she heard in her last therapy and in her family. Late replies are a link in her chain, and my irritation is a link in mine. Find a way for her to tell me before she goes."
+  - id: dbt-tib-s12
+    title: "Session 12: 'What I can do, and what we can agree'"
+    turns:
+      - id: dbt-tib-s12-t01
+        speaker: therapist
+        text: "Hello, J. Thank you for coming back after last week. I'd like to look at where you are, then tell you what I can and can't do between sessions, and hear what you would want. Is that all right?"
+      - id: dbt-tib-s12-t02
+        speaker: client
+        text: "I came because I want to see what happened, the chain thing. But I'm not promising to keep coming."
+      - id: dbt-tib-s12-d1
+        type: choice
+        prompt: "J says she is here for the chain and is not promising to keep coming. What do you say?"
+        options:
+          - id: a
+            text: "That's fair, and you don't have to promise. I'm glad you're here. Let's use today for the chain, and whatever you decide afterwards is yours."
+            fit: strong
+            note: "It accepts what she said, thanks her for coming, and puts the decision in her hands. It also says what the session is for."
+          - id: b
+            text: "I need a commitment from you, or we can't work together."
+            fit: weak
+            note: "It is an ultimatum. For J, who has been told by a therapist that she was too much, it will sound like being dropped."
+          - id: c
+            text: "Could we say four more sessions, and then review it together?"
+            fit: workable
+            note: "It is a reasonable commitment strategy, and it may suit a later day. She has just said she is not promising, so it asks for a promise too soon."
+        actual: "That's fair, and you don't have to promise. I'm glad you're here. Let's use today for the chain, and whatever you decide afterwards is yours."
+        rationale: "Her freedom to choose is part of the work. When you accept that she is not promising, she is more likely to stay for the thing she came for."
+      - id: dbt-tib-s12-t03
+        speaker: client
+        text: "(shrugs) Then go on. Tell me about the messages."
+      - id: dbt-tib-s12-d2
+        type: choice
+        prompt: "J asks what you will do about her night messages. You are going to state your limit. What do you say?"
+        options:
+          - id: a
+            text: "You can write whenever you need to. I read messages in the morning and reply by midday, and I can't reply at night. That's about what I can do well, and it isn't about you being too much. For anything urgent, the clinic's urgent line applies, and I'll check that you have it. Does that make sense?"
+            fit: strong
+            note: "It states the limit as its own, with a time, and says what the limit is for. It answers the 'too much' fear in one sentence and ends with a question."
+          - id: b
+            text: "If you keep messaging at night, I'll have to end therapy."
+            fit: weak
+            note: "It turns a limit into a threat, and it will sound to her like what her last therapist said."
+          - id: c
+            text: "I may not be able to answer at night."
+            fit: workable
+            note: "It is true, and it is short. But it gives no time for a reply, and she is left guessing again."
+        actual: "You can write whenever you need to. I read messages in the morning and reply by midday, and I can't reply at night. That's about what I can do well, and it isn't about you being too much. For anything urgent, the clinic's urgent line applies, and I'll check that you have it. Does that make sense?"
+        rationale: "A limit works when it is plain, has numbers in it, and says what it is for. Say it as your own. Do not use it as a consequence for her. Your placement's real policy and urgent contact belong here."
+      - id: dbt-tib-s12-t04
+        speaker: client
+        text: "(a short laugh) The last one said that too. 'I can't take messages.' And then she said she had a waiting list."
+      - id: dbt-tib-s12-d3
+        type: choice
+        prompt: "J says the last therapist said the same thing, and then ended with her. What do you say?"
+        options:
+          - id: a
+            text: "That sounds a lot like what happened last time. I'm not trying to hand you off. I'm telling you what I can do so you're not waiting for a reply that can't come at night. Does it sound the same to you, or a bit different?"
+            fit: strong
+            note: "It agrees that it sounds the same, tentatively, and then says what is different. It asks her to say how it sounds, and it does not tell her what to feel."
+          - id: b
+            text: "I'm not your last therapist."
+            fit: weak
+            note: "It is true, and it is too short. It reads as 'don't compare', and it asks her to trust before she has had a reason to."
+          - id: c
+            text: "I understand why it sounds the same."
+            fit: workable
+            note: "It validates her, and that is right. But it says nothing about how this is different, so she is left with the likeness alone."
+        actual: "That sounds a lot like what happened last time. I'm not trying to hand you off. I'm telling you what I can do so you're not waiting for a reply that can't come at night. Does it sound the same to you, or a bit different?"
+        rationale: "Her comparison is reasonable. Agree with it, then say plainly what the limit is for, and ask how it sounds. She tells you whether it is different, and you do not tell her."
+      - id: dbt-tib-s12-t05
+        speaker: client
+        text: "(slowly) ...I don't know if I believe that. But okay. (a pause) Can I send a short one? Just 'I can't come', if I can't come. So you know."
+      - id: dbt-tib-s12-d4
+        type: free
+        prompt: "J asks if she can send a short message when she can't come, so that you know. Write one or two sentences that agree and say what you will do."
+        actual: "Yes, please. A line is enough: 'I can't come' is fine. I'll answer by midday and offer another time that week, and I'd rather hear it from you than guess."
+        rationale: "She has found an agreement herself, and it is the one you wanted. You say yes, name how small it can be, say what you will do, and say why it helps you. She took part in making it."
+      - id: dbt-tib-s12-t06
+        speaker: client
+        text: "(nods) Okay. 'I can't come.' That's all?"
+      - id: dbt-tib-s12-t07
+        speaker: therapist
+        text: "That's all. A line is enough."
+    notes:
+      goals: "Agreed: she sends a short message if she can't come, I reply by midday and offer another time that week. Night messages: I read them in the morning. For urgent matters, the clinic's own contact applies (use your placement's arrangement). She is staying for now, with no promise past that."
+      alliance: "She tested the limit with 'the last one said that too'. I agreed that it sounds the same and said what is different. Bond: wary and still here. Tasks: the short message was her idea."
+      formulation_update: "The limit needs to be said as my limit, with a time, and not as a response to her. Her fear of being 'too much' sits under many of her actions in this therapy: the night messages, the silence, the missed session. Keep the validation and the limit together."

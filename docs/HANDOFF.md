@@ -1,6 +1,6 @@
 # 交接文件
 
-最後更新：2026-11-24（分支 `claude/dbt-m1-m3` 加入 DBT 模組 1–3；EFT 模組 4–6 的分支是 `claude/eft-m4-m6`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-05（分支 `claude/dbt-m4-m6b` 加入 DBT 模組 4–6，待審，未登記；EFT 1–6、DBT 1–3 已於 2026-11-26 登記上線）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 ## 1. 現況
 
@@ -19,10 +19,13 @@
 | 階段 3 Task 3–4（本文件「報告後端」）：資料表、Edge Function `reports`、Drive、真實 `ReportSubmitter` | 程式完成，已合併上線（2026-11-23），但**從未連上真實的 Supabase 或 Google**，`0005_reports.sql` 未套用。`reportsEnabled` 仍預設關；正式建置的行為不變 | 單元測試（模擬 `fetch`、行程內 Postgres）。冒煙測試見 `docs/SETUP-reports.md` 第 4 節，尚未做 |
 | 階段 3 督導評閱、保存期限（`0006`）、督導後台的 Drive 連線狀態 | 程式完成並合併上線（2026-11-23），但未啟用。`reportsEnabled` 關閉時正式網站看不到（路由不存在、沒有連結、不呼叫後端）。`0006` 未套用。規準各級描述是草稿，未經擁有人審核 | 單元測試＋pglite 權限測試＋端到端（正式建置 `/supervisor/reports` 是找不到頁面）。沒連過真實 Supabase／Google |
 | 階段 5（EFT）模組 1–6，英文和繁中 | **已審核登記並上線（2026-11-26）**。學生要等督導在班級的「階段」小節勾選後才看得到 | 單元測試＋端到端 |
-| 階段 6（DBT）模組 1 `dbt-validation`、2 `dbt-commitment`、3 `dbt-chain`，英文和繁中 | 內容寫完，**未登記 `content/REVIEW.md`**，等擁有人審核（分支 `claude/dbt-m1-m3`，**尚未合併**到部署分支）。Client J 已於 2026-11-24 確認。階段和三個模組的簡介都寫明危及生命行為不在範圍內。建置機制讓它在審核前不出現在正式網站。預審報告 `docs/reviews/2026-11-24-dbt-m1-m3-prereview.md`。`npm run check` 906＋142＋106；`npm run e2e` 52 過 4 跳過 | 單元測試＋端到端（用真實內容、測試用審核設定）。模組 4–6 還沒寫 |
+| 階段 6（DBT）模組 1 `dbt-validation`、2 `dbt-commitment`、3 `dbt-chain`，英文和繁中 | **已審核登記並上線（2026-11-26）**。學生要等督導在班級的「階段」小節勾選後才看得到。審核意見和修改在 `docs/reviews/2026-11-26-owner-review-eft-dbt.md` | 單元測試＋端到端 |
+| 階段 6（DBT）模組 4 `dbt-solutions`、5 `dbt-dialectics`、6 `dbt-tib`，英文和繁中 | 內容寫完，**未登記 `content/REVIEW.md`**，等擁有人審核（分支 `claude/dbt-m4-m6b`，**尚未合併**到部署分支）。預審報告 `docs/reviews/2026-12-05-dbt-m4-m6-prereview.md`。正式建置只輸出模組 1–3 的檔案；`index.json` 會列出 4–6 的標題但 `reviewed:false`，學生看不到（有單元測試）。新技能譯名待確認，見 `docs/plans/2026-11-15-zh-hant.md` | `npm run check` 1043＋142＋106 通過；`npm run e2e` 72 通過、4 跳過（基線相同）；審核工作台對三個模組的自動預檢警告都是 0。端到端沒有專門檢查模組 4–6 的畫面，沒有在真實瀏覽器看過 |
 | 階段 4：AI 回饋 | 設計規格已定。AI 回饋的成本估算（成本腳本 19 個單元測試；定價 2026-11-23 讀官方定價頁）和一致性檢驗設計在 `docs/plans/2026-11-23-ai-feedback-*.md`，沒有實作、沒有呼叫付費 API。DBT 的個案 Client J 和 EFT 的 Client R 都已確認 | — |
 
 最後一次完整測試（2026-11-26，EFT 1–6、DBT 1–3 審核登記後，已上線）：`npm run check` 1042＋142＋106 個通過；`npm run e2e` 72 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置有 foundations、eft（6 個模組）、dbt（3 個模組）三個階段，次序由 `scripts/build-content.ts` 的 `COURSE_ORDER` 決定。EFT、DBT 要督導在班級的「階段」小節勾選後，學生才看得到。擁有人的審核意見、顧問裁定、修改清單和登記同意：`docs/reviews/2026-11-26-owner-review-eft-dbt.md`。
+
+2026-12-05 在分支 `claude/dbt-m4-m6b`（DBT 模組 4–6）：`npm run check` 1043＋142＋106 個通過（基線 1042＋142＋106，新增 1 個測試：正式建置只顯示已登記的 DBT 模組）；`npm run e2e` 72 個通過、4 個跳過（基線相同）。審核工作台對三個新模組的自動預檢警告都是 0。
 
 2026-11-24 在分支 `claude/dbt-m1-m3`：`npm run check` 906＋142＋106 個通過（新增 3 個 DBT 建置測試）；`npm run e2e` 52 個通過、4 個跳過（基線相同）。正式建置（`npm run content`）只輸出 `foundations`。DBT 沒有專門的端到端測試，也沒有在真實瀏覽器內看過畫面。
 
@@ -34,7 +37,8 @@
 3. 全班使用前，在 Supabase 設定自己的 SMTP。內建電郵服務每小時只能發很少的信。
 4. ~~套用 `0004_cohort_stages.sql`。~~ **已完成（擁有人 2026-11-26 回報）。** 原步驟：在 Supabase 的 SQL Editor 開一個新的查詢分頁，**只貼 `supabase/migrations/0004_cohort_stages.sql`** 並執行。不急：目前只有一個階段，程式不會讀這張表（有測試；督導的階段區塊在只有一個階段時也不讀）。但要在第二個階段（EFT）的內容上線之前做，否則雲端模式的學生打開階段清單會看到載入錯誤。
 5. ~~回答 `content/CLIENT_DBT.md`（Client J）的「需你決定」~~：已於 2026-11-24 回答（照顧問建議）。`content/CLIENT_EFT.md` 已於 2026-11-23 確認。
-5a. 審核 DBT 模組 1–3（`content/{en,zh-Hant}/stages/dbt/`），特別看預審報告 `docs/reviews/2026-11-24-dbt-m1-m3-prereview.md` 摘要的 6 點：魔鬼代言人的措辭、認可的層次是否要補完整、「以退為進」沒有單獨練習、模組 3 走讀的失誤與修復、風險問題只示範怎樣問、六個技能譯名。審核通過後，先取得擁有人明確同意，才登記 `content/REVIEW.md`。DBT 的策略做錯會傷到關係，建議有受過 DBT 訓練的人在場。
+5a. ~~審核 DBT 模組 1–3~~ **已完成**，2026-11-26 已登記上線（見 `docs/reviews/2026-11-26-owner-review-eft-dbt.md`）。
+5b. 審核 DBT 模組 4–6（`content/{en,zh-Hant}/stages/dbt/dbt-solutions|dbt-dialectics|dbt-tib`）。看預審報告 `docs/reviews/2026-12-05-dbt-m4-m6-prereview.md` 摘要的 5 點，和六個技能譯名。可用審核工作台。審核通過後，先取得擁有人明確同意，才登記 `content/REVIEW.md`。直率溝通和限度說明做錯會傷到關係，建議有受過 DBT 訓練的人在場。
 6. 審核 EFT 模組 1（`content/en/stages/eft/`、`content/zh-Hant/stages/eft/`），並確認譯名（`docs/plans/2026-11-15-zh-hant.md`「EFT 階段用語」）。孝道和對亡者說話那一層，目前只留在個人經驗層次，是顧問代選的預設，審核時可改。擁有人是否受過 EFT 訓練還沒回答；EFT 的介入做錯會有害，建議另找受過訓練的同行覆核。審核通過後，先取得擁有人明確同意才登記 `content/REVIEW.md`。
 7. EFT 內容上線前，先套用 `0004_cohort_stages.sql`（第 4 項）。登記 EFT 模組 1 的那一刻，正式網站才會有第二個階段。
 
@@ -115,13 +119,14 @@
 
 ## 6. 下一步（按次序）
 
-**DBT 模組 1–3 待審（分支 `claude/dbt-m1-m3`，2026-11-24）**
-- 範圍：`content/{en,zh-Hant}/stages/dbt/`（`stage.yaml` 含範圍聲明 notice、三個模組各四個檔）、`content/CLIENT_DBT.md`（狀態改為已確認，第 8 節是擁有人的決定）、兩個測試（`scripts/build-content.test.ts` 新增 DBT 區塊；`scripts/estimate-ai-cost.test.ts` 總題數 420→510）、`docs/plans/2026-11-15-zh-hant.md`（DBT 用語，待確認）、預審報告。沒有改 `src/`、`supabase/`、`packages/`、`content/REVIEW.md`。
-- 結構同 EFT：每模組 2 項技能、30 題（每級 10 題，每技能每級 5 題）、示範回應、2 個走讀會談（模組 1：第 1、2 次；2：第 3、4 次；3：第 5、6 次）、3 個反思。技能代碼：`dbt-validation-levels`／`biosocial-explanation`、`commitment-eliciting`／`devils-advocate`、`chain-questioning`／`link-identification`。
-- 正式建置沒有 DBT（沒有已審核模組的階段不輸出；有測試）。要預覽：`INCLUDE_UNREVIEWED=1 npm run content`。
-- 模組 4（`dbt-solutions`，兩項技能由擁有人定：「情緒強烈時先停下來」和「說出需要而不是指控」）、5、6 還沒寫。模組 3 的備註列了鏈條上的四個介入點，模組 4 接著用：想法「他們覺得我很糟」；發抖之後、打字之前；叫餐前想動的衝動；傳出訊息之前。其中想法那一個，J 還沒有自己找到。
-- 走讀的寫法：J 的目標行為不危及生命。第 1 次會談治療師平穩問了自傷和自殺念頭，J 答沒有，之後不再提。
-- 審核通過後，取得擁有人明確同意，才登記 `content/REVIEW.md`，並先套用 `0004_cohort_stages.sql`。
+**DBT 模組 4–6 待審（分支 `claude/dbt-m4-m6b`，2026-12-05）**
+- 範圍：`content/{en,zh-Hant}/stages/dbt/` 下三個新模組、兩個 `stage.yaml`、兩個測試（`scripts/build-content.test.ts` 新增「正式建置只顯示已登記的 DBT 模組」；`scripts/estimate-ai-cost.test.ts` 總題數 510→600）、`docs/plans/2026-11-15-zh-hant.md`（新用語）、預審報告。沒有改 `src/`、`supabase/`、`packages/`、`content/REVIEW.md`、模組 1–3。
+- 結構同模組 1–3：每模組 2 項技能、30 題、示範回應、2 個走讀會談（模組 4：第 7、8 次；5：第 9、10 次；6：第 11、12 次）、3 個反思。技能代碼：`solution-generation`／`skills-coaching`、`dialectical-balance`／`irreverent-communication`、`tib-targeting`／`contingency-clarification`。
+- 模組 4 教 J 的兩項技能（擁有人 2026-11-24 定）：情緒強烈時先停下來、說出需要而不是指控。用自己的話教，沒有縮寫口訣和步驟清單。J 自己找到「手機放另一個房間＋窗邊」；「他們覺得我很糟」那個想法，治療師提出，J 說那是事實，沒有爭，留在桌上。
+- 模組 5 第 9 次：「你要我改，就是說我現在這樣不行」；第 10 次：J 帶著受傷進來時不用直話，穩定後用一次並核對語氣。模組 6 第 11 次：治療師被惱火帶出「這是第二次了」，J 站起來，治療師修復；J 說想停止治療。第 12 次：說明限度、談出「不能來時傳一句短訊息」。
+- 要擁有人判斷的點在預審報告「留給擁有人判斷的點」。主要是：直率溝通的防護、限度說明裡的緊急專線、虛構的訊息安排、想法只留在桌上、技能教法的原創性、六個技能譯名。
+- 審核通過後，取得擁有人明確同意，才登記 `content/REVIEW.md`。登記一個模組，要英文和繁中各一列。`0004_cohort_stages.sql` 已套用，不用再做。
+- 產生審核工作台：`npm run review:workbench -- --stage dbt --module dbt-solutions`（其他兩個同理）。預審報告寫了模組 slug 和題目 id，所以工作台會把報告提到的項目標成「留給你判斷」。
 
 **EFT 模組 4–6 待審（分支 `claude/eft-m4-m6`，2026-11-23）**
 - 範圍：`content/{en,zh-Hant}/stages/eft/` 下三個新模組、兩個 `stage.yaml`、兩個測試（EFT 模組清單；總題數 420）、`docs/plans/2026-11-15-zh-hant.md` 新增用語。沒有改 `src/`、`supabase/`、`content/REVIEW.md`。
