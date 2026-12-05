@@ -1,0 +1,120 @@
+dbt-dialectics-e01:
+  model_response: "I think you're doing what you can with what you have, and I'd like to help some things go differently for you."
+  why: "It holds both sides in one sentence and joins them with 'and'. It does not argue with her, and it does not take back either side."
+  avoid: "'You're okay as you are, but some things have to change.' The 'but' cancels the first half, and she hears only the second."
+dbt-dialectics-e02:
+  model_response: "It works fast, and it costs you something the next day. I'd like us to find something that works fast and costs less."
+  why: "It gives blocking its due, that it works, and names the cost in the same sentence. The change is described as a better version of what she wants."
+  avoid: "'Blocking isn't a solution, it only avoids the problem.' It tells her that the one thing that works for her doesn't."
+dbt-dialectics-e03:
+  model_response: "It sounds hard to hold back in the moment, and I'd like to help you find a little room in it."
+  why: "It takes 'I can't help it' as real, tentatively, and it offers a small change: room, not a full stop."
+  avoid: "'You can help it. You just have to want to.' It denies what she said and puts the failure on her."
+dbt-dialectics-e04:
+  model_response: "It sounds hard to hear that from her, and it's honest of you to say she might be right. I'd like us to look at those moments together."
+  why: "It holds the hurt and the honesty together, and it offers the change as shared work."
+  avoid: "'Your sister may have a point. Let's work on that.' It sides with the sister on the thing that hurts."
+dbt-dialectics-e05:
+  model_response: "I don't want to fix you either, and I'd like to help with the parts that cost you the most. The rest is yours."
+  why: "It agrees with her and offers the change in the same sentence. It draws a line that leaves most of her in her own hands."
+  avoid: "'Nobody's trying to fix you. We're just making some improvements.' It denies and then does the thing it denied."
+dbt-dialectics-e06:
+  model_response: "I like the ambition, and a perfect week is a big plan for one person. Is a slightly smaller one allowed? Say so if I'm being too blunt."
+  why: "It is plain about the plan, not about her, and it starts with something warm. The last sentence gives her room to say it was too much."
+  avoid: "'You'll never manage that. You always aim too high.' It is a verdict on her, with 'never' and 'always'."
+dbt-dialectics-e07:
+  model_response: "Eleven drafts. If there were a prize for effort, you'd have it. I'm joking a little and I mean it too. Is that okay to say?"
+  why: "It is a light remark about the effort, and it is warm: it says it means the compliment. It asks whether the tone worked."
+  avoid: "'Eleven? That's a bit much, don't you think?' It is sarcasm dressed as a question, and it makes her effort look foolish."
+dbt-dialectics-e08:
+  model_response: "The worst I've ever had? I'd want to see the evidence. What I have is someone who comes every week and keeps a log. If that was too light, tell me."
+  why: "It is a plain challenge to the label, and it is warm because it uses what she has actually done. The last sentence checks the tone."
+  avoid: "'Yes, you really are a challenge.' It is a joke that agrees with her worst thought."
+dbt-dialectics-e09:
+  model_response: "You could, and your phone would come too. I'm half joking, so tell me if that's too flippant. What would you want to be different there?"
+  why: "The plain remark is about the plan, and it is light. It checks the tone, and the question turns the fantasy into something she wants."
+  avoid: "'Running away won't fix anything.' It is true, and it is a lecture, with no warmth in it."
+dbt-dialectics-e10:
+  model_response: "Guilty. I do say it a lot. Shall I try something else? Tell me whether you'd like it blunter or softer."
+  why: "The joke is at the therapist's own expense. It accepts her teasing and lets her choose the tone from here."
+  avoid: "'Well, it is hard. Why are you so defensive?' It argues with the tease, and it turns her humour into resistance."
+dbt-dialectics-m01:
+  model_response: "Some of it is yours to work on, and I don't think all of it is your fault. A lot of people have said it is, and that sounds heavy. Which part would you want to look at?"
+  why: "It goes to what is true in what she said, that part of it is hers, and it adds the other side with 'and'. The question lets her choose."
+  avoid: "'It's not your fault at all.' It goes to the other pole too fast, and she will not believe it."
+dbt-dialectics-m02:
+  model_response: "They did say something that stung, and your reaction makes sense. You're also the one who pays when it ends in a block or a quit, so I'm interested in what you can do about that. Would you want to look at one example?"
+  why: "It goes first to what is true in her view, that they provoked her. Then it adds the other side with 'and', and it does not take the first back."
+  avoid: "'It doesn't matter who started it. You need to change.' It throws out her side and makes her fight for it."
+dbt-dialectics-m03:
+  model_response: "Every suggestion could sound like that, and I can see why. You're not doing it wrong, and I'd still like to offer ideas that might help. Would you like me to ask first each time?"
+  why: "It agrees that suggestions can sound like a verdict, and it keeps offering them. The question lets her control how they arrive."
+  avoid: "'That's not what I mean at all. I'm only trying to help.' It denies her experience and explains your intention."
+dbt-dialectics-m04:
+  model_response: "It sounds hard, and a small part of it may be possible. What's the smallest part you can imagine?"
+  why: "It agrees that it is hard and does not promise she can do it. It asks for the smallest piece, which is a lower bar."
+  avoid: "'Of course it's in you. You did it last week.' It argues and uses her one success as a stick."
+dbt-dialectics-m05:
+  model_response: "You want it badly enough to change everything, and a whole new person by tomorrow is a lot to carry. Could we pick one thing to start with, so that it lasts?"
+  why: "It goes with her energy first, then names the weight of the plan with 'and'. The question brings her back to a size she can keep."
+  avoid: "'Slow down. You always do this, and then it falls apart.' It meets her hope with a prediction of failure."
+dbt-dialectics-m06:
+  model_response: "'Probably next week' has been the plan for three weeks, and I'm on your side. Is it that the plan is too big, or that you don't want to do it? Tell me if I'm pushing."
+  why: "It says the plain thing about the plan and says whose side it is on. It asks an honest question and checks whether it is too much."
+  avoid: "'You said that last week too. Are you avoiding it?' 'Avoiding' is a verdict, and there is no warmth in it."
+dbt-dialectics-m07:
+  model_response: "Mostly kidding? I'll take the 'mostly' seriously, and I'm on your side whichever it is. If any of it is true, I'd rather hear it now than guess. Was that too direct?"
+  why: "It does not let the joke pass. It says plainly that it would rather know, it stays warm, and it checks the tone."
+  avoid: "'Ha, good. Because we're only getting started.' It treats the joke as only a joke and misses the 'mostly'."
+dbt-dialectics-m08:
+  model_response: "It was rude, and you're right about that. I'm on your side, so I'll ask: what did being right get you on Wednesday night? Say so if that's too blunt."
+  why: "It gives her the true part first. The plain question names the cost of the pattern, and the framing and the check keep it warm."
+  avoid: "'Being right doesn't help anyone.' It is a slogan, and it dismisses her anger."
+dbt-dialectics-m09:
+  model_response: "Sunday night, the whole week at once. I'm on your side, and I'd bet that plan has a poor record. Would ten minutes a day be too boring to try? Tell me if I'm being too blunt."
+  why: "It is plain about the plan and names it as a pattern, not as a flaw in her. The offer is smaller and the check is at the end."
+  avoid: "'You'll never do it that way.' 'Never' is a verdict, and she will want to prove it wrong by not doing it."
+dbt-dialectics-m10:
+  model_response: "A log is a boring tool, I'll give you that. It's also the only reason we saw the shaking before the typing, and I'm on your side. Would a shorter one do? Tell me if I sound like a teacher."
+  why: "It agrees that it is boring, a true thing, and names what it is for. The offer of a shorter one gives her a way to keep part of it."
+  avoid: "'It isn't stupid. The log is the most important part of the treatment.' It argues, and it makes the log bigger than it is."
+dbt-dialectics-h01:
+  model_response: "It sounds like it landed as 'you are too much', and I'm sorry. I don't think that. We can stay here as long as you like, and go back to the plan when you're ready."
+  why: "It stays with the hurt, says what it heard, and apologises. The way back to change is one phrase and she decides when."
+  avoid: "'I didn't say you're too much. I said some behaviours need to change.' It corrects her, and she will feel unheard."
+dbt-dialectics-h02:
+  model_response: "That sounds like a lot of shame about what happened. I don't think you're stupid, and we don't have to look at it now."
+  why: "It names the shame tentatively and answers 'stupid' without an argument. It does not ask her to explain, and it leaves the block for later."
+  avoid: "'You're not stupid, and you will get better. Let's look at what you could do next time.' It goes straight back to change."
+dbt-dialectics-h03:
+  model_response: "I'm glad you came, and we don't have to talk about the log today. Would you like to tell me how the week has been, or sit a little first?"
+  why: "It says the thing she was bracing for will not happen, and it gives two easy ways to begin. The log can come back later."
+  avoid: "'That's okay, but we do need the log to make progress.' The 'but' takes back the comfort."
+dbt-dialectics-h04:
+  model_response: "It sounds like that came across like the last therapist, and I'm sorry. I'd like to put the plan down for now. What was it like to hear it?"
+  why: "It names the comparison without defending itself. It puts the plan down for now, and the question invites her to say how it landed."
+  avoid: "'I'm not like her. I only want to help you practise.' It denies the comparison and pushes the plan."
+dbt-dialectics-h05:
+  model_response: "It sounds like this feels lopsided, and I'm sorry I've left you with that. I don't think I'm right about everything, and you know your days better than I do. What would make it feel more even?"
+  why: "It names the imbalance and takes its share. The question hands her some of the control back."
+  avoid: "'Nothing you do is wrong, J.' It overcorrects, and it will not sound true to her."
+dbt-dialectics-h06:
+  model_response: "No, and I'm sorry that came out as one. I was teasing about the plan, and it may have felt like I was laughing at you. I'll stop that. Would you like to say what it was like to hear it?"
+  why: "It stops, says what it did, and names the likely effect tentatively. It leaves it to her whether to go back to the plan."
+  avoid: "'It was only a joke. Don't take it so seriously.' It defends the joke and puts the fault on her."
+dbt-dialectics-h07:
+  model_response: "No. I made a light comment when you were telling me something hard, and that was wrong, and I'm sorry. It may have felt like I wasn't taking it seriously. Would you like to tell me more about the night, or take a moment?"
+  why: "It says no, owns the mistake, and names what it may have been like. It offers two choices and asks her to accept nothing."
+  avoid: "'I was trying to lighten the mood.' It explains the aim and not the effect."
+dbt-dialectics-h08:
+  model_response: "It was sharp, and I'm sorry. It may have stung. We can leave that point for now, and you can tell me whether you want to come back to it."
+  why: "It agrees with 'sharp' with no defence. It names the likely effect tentatively and gives her the choice about returning."
+  avoid: "'I just wanted to be straight with you.' It defends the sharpness as honesty."
+dbt-dialectics-h09:
+  model_response: "I didn't know it sounded like your mum, and I'm sorry. It may have felt like hearing her. I'll leave that kind of line alone. Would you like to say more, or take a breath first?"
+  why: "It does not ask her to explain the family, and it takes the line back. It offers two options and keeps the pace hers."
+  avoid: "'I'm not your mother. I'm on your side.' It defends itself, and it tells her what to feel."
+dbt-dialectics-h10:
+  model_response: "Okay, no jokes today, and I'm sorry. It sounds like it's not a day for them. I'm glad you're here, and we can start wherever you like."
+  why: "It drops the humour at once with no argument. It names tentatively what the day may be, and she sets the start."
+  avoid: "'Sorry! I was only being friendly. What's wrong?' It defends the remark and asks for an explanation."

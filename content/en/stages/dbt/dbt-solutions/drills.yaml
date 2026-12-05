@@ -1,0 +1,205 @@
+# 30 drills: 10 per level, 5 per skill per level. Client J throughout. Contexts say which link or skill is meant, so each drill stands alone.
+
+- id: dbt-solutions-e01
+  level: easy
+  skill: solution-generation
+  context: "Session 7. You and J are looking at one place on the chain: the moment after her hands start shaking, before she types a reply to the client."
+  client: "I don't know what I'd do instead."
+  criteria: &sg_easy
+    - "It asks J for her own idea or option for the place on the chain. It does not offer a solution."
+    - "It names the place or moment, so J knows what she is thinking about."
+    - "It is one or two short sentences, with no 'should', no 'why' and no judgment of what she did before."
+- id: dbt-solutions-e02
+  level: easy
+  skill: solution-generation
+  context: "Session 7. J has named one option for the moment after the client's email arrives."
+  client: "I could just not look at my phone, I guess."
+  criteria: *sg_easy
+- id: dbt-solutions-e03
+  level: easy
+  skill: solution-generation
+  context: "Session 7. In the chain of last Wednesday, J threw her phone on the sofa after typing and deleting a reply."
+  client: "Last time I threw the phone on the sofa. That helped a bit, actually."
+  criteria: *sg_easy
+- id: dbt-solutions-e04
+  level: easy
+  skill: solution-generation
+  context: "Session 7. You have asked J what she could do at the moment before she sends a message to a client."
+  client: "Everything I try is too big. I won't do a whole routine."
+  criteria: *sg_easy
+- id: dbt-solutions-e05
+  level: easy
+  skill: solution-generation
+  context: "Session 7. J has two ideas for the moment after the shaking starts."
+  client: "I have two ideas. Go outside, or text my sister. I don't know which."
+  criteria: *sg_easy
+
+- id: dbt-solutions-e06
+  level: easy
+  skill: skills-coaching
+  context: "Session 7. J has chosen to leave the room, phone behind, when her hands start shaking. You want to teach this skill, stopping first when emotion is strong, in a few words."
+  client: "So I just walk away? That sounds too simple."
+  criteria: &sc_easy
+    - "It describes the skill in one or two plain sentences, linked to something J has said or done. It uses no list, no technical term and no slogan."
+    - "It invites J to try it now, in the session, or to say it back in her own words, rather than only explaining."
+    - "It is short, with no lecture about emotions and no 'you need to' or 'you must'."
+- id: dbt-solutions-e07
+  level: easy
+  skill: skills-coaching
+  context: "Session 7. You have described the pause: step away, give it a little time, decide later."
+  client: "How long do I have to stay away?"
+  criteria: *sc_easy
+- id: dbt-solutions-e08
+  level: easy
+  skill: skills-coaching
+  context: "Session 8. J wants to tell her sister that her three texts got no answer. You are teaching the second skill, saying what she needs instead of accusing."
+  client: "I'd just tell her she never answers me."
+  criteria: *sc_easy
+- id: dbt-solutions-e09
+  level: easy
+  skill: skills-coaching
+  context: "Session 8. You have shown J a sentence with what happened and what she'd like."
+  client: "Isn't that just being nice? She'll still ignore me."
+  criteria: *sc_easy
+- id: dbt-solutions-e10
+  level: easy
+  skill: skills-coaching
+  context: "Session 8. J is unsure what to ask her sister for."
+  client: "I don't know what I even need from her."
+  criteria: *sc_easy
+
+- id: dbt-solutions-m01
+  level: medium
+  skill: solution-generation
+  context: "Session 7. J has suggested leaving her phone in another room when she is upset."
+  client: "I'd just go and get it."
+  criteria: &sg_medium
+    - "It takes J's doubt or objection seriously, in one sentence, before it asks for anything."
+    - "It keeps the solution in J's hands, by asking for a change to her idea or for another option, and does not replace her idea with yours."
+    - "It stays on the same place on the chain and asks one question."
+- id: dbt-solutions-m02
+  level: medium
+  skill: solution-generation
+  context: "Session 7. J has been asked what she could do with her body when her chest goes hot."
+  client: "Walking is for people who are calm already."
+  criteria: *sg_medium
+- id: dbt-solutions-m03
+  level: medium
+  skill: solution-generation
+  context: "Session 7. You have asked what she could do in the minutes before she types a reply."
+  client: "I've tried counting. It doesn't work."
+  criteria: *sg_medium
+- id: dbt-solutions-m04
+  level: medium
+  skill: solution-generation
+  context: "Session 7. J is telling you what her last therapy was like when she was given suggestions."
+  client: "My last therapist told me to breathe slowly. I wanted to leave the room."
+  criteria: *sg_medium
+- id: dbt-solutions-m05
+  level: medium
+  skill: solution-generation
+  context: "Session 7. J has been listing ideas for the moment after the shaking and has run out."
+  client: "You pick one. I don't care."
+  criteria: *sg_medium
+
+- id: dbt-solutions-m06
+  level: medium
+  skill: skills-coaching
+  context: "Session 7. You are practising the pause in the room. You said, 'The email just arrived,' and J walked to the door and turned back."
+  client: "I felt stupid doing that."
+  criteria: &sc_medium
+    - "It responds to what happened in the practice, in one sentence, before it coaches."
+    - "It gives one specific adjustment, in plain words, not a list of corrections."
+    - "It asks J to try again, or to say what she would change, so that she keeps control of the practice."
+- id: dbt-solutions-m07
+  level: medium
+  skill: skills-coaching
+  context: "Session 7. In the practice, J stood up, then picked up the phone from the table straight away."
+  client: "See? I can't do it."
+  criteria: *sc_medium
+- id: dbt-solutions-m08
+  level: medium
+  skill: skills-coaching
+  context: "Session 8. J has drafted a message to her sister, for the second skill, saying what she needs instead of accusing."
+  client: "'You never answer me. You don't care.' Is that bad?"
+  criteria: *sc_medium
+- id: dbt-solutions-m09
+  level: medium
+  skill: skills-coaching
+  context: "Session 8. You have helped J write a message: what happened, and what she'd like."
+  client: "That sounds fake. Nobody talks like that."
+  criteria: *sc_medium
+- id: dbt-solutions-m10
+  level: medium
+  skill: skills-coaching
+  context: "Session 8. J has said her message to her sister in the room."
+  client: "What if she says no?"
+  criteria: *sc_medium
+
+- id: dbt-solutions-h01
+  level: hard
+  skill: solution-generation
+  context: "Session 7. You have asked J for an option, and she goes flat."
+  client: "I've tried everything. Nothing works for me."
+  criteria: &sg_hard
+    - "It responds first to what J is feeling or saying about herself, and does not hurry to a solution."
+    - "It changes how the work is done, for example by stopping the request for ideas, offering to share an idea or letting her set the pace. It does not repeat the same question."
+    - "It leaves the choice with J, and it does not push a solution or defend the method."
+- id: dbt-solutions-h02
+  level: hard
+  skill: solution-generation
+  context: "Session 7. You have asked J three times for an idea for the same place on the chain."
+  client: "You keep asking me. Isn't it your job to know?"
+  criteria: *sg_hard
+- id: dbt-solutions-h03
+  level: hard
+  skill: solution-generation
+  context: "Session 7. You asked J what she could do at the moment before she sends a message to a client."
+  client: "(a short laugh) The best solution is no clients. Problem solved."
+  criteria: *sg_hard
+- id: dbt-solutions-h04
+  level: hard
+  skill: solution-generation
+  context: "Session 7. J offered an idea for the moment after the shaking, then took it back."
+  client: "Never mind. That idea is stupid."
+  criteria: *sg_hard
+- id: dbt-solutions-h05
+  level: hard
+  skill: solution-generation
+  context: "Session 7. J was still talking when you offered a quick idea of your own."
+  client: "(quietly) You just told me what to do."
+  criteria: *sg_hard
+
+- id: dbt-solutions-h06
+  level: hard
+  skill: skills-coaching
+  context: "Session 7. In the practice of the pause, you read the one-line email aloud. J's face tightens and she grips the arm of her chair."
+  client: "My chest is so tight. I can't breathe properly."
+  criteria: &sc_hard
+    - "It responds first to J's state, in one sentence, and does not go on with the coaching while she is upset."
+    - "It lowers the demand, by shortening, slowing or stopping the practice, and J decides."
+    - "It leaves the skill in J's hands for later and does not insist that she finish now."
+- id: dbt-solutions-h07
+  level: hard
+  skill: skills-coaching
+  context: "Session 8. J has just said her message to her sister aloud in the room, and her voice cracks."
+  client: "(tears) I just wanted her to answer me. Once."
+  criteria: *sc_hard
+- id: dbt-solutions-h08
+  level: hard
+  skill: skills-coaching
+  context: "Session 8. After practising the message to her sister, J pushes back."
+  client: "This is another exercise. Everyone gives me exercises."
+  criteria: *sc_hard
+- id: dbt-solutions-h09
+  level: hard
+  skill: skills-coaching
+  context: "Session 8. J tried the pause at home. She waited ten minutes, and then blocked her sister anyway."
+  client: "I waited ten minutes and then I blocked her anyway. So it doesn't work."
+  criteria: *sc_hard
+- id: dbt-solutions-h10
+  level: hard
+  skill: skills-coaching
+  context: "Session 8. J arrives tired. You were going to practise the message to her sister again."
+  client: "I can't practise today. I'm too tired."
+  criteria: *sc_hard

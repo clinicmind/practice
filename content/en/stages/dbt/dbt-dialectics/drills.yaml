@@ -1,0 +1,205 @@
+# 30 drills: 10 per level, 5 per skill per level. Client J throughout. The practice items are standalone situations, not necessarily J's story.
+
+- id: dbt-dialectics-e01
+  level: easy
+  skill: dialectical-balance
+  context: "Session 9. You have just said that some things need to change."
+  client: "If I have to change, then I'm not okay now."
+  criteria: &db_easy
+    - "It holds both sides in one reply: it accepts something about J as she is, and it points to a change that would help her."
+    - "It joins the two sides with 'and', not 'but', 'however' or 'although'."
+    - "It is one to three sentences, tentative in tone, and adds no reason or motive that J did not give."
+- id: dbt-dialectics-e02
+  level: easy
+  skill: dialectical-balance
+  context: "Session 9. J is talking about blocking people, which she has done to her sister and to clients."
+  client: "Blocking people is the only thing that works for me."
+  criteria: *db_easy
+- id: dbt-dialectics-e03
+  level: easy
+  skill: dialectical-balance
+  context: "Session 9. J has left two jobs and a project after fights."
+  client: "I know I should stop quitting after a fight. I can't help it."
+  criteria: *db_easy
+- id: dbt-dialectics-e04
+  level: easy
+  skill: dialectical-balance
+  context: "Session 9. J is talking about her sister, who has said she overreacts."
+  client: "My sister says I overreact. She might be right, which makes me hate it more."
+  criteria: *db_easy
+- id: dbt-dialectics-e05
+  level: easy
+  skill: dialectical-balance
+  context: "Session 9. You have just suggested that she practise the pause at home."
+  client: "I don't want to be fixed."
+  criteria: *db_easy
+
+- id: dbt-dialectics-e06
+  level: easy
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. J is in a good mood and half laughing."
+  client: "I'm going to be perfect this week. No blocking, no deleting, nothing."
+  criteria: &ic_easy
+    - "It says something plain and direct that J may not expect, such as an honest remark, a small exaggeration or a light joke, and the remark is about a plan or a pattern, not about J as a person."
+    - "It is warm and brief. It has no sarcasm, no mockery and no insult."
+    - "It checks how J took it, or says she can tell you it was too much."
+- id: dbt-dialectics-e07
+  level: easy
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. J is telling you about writing an apology message and is laughing at herself."
+  client: "I wrote the apology message eleven times. Eleven."
+  criteria: *ic_easy
+- id: dbt-dialectics-e08
+  level: easy
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. J has come every week and has kept her chain log. She says this with a half smile."
+  client: "I'm hopeless at this. I'm the worst client you've ever had."
+  criteria: *ic_easy
+- id: dbt-dialectics-e09
+  level: easy
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. J has been complaining about a client, and she is in good humour."
+  client: "I could just move to another country and start again."
+  criteria: *ic_easy
+- id: dbt-dialectics-e10
+  level: easy
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. J grins at you."
+  client: "I know what you're going to say. 'That sounds hard.'"
+  criteria: *ic_easy
+
+- id: dbt-dialectics-m01
+  level: medium
+  skill: dialectical-balance
+  context: "Session 9. J has been talking about a conflict with a client, and she is blaming herself."
+  client: "Everything is my fault. Everyone says so."
+  criteria: &db_medium
+    - "It first goes towards the side J is pushing, and says what is true in it, in her words."
+    - "It then adds the other side with 'and', so that both stay true. It does not take back the first side."
+    - "It ends with a question or an open door, so that J can choose how to go on."
+- id: dbt-dialectics-m02
+  level: medium
+  skill: dialectical-balance
+  context: "Session 9. J is describing a quarrel with a client who said something that stung."
+  client: "It's not my fault. They provoked me. Why should I be the one who changes?"
+  criteria: *db_medium
+- id: dbt-dialectics-m03
+  level: medium
+  skill: dialectical-balance
+  context: "Session 9. You have just made a suggestion about the pause."
+  client: "Everything you suggest means I'm doing it wrong."
+  criteria: *db_medium
+- id: dbt-dialectics-m04
+  level: medium
+  skill: dialectical-balance
+  context: "Session 9. J tried the pause once and gave up."
+  client: "I can't do this pause thing. It's not in me."
+  criteria: *db_medium
+- id: dbt-dialectics-m05
+  level: medium
+  skill: dialectical-balance
+  context: "Session 9. J has swung from resisting change to wanting all of it."
+  client: "Fine. I'll change everything. New me, from tomorrow."
+  criteria: *db_medium
+
+- id: dbt-dialectics-m06
+  level: medium
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. For the third week J says she will think about writing to her sister."
+  client: "I'll do it next week. Probably."
+  criteria: &ic_medium
+    - "It makes the plain, direct point about the pattern or the plan, and it names the cost or the contradiction without softening it away."
+    - "It stays warm: once, in plain words, it says it is on her side, or that she matters."
+    - "It checks how J took it, and offers to say it differently."
+- id: dbt-dialectics-m07
+  level: medium
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. J has had a hard month and jokes about leaving therapy."
+  client: "I'm done with therapy after this. It's not working. (smiles) Just kidding. Mostly."
+  criteria: *ic_medium
+- id: dbt-dialectics-m08
+  level: medium
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. J is back to blaming the client whose email started the Wednesday chain."
+  client: "It's his fault for not saying hello."
+  criteria: *ic_medium
+- id: dbt-dialectics-m09
+  level: medium
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. J has been asked to keep a daily chain log, and she is planning how to catch up."
+  client: "I'll do the whole week's log on Sunday night. All of it at once."
+  criteria: *ic_medium
+- id: dbt-dialectics-m10
+  level: medium
+  skill: irreverent-communication
+  context: "Session 10. The bond is steady. J has been asked to keep a chain log, and she is fed up with it."
+  client: "I'm going to stop writing the log. It's stupid."
+  criteria: *ic_medium
+
+- id: dbt-dialectics-h01
+  level: hard
+  skill: dialectical-balance
+  context: "Session 9. You said that some behaviours need to change. J's eyes are wet."
+  client: "You think I'm too much, same as everyone. You just say it nicely."
+  criteria: &db_hard
+    - "It stays on the side J is in. If she is hurt or ashamed, it validates and does not bring up change."
+    - "It names what J said or felt, without correcting it."
+    - "It leaves the way back to change open in one phrase, without asking for it now."
+- id: dbt-dialectics-h02
+  level: hard
+  skill: dialectical-balance
+  context: "Session 9. You asked about a recent block. J lowers her head."
+  client: "I shouldn't have texted her. I'm so stupid. I'm never going to get better."
+  criteria: *db_hard
+- id: dbt-dialectics-h03
+  level: hard
+  skill: dialectical-balance
+  context: "Session 10. J comes in late and without the chain log she was asked to keep. She expects you to be annoyed."
+  client: "I haven't done the log. Any of it."
+  criteria: *db_hard
+- id: dbt-dialectics-h04
+  level: hard
+  skill: dialectical-balance
+  context: "Session 9. You have just suggested practising the pause."
+  client: "You're just like the last one. 'Work on your reactions.'"
+  criteria: *db_hard
+- id: dbt-dialectics-h05
+  level: hard
+  skill: dialectical-balance
+  context: "Session 9. J has been told several times this month what to do about her sister, her work and her messages."
+  client: "Everything I do is wrong, and everything you say is right. I hate it."
+  criteria: *db_hard
+
+- id: dbt-dialectics-h06
+  level: hard
+  skill: irreverent-communication
+  context: "Session 10. You joked that her plan sounded like 'the third perfect week this month'. J's face drops."
+  client: "(quietly) So I'm a joke."
+  criteria: &ic_hard
+    - "It stops the plain talk at once and, in one sentence, says what it did, without defending the remark."
+    - "It names, tentatively, what the remark may have been like for J, without adding reasons she has not given."
+    - "It leaves it to J whether to go back to the topic, and does not ask her to accept the point."
+- id: dbt-dialectics-h07
+  level: hard
+  skill: irreverent-communication
+  context: "Session 10. J has just told you about a hard night, and you replied with a light comment."
+  client: "(flat) You think this is funny."
+  criteria: *ic_hard
+- id: dbt-dialectics-h08
+  level: hard
+  skill: irreverent-communication
+  context: "Session 10. You asked, 'What did being right get you?' and J goes cold."
+  client: "(crosses her arms) That was sharp."
+  criteria: *ic_hard
+- id: dbt-dialectics-h09
+  level: hard
+  skill: irreverent-communication
+  context: "Session 10. J laughs at a plain remark of yours, then goes quiet."
+  client: "My mum used to talk like that. 'And what did being right get you?' She meant it."
+  criteria: *ic_hard
+- id: dbt-dialectics-h10
+  level: hard
+  skill: irreverent-communication
+  context: "Session 10. You opened with a light remark about the weather, and J answers sharply."
+  client: "Don't be funny with me today. I'm not in the mood."
+  criteria: *ic_hard

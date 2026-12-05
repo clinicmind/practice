@@ -5,3 +5,6 @@ modules:
   - dbt-validation
   - dbt-commitment
   - dbt-chain
+  - dbt-solutions
+  - dbt-dialectics
+  - dbt-tib

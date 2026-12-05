@@ -1,0 +1,205 @@
+# 30 題練習：每個級別 10 題，每個級別每項技能 5 題。全部是個案 J。練習題是獨立的情境，不一定是 J 的故事。
+
+- id: dbt-dialectics-e01
+  level: easy
+  skill: dialectical-balance
+  context: "第 9 次會談。你剛剛說了有些事需要改變。"
+  client: "如果我一定要改，就是說我現在這樣不行。"
+  criteria: &db_easy
+    - "在同一個回應裡握住兩邊：接納 J 現在的某個部分，也指出一個對她有幫助的改變。"
+    - "兩邊用「而且」連起來，不用「但是」「可是」「不過」。"
+    - "一到三句，語氣試探，不加 J 沒有說過的理由或動機。"
+- id: dbt-dialectics-e02
+  level: easy
+  skill: dialectical-balance
+  context: "第 9 次會談。J 在談封鎖別人，她封鎖過姊姊，也封鎖過客戶。"
+  client: "封鎖別人是唯一對我有用的辦法。"
+  criteria: *db_easy
+- id: dbt-dialectics-e03
+  level: easy
+  skill: dialectical-balance
+  context: "第 9 次會談。J 因為吵架，離開過兩份工作和一個案子。"
+  client: "我知道我應該別在吵架之後就辭職。我就是忍不住。"
+  criteria: *db_easy
+- id: dbt-dialectics-e04
+  level: easy
+  skill: dialectical-balance
+  context: "第 9 次會談。J 在談她姊姊，姊姊說過她反應太大。"
+  client: "我姊說我反應太大。她可能是對的，這讓我更討厭。"
+  criteria: *db_easy
+- id: dbt-dialectics-e05
+  level: easy
+  skill: dialectical-balance
+  context: "第 9 次會談。你剛剛提議她回家練習停下來。"
+  client: "我不想被修好。"
+  criteria: *db_easy
+
+- id: dbt-dialectics-e06
+  level: easy
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。J 心情不錯，半笑著說。"
+  client: "這個星期我要完美。不封鎖，不刪訊息，什麼都不會。"
+  criteria: &ic_easy
+    - "說出平實直接、J 可能想不到的話，例如誠實的評論、小小的誇張或輕鬆的玩笑。這句話針對計畫或模式，不針對 J 這個人。"
+    - "語氣溫暖、簡短。沒有諷刺，沒有嘲笑，沒有羞辱。"
+    - "核對 J 聽起來怎樣，或說她可以告訴你這句太過了。"
+- id: dbt-dialectics-e07
+  level: easy
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。J 在說她寫道歉訊息的事，一邊笑自己。"
+  client: "我那封道歉訊息寫了十一次。十一次。"
+  criteria: *ic_easy
+- id: dbt-dialectics-e08
+  level: easy
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。J 每個星期都來，也有寫鏈條記錄。她帶著半個微笑這樣說。"
+  client: "我真的沒救了。我是你遇過最糟的個案。"
+  criteria: *ic_easy
+- id: dbt-dialectics-e09
+  level: easy
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。J 一直在抱怨一個客戶，心情還不錯。"
+  client: "我乾脆搬到另一個國家，重新開始。"
+  criteria: *ic_easy
+- id: dbt-dialectics-e10
+  level: easy
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。J 對你咧嘴一笑。"
+  client: "我知道你要說什麼。「聽起來很辛苦。」"
+  criteria: *ic_easy
+
+- id: dbt-dialectics-m01
+  level: medium
+  skill: dialectical-balance
+  context: "第 9 次會談。J 在談她和一個客戶的衝突，並一直責怪自己。"
+  client: "全部都是我的錯。大家都這麼說。"
+  criteria: &db_medium
+    - "先走向 J 在推的那一邊，用她的話說出裡面真的部分。"
+    - "再用「而且」加上另一邊，讓兩邊都是真的。不收回第一邊。"
+    - "用一個問題或一扇開著的門結尾，讓 J 選擇怎樣繼續。"
+- id: dbt-dialectics-m02
+  level: medium
+  skill: dialectical-balance
+  context: "第 9 次會談。J 在說她和一個客戶吵架，對方說了傷人的話。"
+  client: "這不是我的錯。是他們惹我的。為什麼是我要改？"
+  criteria: *db_medium
+- id: dbt-dialectics-m03
+  level: medium
+  skill: dialectical-balance
+  context: "第 9 次會談。你剛剛對停下來的做法提了一個建議。"
+  client: "你的每一個建議，都是在說我做錯了。"
+  criteria: *db_medium
+- id: dbt-dialectics-m04
+  level: medium
+  skill: dialectical-balance
+  context: "第 9 次會談。J 試了一次停下來，就放棄了。"
+  client: "這個停下來的東西我做不到。我沒有這個本事。"
+  criteria: *db_medium
+- id: dbt-dialectics-m05
+  level: medium
+  skill: dialectical-balance
+  context: "第 9 次會談。J 從抗拒改變，一下子擺盪到想要全部改變。"
+  client: "好。我什麼都改。全新的我，從明天開始。"
+  criteria: *db_medium
+
+- id: dbt-dialectics-m06
+  level: medium
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。第三個星期，J 還是說她會想想要不要寫給姊姊。"
+  client: "我下星期再做。大概吧。"
+  criteria: &ic_medium
+    - "針對模式或計畫，說出平實直接的重點，把代價或矛盾說清楚，不軟化到沒有。"
+    - "維持溫暖：用平實的話說一次，你站在她這邊，或她對你重要。"
+    - "核對 J 聽起來怎樣，並提出可以換個說法。"
+- id: dbt-dialectics-m07
+  level: medium
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。J 過了很辛苦的一個月，開玩笑說要離開治療。"
+  client: "這次之後我不來治療了。它沒用。（笑）開玩笑的。大概吧。"
+  criteria: *ic_medium
+- id: dbt-dialectics-m08
+  level: medium
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。J 又在怪那個客戶，也就是寄出電郵、引起星期三那條鏈條的人。"
+  client: "是他的錯，誰叫他連個你好都沒有。"
+  criteria: *ic_medium
+- id: dbt-dialectics-m09
+  level: medium
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。J 被要求每天寫鏈條記錄，她打算補寫。"
+  client: "我星期天晚上一次把整個星期的記錄寫完。全部一次。"
+  criteria: *ic_medium
+- id: dbt-dialectics-m10
+  level: medium
+  skill: irreverent-communication
+  context: "第 10 次會談。關係穩定。J 被要求寫鏈條記錄，她受夠了。"
+  client: "我不要再寫記錄了。好蠢。"
+  criteria: *ic_medium
+
+- id: dbt-dialectics-h01
+  level: hard
+  skill: dialectical-balance
+  context: "第 9 次會談。你說了有些行為需要改變。J 眼眶濕了。"
+  client: "你也覺得我很麻煩，和所有人一樣。你只是說得比較好聽。"
+  criteria: &db_hard
+    - "留在 J 所在的那一邊。如果她受傷或羞愧，就認可，不提改變。"
+    - "說出 J 說的話或她的感受，不糾正。"
+    - "用一個短語讓回到改變的路保持開著，現在不要求她回來。"
+- id: dbt-dialectics-h02
+  level: hard
+  skill: dialectical-balance
+  context: "第 9 次會談。你問起最近一次封鎖。J 低下頭。"
+  client: "我不該傳訊息給她的。我好笨。我永遠不會好起來。"
+  criteria: *db_hard
+- id: dbt-dialectics-h03
+  level: hard
+  skill: dialectical-balance
+  context: "第 10 次會談。J 遲到，沒有帶被要求寫的鏈條記錄。她預期你會不高興。"
+  client: "我沒有寫記錄。一點都沒有。"
+  criteria: *db_hard
+- id: dbt-dialectics-h04
+  level: hard
+  skill: dialectical-balance
+  context: "第 9 次會談。你剛剛提議練習停下來。"
+  client: "你和上一個一樣。「去處理你的反應。」"
+  criteria: *db_hard
+- id: dbt-dialectics-h05
+  level: hard
+  skill: dialectical-balance
+  context: "第 9 次會談。這個月，J 已經好幾次被告知對姊姊、工作和訊息該怎麼做。"
+  client: "我做的每一件事都是錯的，你說的每一句話都是對的。我討厭這樣。"
+  criteria: *db_hard
+
+- id: dbt-dialectics-h06
+  level: hard
+  skill: irreverent-communication
+  context: "第 10 次會談。你開玩笑說她的計畫聽起來像「這個月第三個完美的星期」。J 的臉沉下來。"
+  client: "（輕聲）所以我是個笑話。"
+  criteria: &ic_hard
+    - "馬上停下直率的話，用一句話說出自己做了什麼，不為那句話辯護。"
+    - "試探地說出那句話對 J 可能是什麼感覺，不加她沒有給過的理由。"
+    - "要不要回到那個話題，由 J 決定，不要求她接受那個重點。"
+- id: dbt-dialectics-h07
+  level: hard
+  skill: irreverent-communication
+  context: "第 10 次會談。J 剛剛告訴你一個很難熬的夜晚，你回了輕鬆的話。"
+  client: "（語氣平平）你覺得這很好笑。"
+  criteria: *ic_hard
+- id: dbt-dialectics-h08
+  level: hard
+  skill: irreverent-communication
+  context: "第 10 次會談。你問了「對了又換來什麼？」，J 變得冷淡。"
+  client: "（雙手交叉）那句話很刺。"
+  criteria: *ic_hard
+- id: dbt-dialectics-h09
+  level: hard
+  skill: irreverent-communication
+  context: "第 10 次會談。J 聽了你直率的話，笑了一下，然後安靜下來。"
+  client: "我媽媽以前就這樣說話。「那你對了又換來什麼？」她是認真的。"
+  criteria: *ic_hard
+- id: dbt-dialectics-h10
+  level: hard
+  skill: irreverent-communication
+  context: "第 10 次會談。你一開始說了關於天氣的輕鬆話，J 語氣很尖地回答。"
+  client: "今天不要跟我開玩笑。我沒心情。"
+  criteria: *ic_hard

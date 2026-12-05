@@ -1,0 +1,212 @@
+sessions:
+  - id: dbt-solutions-s7
+    title: "Session 7: 'Just don't'"
+    turns:
+      - id: dbt-solutions-s7-t01
+        speaker: therapist
+        text: "Hello, J. Last week you found some places on the chain where something different could happen. Today I'd like to pick one and ask what might work there. You know your own days better than I do. Is that all right?"
+      - id: dbt-solutions-s7-t02
+        speaker: client
+        text: "I tried the typing one. A client sent a short reply again, and I thought, don't type. Then I typed. I didn't send it. But my heart was going for an hour."
+      - id: dbt-solutions-s7-d1
+        type: choice
+        prompt: "J typed a reply and did not send it, and her heart was racing for an hour. What do you say first?"
+        options:
+          - id: a
+            text: "You typed it and you didn't send it. That's a real step. What helped you not send it?"
+            fit: strong
+            note: "It notices what she did and asks what helped. The first solution is often one she has already found."
+          - id: b
+            text: "An hour of racing heart is a lot. We need a better plan than 'don't send'."
+            fit: weak
+            note: "It treats her step as not enough, and it moves to your plan before she has said what she did."
+          - id: c
+            text: "That sounds exhausting. How are you feeling now?"
+            fit: workable
+            note: "It is kind and it stays with her. But it passes over what she did, and it does not move toward a plan."
+        actual: "You typed it and you didn't send it. That's a real step. What helped you not send it?"
+        rationale: "Look for a solution she has already found before you ask for new ones. It is hers, so she is more likely to use it again."
+      - id: dbt-solutions-s7-t03
+        speaker: client
+        text: "I put the phone face down. And then I got up and stood at the kitchen window. I don't know why. It was something to do with my body."
+      - id: dbt-solutions-s7-d2
+        type: free
+        prompt: "J stood at the kitchen window and does not know why. Write one or two sentences that treat it as something she found, and ask what it did for her."
+        actual: "You found something to do with your body that wasn't typing. What did standing at the window do for you, in those few minutes?"
+        rationale: "You call it something she found, and you ask about its effect. The question is open, so the answer is hers. You do not praise it and you do not explain it."
+      - id: dbt-solutions-s7-t04
+        speaker: client
+        text: "It made it a bit less loud. I could see the street. There was other stuff out there, not just the email."
+      - id: dbt-solutions-s7-d3
+        type: choice
+        prompt: "J has found one thing herself. You would like more options before she chooses. What do you say?"
+        options:
+          - id: a
+            text: "That's one. Let's collect a few more, without judging them. What else could you do with your body or your phone at that moment? Even silly ones."
+            fit: strong
+            note: "It keeps the window as one option among several, and it asks for more without judging. 'Even silly ones' makes it easier to say an idea out loud."
+          - id: b
+            text: "That's a good one. Just do that every time and you'll be fine."
+            fit: weak
+            note: "It stops at one option and promises more than one option can give. If it fails once, she will have nothing else."
+          - id: c
+            text: "Here are three others: walking around the block, calling a friend, or tidying something. Which one?"
+            fit: workable
+            note: "The ideas are reasonable and she is given a choice. But the ideas are yours, and she does not get to produce any."
+        actual: "That's one. Let's collect a few more, without judging them. What else could you do with your body or your phone at that moment? Even silly ones."
+        rationale: "Having several options matters because the first one will sometimes fail. Do not evaluate them while she is still listing."
+      - id: dbt-solutions-s7-t05
+        speaker: client
+        text: "Put the phone in another room. Go for a walk. No, I never walk. Put on something loud? Text my sister? No, that's the thing that goes wrong. ...The phone in another room, and the window. Those two, together."
+      - id: dbt-solutions-s7-t06
+        speaker: therapist
+        text: "Phone in another room, and the window. That's a plan, and it's yours. Is it okay if I tell you about one more place on the chain that I've noticed?"
+      - id: dbt-solutions-s7-t07
+        speaker: client
+        text: "Go on."
+      - id: dbt-solutions-s7-t08
+        speaker: therapist
+        text: "Right at the start of the chain is the thought, 'they think I'm terrible'. I don't know whether it's a place you'd want to do anything about. I wanted you to know I'd noticed it."
+      - id: dbt-solutions-s7-t09
+        speaker: client
+        text: "That's not a thought. That's just what's true."
+      - id: dbt-solutions-s7-d4
+        type: choice
+        prompt: "J says the thought 'they think I'm terrible' is not a thought but the truth. What do you say?"
+        options:
+          - id: a
+            text: "It feels completely true when it comes. We don't have to do anything with that one today. The two places you chose can do the work first."
+            fit: strong
+            note: "It does not argue with her, and it says what it is like for her: it feels true. It leaves the thought alone and puts the work where she is willing."
+          - id: b
+            text: "Thoughts aren't facts, though. The client may have been in a hurry."
+            fit: weak
+            note: "It disputes the thought before she has any way to deal with it. She will hear 'you are wrong again', and she will stop telling you things."
+          - id: c
+            text: "Okay. Let's put that aside and go back to the places you found."
+            fit: workable
+            note: "It respects her and lets the thought go. But it says nothing about how true it feels to her, so the moment passes without being heard."
+        actual: "It feels completely true when it comes. We don't have to do anything with that one today. The two places you chose can do the work first."
+        rationale: "A thought that feels like a fact is not a place to start. You keep it in view, you do not fight it, and you let the places she can reach carry the first piece of work."
+      - id: dbt-solutions-s7-t10
+        speaker: client
+        text: "(shrugs) Fine. So what do I do at the window? Just stand there?"
+      - id: dbt-solutions-s7-d5
+        type: choice
+        prompt: "J has built a plan from her own ideas. You want to name the skill behind it and teach the idea. What do you say?"
+        options:
+          - id: a
+            text: "What you built is a way of stopping first when the feeling is very strong. You step away from the thing, you give your body something else to do, and you decide about the message later. It came from you. Do you want to try it here?"
+            fit: strong
+            note: "It uses her own plan as the example, in a few plain sentences, and it asks her to try it. It does not use a technical word."
+          - id: b
+            text: "When emotions get very high, the part of the brain that plans and decides can't work well. So you need to give it time to come back before you act."
+            fit: weak
+            note: "It is a lecture, and she has not asked for one. It also leaves out what she is to do."
+          - id: c
+            text: "There are four steps. One, put the phone away. Two, move to the window. Three, wait ten minutes. Four, decide. Let's write them down."
+            fit: workable
+            note: "It is clear and she can take it home. But it is your list, and a list is easy to forget when her hands are shaking."
+        actual: "What you built is a way of stopping first when the feeling is very strong. You step away from the thing, you give your body something else to do, and you decide about the message later. It came from you. Do you want to try it here?"
+        rationale: "Name the skill after she has made something, not before. Keep it short. A skill she has practised once in the room is worth more than one she has only heard about."
+      - id: dbt-solutions-s7-t11
+        speaker: client
+        text: "Here? How?"
+      - id: dbt-solutions-s7-d6
+        type: free
+        prompt: "J asks how you would try it in the room. Write one or two sentences that set up the practice, so she knows what will happen and that she can stop."
+        actual: "I'll read out the email from last Wednesday, in the same words. You notice the heat starting, and then you do your plan, and I'll stay here. If it's too much at any point, say stop and we stop."
+        rationale: "A practice needs a clear shape: what will happen, what she does, and that she can stop. Setting that out makes it easier for her to begin, and it keeps the practice in her hands."
+      - id: dbt-solutions-s7-t12
+        speaker: therapist
+        text: "'This version isn't quite right, let's think again.'"
+      - id: dbt-solutions-s7-t13
+        speaker: client
+        text: "(her hands tighten. She puts her phone in her bag and goes to the window. After a while) I did about two minutes. It felt like ten."
+      - id: dbt-solutions-s7-t14
+        speaker: therapist
+        text: "Two minutes, with the email still in the room. That's a real start. Next time we'll do it again and see what to change."
+    notes:
+      goals: "J chose two things herself: the phone in another room, and the window. The first practice in the room lasted about two minutes. Next: practise again, and bring in a way of telling people what she needs."
+      alliance: "I offered the thought 'they think I'm terrible' and she said it was just true. I did not argue. I am keeping it in view and not pressing. Tasks: she chose and she tried it once, in the room."
+      formulation_update: "A solution she has already found, standing at the window, was the best starting point. A list from me would not have been used. The thought at the start of the chain stays on the table and has not been touched."
+  - id: dbt-solutions-s8
+    title: "Session 8: 'I'd just tell her she never answers'"
+    turns:
+      - id: dbt-solutions-s8-t01
+        speaker: therapist
+        text: "Hello, J. Last week you made a plan for the moment after the shaking: phone in another room, and the window. How did it go?"
+      - id: dbt-solutions-s8-t02
+        speaker: client
+        text: "I did it once, on Sunday. My sister didn't answer me. I put the phone in the bedroom and stood in the kitchen for ten minutes. Then I came back, and I didn't block her. But I still wanted to say something."
+      - id: dbt-solutions-s8-d1
+        type: free
+        prompt: "J left the phone, waited ten minutes, and did not block her sister. Write one or two sentences that say back what she did, in her words."
+        actual: "You put the phone in the bedroom, stayed away for ten minutes, and came back without blocking her. That's the step we practised, and you did it on your own."
+        rationale: "You say back her actions in her words and name them as the step. You do not add praise or advice. The next part of the session can start from what she did."
+      - id: dbt-solutions-s8-t03
+        speaker: client
+        text: "But what do I do with the anger? She still hasn't answered. I want to write, 'You never answer me. You don't care.'"
+      - id: dbt-solutions-s8-d2
+        type: choice
+        prompt: "J wants to write 'You never answer me. You don't care.' This is the time to coach the second skill: saying what she needs instead of accusing. What do you say?"
+        options:
+          - id: a
+            text: "That shows how much you want her to answer. Let's try one small change: say what happened, then what you'd like. Something like, 'I texted three times and heard nothing. I'd like a reply, even a short one.' What would you change to make it sound like you?"
+            fit: strong
+            note: "It takes the wish in her sentence seriously. It shows the change with an example and then asks her to put it in her own words."
+          - id: b
+            text: "Messages like that push people away. It's better to say how you feel, with 'I feel' sentences."
+            fit: weak
+            note: "It judges what she wants to write and gives her a rule. She has heard before that her way of speaking is the problem."
+          - id: c
+            text: "Let's not send anything tonight. We can come back to what you'd say next week."
+            fit: workable
+            note: "Waiting is a reasonable thing to do. But it leaves what she needs unsaid, and it passes over the chance to practise now."
+        actual: "That shows how much you want her to answer. Let's try one small change: say what happened, then what you'd like. Something like, 'I texted three times and heard nothing. I'd like a reply, even a short one.' What would you change to make it sound like you?"
+        rationale: "You start with what is true in her sentence. Then you show the smallest change, and you give the words back to her. She says it, and you adjust."
+      - id: dbt-solutions-s8-t04
+        speaker: client
+        text: "'I texted you three times and you ignored me. I want you to answer me.'"
+      - id: dbt-solutions-s8-d3
+        type: choice
+        prompt: "J has said a first version. It says what happened and what she wants, and it also says 'ignored'. What do you say?"
+        options:
+          - id: a
+            text: "You said what happened and what you want, and that's the hard part. One word: 'ignored' is a guess about what she meant, and 'I didn't hear back' is just what happened. Would you try that one change?"
+            fit: strong
+            note: "It names what she did well, then offers one change, with a reason, and asks her to try it. It does not correct her whole sentence."
+          - id: b
+            text: "Don't say 'ignored'. That's an accusation. Start again."
+            fit: weak
+            note: "It is an order and a judgment, and it asks her to start over. She will hear that she got it wrong."
+          - id: c
+            text: "That's much better! It's perfect. You could send it."
+            fit: workable
+            note: "It encourages her, and she needs that. But she has not been shown the word that her sister may hear as an attack."
+        actual: "You said what happened and what you want, and that's the hard part. One word: 'ignored' is a guess about what she meant, and 'I didn't hear back' is just what happened. Would you try that one change?"
+        rationale: "Coaching changes one thing at a time. Say what she did well first, then offer one small change and the reason for it. She decides whether to take it."
+      - id: dbt-solutions-s8-t05
+        speaker: client
+        text: "'I texted you three times and didn't hear back. I want you to answer me.' (she makes a face) It sounds fake. Nobody talks like that."
+      - id: dbt-solutions-s8-d4
+        type: free
+        prompt: "J says it sounds fake. Write one or two sentences that coach her toward her own words."
+        actual: "It does sound stiff, and those are more my words than yours. Say it the way you would on the phone, and keep the two parts: what happened, and what you'd like."
+        rationale: "You agree with the part that is true, so she does not feel she is being corrected. You take back your share of the wording. Then you keep the two parts that matter and let the words be hers."
+      - id: dbt-solutions-s8-t06
+        speaker: client
+        text: "'I texted three times and heard nothing. I'd just like a reply, even a short one.' (a pause) What if she says no?"
+      - id: dbt-solutions-s8-t07
+        speaker: therapist
+        text: "She can say no. You'll still have said what you needed. Would you like to say it to me once, as if I were her, before you decide whether to send it?"
+      - id: dbt-solutions-s8-t08
+        speaker: client
+        text: "(a breath) Okay. 'I texted you three times and heard nothing. I'd just like a reply, even a short one.'"
+      - id: dbt-solutions-s8-t09
+        speaker: therapist
+        text: "That was clear, and it sounded like you. Whether you send it is up to you."
+    notes:
+      goals: "J paused once on her own and did not block her sister. She now has a first version of what she needs to say, and she said it in the room. Whether she sends it is hers. Next: how the plan holds up when the person is in front of her, and what happens when the answer is no."
+      alliance: "Bond: steady. She said the sentence aloud, which is more than I asked. Tasks: she chose the wording after a small change. Goals: not yet agreed that she will send it."
+      formulation_update: "She can say what happened and what she wants when the wording is hers. The fast jump to 'you don't care' may be where hurt becomes accusation, and it is a place on the chain I have not yet used. The thought at the start of the chain has not been touched."

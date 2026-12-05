@@ -1,0 +1,205 @@
+# 30 題練習：每個級別 10 題，每個級別每項技能 5 題。全部是個案 J。題目的情境會說明是哪個環節或哪項技能，讓每一題可以單獨作答。
+
+- id: dbt-solutions-e01
+  level: easy
+  skill: solution-generation
+  context: "第 7 次會談。你和 J 正在看鏈條上的一個地方：她的手開始發抖之後、打字回信給客戶之前的那一刻。"
+  client: "我不知道可以改做什麼。"
+  criteria: &sg_easy
+    - "請 J 說出她自己對這個環節的想法或選項。不提出你的解決辦法。"
+    - "說出是哪個環節或哪一刻，讓 J 知道自己在想什麼。"
+    - "一兩句短句，沒有「應該」，沒有「為什麼」，也沒有評斷她以前的做法。"
+- id: dbt-solutions-e02
+  level: easy
+  skill: solution-generation
+  context: "第 7 次會談。J 說了一個選項，針對客戶電郵寄來的那一刻。"
+  client: "我大概可以不看手機吧。"
+  criteria: *sg_easy
+- id: dbt-solutions-e03
+  level: easy
+  skill: solution-generation
+  context: "第 7 次會談。在上星期三的鏈條裡，J 打了又刪掉回信之後，把手機丟到沙發上。"
+  client: "上次我把手機丟到沙發上。其實有一點幫助。"
+  criteria: *sg_easy
+- id: dbt-solutions-e04
+  level: easy
+  skill: solution-generation
+  context: "第 7 次會談。你問 J，在她要傳訊息給客戶之前的那一刻，她可以做什麼。"
+  client: "我試的每一樣都太大了。我不會做一整套。"
+  criteria: *sg_easy
+- id: dbt-solutions-e05
+  level: easy
+  skill: solution-generation
+  context: "第 7 次會談。J 為手開始發抖之後的那一刻，想了兩個點子。"
+  client: "我有兩個點子。到外面去，或傳訊息給我姊。我不知道選哪個。"
+  criteria: *sg_easy
+
+- id: dbt-solutions-e06
+  level: easy
+  skill: skills-coaching
+  context: "第 7 次會談。J 選了手開始發抖時離開房間、把手機留下。你想用幾句話教這項技能：情緒強烈時先停下來。"
+  client: "所以就是走開？這聽起來太簡單了。"
+  criteria: &sc_easy
+    - "用平實的話描述這項技能，連到 J 說過或做過的事。不用清單，不用專有名詞，不用口號。"
+    - "邀請 J 現在就在會談中試一次，或用自己的話說回來，而不只是解釋。"
+    - "簡短，沒有關於情緒的講課，沒有「你需要」「你必須」。"
+- id: dbt-solutions-e07
+  level: easy
+  skill: skills-coaching
+  context: "第 7 次會談。你已經說明了這個停下來的做法：先離開，給它一點時間，晚一點再決定。"
+  client: "我要離開多久？"
+  criteria: *sc_easy
+- id: dbt-solutions-e08
+  level: easy
+  skill: skills-coaching
+  context: "第 8 次會談。J 想告訴姊姊，她傳的三則訊息都沒有回覆。你在教第二項技能：說出需要而不是指控。"
+  client: "我就會說她從來不回我。"
+  criteria: *sc_easy
+- id: dbt-solutions-e09
+  level: easy
+  skill: skills-coaching
+  context: "第 8 次會談。你給 J 看了一個句子，裡面有發生了什麼和她想要什麼。"
+  client: "這不就是裝好人嗎？她還是不會理我。"
+  criteria: *sc_easy
+- id: dbt-solutions-e10
+  level: easy
+  skill: skills-coaching
+  context: "第 8 次會談。J 不確定要向姊姊要什麼。"
+  client: "我連我需要她什麼都不知道。"
+  criteria: *sc_easy
+
+- id: dbt-solutions-m01
+  level: medium
+  skill: solution-generation
+  context: "第 7 次會談。J 提出情緒激動時，把手機放到另一個房間。"
+  client: "我會直接去拿回來。"
+  criteria: &sg_medium
+    - "先用一句話認真看待 J 的疑慮或反對，再問任何東西。"
+    - "讓解決方案留在 J 手上：請她調整自己的點子，或再提一個，不用你的點子取代她的。"
+    - "留在鏈條上同一個地方，只問一個問題。"
+- id: dbt-solutions-m02
+  level: medium
+  skill: solution-generation
+  context: "第 7 次會談。你問 J，胸口發熱的時候，她的身體可以做什麼。"
+  client: "走路是給本來就很冷靜的人的。"
+  criteria: *sg_medium
+- id: dbt-solutions-m03
+  level: medium
+  skill: solution-generation
+  context: "第 7 次會談。你問她，在打字回信之前的那幾分鐘，她可以做什麼。"
+  client: "我試過數數。沒有用。"
+  criteria: *sg_medium
+- id: dbt-solutions-m04
+  level: medium
+  skill: solution-generation
+  context: "第 7 次會談。J 說起上一段治療，別人給她建議時的情形。"
+  client: "上一個治療師叫我慢慢呼吸。我只想離開那個房間。"
+  criteria: *sg_medium
+- id: dbt-solutions-m05
+  level: medium
+  skill: solution-generation
+  context: "第 7 次會談。J 一直在為手發抖之後的那一刻列點子，現在列完了。"
+  client: "你挑一個吧。我無所謂。"
+  criteria: *sg_medium
+
+- id: dbt-solutions-m06
+  level: medium
+  skill: skills-coaching
+  context: "第 7 次會談。你們在房間裡練習停下來。你說了「電郵剛剛來了」，J 走到門邊，又走回來。"
+  client: "我做這個覺得好蠢。"
+  criteria: &sc_medium
+    - "先用一句話回應練習時發生的事，再指導。"
+    - "只給一個具體的調整，用平實的話，不給一長串修正。"
+    - "請 J 再試一次，或說她想改什麼，讓她保有練習的主導。"
+- id: dbt-solutions-m07
+  level: medium
+  skill: skills-coaching
+  context: "第 7 次會談。練習時，J 站起來，馬上拿起桌上的手機。"
+  client: "你看吧？我做不到。"
+  criteria: *sc_medium
+- id: dbt-solutions-m08
+  level: medium
+  skill: skills-coaching
+  context: "第 8 次會談。J 為第二項技能（說出需要而不是指控）寫了一則要給姊姊的訊息。"
+  client: "「你從來不回我。你根本不在乎。」這樣不好嗎？"
+  criteria: *sc_medium
+- id: dbt-solutions-m09
+  level: medium
+  skill: skills-coaching
+  context: "第 8 次會談。你幫 J 寫好一則訊息：發生了什麼，和她想要什麼。"
+  client: "這聽起來好假。沒有人這樣說話。"
+  criteria: *sc_medium
+- id: dbt-solutions-m10
+  level: medium
+  skill: skills-coaching
+  context: "第 8 次會談。J 在房間裡把要給姊姊的訊息說了一次。"
+  client: "如果她說不要呢？"
+  criteria: *sc_medium
+
+- id: dbt-solutions-h01
+  level: hard
+  skill: solution-generation
+  context: "第 7 次會談。你請 J 提一個選項，她整個人沉下去。"
+  client: "我什麼都試過了。對我來說沒有一樣有用。"
+  criteria: &sg_hard
+    - "先回應 J 的感受，或她對自己說的話，不急著談解決方案。"
+    - "改變做法，例如停止要她想點子、提議分享一個點子，或讓她定步調，不重複同一個問題。"
+    - "把選擇留給 J，不推銷解決辦法，也不為做法辯護。"
+- id: dbt-solutions-h02
+  level: hard
+  skill: solution-generation
+  context: "第 7 次會談。你已經三次請 J 為鏈條上同一個地方提點子。"
+  client: "你一直問我。這不是你的工作嗎，你應該知道吧？"
+  criteria: *sg_hard
+- id: dbt-solutions-h03
+  level: hard
+  skill: solution-generation
+  context: "第 7 次會談。你問 J，在她要傳訊息給客戶之前的那一刻，她可以做什麼。"
+  client: "（短短地笑了一下）最好的辦法就是不要有客戶。問題解決。"
+  criteria: *sg_hard
+- id: dbt-solutions-h04
+  level: hard
+  skill: solution-generation
+  context: "第 7 次會談。J 為手發抖之後的那一刻提了一個點子，然後又收回去。"
+  client: "算了。這個點子很蠢。"
+  criteria: *sg_hard
+- id: dbt-solutions-h05
+  level: hard
+  skill: solution-generation
+  context: "第 7 次會談。J 還在說話，你就提了一個自己的點子。"
+  client: "（輕聲）你剛剛是在告訴我要怎麼做。"
+  criteria: *sg_hard
+
+- id: dbt-solutions-h06
+  level: hard
+  skill: skills-coaching
+  context: "第 7 次會談。練習停下來的時候，你念出那封很短的電郵。J 的臉繃緊，手抓著椅子的扶手。"
+  client: "我的胸口好緊。我沒辦法好好呼吸。"
+  criteria: &sc_hard
+    - "先用一句話回應 J 現在的狀態，她心煩的時候不繼續指導。"
+    - "降低要求：縮短、放慢或停止練習，由 J 決定。"
+    - "把這項技能留給 J 以後再用，不堅持她現在就做完。"
+- id: dbt-solutions-h07
+  level: hard
+  skill: skills-coaching
+  context: "第 8 次會談。J 剛剛在房間裡把給姊姊的訊息說出口，聲音破了。"
+  client: "（眼淚）我只是想要她回我。一次就好。"
+  criteria: *sc_hard
+- id: dbt-solutions-h08
+  level: hard
+  skill: skills-coaching
+  context: "第 8 次會談。練習了給姊姊的訊息之後，J 反彈。"
+  client: "這又是一個練習。每個人都給我練習。"
+  criteria: *sc_hard
+- id: dbt-solutions-h09
+  level: hard
+  skill: skills-coaching
+  context: "第 8 次會談。J 在家試了停下來。她等了十分鐘，然後還是封鎖了姊姊。"
+  client: "我等了十分鐘，然後還是封鎖了她。所以這個沒用。"
+  criteria: *sc_hard
+- id: dbt-solutions-h10
+  level: hard
+  skill: skills-coaching
+  context: "第 8 次會談。J 進來時很累。你本來要再練一次給姊姊的訊息。"
+  client: "我今天沒辦法練習。我太累了。"
+  criteria: *sc_hard

@@ -422,10 +422,11 @@ describe('the real course content', () => {
   });
 });
 
-describe('the DBT stage (modules 1-3)', () => {
+describe('the DBT stage (modules 1-6)', () => {
   const CONTENT = join(__dirname, '..', 'content');
   const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
-  const SLUGS = ['dbt-validation', 'dbt-commitment', 'dbt-chain'];
+  const SLUGS = ['dbt-validation', 'dbt-commitment', 'dbt-chain', 'dbt-solutions', 'dbt-dialectics', 'dbt-tib'];
+  const REGISTERED = ['dbt-validation', 'dbt-commitment', 'dbt-chain'];
 
   test('while no dbt-* module is registered in REVIEW.md, the default build has no DBT stage', async () => {
     const out = mkdtempSync(join(tmpdir(), 'real-'));
@@ -446,6 +447,20 @@ describe('the DBT stage (modules 1-3)', () => {
       expect(idx.modules.map((m: any) => m.slug)).toEqual(SLUGS);
       expect(idx.notice).toMatch(/\S/);
       for (const slug of SLUGS) expect(existsSync(join(out, loc, 'dbt', slug, 'module.json'))).toBe(true);
+    }
+  });
+
+  test('the default build shows only the registered DBT modules; modules 4-6 stay hidden until they are registered', async () => {
+    const out = mkdtempSync(join(tmpdir(), 'real-'));
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant']) {
+      const idx = JSON.parse(readFileSync(join(out, loc, 'dbt/index.json'), 'utf8'));
+      for (const m of idx.modules) {
+        const registered = new RegExp(`^\\|\\s*${m.slug}\\s*\\|\\s*${loc}\\s*\\|`, 'm').test(reviewRows);
+        expect(m.reviewed).toBe(registered);
+        expect(existsSync(join(out, loc, 'dbt', m.slug, 'module.json'))).toBe(registered);
+      }
+      for (const slug of REGISTERED) expect(idx.modules.find((m: any) => m.slug === slug)?.reviewed).toBe(true);
     }
   });
 

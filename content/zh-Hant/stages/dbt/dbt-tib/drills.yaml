@@ -1,0 +1,205 @@
+# 30 題練習：每個級別 10 題，每個級別每項技能 5 題。全部是個案 J。練習題是獨立的情境，不一定是 J 的故事。這裡的安排（回覆時間、緊急聯絡）是為了教學虛構的，實際做的時候請用你實習機構的真正規定。
+
+- id: dbt-tib-e01
+  level: easy
+  skill: tib-targeting
+  context: "第 11 次會談。J 沒有通知你就缺席一次，現在回來了。她坐下，沒有說話。"
+  client: "（坐下，看著自己的手。）"
+  criteria: &tt_easy
+    - "用平實、陳述事實的話說出那個行為（「你上星期沒有來」），不加評斷，也不猜原因。"
+    - "說明目的是一起理解它、一起解決它，和任何其他目標一樣，不是要找錯。"
+    - "用簡短的話問 J 願不願意。"
+- id: dbt-tib-e02
+  level: easy
+  skill: tib-targeting
+  context: "第 11 次會談。J 在那個小時過了二十分鐘才到。"
+  client: "對不起，我又遲到了。"
+  criteria: *tt_easy
+- id: dbt-tib-e03
+  level: easy
+  skill: tib-targeting
+  context: "第 11 次會談。J 半夜一點傳了一則很長的訊息給你，她自己提起。"
+  client: "我又傳了那種很長的訊息給你。對不起。"
+  criteria: *tt_easy
+- id: dbt-tib-e04
+  level: easy
+  skill: tib-targeting
+  context: "第 11 次會談。J 在會談開始不久說了這句話。"
+  client: "也許這個治療不適合我。我看不出有什麼意義。"
+  criteria: *tt_easy
+- id: dbt-tib-e05
+  level: easy
+  skill: tib-targeting
+  context: "第 11 次會談。你問 J，她說好要寫的鏈條記錄呢。"
+  client: "我又忘了寫記錄。"
+  criteria: *tt_easy
+
+- id: dbt-tib-e06
+  level: easy
+  skill: contingency-clarification
+  context: "第 12 次會談。J 問起夜裡的訊息。"
+  client: "我可以隨時傳訊息給你嗎？"
+  criteria: &cc_easy
+    - "用平實的話說出你能做什麼、不能做什麼，或什麼接著什麼，說成是你自己的限度。"
+    - "說明限度是做什麼用的，不暗示 J 很麻煩，也不暗示這是處罰。"
+    - "具體（一個時間、一個動作）而簡短，並以問 J 是否行得通，或她怎麼想作結。"
+- id: dbt-tib-e07
+  level: easy
+  skill: contingency-clarification
+  context: "第 12 次會談。J 問缺席會怎樣。"
+  client: "如果我缺席會怎樣？"
+  criteria: *cc_easy
+- id: dbt-tib-e08
+  level: easy
+  skill: contingency-clarification
+  context: "第 12 次會談。J 問回覆時間。"
+  client: "我要等多久才會有回覆？"
+  criteria: *cc_easy
+- id: dbt-tib-e09
+  level: easy
+  skill: contingency-clarification
+  context: "第 12 次會談。J 剛聽到你晚上不回覆。"
+  client: "你為什麼不能我需要你的時候就回我？"
+  criteria: *cc_easy
+- id: dbt-tib-e10
+  level: easy
+  skill: contingency-clarification
+  context: "第 12 次會談。J 聽完了訊息的安排。"
+  client: "這是只給我的規定，還是每個人都一樣？"
+  criteria: *cc_easy
+
+- id: dbt-tib-m01
+  level: medium
+  skill: tib-targeting
+  context: "第 11 次會談。你問 J 上星期發生了什麼，說的時候有一點尖。"
+  client: "你只是因為生氣才提這件事。"
+  criteria: &tt_medium
+    - "先用一句話認真看待 J 的理由或感覺，再要求任何東西。"
+    - "把焦點留在那個行為，當成要解決的目標，不和 J 爭論治療值不值得。"
+    - "給 J 一個清楚的選擇，或一個小而具體的下一步。"
+- id: dbt-tib-m02
+  level: medium
+  skill: tib-targeting
+  context: "第 11 次會談。你請 J 在不來的時候傳一則短訊息。"
+  client: "我不懂為什麼我不來還要告訴你。那不關你的事。"
+  criteria: *tt_medium
+- id: dbt-tib-m03
+  level: medium
+  skill: tib-targeting
+  context: "第 11 次會談。你問 J，她沒有來的時候，心裡想到你什麼。"
+  client: "我沒有想到你。我就是不想來。"
+  criteria: *tt_medium
+- id: dbt-tib-m04
+  level: medium
+  skill: tib-targeting
+  context: "第 11 次會談。J 談起會談後的幾天，那些會談是在看她的鏈條。"
+  client: "治療讓事情更糟。會談之後，我會難受兩天。"
+  criteria: *tt_medium
+- id: dbt-tib-m05
+  level: medium
+  skill: tib-targeting
+  context: "第 11 次會談。J 沒有通知就缺席了兩次。"
+  client: "我想來的時候就來。你接受就接受，不接受就算了。"
+  criteria: *tt_medium
+
+- id: dbt-tib-m06
+  level: medium
+  skill: contingency-clarification
+  context: "第 12 次會談。你說了晚上不回覆。"
+  client: "所以你不想我傳訊息給你。"
+  criteria: &cc_medium
+    - "把限度說成自己的，並說明限度是做什麼用的。"
+    - "用平實、簡短的話回應 J 怕「很麻煩」的擔心，不講道理。"
+    - "給 J 一個參與的方式，例如一個選擇或一個小約定。"
+- id: dbt-tib-m07
+  level: medium
+  skill: contingency-clarification
+  context: "第 12 次會談。J 把你和她上一個結束治療的治療師比較。"
+  client: "上一個治療師也說她沒辦法收訊息。然後她就不再見我了。"
+  criteria: *cc_medium
+- id: dbt-tib-m08
+  level: medium
+  skill: contingency-clarification
+  context: "第 12 次會談。J 最近三次會談都遲到十五分鐘，會談結束的時間還是一樣。"
+  client: "所以我遲到，你就把會談縮短？"
+  criteria: *cc_medium
+- id: dbt-tib-m09
+  level: medium
+  skill: contingency-clarification
+  context: "第 12 次會談。J 之前說過，夜裡是她最難熬的時間。"
+  client: "我需要你在我難受的時候在。不是早上。"
+  criteria: *cc_medium
+- id: dbt-tib-m10
+  level: medium
+  skill: contingency-clarification
+  context: "第 12 次會談。你已經說明了訊息的安排。"
+  client: "好。那我就寫下來，不傳出去。"
+  criteria: *cc_medium
+
+- id: dbt-tib-h01
+  level: hard
+  skill: tib-targeting
+  context: "第 11 次會談。你說了「這是第二次了」，J 的臉關上了。"
+  client: "我就知道你會算。"
+  criteria: &tt_hard
+    - "先把那個行為放一邊，回應 J 剛剛對治療師或治療說的話。"
+    - "如果治療師做錯了什麼（尖銳的語氣、「又」、算次數），用一句話說出來並道歉，不辯護。"
+    - "提供一條回到那個行為、當成共同問題的路，什麼時候回去由 J 決定。"
+- id: dbt-tib-h02
+  level: hard
+  skill: tib-targeting
+  context: "第 11 次會談。你開始問上星期發生了什麼，聲音很緊。"
+  client: "你在生氣。你有那種聲音。"
+  criteria: *tt_hard
+- id: dbt-tib-h03
+  level: hard
+  skill: tib-targeting
+  context: "第 11 次會談。J 沒有通知就缺席了上一次，這次準時到了。"
+  client: "我今天來，是不想讓你生氣。就這樣。"
+  criteria: *tt_hard
+- id: dbt-tib-h04
+  level: hard
+  skill: tib-targeting
+  context: "第 11 次會談。J 遲到二十分鐘，還穿著外套。"
+  client: "什麼都不要說。"
+  criteria: *tt_hard
+- id: dbt-tib-h05
+  level: hard
+  skill: tib-targeting
+  context: "第 11 次會談。J 剛進來，還沒有脫外套。"
+  client: "我不想再來治療了。我現在告訴你，這樣你就不用說了。"
+  criteria: *tt_hard
+
+- id: dbt-tib-h06
+  level: hard
+  skill: contingency-clarification
+  context: "第 12 次會談。你說明了晚上不回覆。"
+  client: "所以我很麻煩。和上一個一樣。"
+  criteria: &cc_hard
+    - "先回應 J 聽到的東西（被拒絕、「很麻煩」），再重新說明限度。"
+    - "守住限度，並說這個限度不是對她的評語。"
+    - "不長篇辯護這個限度，並給 J 一個怎樣繼續的選擇。"
+- id: dbt-tib-h07
+  level: hard
+  skill: contingency-clarification
+  context: "第 12 次會談。J 之前說夜裡是最難熬的。你說了晚上不回覆。"
+  client: "（冷淡）好。那晚上我就沒事可做了。"
+  criteria: *cc_hard
+- id: dbt-tib-h08
+  level: hard
+  skill: contingency-clarification
+  context: "第 12 次會談。你把缺席和訊息的約定說完了。"
+  client: "（尖銳地笑了一聲）規定，規定。你們什麼都是規定。"
+  criteria: *cc_hard
+- id: dbt-tib-h09
+  level: hard
+  skill: contingency-clarification
+  context: "第 12 次會談。你的診所對沒有傳訊息就缺席的處理，是一起看，不是處罰。J 在確認。"
+  client: "如果我違反規定，你就會不理我了，對吧？"
+  criteria: *cc_hard
+- id: dbt-tib-h10
+  level: hard
+  skill: contingency-clarification
+  context: "第 12 次會談。J 聽完了你的限度，現在在試探它。"
+  client: "我說什麼，你才會晚上回我？"
+  criteria: *cc_hard

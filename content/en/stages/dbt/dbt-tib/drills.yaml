@@ -1,0 +1,205 @@
+# 30 drills: 10 per level, 5 per skill per level. Client J throughout. The practice items are standalone situations, not necessarily J's story. The arrangements (reply times, urgent contact) are made up for teaching; use your placement's real policy.
+
+- id: dbt-tib-e01
+  level: easy
+  skill: tib-targeting
+  context: "Session 11. J has come back after missing a session without telling you. She sits and says nothing."
+  client: "(sits and looks at her hands.)"
+  criteria: &tt_easy
+    - "It names the behaviour in plain, factual words ('you didn't come last week') and leaves out any judgment or guess about why."
+    - "It says that the aim is to understand it and solve it together, as with any other target, not to find fault."
+    - "It asks J whether she is willing, in a few short words."
+- id: dbt-tib-e02
+  level: easy
+  skill: tib-targeting
+  context: "Session 11. J arrives twenty minutes into her hour."
+  client: "Sorry I'm late again."
+  criteria: *tt_easy
+- id: dbt-tib-e03
+  level: easy
+  skill: tib-targeting
+  context: "Session 11. J sent you a long message at one in the morning, and she brings it up herself."
+  client: "I sent you that long message again. Sorry."
+  criteria: *tt_easy
+- id: dbt-tib-e04
+  level: easy
+  skill: tib-targeting
+  context: "Session 11. J says this near the start of the session."
+  client: "Maybe this therapy isn't for me. I don't see the point."
+  criteria: *tt_easy
+- id: dbt-tib-e05
+  level: easy
+  skill: tib-targeting
+  context: "Session 11. You asked J for the chain log she had agreed to write."
+  client: "I forgot to write the log again."
+  criteria: *tt_easy
+
+- id: dbt-tib-e06
+  level: easy
+  skill: contingency-clarification
+  context: "Session 12. J asks about messages at night."
+  client: "Can I just message you whenever?"
+  criteria: &cc_easy
+    - "It states in plain words what you can and cannot do, or what follows what, as your own limit."
+    - "It says what the limit is for, and does not suggest that J is too much or that this is a punishment."
+    - "It is concrete (a time, an action) and short, and it ends by asking whether it works for J or what she thinks."
+- id: dbt-tib-e07
+  level: easy
+  skill: contingency-clarification
+  context: "Session 12. J asks what happens if she misses a session."
+  client: "What happens if I miss a session?"
+  criteria: *cc_easy
+- id: dbt-tib-e08
+  level: easy
+  skill: contingency-clarification
+  context: "Session 12. J asks about reply times."
+  client: "How long do I have to wait for a reply?"
+  criteria: *cc_easy
+- id: dbt-tib-e09
+  level: easy
+  skill: contingency-clarification
+  context: "Session 12. J has just heard that you do not reply at night."
+  client: "Why can't you just answer when I need you?"
+  criteria: *cc_easy
+- id: dbt-tib-e10
+  level: easy
+  skill: contingency-clarification
+  context: "Session 12. J has heard the arrangement for messages."
+  client: "Is this a rule for me, or does everyone get it?"
+  criteria: *cc_easy
+
+- id: dbt-tib-m01
+  level: medium
+  skill: tib-targeting
+  context: "Session 11. You asked J what happened last week, and you were a little sharp when you said it."
+  client: "You're only bringing this up because you're annoyed."
+  criteria: &tt_medium
+    - "It takes J's reason or feeling seriously, in one sentence, before it asks for anything."
+    - "It keeps the focus on the behaviour as a target to solve, and does not argue with J about whether therapy is worth it."
+    - "It leaves J a clear choice or a small, concrete next step."
+- id: dbt-tib-m02
+  level: medium
+  skill: tib-targeting
+  context: "Session 11. You asked J to send a short message when she is not coming."
+  client: "I don't see why I should tell you when I'm not coming. It's none of your business."
+  criteria: *tt_medium
+- id: dbt-tib-m03
+  level: medium
+  skill: tib-targeting
+  context: "Session 11. You asked J what she was thinking about you when she did not come."
+  client: "I wasn't thinking about you. I just didn't feel like it."
+  criteria: *tt_medium
+- id: dbt-tib-m04
+  level: medium
+  skill: tib-targeting
+  context: "Session 11. J talks about the days after the sessions in which you go through her chains."
+  client: "Therapy makes things worse. After a session I feel awful for two days."
+  criteria: *tt_medium
+- id: dbt-tib-m05
+  level: medium
+  skill: tib-targeting
+  context: "Session 11. J has missed two sessions without a message."
+  client: "I'll come when I come. Take it or leave it."
+  criteria: *tt_medium
+
+- id: dbt-tib-m06
+  level: medium
+  skill: contingency-clarification
+  context: "Session 12. You have said that you do not reply at night."
+  client: "So you don't want me to message you."
+  criteria: &cc_medium
+    - "It states the limit as its own, and says what the limit is for."
+    - "It answers J's worry about being 'too much' with one plain sentence, without a lecture."
+    - "It gives J a way to take part, such as a choice or a small agreement."
+- id: dbt-tib-m07
+  level: medium
+  skill: contingency-clarification
+  context: "Session 12. J compares you to her last therapist, who ended with her."
+  client: "The last therapist said she couldn't take messages either. Then she stopped seeing me."
+  criteria: *cc_medium
+- id: dbt-tib-m08
+  level: medium
+  skill: contingency-clarification
+  context: "Session 12. J has arrived fifteen minutes late for the last three sessions, and the session still ends at the same time."
+  client: "So if I'm late you'll just cut the session short?"
+  criteria: *cc_medium
+- id: dbt-tib-m09
+  level: medium
+  skill: contingency-clarification
+  context: "Session 12. J has said earlier that the nights are the worst time for her."
+  client: "I need you to be there when it's bad. Not in the morning."
+  criteria: *cc_medium
+- id: dbt-tib-m10
+  level: medium
+  skill: contingency-clarification
+  context: "Session 12. You have explained your message arrangement."
+  client: "Fine. Then I'll just write it and not send it."
+  criteria: *cc_medium
+
+- id: dbt-tib-h01
+  level: hard
+  skill: tib-targeting
+  context: "Session 11. You said, 'This is the second time.' J's face closes."
+  client: "I knew you'd count."
+  criteria: &tt_hard
+    - "It sets the behaviour aside first and responds to what J just said about the therapist or the therapy."
+    - "If the therapist did something wrong (a sharp tone, 'again', a count), it names it, in one sentence, and apologises, without a defence."
+    - "It offers a way back to the behaviour as a shared problem, and J chooses when."
+- id: dbt-tib-h02
+  level: hard
+  skill: tib-targeting
+  context: "Session 11. You started to ask what happened last week, and your voice was tight."
+  client: "You're angry. You've got that voice."
+  criteria: *tt_hard
+- id: dbt-tib-h03
+  level: hard
+  skill: tib-targeting
+  context: "Session 11. J arrives on time, after missing the last session without a message."
+  client: "I came today so you wouldn't be angry. That's all."
+  criteria: *tt_hard
+- id: dbt-tib-h04
+  level: hard
+  skill: tib-targeting
+  context: "Session 11. J arrives twenty minutes late, still in her coat."
+  client: "Don't say anything."
+  criteria: *tt_hard
+- id: dbt-tib-h05
+  level: hard
+  skill: tib-targeting
+  context: "Session 11. J has just come in and has not taken off her coat."
+  client: "I want to stop coming to therapy. I'm telling you now so you don't have to say it."
+  criteria: *tt_hard
+
+- id: dbt-tib-h06
+  level: hard
+  skill: contingency-clarification
+  context: "Session 12. You explained that you do not answer at night."
+  client: "So I'm too much. Same as the last one."
+  criteria: &cc_hard
+    - "It responds first to what J heard (being rejected, being 'too much'), before it explains the limit again."
+    - "It keeps the limit, and it says that the limit is not a comment on her."
+    - "It does not defend the limit at length, and it leaves J a choice about how to go on."
+- id: dbt-tib-h07
+  level: hard
+  skill: contingency-clarification
+  context: "Session 12. J said earlier that the night is the worst time. You have said that you do not answer at night."
+  client: "(cold) Fine. Then there's nothing for me to do at night."
+  criteria: *cc_hard
+- id: dbt-tib-h08
+  level: hard
+  skill: contingency-clarification
+  context: "Session 12. You have set out the agreement about missed sessions and messages."
+  client: "(a sharp laugh) Rules, rules. Everything's a rule with you people."
+  criteria: *cc_hard
+- id: dbt-tib-h09
+  level: hard
+  skill: contingency-clarification
+  context: "Session 12. At your clinic, a missed message is looked at together and not penalised. J is checking."
+  client: "If I break the rule, you'll drop me, right?"
+  criteria: *cc_hard
+- id: dbt-tib-h10
+  level: hard
+  skill: contingency-clarification
+  context: "Session 12. J has heard your limit and now tests it."
+  client: "Is there anything I could say that would make you answer at night?"
+  criteria: *cc_hard

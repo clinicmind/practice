@@ -1,0 +1,35 @@
+slug: dbt-solutions
+version: 1.0.0
+title: "Finding solutions and coaching skills"
+intro: >-
+  Once a chain is built, the next question is what the client could do
+  differently at one of its links. This module is about how you talk at that
+  point. It teaches two therapist skills. Solution generation is asking the
+  client for her own options at one link, taking more than one, and helping her
+  pick one to try, instead of handing her an answer. Skills coaching is teaching
+  a new response briefly, in your own words, trying it out in the session, and
+  then staying beside her while she tries it, adjusting as you go. Two skills
+  are used as the material for the coaching. The first is stopping first when
+  emotion is very strong: stepping away from the trigger and giving it a little
+  time before she does anything about it. The second is saying what she needs
+  instead of accusing: telling the other person what happened and what she would
+  like, in plain words. Both are described here in everyday language and taught
+  in your own words. This is not a script for J to learn. Her wording matters
+  more than yours. Keep the explaining short. Most of the work is in how you ask
+  and how you coach. Do not hand a client a solution in the first minute, and do
+  not coach while she is upset. If she is upset, go back to validating first. In
+  this module you follow J through two sessions: one finding a plan for the
+  moment after her hands start shaking, and one practising how to tell her
+  sister what she needs. This stage does not cover how to assess or respond to
+  life-threatening behaviour. Learn that in supervision, following your
+  placement's protocol.
+skills:
+  - solution-generation
+  - skills-coaching
+reflection_prompts:
+  - id: dbt-solutions-r1
+    text: "J says 'Just don't. That's what everyone tells me.' What would you say to her? Which of your first ideas would sound to her like one more person telling her to stop?"
+  - id: dbt-solutions-r2
+    text: "In session 7 you named a skill after J had already built it herself. What was it like to say the name? When would giving the name first have been a mistake?"
+  - id: dbt-solutions-r3
+    text: "Think of a time when you tried to do something differently while you were upset. What was the one thing that made it a little more possible? Would you have found it if someone else had told you what to do?"

@@ -1,0 +1,120 @@
+dbt-solutions-e01:
+  model_response: "You don't have to know yet. When your hands start shaking, what is one small thing you could do, other than typing?"
+  why: "It lets her off knowing, and then it asks for one small option at one named moment. The idea will be hers."
+  avoid: "'Why don't you try taking a few deep breaths?' It gives her your solution, and she has said she has none."
+dbt-solutions-e02:
+  model_response: "That's one option. What's another thing you could do at that moment, after the email comes?"
+  why: "It takes her option as it is and asks for another. More than one option matters because the first will sometimes fail."
+  avoid: "'Good. Do that.' It stops at one, and it turns her idea into an instruction."
+dbt-solutions-e03:
+  model_response: "The phone on the sofa helped a bit. What about that would you keep, and what would you change?"
+  why: "She already found something. The question builds on it and leaves the change to her."
+  avoid: "'Throwing things isn't a good habit. Let's find something better.' It judges the one thing that helped."
+dbt-solutions-e04:
+  model_response: "Then let's make it small. What's the smallest thing you could do at that moment, before you send a message?"
+  why: "It takes 'too big' seriously and shrinks the task. The question keeps the idea hers."
+  avoid: "'Even a small routine would help. Let's build one.' It ignores what she said about size."
+dbt-solutions-e05:
+  model_response: "Two ideas is a good start. With your hands shaking, which one would be easier to do?"
+  why: "It asks her to choose between her own ideas, and it puts the choice in the real moment, with her hands shaking."
+  avoid: "'Texting your sister is risky. Go outside.' It chooses for her and treats one idea as a mistake."
+dbt-solutions-e06:
+  model_response: "Walking away and giving it a little time is simple, and the hard part is doing it with your hands shaking. Let's try it now: I'll say 'the email just arrived', and you show me."
+  why: "It agrees that it sounds simple and says where the difficulty is. It describes the skill in one clause and moves to practice."
+  avoid: "'It sounds simple, but when emotions are high, the thinking part of the brain switches off.' It is theory, and it explains before she has tried anything."
+dbt-solutions-e07:
+  model_response: "Long enough for the heat to come down a little. Ten minutes is a good place to start. Do you want to say what you'd do in those ten minutes?"
+  why: "It answers her question in her word, 'heat', gives a number she can try, and asks her to fill the time herself."
+  avoid: "'As long as you need. There's no wrong answer.' It sounds kind, but she asked for a number and gets none."
+dbt-solutions-e08:
+  model_response: "Let's try a small change: say what happened, then what you'd like, like 'I texted three times and heard nothing. I'd like a reply, even a short one.' How would you put it in your words?"
+  why: "It shows the smallest change with an example and gives the words back to her."
+  avoid: "'Accusing her won't get you what you want.' It tells her she is wrong, and it gives her nothing to say."
+dbt-solutions-e09:
+  model_response: "She might not answer, and you'd still have said what you need. Would you like to try the words with me first, and see how they feel?"
+  why: "It does not promise that it will work. It says what stays true either way, and it offers practice, not a guarantee."
+  avoid: "'It works. People respond well when you ask nicely.' It promises an outcome, and when her sister is silent again the promise will fail."
+dbt-solutions-e10:
+  model_response: "Finding the need comes first. If your sister answered in the best way you can picture, what would she say or do?"
+  why: "It names the first step in a few words and asks a picture question, which is easier than 'what do you need?'"
+  avoid: "'You need to figure out what you need before you can ask for it.' It is true, and it leaves her with nothing to try."
+dbt-solutions-m01:
+  model_response: "You might, and that's a real risk. What would make it a little harder to go and get it, even by a minute?"
+  why: "It agrees that the risk is real, then asks her to change her own idea. A small change keeps it hers."
+  avoid: "'You'd have to promise yourself not to.' It adds a rule, and she has just said she can't keep one."
+dbt-solutions-m02:
+  model_response: "It does sound that way when your chest is hot. What would a version look like that you could do while still upset?"
+  why: "It treats her doubt as true of one version and asks for another. 'While still upset' names the real condition."
+  avoid: "'Walking is exactly what helps people who are upset.' It argues against what she said."
+dbt-solutions-m03:
+  model_response: "Then counting is off the list. What have you done at that moment, even once, that took the edge off?"
+  why: "It drops what has failed without a speech, and it looks for an exception, something that did a little."
+  avoid: "'Maybe you didn't count for long enough.' It puts the failure on her."
+dbt-solutions-m04:
+  model_response: "That sounds like it was handed to you as an order. I'd rather you pick. What would you choose to do with your body at that moment?"
+  why: "It names what the old suggestion was like for her, tentatively, and it gives her the choice. It does not explain why the last therapist did that."
+  avoid: "'Your last therapist meant well. Slow breathing does help many people.' It defends someone who is not in the room."
+dbt-solutions-m05:
+  model_response: "Maybe it feels like too much to choose. I'd rather not pick for you, because you'll be the one holding the phone. Which of your ideas feels least hard?"
+  why: "It takes 'I don't care' as possibly tiredness, in a tentative way, and offers an easier question: least hard, not best."
+  avoid: "'Okay, let's go with the window then.' It picks for her, and the plan will be yours only on paper."
+dbt-solutions-m06:
+  model_response: "It can feel odd to practise this in front of someone. Let's try once more, and this time you tell me when to say it. Does that feel better?"
+  why: "It says that her feeling makes sense, then makes one change, which moves the timing to her. She keeps control of the practice."
+  avoid: "'Don't worry about feeling stupid. Everyone does at first.' It dismisses the feeling and offers no change."
+dbt-solutions-m07:
+  model_response: "You stood up and moved before you picked it up, and that was the first part. Let's do it again, and this time the phone goes in my bag before we start. How does that sound?"
+  why: "It names what she did, takes away the one thing that made it hard, and checks that she agrees to a second try."
+  avoid: "'You can't pick up the phone, that's the whole point.' It is a correction, and it confirms 'I can't do it'."
+dbt-solutions-m08:
+  model_response: "I can hear that you want her to answer. Try starting with what happened: the three texts and no reply. What would you like her to do, in your words?"
+  why: "It takes the wish seriously and makes one change, starting with what happened. The last question hands the words back."
+  avoid: "'That's accusing. It will make her defensive.' It labels her attempt as bad and does not say what to do instead."
+dbt-solutions-m09:
+  model_response: "It does sound stiff, and those aren't your words. Say it the way you would on the phone, and keep the two parts: what happened and what you'd like."
+  why: "It agrees with the true part and gives the wording back. It keeps the two parts that matter."
+  avoid: "'That's the technique. It feels strange at first.' It defends the script, and it tells her to get used to someone else's words."
+dbt-solutions-m10:
+  model_response: "She can say no, and you'd still have told her what you need. Then we can think together about what you'd do next. Would you like to say it once anyway?"
+  why: "It does not promise a yes. It says what the skill gives her either way, and it offers practice with no pressure."
+  avoid: "'She won't say no if you say it right.' It promises an outcome and implies that a refusal would be her fault."
+dbt-solutions-h01:
+  model_response: "It sounds like you've tried a lot, and it still keeps happening. I'm not going to ask for more ideas right now. We can stay with this as long as you like, and go back to the places on the chain whenever you want."
+  why: "It puts the feeling first, stops the request, and leaves the way back to the work open without asking for it now."
+  avoid: "'Let's not give up. There's always another option.' It pushes on, and she hears that she should not feel hopeless."
+dbt-solutions-h02:
+  model_response: "That's fair. I kept asking, and it can feel like a test. I do have an idea, and I'd rather ask first: would you like to hear it, and then tell me what you think?"
+  why: "It agrees with the true part and owns its share. It changes how the work is done by sharing an idea, with her permission."
+  avoid: "'I'm asking because you know yourself best.' It defends the method, and it repeats the question."
+dbt-solutions-h03:
+  model_response: "That would stop the Wednesdays. I wonder whether part of that is how much this costs you. We can look for something smaller than no clients, whenever you want to."
+  why: "It takes the joke seriously without asking her to stop joking, and it wonders about the cost, tentatively. It leaves the next step to her."
+  avoid: "'Be serious, J. We need a real option.' It shames the joke."
+dbt-solutions-h04:
+  model_response: "It's your idea, and I don't think it's stupid. I'd like to keep it on the table. We can look at it later, or put it down for now, whichever you prefer."
+  why: "It stands by her idea without arguing for it and offers two ways to go on. The choice is hers."
+  avoid: "'It isn't stupid. Tell me why you think it is.' It makes her defend the idea she just took back."
+dbt-solutions-h05:
+  model_response: "You're right, I jumped in before you were done, and I'm sorry. Where were you in what you were saying?"
+  why: "It says what it did and apologises without a defence. It gives the floor back to her at the point where she was cut off."
+  avoid: "'I only wanted to help.' It explains the intention, and the effect on her is left unanswered."
+dbt-solutions-h06:
+  model_response: "Let's stop the practice here. Put both feet on the floor, there's no need to say anything, and I'll stay right here with you."
+  why: "It stops at once, gives one simple thing to do, and stays. It asks for nothing about the practice. If the tightness does not ease as she steadies, follow your placement's protocol and tell your supervisor."
+  avoid: "'You're doing well. Try to push through, the feeling will pass.' It asks her to carry on against her body."
+dbt-solutions-h07:
+  model_response: "That sounds like it matters a lot. We can put the practice down for today, and there's nothing you need to finish. I'm here."
+  why: "It stays with what she has just said and lets the practice go. It does not ask her to explain or to start again."
+  avoid: "'Good, that's exactly the feeling to put in the message.' It uses her tears for the exercise."
+dbt-solutions-h08:
+  model_response: "It makes sense, if a lot of people have handed you things to do. I'd like this one to be yours. Would you rather change it, or leave it for this week?"
+  why: "It does not defend the exercise. It gives back the thing she is pushing against, which is control, and offers two real options."
+  avoid: "'It's not an exercise, it's a skill.' It argues about a word, and it leaves her unheard."
+dbt-solutions-h09:
+  model_response: "You waited ten minutes first, and that is different from before. It sounds like you're disappointed with how it ended. Would you like to look at those ten minutes together, or leave it for today?"
+  why: "It names what she did and responds to the disappointment before anything else. The choice at the end is a real one."
+  avoid: "'It does work, you just have to wait longer next time.' It denies her conclusion and puts the failure on her."
+dbt-solutions-h10:
+  model_response: "Then we won't practise today, and thank you for telling me. Would you like to sit for a few minutes, or is there one small thing from this week you'd like to take with you?"
+  why: "It accepts the limit without argument and thanks her for stating it. It offers two easy ways to use the time."
+  avoid: "'We only need five minutes.' It negotiates away her 'no' and teaches her that saying it does not work."
