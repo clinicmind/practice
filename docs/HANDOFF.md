@@ -23,7 +23,7 @@
 | 階段 6（DBT）模組 4 `dbt-solutions`、5 `dbt-dialectics`、6 `dbt-tib`，英文和繁中 | 內容寫完，**未登記 `content/REVIEW.md`**，等擁有人審核（分支 `claude/dbt-m4-m6b`，**尚未合併**到部署分支）。預審報告 `docs/reviews/2026-12-05-dbt-m4-m6-prereview.md`。正式建置只輸出模組 1–3 的檔案；`index.json` 會列出 4–6 的標題但 `reviewed:false`，學生看不到（有單元測試）。新技能譯名待確認，見 `docs/plans/2026-11-15-zh-hant.md` | `npm run check` 1043＋142＋106 通過；`npm run e2e` 72 通過、4 跳過（基線相同）；審核工作台對三個模組的自動預檢警告都是 0。端到端沒有專門檢查模組 4–6 的畫面，沒有在真實瀏覽器看過 |
 | 階段 4：AI 回饋 | 設計規格已定。AI 回饋的成本估算（成本腳本 19 個單元測試；定價 2026-11-23 讀官方定價頁）和一致性檢驗設計在 `docs/plans/2026-11-23-ai-feedback-*.md`，沒有實作、沒有呼叫付費 API。DBT 的個案 Client J 和 EFT 的 Client R 都已確認 | — |
 
-最後一次完整測試（2026-11-26，EFT 1–6、DBT 1–3 審核登記後，已上線）：`npm run check` 1042＋142＋106 個通過；`npm run e2e` 72 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置有 foundations、eft（6 個模組）、dbt（3 個模組）三個階段，次序由 `scripts/build-content.ts` 的 `COURSE_ORDER` 決定。EFT、DBT 要督導在班級的「階段」小節勾選後，學生才看得到。擁有人的審核意見、顧問裁定、修改清單和登記同意：`docs/reviews/2026-11-26-owner-review-eft-dbt.md`。
+最後一次完整測試（2026-12-05，整合 `claude/student-extras-on`、`claude/ai-manual-calibration`、`claude/dbt-m4-m6b`，已上線）：`npm run check` 1146＋142＋106 個通過；`npm run e2e` 86 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置：foundations、eft（6）、dbt（1–3；4–6 未登記，不出現）；學生端 extras 已打開（擁有人 2026-12-05 批准）；AI 開關仍關閉；`content/calibration/` 的虛構校準樣本不發布。
 
 2026-12-05 在分支 `claude/dbt-m4-m6b`（DBT 模組 4–6）：`npm run check` 1043＋142＋106 個通過（基線 1042＋142＋106，新增 1 個測試：正式建置只顯示已登記的 DBT 模組）；`npm run e2e` 72 個通過、4 個跳過（基線相同）。審核工作台對三個新模組的自動預檢警告都是 0。
 
