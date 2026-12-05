@@ -17,3 +17,7 @@ export const LazyAiCohortPanel = AI_IN_BUILD
 export const LazyAiUsagePanel = AI_IN_BUILD
   ? lazy(() => import('../supervisor/AiUsagePanel').then((m) => ({ default: m.AiUsagePanel })))
   : null;
+/** Manual calibration page (invented answers only). Same rule as the others: not in a normal production build. */
+export const LazyAiManualPanel = AI_IN_BUILD
+  ? lazy(() => import('../aiManual/AiManualPanel').then((m) => ({ default: m.AiManualPanel })))
+  : null;

@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useAiAvailable } from '../../ai/AiContext';
-import { LazyAiCohortPanel, LazyAiUsagePanel } from '../../ai/lazy';
+import { LazyAiCohortPanel, LazyAiManualPanel, LazyAiUsagePanel } from '../../ai/lazy';
 import { DriveStatusPanel } from '../../components/DriveStatusPanel';
 import { useT } from '../../i18n';
 import { useReportsEnabled } from '../../reports/ReportsContext';
@@ -283,6 +283,7 @@ export function CohortPage() {
         </>
       )}
       {aiAvailable && LazyAiUsagePanel && cohorts.some((c) => c.aiEnabled) && <Suspense fallback={null}><LazyAiUsagePanel /></Suspense>}
+      {aiAvailable && LazyAiManualPanel && <Suspense fallback={null}><LazyAiManualPanel /></Suspense>}
       {cohorts.length === 0 ? (
         <section aria-labelledby="create-h">
           <h2 id="create-h">{t.createHeading}</h2>

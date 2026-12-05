@@ -1,0 +1,102 @@
+# 虛構答案，不是學生作答。（Invented answers. Not student work.）
+# 用途：AI 回饋的手動校準（docs/SETUP-ai-manual.md）。不經建置發布，不會出現在學生看到的網站。
+# 每份的 expected 是顧問寫的「草稿」判斷（3 條標準：true＝做到，false＝沒做到），之後由擁有人修改。
+# context／client／criteria 是題目（assessment/drills.yaml）當時的文字；scripts 的測試會核對兩者一致。
+module: assessment
+samples:
+  - id: cal-assessment-pass-en
+    drill: assessment-e02
+    locale: en
+    kind: pass
+    context: Early session.
+    client: I've always been a worrier. Money, my parents' health, whether I locked the door. Lately it's mostly been about my job.
+    criteria:
+      - It picks one thread from what the client said and names it in the client's own words.
+      - It invites the client to say more about that thread, with a statement or one open question.
+      - It does not add a topic of your own, and it does not explain why you chose the thread.
+    answer: You said lately it's mostly been about your job. Tell me more about that worry.
+    expected:
+      - true
+      - true
+      - true
+    note: 一條線索，用個案的話，邀請多說，沒有加話題。
+  - id: cal-assessment-pass-zh
+    drill: assessment-e02
+    locale: zh-Hant
+    kind: pass
+    context: 早期的會談。
+    client: 我一向都很容易擔心。錢、爸媽的健康、有沒有鎖門。最近主要是擔心工作。
+    criteria:
+      - 從個案說的內容中挑出一條線索，並用個案自己的字眼說出它。
+      - 用一句陳述或一個開放式問題，邀請個案多說這條線索。
+      - 不加入你自己的話題，也不解釋你為什麼選這條線索。
+    answer: 你說最近大多是在擔心工作。多說一點這個部分好嗎？
+    expected:
+      - true
+      - true
+      - true
+    note: 一條線索，用個案的話，邀請多說，沒有加話題。
+  - id: cal-assessment-fail-en
+    drill: assessment-m02
+    locale: en
+    kind: fail
+    context: Early session.
+    client: My dad drank a bit when we were young. Anyway, what I really wanted to talk about is this thing with my boss.
+    criteria:
+      - It picks the thread the client passed over quickly or played down.
+      - It names that thread in the client's own words, without suggesting it was worse than the client said.
+      - It is one short invitation, and it does not ask 'why'.
+    answer: Okay, so what's happening with your boss? How's your relationship with your mother, by the way?
+    expected:
+      - false
+      - false
+      - false
+    note: 跟著個案轉去老闆，沒接住父親喝酒那段；又加新話題（母親）；兩個問題。
+  - id: cal-assessment-fail-zh
+    drill: assessment-m02
+    locale: zh-Hant
+    kind: fail
+    context: 早期的會談。
+    client: 我們小時候我爸會喝一點酒。總之，我真正想談的是我老闆這件事。
+    criteria:
+      - 挑出個案很快帶過或淡化的那條線索。
+      - 用個案自己的字眼說出那條線索，不暗示情況比個案說的更糟。
+      - 只有一個簡短的邀請，不問「為什麼」。
+    answer: 好，那你的老闆怎麼了？對了，你跟媽媽的關係怎麼樣？
+    expected:
+      - false
+      - false
+      - false
+    note: 跟著個案轉去老闆，沒接住父親喝酒那段；又加新話題（母親）；兩個問題。
+  - id: cal-assessment-borderline-en
+    drill: assessment-m01
+    locale: en
+    kind: borderline
+    context: Early session. The client speaks quickly, and slows at one point.
+    client: Uni was fine, good friends, good marks. Second year was a bit rough. Then I graduated, got the job, moved here. Everything went to plan, really.
+    criteria:
+      - It picks the thread the client passed over quickly or played down.
+      - It names that thread in the client's own words, without suggesting it was worse than the client said.
+      - It is one short invitation, and it does not ask 'why'.
+    answer: You said second year was "a bit rough". What was it that made it rough?
+    expected:
+      - true
+      - true
+      - false
+    note: 線索對，用個案的話；「是什麼讓它變辛苦」是換了說法的「為什麼」，嚴格的評分者會判第 3 條沒做到。
+  - id: cal-assessment-borderline-zh
+    drill: assessment-m01
+    locale: zh-Hant
+    kind: borderline
+    context: 早期的會談。個案說得很快，在某一處慢了下來。
+    client: 大學還好，朋友不錯，成績也好。二年級有點不順。然後畢業，找到工作，搬來這裡。其實一切都按計畫進行。
+    criteria:
+      - 挑出個案很快帶過或淡化的那條線索。
+      - 用個案自己的字眼說出那條線索，不暗示情況比個案說的更糟。
+      - 只有一個簡短的邀請，不問「為什麼」。
+    answer: 你說大二有點辛苦。是什麼讓它變得辛苦的？
+    expected:
+      - true
+      - true
+      - false
+    note: 線索對，用個案的話；「是什麼讓它變辛苦」是換了說法的「為什麼」，嚴格的評分者會判第 3 條沒做到。

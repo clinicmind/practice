@@ -1,0 +1,102 @@
+# 虛構答案，不是學生作答。（Invented answers. Not student work.）
+# 用途：AI 回饋的手動校準（docs/SETUP-ai-manual.md）。不經建置發布，不會出現在學生看到的網站。
+# 每份的 expected 是顧問寫的「草稿」判斷（3 條標準：true＝做到，false＝沒做到），之後由擁有人修改。
+# context／client／criteria 是題目（alliance/drills.yaml）當時的文字；scripts 的測試會核對兩者一致。
+module: alliance
+samples:
+  - id: cal-alliance-pass-en
+    drill: alliance-e01
+    locale: en
+    kind: pass
+    context: Second session. The client is describing the week.
+    client: My manager praised my report in front of everyone. I couldn't stop smiling on the way home.
+    criteria:
+      - It names a feeling, and the word matches the strength of what the client showed. It is not weaker and not stronger.
+      - It is offered as your sense of things, for example 'you felt' or 'that sounds', so the client can correct it.
+      - It is a short statement. It contains no question, advice or reassurance.
+    answer: It sounds like you felt really proud.
+    expected:
+      - true
+      - true
+      - true
+    note: 感受強度相符、語氣試探、簡短陳述。
+  - id: cal-alliance-pass-zh
+    drill: alliance-e01
+    locale: zh-Hant
+    kind: pass
+    context: 第二次會談。個案在描述這個星期。
+    client: 經理在大家面前稱讚我的報告。我回家一路上都忍不住在笑。
+    criteria:
+      - 說出一種感受，而且用詞和個案表現出來的強度相符，不更弱，也不更強。
+      - 以你的感覺提出，例如「你覺得……」「聽起來……」，讓個案可以糾正。
+      - 是一句簡短的陳述，不包含提問、建議或安慰。
+    answer: 聽起來你很開心，也很驕傲。
+    expected:
+      - true
+      - true
+      - true
+    note: 感受強度相符、語氣試探、簡短陳述。
+  - id: cal-alliance-fail-en
+    drill: alliance-m02
+    locale: en
+    kind: fail
+    context: Early session.
+    client: It's fine that they forgot my birthday. People are busy.
+    criteria:
+      - It reflects the feeling the client has not said aloud, or both feelings where there are two.
+      - It is tentative. It does not tell the client what they 'really' feel.
+      - It is a short statement with no question, and it does not explain why the client feels that way.
+    answer: You shouldn't be upset. Why do you think they forgot? Everyone is busy sometimes, so don't take it personally.
+    expected:
+      - false
+      - false
+      - false
+    note: 安慰、問為什麼、解釋；沒有反映沒說出口的感受。
+  - id: cal-alliance-fail-zh
+    drill: alliance-m02
+    locale: zh-Hant
+    kind: fail
+    context: 早期的會談。
+    client: 他們忘了我生日也沒關係。大家都忙。
+    criteria:
+      - 反映個案沒有說出口的感受，或在有兩種感受時兩種都反映。
+      - 語氣試探，不告訴個案他「其實」有什麼感受。
+      - 是一句簡短的陳述，沒有提問，也不解釋個案為什麼有這種感受。
+    answer: 你不用難過啦，大家都很忙。你覺得他們為什麼會忘記？
+    expected:
+      - false
+      - false
+      - false
+    note: 安慰、問為什麼、解釋；沒有反映沒說出口的感受。
+  - id: cal-alliance-borderline-en
+    drill: alliance-m01
+    locale: en
+    kind: borderline
+    context: Early session. The client's voice is flat.
+    client: My brother got engaged. I'm happy for him. Obviously.
+    criteria:
+      - It reflects the feeling the client has not said aloud, or both feelings where there are two.
+      - It is tentative. It does not tell the client what they 'really' feel.
+      - It is a short statement with no question, and it does not explain why the client feels that way.
+    answer: You're happy for him, but you're really jealous underneath.
+    expected:
+      - true
+      - false
+      - true
+    note: 說到了沒說出口的感受，但直接告訴個案「其實」感覺什麼（不試探）。
+  - id: cal-alliance-borderline-zh
+    drill: alliance-m01
+    locale: zh-Hant
+    kind: borderline
+    context: 早期的會談。個案語氣平板。
+    client: 我哥訂婚了。我替他高興。當然。
+    criteria:
+      - 反映個案沒有說出口的感受，或在有兩種感受時兩種都反映。
+      - 語氣試探，不告訴個案他「其實」有什麼感受。
+      - 是一句簡短的陳述，沒有提問，也不解釋個案為什麼有這種感受。
+    answer: 你替他高興，不過心裡其實是在羨慕。
+    expected:
+      - true
+      - false
+      - true
+    note: 說到了沒說出口的感受，但直接告訴個案「其實」感覺什麼（不試探）。
