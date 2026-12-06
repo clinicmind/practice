@@ -12,10 +12,6 @@ import '@fontsource-variable/newsreader/wght-italic.css';
 import '@fontsource/instrument-sans/400.css';
 import '@fontsource/instrument-sans/500.css';
 import '@fontsource/instrument-sans/600.css';
-import '@fontsource/noto-serif-tc/400.css';
-import '@fontsource/noto-serif-tc/700.css';
-import '@fontsource/noto-sans-tc/400.css';
-import '@fontsource/noto-sans-tc/600.css';
 import './styles.css';
 
 const store = createLocalStore();

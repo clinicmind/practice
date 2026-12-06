@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { AiProvider, type AiFeedbackClient } from './ai/AiContext';
 import { AuthProvider } from './auth/AuthContext';
@@ -18,17 +18,19 @@ import { LevelGate, ModuleGate } from './routes/ModuleGate';
 import { ModulePage } from './routes/ModulePage';
 import { NotFound } from './routes/NotFound';
 import { ReportsProvider, useReportsEnabled, type ReportsApi } from './reports/ReportsContext';
-import { NewReportPage } from './routes/reports/NewReportPage';
-import { ReportPage } from './routes/reports/ReportPage';
-import { ReportsPage } from './routes/reports/ReportsPage';
 import { ReflectPage } from './routes/ReflectPage';
 import { StagePage } from './routes/StagePage';
-import { CohortPage } from './routes/supervisor/CohortPage';
-import { ReportReviewPage } from './routes/supervisor/ReportReviewPage';
-import { ReportsListPage } from './routes/supervisor/ReportsListPage';
-import { StudentPage } from './routes/supervisor/StudentPage';
 import { WalkthroughPage } from './routes/WalkthroughPage';
 import { DEFAULT_STAGE } from './stages';
+
+// The supervisor and report screens are not part of a student's first visit: they load when opened.
+const NewReportPage = lazy(() => import('./routes/reports/NewReportPage').then((m) => ({ default: m.NewReportPage })));
+const ReportPage = lazy(() => import('./routes/reports/ReportPage').then((m) => ({ default: m.ReportPage })));
+const ReportsPage = lazy(() => import('./routes/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })));
+const CohortPage = lazy(() => import('./routes/supervisor/CohortPage').then((m) => ({ default: m.CohortPage })));
+const ReportReviewPage = lazy(() => import('./routes/supervisor/ReportReviewPage').then((m) => ({ default: m.ReportReviewPage })));
+const ReportsListPage = lazy(() => import('./routes/supervisor/ReportsListPage').then((m) => ({ default: m.ReportsListPage })));
+const StudentPage = lazy(() => import('./routes/supervisor/StudentPage').then((m) => ({ default: m.StudentPage })));
 
 /** Old bookmarks: /m/:slug/... lived before stages existed, and all of it was foundations. */
 function LegacyModuleRedirect() {
@@ -72,6 +74,7 @@ function AppRoutes({ store, wasReset, backend, storage }: {
     <LocaleProvider>
     <AuthProvider backend={backend}>
       <Layout wasReset={wasReset}>
+        <Suspense fallback={<p role="status" className="muted">…</p>}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/join" element={<JoinPage />} />
@@ -96,6 +99,7 @@ function AppRoutes({ store, wasReset, backend, storage }: {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
+        </Suspense>
       </Layout>
     </AuthProvider>
     </LocaleProvider>

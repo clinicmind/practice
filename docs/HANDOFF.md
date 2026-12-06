@@ -21,6 +21,7 @@
 | 階段 5（EFT）模組 1–6，英文和繁中 | **已審核登記並上線（2026-11-26）**。學生要等督導在班級的「階段」小節勾選後才看得到 | 單元測試＋端到端 |
 | 階段 6（DBT）模組 1 `dbt-validation`、2 `dbt-commitment`、3 `dbt-chain`，英文和繁中 | **已審核登記並上線（2026-11-26）**。學生要等督導在班級的「階段」小節勾選後才看得到。審核意見和修改在 `docs/reviews/2026-11-26-owner-review-eft-dbt.md` | 單元測試＋端到端 |
 | 階段 6（DBT）模組 4 `dbt-solutions`、5 `dbt-dialectics`、6 `dbt-tib`，英文和繁中 | 內容寫完，**未登記 `content/REVIEW.md`**，等擁有人審核（分支 `claude/dbt-m4-m6b`，**尚未合併**到部署分支）。預審報告 `docs/reviews/2026-12-05-dbt-m4-m6-prereview.md`。正式建置只輸出模組 1–3 的檔案；`index.json` 會列出 4–6 的標題但 `reviewed:false`，學生看不到（有單元測試）。新技能譯名待確認，見 `docs/plans/2026-11-15-zh-hant.md` | `npm run check` 1043＋142＋106 通過；`npm run e2e` 72 通過、4 跳過（基線相同）；審核工作台對三個模組的自動預檢警告都是 0。端到端沒有專門檢查模組 4–6 的畫面，沒有在真實瀏覽器看過 |
+| 無障礙與效能檢查（分支 `claude/a11y-perf`，2026-12-06，**未合併**） | 完成，等顧問覆核。axe-core 掃描中英、桌面和 320px：修正 1 個對比問題、1 個標題層級問題、一批小於 44px 的連結；中文字型 CSS 改成只在需要時載入；督導和報告頁改成按需載入。內容、`supabase/`、`content/` 沒動 | `npm run check` 1146＋142＋106 通過；`npm run e2e` 98 通過、4 跳過（基線 86＋4；新增 `e2e/a11y.spec.ts` 12 個）。細節見第 5 節「無障礙與效能」 |
 | 階段 4：AI 回饋 | 設計規格已定。AI 回饋的成本估算（成本腳本 19 個單元測試；定價 2026-11-23 讀官方定價頁）和一致性檢驗設計在 `docs/plans/2026-11-23-ai-feedback-*.md`，沒有實作、沒有呼叫付費 API。DBT 的個案 Client J 和 EFT 的 Client R 都已確認 | — |
 
 最後一次完整測試（2026-12-06，DBT 4–6 審核登記後，已上線）：`npm run check` 1146＋142＋106 個通過；`npm run e2e` 86 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置：foundations（8）、eft（6）、dbt（6），全部已審核；學生要等督導在班級的「階段」小節開放。擁有人同意原文在 `docs/reviews/2026-12-05-dbt-m4-m6-prereview.md` 末尾。
@@ -117,6 +118,15 @@
 - 階段可以有 `notice`（`stage.yaml`，選填），顯示在階段頁頂部。EFT 用它放喪親與父子關係的內容提示。標籤文字在 i18n 的 `eft.noticeLabel`。
 - 技能代碼和模組 slug 規則照舊：EFT 模組 slug 以 `eft-` 開頭。
 - 測試夾具 `tests/fixtures/content/draft-stage/`（foundations＋未審核的 `demo`）也由 `generate.ts` 產生。
+
+**無障礙與效能（2026-12-06，分支 `claude/a11y-perf`）**
+- 掃描範圍：首頁、模組頁、走讀（選擇、揭示）、練習題（作答、自評、揭示示範、再改一次、AI 檢查）、反思、督導準備單、混合複習、找不到頁面、報告頁、督導後台（班級頁、學生頁；假後端建置）。中英各一，1280px 和 320px。工具：`@axe-core/playwright`（wcag2a/aa、2.1、2.2 aa、best-practice）。
+- 修正：(1) 鎖住模組標題對比 4.13 → 4.64（`#6c7976` 改 `#64716e`，同色系只調深淺）；鎖住的步驟數字同色。(2) 練習題「你的作答」「先前作答」由 h3 改 h2（`.h-sub`，外觀同 h3），解決 h1 直接跳 h3。(3) 單獨成行的連結、頁首品牌、帳號連結、跳到內容連結、督導表格連結、`summary` 至少 44px 高（`styles.css` 末尾「touch targets」）。按鈕本來就都 ≥44px。
+- 現況：這個範圍內 axe 零違規。端到端 `e2e/a11y.spec.ts` 防回歸：axe 掃描（中英×桌面／320）、320px 無水平捲動且單獨成行的連結和按鈕 ≥44px、用真的 Tab 鍵走過四個頁面每一站都有焦點框、第一個 Tab 是跳到內容並且真的把焦點移到 `main`、字型載入條件。測試用 `reducedMotion: 'reduce'`，否則淡入動畫中途的半透明文字會被誤判對比不足。
+- 對話框：系統目前沒有任何對話框（`role=dialog`／`<dialog>`／`aria-modal` 都沒有），所以沒有焦點陷阱要處理。以後加對話框要補焦點管理和測試。焦點管理本來就有：作答→自評→揭示會把焦點移到對應標題，下一題移到題目。
+- 效能（模擬正式建置，有 Supabase 變數）：CSS 555 kB（gzip 228）是因為 4 組中文字型各 108 個 `@font-face` 都在主 CSS 裡。現在中文字型 CSS 拆成 `src/fonts/cjk.ts`，只在 (a) 介面是繁中、(b) 揭示另一語言示範（`Scaffold.tsx` 的 `OtherLanguageModel`）時才載入（`src/fonts/loadCjk.ts`）。主 CSS 變 21 kB（gzip 5）；繁中使用者多載 463 kB（gzip 189）的字型 CSS。`vite.config.ts` 的 `woff2Only` 外掛去掉字型套件附帶的舊 WOFF 備援（533→463 kB，且建置不再輸出 ~14 MB 用不到的 `.woff`）。JS 633 kB（gzip 189）→ 580 kB（gzip 171）：督導頁、報告頁用 `React.lazy` 拆出。
+- 取捨：英文介面裡的「繁體中文」切換鈕在中文字型 CSS 不載入時，用系統的中文字型顯示（外觀稍有不同，但仍清楚）。若擁有人要它和以前完全一樣，可改成英文時閒置後也載入中文字型（代價：英文使用者也要下載 CSS）。
+- 沒做／沒掃：沒有在真實手機和螢幕閱讀器（VoiceOver／TalkBack／NVDA）上測。axe 只能抓約三分之一的問題。報告撰寫的偵測命中畫面和督導評閱畫面只掃了有限的狀態。Supabase 的 JS（`@supabase/supabase-js`）和 zod 仍在主包，因為登入前就要用；繁中字串也仍在主包。
 
 **環境**
 - 這個雲端環境的網路是白名單制。名為「ClinicMind」的環境已開放正式的 Supabase 網址。其他網址被擋時，用環境工具提出申請。
