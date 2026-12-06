@@ -164,7 +164,7 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, get
           </button>
           {earlier.length > 0 && (
             <section>
-              <h3>{t.earlierAttempts}</h3>
+              <h2 className="h-sub">{t.earlierAttempts}</h2>
               <ul aria-label={t.earlierAttempts} className="attempt-list">
                 {earlier.map((a) => (
                   <li key={a.id}>
@@ -224,7 +224,7 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, get
         <>
           <div className="compare">
           <div className="mine">
-          <h3 ref={reviewRef} tabIndex={-1}>{t.yourResponse}</h3>
+          <h2 className="h-sub" ref={reviewRef} tabIndex={-1}>{t.yourResponse}</h2>
           <blockquote>{saved.response}</blockquote>
           <p className={saved.met ? 'verdict met' : 'verdict'}>{saved.met ? t.met : t.notMet}</p>
           <ul aria-label={x.selfCheck.heading} className="self-check">

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { en, type Strings } from './en';
 import { zhHant } from './zh-Hant';
+import { loadCjkFonts } from '../fonts/loadCjk';
 
 export type Locale = 'en' | 'zh-Hant';
 export const LOCALES: readonly Locale[] = ['en', 'zh-Hant'];
@@ -41,7 +42,10 @@ const LocaleContext = createContext<LocaleValue>({ locale: 'en', setLocale: () =
 
 export function LocaleProvider({ children, initial }: { children: ReactNode; initial?: Locale }) {
   const [locale, setState] = useState<Locale>(() => initial ?? detectLocale());
-  useEffect(() => { document.documentElement.lang = locale; }, [locale]);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    if (locale === 'zh-Hant') loadCjkFonts();
+  }, [locale]);
   const setLocale = useCallback((l: Locale) => {
     setState(l);
     try { safeLocalStorage()?.setItem(LOCALE_KEY, l); } catch { /* the choice still applies for this visit */ }

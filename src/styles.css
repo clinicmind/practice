@@ -48,10 +48,13 @@ main:focus { outline: none; }
 h1 { font-family: var(--serif); font-weight: 520; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 1rem; }
 h2 { font-family: var(--serif); font-weight: 560; font-size: 1.4rem; line-height: 1.25; margin: 2.75rem 0 0.75rem; }
 h3 { font-size: 0.95rem; font-weight: 600; margin: 1.25rem 0 0.4rem; }
+/* A section heading directly under the page's h1 (so the outline has no gap), drawn at the size of an h3. */
+h2.h-sub { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; line-height: inherit; margin: 1.25rem 0 0.4rem; }
 h4 { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin: 1rem 0 0.2rem; }
 p { margin: 0 0 0.85rem; }
 html[lang='zh-Hant'] h1 { letter-spacing: 0; font-weight: 700; line-height: 1.25; }
 html[lang='zh-Hant'] h2 { font-weight: 700; }
+html[lang='zh-Hant'] h2.h-sub { font-weight: 600; }
 .lede { font-family: var(--serif); font-size: 1.2rem; line-height: 1.55; color: var(--ink); margin-bottom: 1.5rem; }
 a { color: var(--pine); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -62,6 +65,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px;
 }
 .skip { position: absolute; left: -999px; top: 0; background: var(--pine); color: #fff; padding: 0.5rem 1rem; z-index: 10; }
+.skip { min-height: 44px; display: inline-flex; align-items: center; }
 .skip:focus { left: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -113,11 +117,11 @@ blockquote { margin: 0.35rem 0 1rem; padding: 0.15rem 0 0.15rem 1rem; border-lef
 .arc > li:last-child::before { display: none; }
 .arc-step { position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 1.15rem; font-weight: 560; border: 2px solid var(--pine); color: var(--pine); background: var(--paper); }
 .arc-next .arc-step { background: var(--pine); color: #fff; }
-.arc-locked .arc-step { border-color: var(--line); color: #7d8a87; }
+.arc-locked .arc-step { border-color: var(--line); color: #64716e; }
 .arc .module-title { font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; font-weight: 520; }
 .arc a.module-title { color: var(--ink); text-decoration: none; }
 .arc a.module-title:hover { color: var(--pine); text-decoration: underline; }
-.arc .locked .module-title { color: #6c7976; }
+.arc .locked .module-title { color: #64716e; }
 .arc .locked p { margin: 0.15rem 0 0; font-size: 0.9rem; }
 html[lang='zh-Hant'] .arc .module-title { font-weight: 700; font-size: 1.25rem; }
 
@@ -165,7 +169,7 @@ html[lang='zh-Hant'] .client-line { font-weight: 700; line-height: 1.45; }
 /* After saving, the student's response and the example sit side by side: comparing them is the exercise. */
 .compare { display: grid; gap: 0 2rem; }
 @media (min-width: 46rem) { .compare { grid-template-columns: 1fr 1fr; align-items: start; } }
-.compare h3 { margin-top: 0; }
+.compare h3, .compare h2.h-sub { margin-top: 0; }
 .compare .mine blockquote { border-left-color: #9aa6a3; }
 .compare .model { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 0.5rem; }
 @media (min-width: 46rem) { .compare .model { border-top: 0; padding-top: 0; margin-top: 0; border-left: 1px solid var(--line); padding-left: 2rem; } }
@@ -315,3 +319,12 @@ ol.triage-list > li::before { content: counter(tri); position: absolute; left: 0
   .prep-entry, .prep-blank { break-inside: avoid; }
   .prep-blank { min-height: 7cm; border-color: #000; }
 }
+
+/* ---------- touch targets ----------
+   Links that stand alone (the brand, the account links, list links, "Back to module") are at least 44px tall. */
+.brand, .account a, .sessions a, .level-name, main p > a:only-child, .arc a.module-title, .stage-admin-list label {
+  display: inline-flex; align-items: center; min-height: 44px; max-width: 100%;
+}
+.triage-meta a, .table-scroll a { display: inline-flex; align-items: center; min-height: 44px; }
+.table-scroll th[scope='row'] { min-width: 5.5rem; }
+.guide-drawer > summary, details > summary { min-height: 44px; display: flex; align-items: center; }
