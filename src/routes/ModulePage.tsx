@@ -1,4 +1,7 @@
+import { Suspense } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useExtrasEnabled } from '../extras/ExtrasContext';
+import { LazyCompareCheck } from '../extras/lazy';
 import { LEVELS, isDecision } from '../content/schema';
 import { useT } from '../i18n';
 import { itemMet, levelPassed } from '../progress/rules';
@@ -10,6 +13,7 @@ export function ModulePage() {
   const s = useT();
   const t = s.module;
   const { stage, slug, bundle, attempts, decisions, levels, unreviewed } = useGate();
+  const extras = useExtrasEnabled();
   const notice = (useLocation().state as { notice?: string } | null)?.notice;
   return (
     <div>
@@ -64,6 +68,12 @@ export function ModulePage() {
           })}
         </ul>
       </section>
+
+      {extras && LazyCompareCheck && (
+        <Suspense fallback={null}>
+          <LazyCompareCheck stage={stage} slug={slug} bundle={bundle} />
+        </Suspense>
+      )}
 
       <p className="reflect-link">
         <Link to={modulePath(stage, slug, 'reflect')}>{t.reflectLink}</Link>

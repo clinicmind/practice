@@ -1,6 +1,6 @@
 # 交接文件
 
-最後更新：2026-12-05。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-06。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 ## 1. 現況
 
@@ -30,6 +30,8 @@
 2026-11-24 在分支 `claude/dbt-m1-m3`：`npm run check` 906＋142＋106 個通過（新增 3 個 DBT 建置測試）；`npm run e2e` 52 個通過、4 個跳過（基線相同）。正式建置（`npm run content`）只輸出 `foundations`。DBT 沒有專門的端到端測試，也沒有在真實瀏覽器內看過畫面。
 
 **2026-12-05 分支 `claude/student-extras-on`（未合併到部署分支）**：`npm run check` 1077＋142＋106 通過；`npm run e2e` 77 通過、4 跳過（同樣需服務金鑰的測試）。檔案：`src/progress/rules.ts`、`src/supervisor/{flags,triage}.ts`、`src/extras/{ExtrasContext,lazy,Scaffold}.tsx`、`src/components/DrillCard.tsx`、`src/routes/DrillsPage.tsx`、i18n（`practiceExtras.scaffold`、`practiceExtras.otherModel`，以及字數提示文字）、e2e 與測試。AI 回饋的 Edge Function 仍用 `INPUT_MIN = 20`（功能關閉，未改，AI 開啟前要一併處理）。
+
+**2026-12-06 分支 `claude/compare-check`（未合併到部署分支）：「比較兩個回應」辨別練習。** 補強「自評是弱證據」，不新增任何臨床文字。模組頁在「練習」和「反思」之間有一張選用卡片（extras 開關內，正式建置已打開）。每題取該模組走讀的一個 choice 決策點：顯示決策點的情境句和前一句個案的話，加兩個選項（一個 `strong`，一個 `weak`；沒有 weak 時用 `workable`），順序隨機，不顯示走讀的 `actual`、`rationale`。選完顯示兩個選項各自已審核的 `note` 和貼切程度。一輪最多 5 題（決策點不夠就有幾題抽幾題；基礎階段每個模組至少 3 個可用）。結果「5 題中 n 題」只存 localStorage（`cm.compare.v1`，以 `<階段>/<模組>` 為鍵，只留最新一次），不進進度儲存，不影響過關；可重做（重新抽題）。抽題只看 id 和 `fit`，所以兩種語言抽到同一組題和選項 id；中文未審核退回英文，沿用現有機制。檔案：`src/extras/{compareCheck.ts,CompareCheck.tsx}`、`src/extras/lazy.tsx`、`src/routes/ModulePage.tsx`、i18n 頂層鍵 `compareCheck`（英文和繁中）、`src/styles.css` 尾端、測試 `src/extras/compareCheck.test.ts`、`src/extras/CompareCheck.test.tsx`、`e2e/compare-check.spec.ts`（桌面 1280 和手機 360px，英文和繁中，附截圖檢查）、`e2e/practice-extras.spec.ts` 的 MARKERS 加了 `cm.compare.v1`（確認關閉 extras 的建置不含這段程式）。沒有改 `content/`、`supabase/`。測試：`npm run check` 1164＋142＋106 通過（基線 1146＋142＋106，新增 18）；`npm run e2e` 91 通過、4 跳過（基線 86＋4，新增 5；同一批需服務金鑰的測試）。限制：單元測試和端到端用的夾具每個模組只有 1 個 choice 決策點，所以畫面只走過「1 題中 n 題」；5 題的抽題由單元測試（手造 8 題的模組）和真實內容的測試（8 個基礎階段模組＋EFT、DBT 已審核模組，兩種語言 id 一致）覆蓋，沒有在真實內容的瀏覽器看過 5 題的畫面。介面文字是新寫的（`compareCheck` 底下），擁有人沒審過，請看一眼措辭。clinicmind repo 的 G-E5 文件這個環境讀不到，沒有對照。
 
 ## 2. 擁有人還沒做完的事
 

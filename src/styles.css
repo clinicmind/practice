@@ -315,3 +315,9 @@ ol.triage-list > li::before { content: counter(tri); position: absolute; left: 0
   .prep-entry, .prep-blank { break-inside: avoid; }
   .prep-blank { min-height: 7cm; border-color: #000; }
 }
+
+/* Compare two responses (optional card at the end of a module). Reuses the card, check and fit styles. */
+.compare-check fieldset { border: 0; padding: 0; margin: 0 0 0.5rem; min-width: 0; }
+.compare-check .check { display: block; margin: 0.6rem 0; }
+.compare-check .compare-reason { border-left: 3px solid var(--pine); padding-left: 0.9rem; margin: 0.9rem 0; }
+.compare-check .compare-score { font-family: var(--serif); font-size: 1.6rem; color: var(--pine); margin: 0.5rem 0; }

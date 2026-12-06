@@ -680,6 +680,30 @@ const enStrings = {
   },
 
   // Phone and accessibility fixes, plus the optional student extras (VITE_PRACTICE_EXTRAS). New text goes under this key.
+  compareCheck: {
+    heading: 'Compare two responses (optional)',
+    intro: 'A practice in telling a closer response from a weaker one. It is not a test. It does not count towards passing, and nothing is sent anywhere. Your latest result is kept in this browser only.',
+    lastResult: (correct: number, total: number) => `Last time: ${correct} of ${total}`,
+    start: 'Start',
+    redo: 'Try again with new questions',
+    questionOf: (n: number, total: number) => `Question ${n} of ${total}`,
+    situation: 'Situation',
+    clientSays: 'The client says',
+    choose: 'Which response fits better?',
+    optionLabel: (n: number) => `Response ${n}`,
+    confirm: 'Check my choice',
+    yourPick: 'Your choice',
+    right: 'You chose the closer response.',
+    wrong: 'You chose the other one this time.',
+    next: 'Next question',
+    finish: 'See my result',
+    resultHeading: 'Your result',
+    score: (correct: number, total: number) => `${correct} of ${total}`,
+    resultNote: 'This is a practice in telling responses apart, not an exam. It does not change which levels you have passed.',
+    notEnough: 'This module does not have enough decision points for this practice.',
+    backToModule: 'Back to the module',
+  },
+
   practiceExtras: {
     scaffold: { heading: 'What to aim for', show: 'Show criteria', hide: 'Hide criteria' },
     otherModel: {

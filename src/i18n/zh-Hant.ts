@@ -667,6 +667,30 @@ export const zhHant: Strings = {
     },
   },
 
+  compareCheck: {
+    heading: '比較兩個回應（選用）',
+    intro: '練習分辨哪個回應比較貼切。這不是考試，不計入過關，也不會傳到任何地方。你最近一次的結果只保存在這個瀏覽器。',
+    lastResult: (correct: number, total: number) => `上一次：${total} 題中 ${correct} 題`,
+    start: '開始',
+    redo: '重做，換一批題目',
+    questionOf: (n: number, total: number) => `第 ${n} 題，共 ${total} 題`,
+    situation: '情境',
+    clientSays: '個案說',
+    choose: '哪個回應比較貼切？',
+    optionLabel: (n: number) => `回應 ${n}`,
+    confirm: '確認我的選擇',
+    yourPick: '你的選擇',
+    right: '你選了比較貼切的回應。',
+    wrong: '這次你選了另一個。',
+    next: '下一題',
+    finish: '看我的結果',
+    resultHeading: '你的結果',
+    score: (correct: number, total: number) => `${total} 題中 ${correct} 題`,
+    resultNote: '這是分辨回應的練習，不是考試。它不會改變你已過關的級別。',
+    notEnough: '這個模組的決策點不夠，不能做這個練習。',
+    backToModule: '回到模組',
+  },
+
   practiceExtras: {
     scaffold: { heading: '評分標準', show: '顯示標準', hide: '收起標準' },
     otherModel: {

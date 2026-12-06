@@ -26,3 +26,6 @@ export const LazyCriteriaPeek = EXTRAS_IN_BUILD
 export const LazyOtherModel = EXTRAS_IN_BUILD
   ? lazy(() => import('./Scaffold').then((m) => ({ default: m.OtherLanguageModel })))
   : null;
+export const LazyCompareCheck = EXTRAS_IN_BUILD
+  ? lazy(() => import('./CompareCheck').then((m) => ({ default: m.CompareCheck })))
+  : null;
