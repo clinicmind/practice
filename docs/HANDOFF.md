@@ -24,7 +24,7 @@
 | 無障礙與效能檢查（分支 `claude/a11y-perf`，2026-12-06，**未合併**） | 完成，等顧問覆核。axe-core 掃描中英、桌面和 320px：修正 1 個對比問題、1 個標題層級問題、一批小於 44px 的連結；中文字型 CSS 改成只在需要時載入；督導和報告頁改成按需載入。內容、`supabase/`、`content/` 沒動 | `npm run check` 1146＋142＋106 通過；`npm run e2e` 98 通過、4 跳過（基線 86＋4；新增 `e2e/a11y.spec.ts` 12 個）。細節見第 5 節「無障礙與效能」 |
 | 階段 4：AI 回饋 | 設計規格已定。AI 回饋的成本估算（成本腳本 19 個單元測試；定價 2026-11-23 讀官方定價頁）和一致性檢驗設計在 `docs/plans/2026-11-23-ai-feedback-*.md`，沒有實作、沒有呼叫付費 API。DBT 的個案 Client J 和 EFT 的 Client R 都已確認 | — |
 
-最後一次完整測試（2026-12-06，DBT 4–6 審核登記後，已上線）：`npm run check` 1146＋142＋106 個通過；`npm run e2e` 86 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置：foundations（8）、eft（6）、dbt（6），全部已審核；學生要等督導在班級的「階段」小節開放。擁有人同意原文在 `docs/reviews/2026-12-05-dbt-m4-m6-prereview.md` 末尾。
+最後一次完整測試（2026-12-06，整合 `claude/compare-check`、`claude/a11y-perf`，已上線）：`npm run check` 1164＋142＋106 個通過；`npm run e2e` 103 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置：foundations（8）、eft（6）、dbt（6），中英文都在。新增「比較兩個回應」辨別練習（每模組結尾 5 題，只用已審核走讀的 strong vs weak/workable 選項，不影響過關）。axe 掃描零 serious／critical；主 CSS 555→21 kB（中文字型拆成 `cjk-*.css`）。
 
 2026-12-05 在分支 `claude/dbt-m4-m6b`（DBT 模組 4–6）：`npm run check` 1043＋142＋106 個通過（基線 1042＋142＋106，新增 1 個測試：正式建置只顯示已登記的 DBT 模組）；`npm run e2e` 72 個通過、4 個跳過（基線相同）。審核工作台對三個新模組的自動預檢警告都是 0。
 
