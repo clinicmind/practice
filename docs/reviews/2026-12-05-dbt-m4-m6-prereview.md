@@ -72,3 +72,13 @@
 
 ## 驗證（實際執行）
 見 `docs/HANDOFF.md` 第 1 節。
+
+---
+
+## 擁有人的決定與登記同意（2026-12-06）
+
+擁有人在主 session（`session_01SLv2v4z24Yeshdzs4oYNaV`）看過顧問列出的 5 點和建議（「全部照現稿」）後，親自回覆原文：
+
+> I approve all content and decisions, as well as git push, please move forward
+
+顧問的建議是本報告摘要 5 點全部維持現稿。依 `CLAUDE.md`，這是登記 `content/REVIEW.md` 的明確同意。範圍：`dbt-solutions`、`dbt-dialectics`、`dbt-tib`，英文和繁中，版本 1.0.0。

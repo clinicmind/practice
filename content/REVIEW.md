@@ -38,3 +38,9 @@
 | dbt-validation | zh-Hant | 1.0.0 | 2026-11-26 |
 | dbt-commitment | zh-Hant | 1.0.0 | 2026-11-26 |
 | dbt-chain | zh-Hant | 1.0.0 | 2026-11-26 |
+| dbt-solutions | en | 1.0.0 | 2026-12-06 |
+| dbt-dialectics | en | 1.0.0 | 2026-12-06 |
+| dbt-tib | en | 1.0.0 | 2026-12-06 |
+| dbt-solutions | zh-Hant | 1.0.0 | 2026-12-06 |
+| dbt-dialectics | zh-Hant | 1.0.0 | 2026-12-06 |
+| dbt-tib | zh-Hant | 1.0.0 | 2026-12-06 |

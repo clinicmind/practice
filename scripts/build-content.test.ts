@@ -426,7 +426,7 @@ describe('the DBT stage (modules 1-6)', () => {
   const CONTENT = join(__dirname, '..', 'content');
   const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
   const SLUGS = ['dbt-validation', 'dbt-commitment', 'dbt-chain', 'dbt-solutions', 'dbt-dialectics', 'dbt-tib'];
-  const REGISTERED = ['dbt-validation', 'dbt-commitment', 'dbt-chain'];
+  const REGISTERED = ['dbt-validation', 'dbt-commitment', 'dbt-chain', 'dbt-solutions', 'dbt-dialectics', 'dbt-tib'];
 
   test('while no dbt-* module is registered in REVIEW.md, the default build has no DBT stage', async () => {
     const out = mkdtempSync(join(tmpdir(), 'real-'));
