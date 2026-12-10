@@ -40,13 +40,16 @@ export function StudentPage() {
       let modelsMissing = false;
       const modelsEn: Record<string, Model> = {};
       const modelsZh: Record<string, Model> = {};
+      const modelsHans: Record<string, Model> = {};
       await Promise.all([...used].filter((slug) => course.bundles[slug]).flatMap((slug) => [
         // English is the reference: failing to load it means copies could go unnoticed.
         loadModels(slug, 'en', course.stageOf[slug]).then((m) => { Object.assign(modelsEn, m); }, () => { modelsMissing = true; }),
         // A Chinese module may simply not exist (or not be reviewed) yet; that is not an error.
         loadModels(slug, 'zh-Hant', course.stageOf[slug]).then((m) => { Object.assign(modelsZh, m); }, () => {}),
+        // Simplified Chinese answers are compared with the Simplified examples, when that language is built.
+        loadModels(slug, 'zh-Hans', course.stageOf[slug]).then((m) => { Object.assign(modelsHans, m); }, () => {}),
       ]));
-      const models = [modelsEn, modelsZh];
+      const models = [modelsEn, modelsZh, modelsHans];
       // AI marks: only when the build has the feature and this student's cohort has its switch on.
       // A failure here is shown as a note; it does not stop the rest of the page.
       let ai: StudentAi = null;

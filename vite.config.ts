@@ -52,6 +52,7 @@ export default defineConfig({
     }),
   ],
   test: {
+    globalSetup: ['./scripts/vitest-global-setup.ts'],
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],

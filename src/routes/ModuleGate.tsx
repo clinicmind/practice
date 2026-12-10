@@ -42,7 +42,7 @@ export function FallbackNotice() {
   const s = useT();
   const { locale } = useLocale();
   const contentLocale = useGateOptional()?.contentLocale;
-  if (locale !== 'zh-Hant' || contentLocale !== 'en') return null;
+  if (locale === 'en' || contentLocale !== 'en') return null;
   return <p role="status" className="notice">{s.contentFallback}</p>;
 }
 

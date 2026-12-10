@@ -25,10 +25,11 @@ export class Mem implements Storage {
 const FIXTURES = join(__dirname, '..', '..', 'tests', 'fixtures', 'content');
 
 /** Build a fixture course the way `npm run content` would. */
-export async function buildFixture(name: 'ok' | 'ok-reviewed' | 'multi', opts: { includeUnreviewed?: boolean } = {}): Promise<string> {
+export async function buildFixture(name: 'ok' | 'ok-reviewed' | 'multi', opts: { includeUnreviewed?: boolean; contentDir?: string } = {}): Promise<string> {
   const out = mkdtempSync(join(tmpdir(), `fx-${name}-`));
-  for (const locale of ['en', 'zh-Hant'] as const) {
-    await buildContent({ contentDir: join(FIXTURES, name), outDir: out, locale, includeUnreviewed: opts.includeUnreviewed });
+  // zh-Hans is built too: it writes nothing unless the fixture has a zh-Hans row in REVIEW.md (the review gate).
+  for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) {
+    await buildContent({ contentDir: opts.contentDir ?? join(FIXTURES, name), outDir: out, locale, includeUnreviewed: opts.includeUnreviewed });
   }
   return out;
 }

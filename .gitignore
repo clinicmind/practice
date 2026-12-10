@@ -14,3 +14,6 @@ review
 dist-extras
 dist-extras-off
 dist-guest
+src/i18n/zh-Hans.ts
+dist-hans
+.e2e-hans

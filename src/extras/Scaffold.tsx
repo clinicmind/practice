@@ -3,7 +3,7 @@ import type { Model } from '../content/schema';
 import { loadCjkFonts } from '../fonts/loadCjk';
 import { useT } from '../i18n';
 
-export type OtherModel = { locale: 'en' | 'zh-Hant'; model: Model };
+export type OtherModel = { locale: 'en' | 'zh-Hant' | 'zh-Hans'; model: Model };
 
 /**
  * Fading support. While writing, level 1 lists the criteria; levels 2 and 3 fold them behind a button.
@@ -41,12 +41,12 @@ export function OtherLanguageModel({ load }: { load: () => Promise<OtherModel | 
   const [open, setOpen] = useState(false);
   useEffect(() => {
     let live = true;
-    load().then((o) => { if (live) { setOther(o); if (o?.locale === 'zh-Hant') loadCjkFonts(); } }, () => { if (live) setOther(null); });
+    load().then((o) => { if (live) { setOther(o); if (o?.locale === 'zh-Hant') loadCjkFonts(); /* zh-Hans uses the system's Simplified Chinese fonts */ } }, () => { if (live) setOther(null); });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   if (!other) return null;
-  const zh = other.locale === 'zh-Hant';
+  const zh = other.locale !== 'en';
   const heading = zh ? x.headingZh : x.headingEn;
   return (
     <section className="other-model">

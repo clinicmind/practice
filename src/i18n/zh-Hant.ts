@@ -10,6 +10,7 @@ export const zhHant: Strings = {
     loading: '載入中…',
     back: '返回',
     retry: '再試一次',
+    language: '語言',
     skipToContent: '跳到主要內容',
   },
   levels: { easy: '基礎', medium: '進階', hard: '困難' },

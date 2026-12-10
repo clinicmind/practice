@@ -52,9 +52,12 @@ h3 { font-size: 0.95rem; font-weight: 600; margin: 1.25rem 0 0.4rem; }
 h2.h-sub { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; line-height: inherit; margin: 1.25rem 0 0.4rem; }
 h4 { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin: 1rem 0 0.2rem; }
 p { margin: 0 0 0.85rem; }
-html[lang='zh-Hant'] h1 { letter-spacing: 0; font-weight: 700; line-height: 1.25; }
-html[lang='zh-Hant'] h2 { font-weight: 700; }
-html[lang='zh-Hant'] h2.h-sub { font-weight: 600; }
+html[lang='zh-Hant'] h1 ,
+html[lang='zh-Hans'] h1 { letter-spacing: 0; font-weight: 700; line-height: 1.25; }
+html[lang='zh-Hant'] h2 ,
+html[lang='zh-Hans'] h2 { font-weight: 700; }
+html[lang='zh-Hant'] h2.h-sub ,
+html[lang='zh-Hans'] h2.h-sub { font-weight: 600; }
 .lede { font-family: var(--serif); font-size: 1.2rem; line-height: 1.55; color: var(--ink); margin-bottom: 1.5rem; }
 a { color: var(--pine); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -75,6 +78,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .btn.primary { background: var(--pine); color: #fff; }
 .btn.primary:hover:not(:disabled) { background: #174840; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.lang-switches { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
 .btn.lang-switch { border-color: transparent; padding: 0.4rem 0.6rem; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
 .field { margin: 1rem 0; }
@@ -123,7 +127,8 @@ blockquote { margin: 0.35rem 0 1rem; padding: 0.15rem 0 0.15rem 1rem; border-lef
 .arc a.module-title:hover { color: var(--pine); text-decoration: underline; }
 .arc .locked .module-title { color: #64716e; }
 .arc .locked p { margin: 0.15rem 0 0; font-size: 0.9rem; }
-html[lang='zh-Hant'] .arc .module-title { font-weight: 700; font-size: 1.25rem; }
+html[lang='zh-Hant'] .arc .module-title ,
+html[lang='zh-Hans'] .arc .module-title { font-weight: 700; font-size: 1.25rem; }
 
 /* ---------- a module ---------- */
 .sessions, .levels { list-style: none; margin: 0; padding: 0; }
@@ -149,7 +154,8 @@ html[lang='zh-Hant'] .arc .module-title { font-weight: 700; font-size: 1.25rem; 
 .decision { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--ochre); border-radius: 4px 4px 16px 16px; padding: 1.4rem 1.5rem 1.5rem; margin: 2rem 0; }
 .decision.answered { border-top-color: var(--pine); }
 .decision .prompt, .decision legend.prompt { font-family: var(--serif); font-size: 1.3rem; font-weight: 520; line-height: 1.35; margin-bottom: 0.9rem; }
-html[lang='zh-Hant'] .decision .prompt { font-weight: 700; font-size: 1.2rem; }
+html[lang='zh-Hant'] .decision .prompt ,
+html[lang='zh-Hans'] .decision .prompt { font-weight: 700; font-size: 1.2rem; }
 .decision .btn { margin-top: 0.75rem; }
 .decision blockquote { border-left-color: var(--pine); }
 .decision p > strong:only-child { font-size: 0.85rem; color: var(--muted); }
@@ -162,7 +168,8 @@ html[lang='zh-Hant'] .decision .prompt { font-weight: 700; font-size: 1.2rem; }
 .card.drill { padding: clamp(1.25rem, 4vw, 2.25rem); }
 .drill .context { font-size: 0.95rem; margin-bottom: 0.5rem; }
 .client-line { font-family: var(--serif); font-size: clamp(1.45rem, 1.2rem + 1.4vw, 1.95rem); line-height: 1.3; font-weight: 480; color: var(--plum); margin: 0 0 1.75rem; }
-html[lang='zh-Hant'] .client-line { font-weight: 700; line-height: 1.45; }
+html[lang='zh-Hant'] .client-line ,
+html[lang='zh-Hans'] .client-line { font-weight: 700; line-height: 1.45; }
 .attempt-list { padding-left: 1.1rem; }
 .attempt-list li { margin: 0.5rem 0; }
 
@@ -361,3 +368,8 @@ ol.triage-list > li::before { content: counter(tri); position: absolute; left: 0
 .ev-median { stroke: var(--pine); stroke-width: 3; }
 .ev-tick { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
 .ev-swatch { vertical-align: middle; margin-right: 0.35rem; }
+/* Simplified Chinese uses the system's Simplified fonts (the bundled Noto fonts are the Traditional set). */
+html[lang='zh-Hans'] {
+  --serif: 'Newsreader Variable', 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
+  --sans: 'Instrument Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

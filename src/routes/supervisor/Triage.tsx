@@ -39,14 +39,15 @@ export function useTriageData(api: SupervisorApi, course: Course | null): Triage
       const slugs = slugOf(course);
       const used = new Set(attempts.filter((a) => a.createdAt >= since).map((a) => slugs.get(a.itemId)).filter((x): x is string => !!x));
       let modelsMissing = false;
-      const en: Models = {}, zh: Models = {};
+      const en: Models = {}, zh: Models = {}, hans: Models = {};
       await Promise.all([...used].flatMap((slug) => [
         // English is the reference: failing to load it means copies could go unnoticed.
         loadModels(slug, 'en', course.stageOf[slug]).then((m) => { Object.assign(en, m); }, () => { modelsMissing = true; }),
         // A Chinese module may not exist (or be reviewed) yet; that is not an error.
         loadModels(slug, 'zh-Hant', course.stageOf[slug]).then((m) => { Object.assign(zh, m); }, () => {}),
+        loadModels(slug, 'zh-Hans', course.stageOf[slug]).then((m) => { Object.assign(hans, m); }, () => {}),
       ]));
-      if (live) setState({ status: 'ready', data: { attempts, models: [en, zh], modelsMissing, now } });
+      if (live) setState({ status: 'ready', data: { attempts, models: [en, zh, hans], modelsMissing, now } });
     })().catch(() => live && setState({ status: 'error' }));
     return () => { live = false; };
   }, [api, course]);

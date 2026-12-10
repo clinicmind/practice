@@ -7,8 +7,9 @@ import { LOCALE_NAME, useLocale, useT, type Locale } from '../i18n';
 
 export function Layout({ children, wasReset }: { children: ReactNode; wasReset?: boolean }) {
   const s = useT();
-  const { locale, setLocale } = useLocale();
-  const other: Locale = locale === 'en' ? 'zh-Hant' : 'en';
+  const { locale, setLocale, available } = useLocale();
+  // Two languages: one button to the other language (as before). Three: one button per other language.
+  const others: Locale[] = available.filter((l) => l !== locale);
   const [showReset, setShowReset] = useState(!!wasReset);
   const { status, profile, signOut } = useAuth();
   const reportsOn = useReportsEnabled() && status !== 'guest';
@@ -17,9 +18,14 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
       <a className="skip" href="#main">{s.common.skipToContent}</a>
       <header className="site-header">
         <Link to="/" className="brand">{s.appName}</Link>
-        <button type="button" className="btn lang-switch" lang={other} onClick={() => setLocale(other)}>
-          {LOCALE_NAME[other]}
-        </button>
+        <span className="lang-switches" role="group" aria-label={s.common.language}>
+          {/* Keyed by position: with two languages the one button is reused, so keyboard focus stays on it after a switch. */}
+          {others.map((l, i) => (
+            <button key={i} type="button" className="btn lang-switch" lang={l} onClick={() => setLocale(l)}>
+              {LOCALE_NAME[l]}
+            </button>
+          ))}
+        </span>
         {reportsOn && <Link to="/reports" className="reports-link">{s.reports.nav}</Link>}
         {status === 'guest' && <Link to="/login" className="reports-link">{s.guest.classLogin}</Link>}
         {profile && (status === 'student' || status === 'supervisor') && (

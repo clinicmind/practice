@@ -38,8 +38,8 @@ export function useStageList(): StageListState {
       // With one stage there is nothing to unlock, so do not depend on the cohort_stages table.
       const open = stages.length > 1 ? await readOpenStages() : 'all';
       const zhTitles = new Map<string, string>();
-      if (locale === 'zh-Hant') {
-        try { for (const s of await loadStages('zh-Hant')) zhTitles.set(s.stage, s.title); } catch { /* English titles */ }
+      if (locale !== 'en') {
+        try { for (const s of await loadStages(locale)) zhTitles.set(s.stage, s.title); } catch { /* English titles */ }
       }
       const entries = (await Promise.all(stages.map(async (s) => {
         const index = await loadStage('en', s.stage);
@@ -47,9 +47,9 @@ export function useStageList(): StageListState {
         if (!ready && !isSupervisor) return null;
         // A Chinese stage title is used only once the stage has a reviewed Chinese module.
         let title = s.title;
-        if (locale === 'zh-Hant' && zhTitles.has(s.stage)) {
+        if (locale !== 'en' && zhTitles.has(s.stage)) {
           try {
-            const zh = await loadStage('zh-Hant', s.stage);
+            const zh = await loadStage(locale, s.stage);
             if (zh.modules.some((m) => m.reviewed) || isSupervisor) title = zhTitles.get(s.stage)!;
           } catch { /* English title */ }
         }

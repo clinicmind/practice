@@ -84,8 +84,8 @@ export function useStageData(): StageState {
       const stage = await loadStage('en', stageName);
       // Chinese is optional per module; a missing or unreadable Chinese index just means English everywhere.
       let zh: StageIndex | undefined;
-      if (locale === 'zh-Hant') {
-        try { zh = await loadStage('zh-Hant', stageName); } catch { zh = undefined; }
+      if (locale !== 'en') {
+        try { zh = await loadStage(locale, stageName); } catch { zh = undefined; }
       }
       const zhEntry = (slug: string) => zh?.modules.find((m) => m.slug === slug);
       // Students only get a Chinese module that has been reviewed; supervisors may preview one that has not.
@@ -94,11 +94,11 @@ export function useStageData(): StageState {
         return !!e && (e.reviewed || isSupervisor);
       };
       const contentLocale: Record<string, ContentLocale> = {};
-      for (const m of stage.modules) contentLocale[m.slug] = locale === 'zh-Hant' && zhUsable(m.slug) ? 'zh-Hant' : 'en';
-      const titleOf = (slug: string, enTitle: string) => (contentLocale[slug] === 'zh-Hant' ? zhEntry(slug)?.title ?? enTitle : enTitle);
+      for (const m of stage.modules) contentLocale[m.slug] = locale !== 'en' && zhUsable(m.slug) ? locale : 'en';
+      const titleOf = (slug: string, enTitle: string) => (contentLocale[slug] !== 'en' ? zhEntry(slug)?.title ?? enTitle : enTitle);
       const fetchModule = async (slug: string, soft: boolean) => {
-        if (contentLocale[slug] === 'zh-Hant') {
-          try { return await loadModule(slug, 'zh-Hant', stageName); } catch (e) {
+        if (contentLocale[slug] !== 'en') {
+          try { return await loadModule(slug, contentLocale[slug], stageName); } catch (e) {
             if (!soft) throw e;
             // A supervisor's preview of a Chinese module that is not shipped falls back to English.
             contentLocale[slug] = 'en';
