@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { rememberReturnTo, safePath } from '../auth/returnTo';
 import { usePostLoginTarget } from '../auth/usePostLogin';
@@ -9,9 +9,10 @@ import { NotFound } from './NotFound';
 export function LoginPage() {
   const s = useT();
   const t = s.auth;
-  const { status, signIn } = useAuth();
+  const { status, signIn, startGuest } = useAuth();
   const from = safePath((useLocation().state as { from?: string } | null)?.from);
   const target = usePostLoginTarget();
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [phase, setPhase] = useState<'form' | 'sending' | 'sent'>('form');
   const [error, setError] = useState<string | null>(null);
@@ -50,6 +51,7 @@ export function LoginPage() {
     );
   }
   return (
+    <div>
     <form onSubmit={submit} noValidate>
       <h1>{t.loginHeading}</h1>
       <p>{t.loginIntro}</p>
@@ -63,5 +65,14 @@ export function LoginPage() {
         </button>
       </p>
     </form>
+    {status === 'signedOut' || status === 'guest' ? (
+      <section className="card" aria-labelledby="guest-heading">
+        <h2 id="guest-heading" style={{ marginTop: 0 }}>{s.guest.heading}</h2>
+        <p>{s.guest.intro}</p>
+        <p className="muted">{s.guest.limits}</p>
+        <button type="button" className="btn" onClick={() => { startGuest(); navigate('/', { replace: true }); }}>{s.guest.start}</button>
+      </section>
+    ) : null}
+    </div>
   );
 }

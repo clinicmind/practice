@@ -12,7 +12,7 @@ export function AuthCallback() {
   const target = usePostLoginTarget();
   if (status === 'local') return <NotFound />;
   if (target) return <Navigate to={target} replace />;
-  if (status === 'signedOut') {
+  if (status === 'signedOut' || status === 'guest') {
     return (
       <div>
         <p role="alert" className="error">{s.auth.callbackFailed}</p>

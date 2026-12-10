@@ -156,6 +156,27 @@ const enStrings = {
     supervisorLink: 'Supervisor',
     profileLoadError: 'Could not load your account. Check your connection and try again.',
   },
+  guest: {
+    heading: 'No account? Practise anyway',
+    intro: 'The whole reviewed course is free to use without an account. Pick a module and start.',
+    limits:
+      'Your progress is saved only on this device. It disappears if you switch devices or clear your browsing data. To let a supervisor see your progress, sign in with a class instead.',
+    start: 'Practise without an account',
+    notice:
+      'Self-study mode: progress is saved only on this device and is lost if you clear your browsing data or switch devices. No one else can see it.',
+    classLogin: 'Class sign-in',
+    importHeading: 'Bring this device’s progress into your class account?',
+    importIntro: 'You practised on this device before signing in. You can copy those answers into your class account.',
+    importPrivacy: 'Your supervisor will be able to see them next to your name, like the rest of your work in the class.',
+    importYes: 'Bring it in',
+    importNo: 'Start fresh',
+    importNoHelp: 'If you start fresh, your earlier answers stay on this device and nothing is copied. You will not be asked again.',
+    updateText: 'A new version is ready.',
+    updateReload: 'Reload to update',
+    updateLater: 'Later',
+    offlineReady: 'Ready to use offline. Modules you have opened are saved on this device.',
+    dismiss: 'Dismiss',
+  },
   supervisor: {
     heading: 'Your cohorts',
     loadError: 'Could not load your cohorts. Check your connection and try again.',

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { AiProvider } from '../ai/AiContext';
 import { useT } from '../i18n';
+import { ReportsProvider } from '../reports/ReportsContext';
 import { importLocal } from '../progress/importLocal';
 import { STORAGE_KEY } from '../progress/localStore';
 import { createSupabaseStore } from '../progress/supabaseStore';
@@ -12,6 +14,7 @@ import type { ProgressStore } from '../progress/types';
 import { NotFound } from '../routes/NotFound';
 import { StoreProvider } from '../StoreContext';
 import { useAuth, type Profile } from './AuthContext';
+import { readGuestFlag, writeGuestFlag } from './guest';
 import { rememberReturnTo } from './returnTo';
 import type { Backend } from './supabase';
 
@@ -50,19 +53,43 @@ function CloudShell({ backend, profile, local, storage }: {
   const hasLocal = useMemo(() => {
     try { return storage.getItem(STORAGE_KEY) !== null; } catch { return false; }
   }, [storage]);
-  const [phase, setPhase] = useState<'running' | 'done' | 'error'>(hasLocal ? 'running' : 'done');
+  // A self-study guest decides whether this device's answers join the account (the supervisor will see them).
+  // Anyone else with saved answers (the pre-login versions of the app) is moved over automatically, as before.
+  // A guest who already said "start fresh" keeps the answers on this device, and is not asked again.
+  const declined = useMemo(() => readGuestFlag(storage) === 'declined', [storage]);
+  const [ask, setAsk] = useState(() => hasLocal && readGuestFlag(storage) === 'on');
+  const [phase, setPhase] = useState<'running' | 'done' | 'error'>(hasLocal && !ask && !declined ? 'running' : 'done');
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (!hasLocal) return;
+    // Nothing to ask about: this person is signed in now, so the guest mark is finished with.
+    if (!hasLocal && readGuestFlag(storage) === 'on') writeGuestFlag(storage, null);
+  }, [hasLocal, storage]);
+
+  useEffect(() => {
+    if (!hasLocal || ask || declined || phase === 'done') return;
     let live = true;
     setPhase('running');
     importLocal(local, remote, storage)
-      .then(() => live && setPhase('done'))
+      .then(() => { writeGuestFlag(storage, null); if (live) setPhase('done'); })
       .catch(() => live && setPhase('error'));
     return () => { live = false; };
-  }, [hasLocal, local, remote, storage, attempt]);
+  }, [hasLocal, ask, declined, local, remote, storage, attempt]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (ask) {
+    return (
+      <section aria-labelledby="guest-import">
+        <h1 id="guest-import">{s.guest.importHeading}</h1>
+        <p>{s.guest.importIntro}</p>
+        <p>{s.guest.importPrivacy}</p>
+        <p>
+          <button type="button" className="btn primary" onClick={() => { setPhase('running'); setAsk(false); }}>{s.guest.importYes}</button>{' '}
+          <button type="button" className="btn" onClick={() => { writeGuestFlag(storage, 'declined'); setAsk(false); }}>{s.guest.importNo}</button>
+        </p>
+        <p className="muted">{s.guest.importNoHelp}</p>
+      </section>
+    );
+  }
   if (phase === 'running') return <p role="status">{s.auth.importing}</p>;
   if (phase === 'error') {
     return (
@@ -100,6 +127,15 @@ export function RequireAuth({ store, backend, storage }: { store: ProgressStore;
     case 'signedOut': return <Navigate to="/login" replace state={{ from: here }} />;
     case 'needsCohort': return <Navigate to="/join" replace />;
     case 'local': return <StoreProvider store={store}><Outlet /></StoreProvider>;
+    // Self-study: the browser store, every stage open, and nothing that needs the backend.
+    case 'guest':
+      return (
+        <ReportsProvider enabled={false}>
+          <AiProvider enabled={false}>
+            <StoreProvider store={store}><Outlet /></StoreProvider>
+          </AiProvider>
+        </ReportsProvider>
+      );
     default:
       if (!backend || !profile) return <Loading />;
       return <CloudShell key={profile.id} backend={backend} profile={profile} local={store} storage={storage} />;

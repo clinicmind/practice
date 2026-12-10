@@ -146,6 +146,27 @@ export const zhHant: Strings = {
     supervisorLink: '督導',
     profileLoadError: '無法載入你的帳戶。請檢查網路連線後再試。',
   },
+  guest: {
+    heading: '沒有帳號也能練習',
+    intro: '已審核的課程內容都能免費使用，不用帳號。選一個模組就可以開始。',
+    limits:
+      '進度只存在這部裝置。換裝置或清除瀏覽資料，進度就會消失。要讓督導看到你的進度，請改用班級登入。',
+    start: '不用帳號，直接練習',
+    notice:
+      '自學模式：進度只存在這部裝置，清除瀏覽資料或換裝置就會消失。其他人看不到。',
+    classLogin: '班級登入',
+    importHeading: '要把這部裝置的進度帶進班級帳號嗎？',
+    importIntro: '你在登入前，已在這部裝置上練習過。可以把那些作答複製到班級帳號。',
+    importPrivacy: '督導會在你的名字旁看到這些作答，和你在班級裡的其他作答一樣。',
+    importYes: '帶進來',
+    importNo: '重新開始',
+    importNoHelp: '選「重新開始」的話，先前的作答留在這部裝置，不會複製。之後不會再問。',
+    updateText: '有新版本可以使用。',
+    updateReload: '重新整理以更新',
+    updateLater: '稍後',
+    offlineReady: '已可離線使用。你打開過的模組會存在這部裝置。',
+    dismiss: '關閉',
+  },
   supervisor: {
     heading: '你的班級',
     loadError: '無法載入你的班級。請檢查網路連線後再試。',

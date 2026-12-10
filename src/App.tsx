@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { AiProvider, type AiFeedbackClient } from './ai/AiContext';
-import { AuthProvider } from './auth/AuthContext';
+import { AuthProvider, useAuth } from './auth/AuthContext';
 import { RequireAuth, RequireSupervisor } from './auth/AuthGate';
 import type { Backend } from './auth/supabase';
 import { Layout } from './components/Layout';
@@ -68,13 +68,24 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
 function AppRoutes({ store, wasReset, backend, storage }: {
   store: ProgressStore; wasReset?: boolean; backend: Backend | null; storage: Storage;
 }) {
-  const reports = useReportsEnabled();
-  const extras = useExtrasEnabled();
   return (
     <LocaleProvider>
-    <AuthProvider backend={backend}>
+    <AuthProvider backend={backend} storage={storage}>
       <Layout wasReset={wasReset}>
         <Suspense fallback={<p role="status" className="muted">…</p>}>
+          <RouteTable store={store} backend={backend} storage={storage} />
+        </Suspense>
+      </Layout>
+    </AuthProvider>
+    </LocaleProvider>
+  );
+}
+
+function RouteTable({ store, backend, storage }: { store: ProgressStore; backend: Backend | null; storage: Storage }) {
+  // A self-study guest has no account: the report routes do not exist for them (supervisor routes already refuse them).
+  const reports = useReportsEnabled() && useAuth().status !== 'guest';
+  const extras = useExtrasEnabled();
+  return (
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/join" element={<JoinPage />} />
@@ -99,9 +110,5 @@ function AppRoutes({ store, wasReset, backend, storage }: {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-        </Suspense>
-      </Layout>
-    </AuthProvider>
-    </LocaleProvider>
   );
 }

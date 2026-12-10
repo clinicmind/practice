@@ -4,3 +4,9 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://amjukuutiqnsprgzxkan.supabase.co
+
+# The service worker and the manifest must always be re-checked, or a new version never reaches the students' devices.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache

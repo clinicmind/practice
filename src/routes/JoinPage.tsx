@@ -15,7 +15,7 @@ export function JoinPage() {
 
   if (status === 'local') return <NotFound />;
   if (status === 'loading') return <p>{s.common.loading}</p>;
-  if (status === 'signedOut') return <Navigate to="/login" replace />;
+  if (status === 'signedOut' || status === 'guest') return <Navigate to="/login" replace />;
   if (status === 'student') return <Navigate to="/" replace />;
   if (status === 'supervisor') return <Navigate to="/supervisor" replace />;
 

@@ -20,7 +20,7 @@ export function HomeCards() {
     });
   }, [course]);
   // Supervisors are not students: they have nothing of their own to review.
-  if (status !== 'student' && status !== 'local') return null;
+  if (status !== 'student' && status !== 'local' && status !== 'guest') return null;
   return (
     <div className="extras-home">
       {due.length > 0 && (

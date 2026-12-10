@@ -1,6 +1,6 @@
 # 交接文件
 
-最後更新：2026-12-06。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-10。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 ## 1. 現況
 
@@ -22,6 +22,7 @@
 | 階段 6（DBT）模組 1 `dbt-validation`、2 `dbt-commitment`、3 `dbt-chain`，英文和繁中 | **已審核登記並上線（2026-11-26）**。學生要等督導在班級的「階段」小節勾選後才看得到。審核意見和修改在 `docs/reviews/2026-11-26-owner-review-eft-dbt.md` | 單元測試＋端到端 |
 | 階段 6（DBT）模組 4 `dbt-solutions`、5 `dbt-dialectics`、6 `dbt-tib`，英文和繁中 | 內容寫完，**未登記 `content/REVIEW.md`**，等擁有人審核（分支 `claude/dbt-m4-m6b`，**尚未合併**到部署分支）。預審報告 `docs/reviews/2026-12-05-dbt-m4-m6-prereview.md`。正式建置只輸出模組 1–3 的檔案；`index.json` 會列出 4–6 的標題但 `reviewed:false`，學生看不到（有單元測試）。新技能譯名待確認，見 `docs/plans/2026-11-15-zh-hant.md` | `npm run check` 1043＋142＋106 通過；`npm run e2e` 72 通過、4 跳過（基線相同）；審核工作台對三個模組的自動預檢警告都是 0。端到端沒有專門檢查模組 4–6 的畫面，沒有在真實瀏覽器看過 |
 | 無障礙與效能檢查（分支 `claude/a11y-perf`，2026-12-06，**未合併**） | 完成，等顧問覆核。axe-core 掃描中英、桌面和 320px：修正 1 個對比問題、1 個標題層級問題、一批小於 44px 的連結；中文字型 CSS 改成只在需要時載入；督導和報告頁改成按需載入。內容、`supabase/`、`content/` 沒動 | `npm run check` 1146＋142＋106 通過；`npm run e2e` 98 通過、4 跳過（基線 86＋4；新增 `e2e/a11y.spec.ts` 12 個）。細節見第 5 節「無障礙與效能」 |
+| 自學模式＋離線 PWA（分支 `claude/guest-pwa`，2026-12-10，**未合併**） | 完成，等顧問覆核。未登入者在登入頁可選「不用帳號，直接練習」，用本機 store，全部已審核階段開放，沒有督導／報告／AI。可安裝、可離線。自學者之後登入班級時，會先問要不要把這部裝置的作答帶進帳號（見第 5 節「自學模式與離線」）。沒動 `content/`、`supabase/`。 | `npm run check` 1185＋142＋106 通過（基線 1164＋142＋106，新增 21）；`npm run e2e` 109 通過、4 跳過（基線 103＋4，新增 6）。截圖檢查：正式建置登入頁和自學首頁，英文／繁中，1280 和 360px，無水平捲動 |
 | 階段 4：AI 回饋 | 設計規格已定。AI 回饋的成本估算（成本腳本 19 個單元測試；定價 2026-11-23 讀官方定價頁）和一致性檢驗設計在 `docs/plans/2026-11-23-ai-feedback-*.md`，沒有實作、沒有呼叫付費 API。DBT 的個案 Client J 和 EFT 的 Client R 都已確認 | — |
 
 最後一次完整測試（2026-12-06，整合 `claude/compare-check`、`claude/a11y-perf`，已上線）：`npm run check` 1164＋142＋106 個通過；`npm run e2e` 103 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置：foundations（8）、eft（6）、dbt（6），中英文都在。新增「比較兩個回應」辨別練習（每模組結尾 5 題，只用已審核走讀的 strong vs weak/workable 選項，不影響過關）。axe 掃描零 serious／critical；主 CSS 555→21 kB（中文字型拆成 `cjk-*.css`）。
@@ -127,6 +128,20 @@
 - 效能（模擬正式建置，有 Supabase 變數）：CSS 555 kB（gzip 228）是因為 4 組中文字型各 108 個 `@font-face` 都在主 CSS 裡。現在中文字型 CSS 拆成 `src/fonts/cjk.ts`，只在 (a) 介面是繁中、(b) 揭示另一語言示範（`Scaffold.tsx` 的 `OtherLanguageModel`）時才載入（`src/fonts/loadCjk.ts`）。主 CSS 變 21 kB（gzip 5）；繁中使用者多載 463 kB（gzip 189）的字型 CSS。`vite.config.ts` 的 `woff2Only` 外掛去掉字型套件附帶的舊 WOFF 備援（533→463 kB，且建置不再輸出 ~14 MB 用不到的 `.woff`）。JS 633 kB（gzip 189）→ 580 kB（gzip 171）：督導頁、報告頁用 `React.lazy` 拆出。
 - 取捨：英文介面裡的「繁體中文」切換鈕在中文字型 CSS 不載入時，用系統的中文字型顯示（外觀稍有不同，但仍清楚）。若擁有人要它和以前完全一樣，可改成英文時閒置後也載入中文字型（代價：英文使用者也要下載 CSS）。
 - 沒做／沒掃：沒有在真實手機和螢幕閱讀器（VoiceOver／TalkBack／NVDA）上測。axe 只能抓約三分之一的問題。報告撰寫的偵測命中畫面和督導評閱畫面只掃了有限的狀態。Supabase 的 JS（`@supabase/supabase-js`）和 zod 仍在主包，因為登入前就要用；繁中字串也仍在主包。
+
+**自學模式與離線（2026-12-10，分支 `claude/guest-pwa`）**
+- 目的（擁有人 2026-12-10 批准）：任何受訓治療師免費、免帳號使用；網路不穩也能練。自學者不碰資料庫，零花費。
+- 狀態 `guest`（`AuthStatus`）：雲端模式、未登入、且瀏覽器裡有旗標 `cm.guest.v1 = 'on'`。旗標在 `src/auth/guest.ts`。`RequireAuth` 對 `guest` 用本機 store（和本機模式相同，鍵 `cm.practice.v1`），並把 `ReportsProvider`、`AiProvider` 關掉。不提供 `OpenStagesContext`／`GrantsContext`，所以預設全部階段開放、不讀 `cohort_stages`／`unlocks`（有測試）。路由表在 `RouteTable`，guest 沒有 `/reports*`；`/supervisor*` 本來就只給督導。
+- 入口：登入頁（未登入者的落地頁）表單下方的卡片。版面頂端對 guest 常駐一條說明（進度只在這部裝置、清除資料會消失）和「班級登入」連結。字串在頂層鍵 `guest`（英文和繁中，鍵數有測試對齊）。
+- 自學者登入班級：`CloudShell` 若有本機作答且旗標是 `on`，先問「把這部裝置的進度帶進班級帳號嗎？」並說明督導會看到。選「帶進來」走既有的 `importLocal`（用學生自己的 token、以 client_id 去重、可重試；RLS 本來就只許寫自己的列，所以不需要新的後端權限），成功後清掉本機資料和旗標。選「重新開始」：什麼都不寫，作答留在這部裝置，旗標改 `declined`，不再問。沒有本機作答就不問。**沒有旗標的人（自學功能上線前存過本機資料的舊使用者）維持原本的自動匯入**，行為不變。限制：選了「重新開始」之後，沒有再把舊作答帶進來的入口。
+- PWA：`vite-plugin-pwa`（injectManifest）＋ Workbox；service worker 在 `sw/sw.ts`，快取規則的純函式在 `sw/rules.ts`（有測試）。只有正式建置會註冊（`src/pwa/register.ts`）。新版本不自動重新整理：`PwaBanner` 顯示「有新版本可以使用」和「重新整理以更新」，因為學生可能正在寫答案。
+- 快取內容：(1) 預快取 app shell：`index.html`、建置出的 JS、主 CSS、圖示、manifest，共 27 項約 687 KiB；中文字型 CSS（`cjk-*.css`，約 460 kB）不在其中。(2) 課程內容 `/content/**.json`：network-first（4 秒逾時後用快取），所以修正或撤回的內容上線後立刻生效；只留真正的 JSON 回應（Cloudflare 對不存在的檔案回 200 的 index.html，不會被當成內容存起來）。只存使用者打開過的檔案。(3) 字型和 `cjk-*.css`：第一次用到時存（CacheFirst）。**不快取** Supabase 或任何其他網域。
+- 已知限制：示範回應 `models.json` 只有學生在線上交過一次該模組的作答後才存得到（刻意：規格要求提交前不載入示範，e2e 有測試）。所以第一次在離線時打開沒交過題的模組，作答和自評都能存，但看不到示範回應。繁中字型只有在線上用過繁中介面後才有，離線切換到繁中時會用系統中文字型。
+- 圖示：`public/icons/`。現有品牌色（`--pine` #1f5a52）整面底色＋品牌名第一個字母 C（Newsreader，白色）；沒有新的圖形。由 `node scripts/make-icons.mjs` 產生。擁有人若想換，請告訴我。
+- `public/_headers`：`/sw.js`、`/manifest.webmanifest` 設 `Cache-Control: no-cache`（否則新版本到不了裝置）。CSP 不用改：`default-src 'self'` 涵蓋 service worker、manifest、圖示；沒有行內 script。**CSP 與 Cloudflare 的 `not_found_handling` 只用推理核對，沒在真實 Cloudflare 上測過**（預覽伺服器不套用 `_headers`）。上線後請用手機開正式網站，安裝到主畫面，開飛航模式再開一次確認。
+- 測試：`src/guest.test.tsx`（13）、`src/pwa/PwaBanner.test.tsx`（4）、`sw/rules.test.ts`（4）、`e2e/guest-pwa.spec.ts`（6，新的建置變體 `dist-guest`，埠 4180：雲端模式但 Supabase 位址不存在，所以任何打到後端的請求都會失敗；測「自學者沒有任何請求送到後端」）。離線測試用 `context.setOffline(true)`；對照組（封鎖 service worker）會失敗，證明測試真的靠它。其他 e2e 一律 `serviceWorkers: 'block'`（`playwright.config.ts`），行為不變。`npm run check` 和 `build` 多了 `tsc --noEmit -p sw`。
+- 沒測到：新版本提示在真實瀏覽器的完整更新流程（只有元件單元測試；`SKIP_WAITING` 訊息處理沒有端到端測試）；真實手機和 iOS Safari（iOS 對 PWA 有自己的儲存空間清除規則，自學者 7 天不開可能被清掉進度，這點值得在自學頁面告知，目前說明文字只寫了「清除瀏覽資料」）；擁有人未審過 `guest` 底下的新介面文字。
+- 給顧問的設計選擇：登入頁上自學卡片放在登入表單**下方**（班級學生仍是主要使用者）。若要主推自學者，可對調順序，只改 `LoginPage.tsx`。
 
 **環境**
 - 這個雲端環境的網路是白名單制。名為「ClinicMind」的環境已開放正式的 Supabase 網址。其他網址被擋時，用環境工具提出申請。

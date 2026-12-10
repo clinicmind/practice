@@ -11,6 +11,7 @@ export function usePostLoginTarget(): string | null {
     case 'needsCohort': return '/join';
     case 'student': return from ?? takeReturnTo() ?? '/';
     case 'local': return '/';
+    case 'guest': return null; // a guest on the sign-in page is there to sign in
     default: return null;
   }
 }

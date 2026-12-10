@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { readGuestFlag, writeGuestFlag } from './guest';
 import type { Backend } from './supabase';
 
 export type Profile = {
@@ -8,7 +9,7 @@ export type Profile = {
   cohortId: string | null;
 };
 
-export type AuthStatus = 'loading' | 'local' | 'signedOut' | 'needsCohort' | 'student' | 'supervisor';
+export type AuthStatus = 'loading' | 'local' | 'guest' | 'signedOut' | 'needsCohort' | 'student' | 'supervisor';
 
 export interface AuthValue {
   status: AuthStatus;
@@ -18,6 +19,8 @@ export interface AuthValue {
   reloadProfile(): void;
   signIn(email: string): Promise<void>;
   signOut(): Promise<void>;
+  /** Self-study: use the course with no account (progress stays in this browser). */
+  startGuest(): void;
   join(code: string, displayName: string): Promise<void>;
 }
 
@@ -49,7 +52,8 @@ const toProfile = (r: Row): Profile => ({
  * `backend = null` is local mode (no Supabase configured): status is 'local'
  * from the first render and nothing here touches the network.
  */
-export function AuthProvider({ backend, children }: { backend: Backend | null; children: ReactNode }) {
+export function AuthProvider({ backend, storage = globalThis.localStorage, children }: { backend: Backend | null; storage?: Storage; children: ReactNode }) {
+  const [guest, setGuest] = useState(() => readGuestFlag(storage) === 'on');
   // undefined = not known yet; null = signed out.
   const [userId, setUserId] = useState<string | null | undefined>(backend ? undefined : null);
   const [loaded, setLoaded] = useState<{ userId: string; profile: Profile | null } | undefined>();
@@ -70,6 +74,9 @@ export function AuthProvider({ backend, children }: { backend: Backend | null; c
     return () => { live = false; data.subscription.unsubscribe(); };
   }, [backend]);
 
+  // Once someone signs in they are no longer a guest in this tab; signing out again lands on the sign-in page.
+  useEffect(() => { if (userId) setGuest(false); }, [userId]);
+
   useEffect(() => {
     if (!backend || !userId) return;
     let live = true;
@@ -87,7 +94,7 @@ export function AuthProvider({ backend, children }: { backend: Backend | null; c
   const status: AuthStatus = !backend
     ? 'local'
     : userId === undefined ? 'loading'
-    : userId === null ? 'signedOut'
+    : userId === null ? (guest ? 'guest' : 'signedOut')
     : loaded?.userId !== userId ? 'loading'
     : loaded.profile === null ? 'needsCohort'
     : loaded.profile.role;
@@ -111,6 +118,7 @@ export function AuthProvider({ backend, children }: { backend: Backend | null; c
       await backend.auth.signOut();
       setLoaded(undefined);
     },
+    startGuest() { writeGuestFlag(storage, 'on'); setGuest(true); },
     async join(code, displayName) {
       if (!backend) throw new Error('no backend');
       const { data, error } = await backend.rpc('join_cohort', { code, display_name: displayName });
@@ -120,7 +128,7 @@ export function AuthProvider({ backend, children }: { backend: Backend | null; c
       if (row.error_code) throw new JoinError(row.error_code);
       reloadProfile();
     },
-  }), [backend, status, profile, profileError, reloadProfile]);
+  }), [backend, storage, status, profile, profileError, reloadProfile]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
 import { getSupabase, type Backend } from './auth/supabase';
+import { registerServiceWorker } from './pwa/register';
 import { createLocalStore } from './progress/localStore';
 import { aiFlag, type AiFeedbackClient } from './ai/AiContext';
 import { extrasFlag } from './extras/ExtrasContext';
@@ -79,3 +80,4 @@ async function start() {
   );
 }
 void start();
+registerServiceWorker();
