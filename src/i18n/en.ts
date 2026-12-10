@@ -17,6 +17,7 @@ const enStrings = {
     loading: 'Loading…',
     back: 'Back',
     retry: 'Try again',
+    language: 'Language',
     skipToContent: 'Skip to content',
   },
   levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard' } as Record<string, string>,

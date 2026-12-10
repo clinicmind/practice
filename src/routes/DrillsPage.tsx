@@ -6,7 +6,7 @@ import { rememberReturnTo } from '../auth/returnTo';
 import { DrillCard } from '../components/DrillCard';
 import { loadModels, loadModule, loadStage } from '../content/client';
 import { LEVELS, type Level, type ModuleBundle } from '../content/schema';
-import { useT } from '../i18n';
+import { useLocale, useT } from '../i18n';
 import { loadDraft } from '../progress/drafts';
 import { itemMet } from '../progress/rules';
 import type { Attempt, NewAttempt } from '../progress/types';
@@ -16,6 +16,7 @@ import { FallbackNotice, useGateOptional } from './ModuleGate';
 
 export function DrillsPage() {
   const s = useT();
+  const { locale } = useLocale();
   const { slug = '', level = '' } = useParams();
   const stage = useStageParam();
   const store = useStore();
@@ -109,7 +110,8 @@ export function DrillsPage() {
             }}
             getOtherModel={async () => {
               // Extras: the example in the other language, only if that language's module is reviewed.
-              const other = contentLocale === 'en' ? 'zh-Hant' : 'en';
+              // The other language: English for a Chinese module; for an English one, the language on screen when it is Chinese.
+              const other = contentLocale === 'en' ? (locale === 'en' ? 'zh-Hant' : locale) : 'en';
               const entry = (await loadStage(other, stage)).modules.find((m) => m.slug === slug);
               if (!entry?.reviewed) return null;
               const m = (await loadModels(slug, other, stage))[drill.id];

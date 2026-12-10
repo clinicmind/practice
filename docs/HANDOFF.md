@@ -1,6 +1,6 @@
 # 交接文件
 
-最後更新：2026-12-06。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-10（分支 `claude/zh-hans`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 ## 1. 現況
 
@@ -12,6 +12,7 @@
 | 介面設計（2026-11-15 重做） | 完成 | 桌面英文、桌面繁中、手機 360px 逐頁截圖檢查 |
 | 基礎階段 8 個模組，英文和繁中 | 完成，兩種語言都已審核登記 | 建置腳本逐項對照兩種語言的結構 |
 | 語言切換（英文／繁中） | 完成 | 單元測試＋端到端 |
+| 簡體中文（zh-Hans，分支 `claude/zh-hans`，2026-12-10，**未合併**） | 程式完成。由已審核的繁中自動產生（OpenCC `tw→cn`＋`content/zh-Hans-terms.yaml` 37 條用語），**沒有登記 `content/REVIEW.md` 的 zh-Hans，所以正式網站不出現「简体中文」**，正式建置輸出和改動前逐檔相同。樣本給擁有人看：`docs/reviews/2026-12-10-zh-hans-sample.md` | 單元測試＋端到端（開閘的測試建置）。詳見第 4 節「簡體中文」 |
 | 階段 2：登入、雲端進度、督導後台 | 程式完成，已上線 | 權限規則只在行程內 Postgres 測過，見第 3 節 |
 | 多階段支援（建置、路由、階段解鎖、階段清單） | 完成，已合併上線（2026-11-16）。督導後台的階段開關和多階段讀取已完成並上線（2026-11-22）。`0004_cohort_stages.sql` 尚未套用到正式專案，見第 2 節 | 單元測試＋端到端＋行程內 Postgres 權限測試；用真實內容在瀏覽器確認首頁不變、舊網址 `/m/...` 自動轉到 `/s/foundations/m/...`、進度保留 |
 | 階段 3 Task 1：去識別化掃描器 | 完成 | 142 個測試 |
@@ -23,6 +24,8 @@
 | 階段 6（DBT）模組 4 `dbt-solutions`、5 `dbt-dialectics`、6 `dbt-tib`，英文和繁中 | 內容寫完，**未登記 `content/REVIEW.md`**，等擁有人審核（分支 `claude/dbt-m4-m6b`，**尚未合併**到部署分支）。預審報告 `docs/reviews/2026-12-05-dbt-m4-m6-prereview.md`。正式建置只輸出模組 1–3 的檔案；`index.json` 會列出 4–6 的標題但 `reviewed:false`，學生看不到（有單元測試）。新技能譯名待確認，見 `docs/plans/2026-11-15-zh-hant.md` | `npm run check` 1043＋142＋106 通過；`npm run e2e` 72 通過、4 跳過（基線相同）；審核工作台對三個模組的自動預檢警告都是 0。端到端沒有專門檢查模組 4–6 的畫面，沒有在真實瀏覽器看過 |
 | 無障礙與效能檢查（分支 `claude/a11y-perf`，2026-12-06，**未合併**） | 完成，等顧問覆核。axe-core 掃描中英、桌面和 320px：修正 1 個對比問題、1 個標題層級問題、一批小於 44px 的連結；中文字型 CSS 改成只在需要時載入；督導和報告頁改成按需載入。內容、`supabase/`、`content/` 沒動 | `npm run check` 1146＋142＋106 通過；`npm run e2e` 98 通過、4 跳過（基線 86＋4；新增 `e2e/a11y.spec.ts` 12 個）。細節見第 5 節「無障礙與效能」 |
 | 階段 4：AI 回饋 | 設計規格已定。AI 回饋的成本估算（成本腳本 19 個單元測試；定價 2026-11-23 讀官方定價頁）和一致性檢驗設計在 `docs/plans/2026-11-23-ai-feedback-*.md`，沒有實作、沒有呼叫付費 API。DBT 的個案 Client J 和 EFT 的 Client R 都已確認 | — |
+
+分支 `claude/zh-hans` 的測試（2026-12-10，基線同為 1164＋142＋106、e2e 103＋4 跳過）：`npm run check` 1201＋142＋106 個通過（新增 37 個：轉換 14、建置 11、樣本 3、介面和切換 9）；`npm run e2e` 108 個通過（新增 5）、4 個跳過（同一批需要服務金鑰的測試）。
 
 最後一次完整測試（2026-12-06，整合 `claude/compare-check`、`claude/a11y-perf`，已上線）：`npm run check` 1164＋142＋106 個通過；`npm run e2e` 103 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置：foundations（8）、eft（6）、dbt（6），中英文都在。新增「比較兩個回應」辨別練習（每模組結尾 5 題，只用已審核走讀的 strong vs weak/workable 選項，不影響過關）。axe 掃描零 serious／critical；主 CSS 555→21 kB（中文字型拆成 `cjk-*.css`）。
 
@@ -73,6 +76,18 @@
 | 未來的 `created_at` 會被改成現在 | 「以最新一次作答為準」，未來時間可以令一次作答永遠最新 |
 | 走讀不示範風險處置流程，只示範怎樣問 | 風險處置依實習機構守則 |
 | 內容不寫診斷名稱、藥物名稱、有版權的量表 | 內容規則，見規格 §5 和工具包規格 §4 |
+
+**簡體中文（zh-Hans，2026-12-10，分支 `claude/zh-hans`）**
+- 擁有人批准（顧問轉達）：讓中國內地、新加坡、馬來西亞的受訓治療師也能用。簡體版**由已審核的繁中自動產生，不是重寫**。
+- 內容：建置時（`scripts/build-content.ts`，語言 `zh-Hans`）讀 `content/zh-Hant/`，每個字串值經 `scripts/zh-hans.ts` 轉換。**不提交產生的內容**（`public/content/` 本來就不進 git）。不改 `content/zh-Hant/`、`content/en/`。
+- 轉換：OpenCC `tw→cn`（只轉字形）＋ `content/zh-Hans-terms.yaml`（優先、最長比對）。**不用 `twp`（詞彙轉換）**：它把「核心」轉成「内核」、「互動」轉成「交互」、「整合」轉成「集成」、「建立關係」轉成「创建关系」。對照表 37 條，每條有理由，狀態都是「待擁有人確認」。「個案」保留「个案」，不是「来访者」。改對照表就會在下次建置全站生效。
+- 介面文字：`src/i18n/zh-Hans.ts` 是**產生的檔案，不提交（`.gitignore`），不要手改**。`npm run content` 和 vitest 的 `globalSetup` 都會產生它，做法是把 `zh-Hant.ts` 的原始碼文字整份轉換（所以 `guest`、`evidence` 等日後新增的鍵、以及函式字串都自動有）。**新 checkout 要先跑一次 `npm run content`（`npm run check`、`build`、`dev` 都會）再用 `tsc`。**
+- 審核閘門：`content/REVIEW.md` 要有 `<slug> | zh-Hans | <version> | <日期>` 才算審核。**一列都沒有時，建置完全不輸出 `public/content/zh-Hans/`**，App 去讀 `zh-Hans/stages.json` 失敗，就不顯示「简体中文」。有登記的模組顯示簡體，沒登記的模組退回英文並顯示提示（和繁中同規則）。階段是否出現仍由英文決定。
+- 驗證閘門關著時不變：用改動前的程式和現在的程式各建一次真實內容，`diff -r` 沒有差異，且沒有 `zh-Hans` 目錄（2026-12-10 實跑）；單元測試和端到端也各有檢查。
+- 切換介面：兩種語言可選時和以前一樣（一個按鈕）；三種時顯示另外兩種語言的按鈕，外面包 `role="group"`。已存的選擇保存在 `cm.practice.locale`。已存 `zh-Hans` 但簡體版已不存在時，退回繁中（不寫回儲存）。瀏覽器語言偵測**不變**：`zh-*` 一律給繁中，不自動選簡體。
+- 字型：簡體用系統字型（`styles.css` 末尾），不下載 Noto TC。
+- AI 回饋：服務只認 `en`／`zh-Hant`，簡體時送 `zh-Hant`（AI 回饋預設關閉；要打開前先處理）。督導後台的抄襲偵測多讀 `zh-Hans` 的示範回應（讀不到就略過）。
+- 測試用開閘建置：`e2e/build-variants.sh` 的 `dist-hans`（埠 4180），用測試用的審核列只登記基礎模組 1。
 
 ## 5. 踩過的坑
 
@@ -135,6 +150,8 @@
 - 開子 session 做獨立工作是可行的（階段 1、2、雙語都這樣做）。子 session 遇到用量上限會直接失敗，要重新送一次訊息。它們完成後不一定會通知，要主動查看。
 
 ## 6. 下一步（按次序）
+
+0. **簡體中文（分支 `claude/zh-hans`）待顧問覆核、擁有人看樣本再決定。** 擁有人看 `docs/reviews/2026-12-10-zh-hans-sample.md`，逐條確認 `content/zh-Hans-terms.yaml`（特別是「同理→共情」「个案」「…疗法」）。擁有人明確同意後才登記 `content/REVIEW.md` 的 zh-Hans（一個模組一列）。登記前不要合併到部署分支以外的地方做任何「對學生開放」的宣告。之後可考慮：瀏覽器是 `zh-CN`／`zh-SG`／`zh-MY` 時在簡體可用時預設簡體；AI 回饋的簡體語言代碼；簡體版的 `<html lang>` 字型實測（本機只測過程式，沒在真實手機和 Windows 看過字型）。
 
 **DBT 模組 4–6 待審（分支 `claude/dbt-m4-m6b`，2026-12-05）**
 - 範圍：`content/{en,zh-Hant}/stages/dbt/` 下三個新模組、兩個 `stage.yaml`、兩個測試（`scripts/build-content.test.ts` 新增「正式建置只顯示已登記的 DBT 模組」；`scripts/estimate-ai-cost.test.ts` 總題數 510→600）、`docs/plans/2026-11-15-zh-hant.md`（新用語）、預審報告。沒有改 `src/`、`supabase/`、`packages/`、`content/REVIEW.md`、模組 1–3。

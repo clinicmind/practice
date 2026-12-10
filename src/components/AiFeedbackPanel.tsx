@@ -35,7 +35,9 @@ type State =
 export function AiFeedbackPanel({ attemptId, response, criteria, selfMet, mode, heading: headingText }: Props) {
   const available = useAiAvailable();
   const { client, markClassOff } = useAi();
-  const { locale } = useLocale();
+  // The AI service knows two languages; Simplified Chinese is sent as Chinese (the service has no separate code for it).
+  const { locale: screenLocale } = useLocale();
+  const locale = screenLocale === 'zh-Hans' ? 'zh-Hant' : screenLocale;
   const t = useT().aiFeedback;
   const uid = useId();
   const [state, setState] = useState<State>({ phase: 'checking' });

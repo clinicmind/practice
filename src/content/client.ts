@@ -18,7 +18,7 @@ export class ContentLoadError extends Error {
   }
 }
 
-export type ContentLocale = 'en' | 'zh-Hant';
+export type ContentLocale = 'en' | 'zh-Hant' | 'zh-Hans';
 import { DEFAULT_STAGE } from '../stages';
 const SLUG_RE = /^[a-z0-9][a-z0-9-]*$/;
 const cache = new Map<string, Promise<unknown>>();

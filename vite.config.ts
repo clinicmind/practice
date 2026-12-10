@@ -19,6 +19,7 @@ function woff2Only(): Plugin {
 export default defineConfig({
   plugins: [woff2Only(), react()],
   test: {
+    globalSetup: ['./scripts/vitest-global-setup.ts'],
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],

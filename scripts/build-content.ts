@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import type { ZodType } from 'zod';
+import { convertDeep, createHansConverter, loadTerms, writeHansStrings, type Convert } from './zh-hans';
 import {
   DrillsFileSchema,
   LEVELS,
@@ -18,8 +19,18 @@ import {
   type StageIndex,
 } from '../src/content/schema';
 
-export type Locale = 'en' | 'zh-Hant';
-export const LOCALES: readonly Locale[] = ['en', 'zh-Hant'];
+export type Locale = 'en' | 'zh-Hant' | 'zh-Hans';
+export const LOCALES: readonly Locale[] = ['en', 'zh-Hant', 'zh-Hans'];
+
+/**
+ * zh-Hans is generated from the zh-Hant source files (OpenCC + content/zh-Hans-terms.yaml), never authored.
+ * Its modules are registered in REVIEW.md under their own locale, like any other language.
+ */
+export const sourceLocale = (l: Locale): 'en' | 'zh-Hant' => (l === 'zh-Hans' ? 'zh-Hant' : l);
+/** The converter for a locale: only zh-Hans converts. */
+function converterFor(opts: BuildOptions): Convert | undefined {
+  return opts.locale === 'zh-Hans' ? createHansConverter(loadTerms(join(opts.contentDir, 'zh-Hans-terms.yaml'))) : undefined;
+}
 
 export interface BuildOptions {
   contentDir: string;
@@ -36,7 +47,7 @@ const DRILLS_PER_SKILL_PER_LEVEL = 5;
 const LEVEL_CODE: Record<string, string> = { easy: 'e', medium: 'm', hard: 'h' };
 
 /** Reads and validates one YAML file; returns parsed data or records errors and returns undefined. */
-function load<T>(file: string, label: string, schema: ZodType<T, any, any>, errors: string[]): T | undefined {
+function load<T>(file: string, label: string, schema: ZodType<T, any, any>, errors: string[], conv?: Convert): T | undefined {
   if (!existsSync(file)) {
     errors.push(`${label}: file not found`);
     return undefined;
@@ -44,6 +55,7 @@ function load<T>(file: string, label: string, schema: ZodType<T, any, any>, erro
   let raw: unknown;
   try {
     raw = parse(readFileSync(file, 'utf8'));
+    if (conv) raw = convertDeep(raw, conv);
   } catch (e) {
     errors.push(`${label}: invalid YAML (${(e as Error).message.split('\n')[0]})`);
     return undefined;
@@ -110,8 +122,8 @@ type ModuleFiles = {
 };
 
 /** Parts of a zh-Hant module that must be identical to the English module (spec: translate text only). */
-function compareToEnglish(slug: string, en: ModuleFiles, zh: ModuleFiles, errors: string[]) {
-  const at = (file: string, msg: string) => errors.push(`zh-Hant ${slug}/${file}: ${msg}`);
+function compareToEnglish(slug: string, en: ModuleFiles, zh: ModuleFiles, errors: string[], label = 'zh-Hant') {
+  const at = (file: string, msg: string) => errors.push(`${label} ${slug}/${file}: ${msg}`);
   const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
   if (!same(zh.meta.skills, en.meta.skills)) {
@@ -178,12 +190,12 @@ function compareToEnglish(slug: string, en: ModuleFiles, zh: ModuleFiles, errors
   }
 }
 
-function loadModuleFiles(dir: string, slug: string, tag: string, errors: string[]): ModuleFiles | undefined {
+function loadModuleFiles(dir: string, slug: string, tag: string, errors: string[], conv?: Convert): ModuleFiles | undefined {
   const before = errors.length;
-  const meta = load(join(dir, 'module.yaml'), `${tag}${slug}/module.yaml`, ModuleMetaSchema, errors);
-  const wt = load(join(dir, 'walkthrough.yaml'), `${tag}${slug}/walkthrough.yaml`, WalkthroughFileSchema, errors);
-  const drills = load(join(dir, 'drills.yaml'), `${tag}${slug}/drills.yaml`, DrillsFileSchema, errors);
-  const models = load(join(dir, 'models.yaml'), `${tag}${slug}/models.yaml`, ModelsFileSchema, errors);
+  const meta = load(join(dir, 'module.yaml'), `${tag}${slug}/module.yaml`, ModuleMetaSchema, errors, conv);
+  const wt = load(join(dir, 'walkthrough.yaml'), `${tag}${slug}/walkthrough.yaml`, WalkthroughFileSchema, errors, conv);
+  const drills = load(join(dir, 'drills.yaml'), `${tag}${slug}/drills.yaml`, DrillsFileSchema, errors, conv);
+  const models = load(join(dir, 'models.yaml'), `${tag}${slug}/models.yaml`, ModelsFileSchema, errors, conv);
   if (errors.length > before || !meta || !wt || !drills || !models) return undefined;
   return { meta, wt, drills, models };
 }
@@ -203,6 +215,7 @@ interface StageResult {
 
 /** Stage directories under content/<locale>/stages. */
 function stageDirs(contentDir: string, locale: Locale): string[] {
+  locale = sourceLocale(locale);
   const root = join(contentDir, locale, 'stages');
   if (!existsSync(root)) return [];
   return readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
@@ -233,12 +246,13 @@ function stageHasReviewedEnglish(contentDir: string, stage: string, reviewed: Se
 }
 
 function buildStage(
-  opts: BuildOptions, stage: string, reviewed: Set<string>, shared: Shared, errors: string[],
+  opts: BuildOptions, stage: string, reviewed: Set<string>, shared: Shared, errors: string[], conv?: Convert,
 ): StageResult {
   const { contentDir, locale } = opts;
+  const srcLocale = sourceLocale(locale);
   const isEn = locale === 'en';
   const tag = isEn ? '' : `${locale} `;
-  const stageDir = join(contentDir, locale, 'stages', stage);
+  const stageDir = join(contentDir, srcLocale, 'stages', stage);
   const enStageDir = join(contentDir, 'en', 'stages', stage);
   // Errors of the original stage keep their wording; other stages are named so the author knows where to look.
   const errs: string[] = [];
@@ -270,7 +284,7 @@ function buildStage(
     if (new Set(slugs).size !== slugs.length) errs.push(`${stageLabel}: duplicate module slug`);
   } else {
     if (existsSync(stageFile)) {
-      const file = load(stageFile, `${tag}${stageLabel}`, StageFileSchema, errs);
+      const file = load(stageFile, `${tag}${stageLabel}`, StageFileSchema, errs, conv);
       checkStageName(file);
       stageTitle = file?.title ?? stageTitle;
       stageNotice = file?.notice ?? enStage?.notice;
@@ -311,7 +325,7 @@ function buildStage(
       if (other !== undefined) errs.push(`module "${slug}" is used in more than one stage ("${other}" and "${stage}")`);
       else shared.slugStage.set(slug, stage);
     }
-    const files = loadModuleFiles(dir, slug, tag, errs);
+    const files = loadModuleFiles(dir, slug, tag, errs, conv);
     if (!files) continue;
     const { meta, wt, drills, models } = files;
 
@@ -356,7 +370,7 @@ function buildStage(
     if (!isEn) {
       // Compare with the English module of the same slug; if English itself is broken, its own build reports that.
       const enFiles = loadModuleFiles(join(enStageDir, slug), slug, 'en ', []);
-      if (enFiles) compareToEnglish(slug, enFiles, files, errs);
+      if (enFiles) compareToEnglish(slug, enFiles, files, errs, locale);
     }
 
     const isReviewed = reviewed.has(`${slug}|${locale}|${meta.version}`);
@@ -374,7 +388,8 @@ export async function buildContent(opts: BuildOptions): Promise<void> {
 
   // Always start from a clean output so stale stages and modules never linger.
   rmSync(join(outDir, locale), { recursive: true, force: true });
-  mkdirSync(join(outDir, locale), { recursive: true });
+  // zh-Hans only gets a directory once it has something to show (see the review gate below).
+  if (locale !== 'zh-Hans') mkdirSync(join(outDir, locale), { recursive: true });
 
   // English decides which stages exist. A stage that only zh-Hant has is an error.
   const enStages = stageDirs(contentDir, 'en');
@@ -386,10 +401,11 @@ export async function buildContent(opts: BuildOptions): Promise<void> {
   const stages = orderStages(enStages);
 
   const reviewed = readReviewed(contentDir);
+  const conv = converterFor(opts);
   const shared: Shared = { slugStage: new Map(), skillStage: new Map(), sessionIds: new Set(), drillIds: new Set() };
   const results = new Map<string, StageResult>();
   for (const stage of stages) {
-    results.set(stage, buildStage(opts, stage, reviewed, shared, errors));
+    results.set(stage, buildStage(opts, stage, reviewed, shared, errors, conv));
   }
 
   if (errors.length) {
@@ -402,6 +418,13 @@ export async function buildContent(opts: BuildOptions): Promise<void> {
   // (includeUnreviewed) builds every stage.
   const built = stages.filter((stage) =>
     opts.includeUnreviewed || stage === DEFAULT_STAGE || stageHasReviewedEnglish(contentDir, stage, reviewed));
+  // Review gate for the generated Simplified Chinese: with no zh-Hans row in REVIEW.md nothing is written at all, so the
+  // live site has no zh-Hans files and the app offers no 简体中文 option. The authoring preview writes everything.
+  if (locale === 'zh-Hans' && !opts.includeUnreviewed) {
+    const anyReviewed = built.some((stage) => results.get(stage)!.emit.some((m) => m.reviewed));
+    if (!anyReviewed) return;
+  }
+  mkdirSync(join(outDir, locale), { recursive: true });
   const list = built.map((stage) => ({ stage, title: results.get(stage)!.index.title }));
   writeFileSync(join(outDir, locale, 'stages.json'), JSON.stringify(list, null, 2));
   for (const [stage, { index, emit }] of results) {
@@ -428,6 +451,8 @@ if (isMain) {
   console.log(cloud
     ? '[mode] CLOUD: Supabase build variables found. The site will ask users to sign in.'
     : '[mode] LOCAL: no Supabase build variables. The site will run without sign-in.');
+  // The Simplified interface text is generated from zh-Hant.ts every time (src/i18n/zh-Hans.ts, not committed).
+  writeHansStrings();
   (async () => {
     const base = {
       contentDir: resolve(process.env.CONTENT_DIR ?? 'content'),

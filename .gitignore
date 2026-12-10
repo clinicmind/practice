@@ -13,3 +13,6 @@ dist-eft
 review
 dist-extras
 dist-extras-off
+src/i18n/zh-Hans.ts
+dist-hans
+.e2e-hans

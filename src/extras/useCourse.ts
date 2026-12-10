@@ -58,13 +58,13 @@ export function useCourse(): CourseState {
           prefix.push(m);
         }
         let zh: Awaited<ReturnType<typeof loadStage>> | undefined;
-        if (locale === 'zh-Hant') {
-          try { zh = await loadStage('zh-Hant', st.stage); } catch { zh = undefined; }
+        if (locale !== 'en') {
+          try { zh = await loadStage(locale, st.stage); } catch { zh = undefined; }
         }
         const loaded = await Promise.all(prefix.map(async (m) => {
           const zhEntry = zh?.modules.find((z) => z.slug === m.slug);
           if (zhEntry?.reviewed) {
-            try { return { bundle: await loadModule(m.slug, 'zh-Hant', st.stage), contentLocale: 'zh-Hant' as ContentLocale, title: zhEntry.title }; } catch { /* English */ }
+            try { return { bundle: await loadModule(m.slug, locale, st.stage), contentLocale: locale as ContentLocale, title: zhEntry.title }; } catch { /* English */ }
           }
           return { bundle: await loadModule(m.slug, 'en', st.stage), contentLocale: 'en' as ContentLocale, title: m.title };
         }));
