@@ -57,6 +57,9 @@ async function start() {
     } else if (fakeUser === 'sup-triage') {
       backend = (await import('./supervisor/fakeTriageBackend')).createTriageSupervisorBackend();
       aiClient = createFakeAiClient(async () => null);
+    } else if (fakeUser === 'sup-evidence') {
+      backend = (await import('./supervisor/fakeTriageBackend')).createEvidenceSupervisorBackend();
+      aiClient = createFakeAiClient(async () => null);
     }
     aiClient ??= createFakeAiClient(async (id) => (await store.listAttempts()).find((a) => a.id === id)?.response ?? null);
   } else if (import.meta.env.VITE_AI_ENABLED === 'true') {

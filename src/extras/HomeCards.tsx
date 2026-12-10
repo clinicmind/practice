@@ -30,6 +30,7 @@ export function HomeCards() {
           <Link className="btn primary" to="/review" style={{ display: 'inline-block', textDecoration: 'none', lineHeight: '1.9' }}>{x.review.start}</Link>
         </section>
       )}
+      <p><Link to="/progress">{s.evidence.nav}</Link></p>
       <p><Link to="/supervision-prep">{x.prep.nav}</Link></p>
     </div>
   );

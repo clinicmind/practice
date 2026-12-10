@@ -16,7 +16,7 @@ function js(dir: string): string[] {
   });
 }
 // Code that only exists in the extras screens.
-const MARKERS = ['cm.review.v1', 'revise-pair', 'prep-blank', 'cm.compare.v1'];
+const MARKERS = ['cm.review.v1', 'revise-pair', 'prep-blank', 'cm.compare.v1', 'learning_curve'];
 
 async function answer(page: Page, ticks = 2) {
   await page.getByRole('textbox', { name: /your response/i }).fill(LONG);

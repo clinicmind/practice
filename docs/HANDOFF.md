@@ -23,6 +23,7 @@
 | 階段 6（DBT）模組 4 `dbt-solutions`、5 `dbt-dialectics`、6 `dbt-tib`，英文和繁中 | 內容寫完，**未登記 `content/REVIEW.md`**，等擁有人審核（分支 `claude/dbt-m4-m6b`，**尚未合併**到部署分支）。預審報告 `docs/reviews/2026-12-05-dbt-m4-m6-prereview.md`。正式建置只輸出模組 1–3 的檔案；`index.json` 會列出 4–6 的標題但 `reviewed:false`，學生看不到（有單元測試）。新技能譯名待確認，見 `docs/plans/2026-11-15-zh-hant.md` | `npm run check` 1043＋142＋106 通過；`npm run e2e` 72 通過、4 跳過（基線相同）；審核工作台對三個模組的自動預檢警告都是 0。端到端沒有專門檢查模組 4–6 的畫面，沒有在真實瀏覽器看過 |
 | 無障礙與效能檢查（分支 `claude/a11y-perf`，2026-12-06，**未合併**） | 完成，等顧問覆核。axe-core 掃描中英、桌面和 320px：修正 1 個對比問題、1 個標題層級問題、一批小於 44px 的連結；中文字型 CSS 改成只在需要時載入；督導和報告頁改成按需載入。內容、`supabase/`、`content/` 沒動 | `npm run check` 1146＋142＋106 通過；`npm run e2e` 98 通過、4 跳過（基線 86＋4；新增 `e2e/a11y.spec.ts` 12 個）。細節見第 5 節「無障礙與效能」 |
 | 自學模式＋離線 PWA（分支 `claude/guest-pwa`，2026-12-10，**未合併**） | 完成，等顧問覆核。未登入者在登入頁可選「不用帳號，直接練習」，用本機 store，全部已審核階段開放，沒有督導／報告／AI。可安裝、可離線。自學者之後登入班級時，會先問要不要把這部裝置的作答帶進帳號（見第 5 節「自學模式與離線」）。沒動 `content/`、`supabase/`。 | `npm run check` 1185＋142＋106 通過（基線 1164＋142＋106，新增 21）；`npm run e2e` 109 通過、4 跳過（基線 103＋4，新增 6）。截圖檢查：正式建置登入頁和自學首頁，英文／繁中，1280 和 360px，無水平捲動 |
+| 學習證據（分支 `claude/learning-evidence`，2026-12-10，**未合併**） | 完成，等顧問覆核。學生「我的進步」頁（`/progress`）、督導「證據」面板（班級頁每班一塊）、匯總 CSV、評估方案草稿 `docs/research/evaluation-protocol.md`。不新增資料表、不新增 migration、不收集新資料。在 extras 開關內 | `npm run check` 1216＋142＋106 通過（基線 1164，新增 52）；`npm run e2e` 113 通過、4 跳過（基線 103＋4，新增 10）。桌面和 360px、英文和繁中都截圖檢查過（虛構資料）。細節見下方「學習證據」段 |
 | 階段 4：AI 回饋 | 設計規格已定。AI 回饋的成本估算（成本腳本 19 個單元測試；定價 2026-11-23 讀官方定價頁）和一致性檢驗設計在 `docs/plans/2026-11-23-ai-feedback-*.md`，沒有實作、沒有呼叫付費 API。DBT 的個案 Client J 和 EFT 的 Client R 都已確認 | — |
 
 最後一次完整測試（2026-12-06，整合 `claude/compare-check`、`claude/a11y-perf`，已上線）：`npm run check` 1164＋142＋106 個通過；`npm run e2e` 103 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置：foundations（8）、eft（6）、dbt（6），中英文都在。新增「比較兩個回應」辨別練習（每模組結尾 5 題，只用已審核走讀的 strong vs weak/workable 選項，不影響過關）。axe 掃描零 serious／critical；主 CSS 555→21 kB（中文字型拆成 `cjk-*.css`）。
@@ -34,6 +35,13 @@
 **2026-12-05 分支 `claude/student-extras-on`（未合併到部署分支）**：`npm run check` 1077＋142＋106 通過；`npm run e2e` 77 通過、4 跳過（同樣需服務金鑰的測試）。檔案：`src/progress/rules.ts`、`src/supervisor/{flags,triage}.ts`、`src/extras/{ExtrasContext,lazy,Scaffold}.tsx`、`src/components/DrillCard.tsx`、`src/routes/DrillsPage.tsx`、i18n（`practiceExtras.scaffold`、`practiceExtras.otherModel`，以及字數提示文字）、e2e 與測試。AI 回饋的 Edge Function 仍用 `INPUT_MIN = 20`（功能關閉，未改，AI 開啟前要一併處理）。
 
 **2026-12-06 分支 `claude/compare-check`（未合併到部署分支）：「比較兩個回應」辨別練習。** 補強「自評是弱證據」，不新增任何臨床文字。模組頁在「練習」和「反思」之間有一張選用卡片（extras 開關內，正式建置已打開）。每題取該模組走讀的一個 choice 決策點：顯示決策點的情境句和前一句個案的話，加兩個選項（一個 `strong`，一個 `weak`；沒有 weak 時用 `workable`），順序隨機，不顯示走讀的 `actual`、`rationale`。選完顯示兩個選項各自已審核的 `note` 和貼切程度。一輪最多 5 題（決策點不夠就有幾題抽幾題；基礎階段每個模組至少 3 個可用）。結果「5 題中 n 題」只存 localStorage（`cm.compare.v1`，以 `<階段>/<模組>` 為鍵，只留最新一次），不進進度儲存，不影響過關；可重做（重新抽題）。抽題只看 id 和 `fit`，所以兩種語言抽到同一組題和選項 id；中文未審核退回英文，沿用現有機制。檔案：`src/extras/{compareCheck.ts,CompareCheck.tsx}`、`src/extras/lazy.tsx`、`src/routes/ModulePage.tsx`、i18n 頂層鍵 `compareCheck`（英文和繁中）、`src/styles.css` 尾端、測試 `src/extras/compareCheck.test.ts`、`src/extras/CompareCheck.test.tsx`、`e2e/compare-check.spec.ts`（桌面 1280 和手機 360px，英文和繁中，附截圖檢查）、`e2e/practice-extras.spec.ts` 的 MARKERS 加了 `cm.compare.v1`（確認關閉 extras 的建置不含這段程式）。沒有改 `content/`、`supabase/`。測試：`npm run check` 1164＋142＋106 通過（基線 1146＋142＋106，新增 18）；`npm run e2e` 91 通過、4 跳過（基線 86＋4，新增 5；同一批需服務金鑰的測試）。限制：單元測試和端到端用的夾具每個模組只有 1 個 choice 決策點，所以畫面只走過「1 題中 n 題」；5 題的抽題由單元測試（手造 8 題的模組）和真實內容的測試（8 個基礎階段模組＋EFT、DBT 已審核模組，兩種語言 id 一致）覆蓋，沒有在真實內容的瀏覽器看過 5 題的畫面。介面文字是新寫的（`compareCheck` 底下），擁有人沒審過，請看一眼措辭。clinicmind repo 的 G-E5 文件這個環境讀不到，沒有對照。
+
+**2026-12-10 分支 `claude/learning-evidence`（未合併到部署分支）：學習證據。** 讓系統自己量度學習有沒有發生。程式：`src/evidence/`（純計算：`stats`、`retention`、`discrimination`、`curves`、`cohort`；圖 `charts.tsx`；學生頁 `ProgressPage.tsx`）、`src/routes/supervisor/EvidencePanel.tsx`、`src/extras/lazy.tsx`（`LazyProgressPage`、`LazyEvidencePanel`）、`src/App.tsx`（路由 `/progress`）、`HomeCards`（連結）、`CohortPage`（面板）、i18n 頂層鍵 `evidence`、`styles.css` 尾端、`src/supervisor/fakeTriageBackend.ts`（`sup-evidence` 假資料，只在 e2e 建置）、`e2e/evidence.spec.ts`。沒有改 `content/`、`supabase/`。
+- **通則：**樣本少於 5 一律顯示「資料還不夠」且不畫趨勢；趨勢線要至少兩個各有 ≥5 樣本的點。不做顯著性檢定。計算只讀 `itemId`、`createdAt`、`criteriaMet`，不讀作答文字。
+- **指標定義：**(1) 保留率：同一題的第一次作答為基準，約 1（相隔 1–2 天）、4（3–6 天）、14（10–21 天）天後的再次作答，比較勾選標準數（0–3）；同日修改和落在視窗外的不算；每視窗取最早一次。(2) 辨別正確率趨勢：「比較兩個回應」每週（週一起算，UTC）選對的題數比例，樣本是題數。(3) 自評校準：自評已過關（該模組任一級過關）的模組裡，辨別題答錯的比例，並按週。(4) 學習曲線：每個（技能、級別、第 1–3 條標準），學生在該技能該級的第 n 題（只計每題第一次作答，依時間）的自評達成率；全班按 n 匯總。
+- **督導面板：**全班匯總。保留率每個視窗：每位學生的平均變化 → 全班中位數和四分位（≥5 位學生才顯示），另列變少／不變／變多的人數。不列名、不排名。每條標準的全班曲線（點背後 ≥5 筆作答）。CSV 欄位 `metric,group,point,students,samples,enough,q1,median,q3,rate`，只有匯總數字，不足 5 的格子留空。
+- **重要限制（如實）：**(a) 混合複習紀錄（`cm.review.v1`）只有文字、沒有自評，所以**保留率不能用混合複習算**，改用「同一題的再次作答」。要用混合複習量度保留，必須新增一個自評或客觀答案，那是新資料，需擁有人決定。(b) 辨別練習結果（`cm.compare.v1`）只在學生自己的瀏覽器，每個模組只留最近一輪、沒有逐題紀錄；所以辨別趨勢和校準只出現在學生頁（且只在做練習的那個裝置），**督導面板看不到**，面板上有說明。(c) 校準的「自評過關」用的是今天的狀態，不是做比較練習那天的狀態。(d) 全是自評，沒有客觀指標；客觀的前後測要等評估方案獲批准。(e) 沒有對照組，分不出練習效應和真正學習。(f) 新頁面沒有加進 `e2e/a11y.spec.ts` 的 axe 掃描。(g) 介面文字是新寫的，擁有人沒審過，請看一眼措辭。
+- **擁有人要決定：**是否做研究、保存期限、是否找統計顧問和第二位評分者（見評估方案第 8 節）。目前沒有收集任何研究資料。
 
 ## 2. 擁有人還沒做完的事
 
@@ -221,4 +229,5 @@
 | `content/CLIENT_M.md` | Client M 的設定和 8 個模組的療程弧線 |
 | `content/CLIENT_EFT.md` | Client R（EFT 階段）的設定、六個模組的弧線，以及擁有人 2026-11-23 的決定 |
 | `content/CLIENT_DBT.md` | Client J（DBT 階段）的設定、六個模組的弧線，以及擁有人 2026-11-24 的決定 |
+| `docs/research/evaluation-protocol.md` | 學習證據評估方案草稿（可交倫理委員會；目前沒有收集研究資料） |
 | `docs/reviews/` | EFT 和 DBT 內容的預審報告（預審不等於審核） |

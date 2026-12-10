@@ -6,7 +6,7 @@ import { RequireAuth, RequireSupervisor } from './auth/AuthGate';
 import type { Backend } from './auth/supabase';
 import { Layout } from './components/Layout';
 import { ExtrasProvider, useExtrasEnabled } from './extras/ExtrasContext';
-import { LazyPrepPage, LazyReviewPage } from './extras/lazy';
+import { LazyPrepPage, LazyProgressPage, LazyReviewPage } from './extras/lazy';
 import { LocaleProvider } from './i18n';
 import type { ProgressStore } from './progress/types';
 import { AuthCallback } from './routes/AuthCallback';
@@ -100,6 +100,7 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
             <Route path="/m/:slug/*" element={<LegacyModuleRedirect />} />
             {extras && LazyPrepPage && <Route path="/supervision-prep" element={<Suspense fallback={null}><LazyPrepPage /></Suspense>} />}
             {extras && LazyReviewPage && <Route path="/review" element={<Suspense fallback={null}><LazyReviewPage /></Suspense>} />}
+            {extras && LazyProgressPage && <Route path="/progress" element={<Suspense fallback={null}><LazyProgressPage /></Suspense>} />}
             {reports && <Route path="/reports" element={<ReportsPage />} />}
             {reports && <Route path="/reports/new" element={<NewReportPage />} />}
             {reports && <Route path="/reports/:id" element={<ReportPage />} />}
