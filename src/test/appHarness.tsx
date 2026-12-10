@@ -47,11 +47,11 @@ export function serve(dir: string) {
 export const spy = { path: '' };
 export function PathSpy() { spy.path = useLocation().pathname; return null; }
 
-export function renderCloud(url: string, fake: FakeBackend, opts: { reportsEnabled?: boolean; reportsApi?: Partial<ReportsApi>; aiEnabled?: boolean; aiClient?: AiFeedbackClient } = {}) {
+export function renderCloud(url: string, fake: FakeBackend, opts: { reportsEnabled?: boolean; reportsApi?: Partial<ReportsApi>; aiEnabled?: boolean; aiClient?: AiFeedbackClient; extrasEnabled?: boolean } = {}) {
   const storage = new Mem();
   return render(
     <MemoryRouter initialEntries={[url]}>
-      <App store={createLocalStore(storage)} storage={storage} backend={fake.backend} reportsEnabled={opts.reportsEnabled} reportsApi={opts.reportsApi} aiEnabled={opts.aiEnabled} aiClient={opts.aiClient} />
+      <App store={createLocalStore(storage)} storage={storage} backend={fake.backend} reportsEnabled={opts.reportsEnabled} reportsApi={opts.reportsApi} aiEnabled={opts.aiEnabled} aiClient={opts.aiClient} extrasEnabled={opts.extrasEnabled} />
       <PathSpy />
     </MemoryRouter>,
   );

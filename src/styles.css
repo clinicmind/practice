@@ -333,3 +333,31 @@ ol.triage-list > li::before { content: counter(tri); position: absolute; left: 0
 .triage-meta a, .table-scroll a { display: inline-flex; align-items: center; min-height: 44px; }
 .table-scroll th[scope='row'] { min-width: 5.5rem; }
 .guide-drawer > summary, details > summary { min-height: 44px; display: flex; align-items: center; }
+
+/* ---------- evidence: "my progress" and the supervisor's class summary ---------- */
+.ev-card h2 { margin-top: 0; }
+.ev-meaning { margin: 0 0 1rem; font-size: 0.925rem; }
+.ev-meaning dt { font-weight: 600; margin-top: 0.5rem; }
+.ev-meaning dd { margin: 0.1rem 0 0; color: var(--muted); }
+.ev-row { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.75rem; }
+.ev-row h3, .ev-row h5 { margin: 0.25rem 0; }
+.ev-panel h5 { font-size: 0.9rem; font-weight: 600; margin: 0.25rem 0; }
+.ev-thin { color: var(--ochre-ink); background: var(--ochre-tint); border-radius: 8px; padding: 0.4rem 0.7rem; margin: 0.4rem 0; }
+.ev-list { margin: 0.5rem 0; padding-left: 1.2rem; }
+.ev-legend { list-style: none; padding: 0; margin: 0.25rem 0 0; font-size: 0.9rem; }
+.ev-legend li { margin: 0.25rem 0; }
+.ev-crit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0.35rem 0; }
+.ev-crit-name { min-width: 5rem; font-weight: 600; font-size: 0.9rem; }
+.ev-chart { display: block; max-width: 100%; height: auto; }
+.ev-dots { height: 18px; width: auto; }
+.ev-fill { fill: var(--pine); stroke: var(--pine); stroke-width: 1; }
+.ev-hollow { fill: var(--card); stroke: var(--pine); stroke-width: 1.5; }
+.ev-line { stroke: var(--pine); stroke-width: 2; }
+.ev-grid { stroke: var(--line); stroke-width: 1; }
+.ev-zero { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.ev-track { fill: var(--line); }
+.ev-bar-first { fill: #8aa8a2; }
+.ev-range { fill: var(--pine-tint); stroke: var(--pine); stroke-width: 1.5; }
+.ev-median { stroke: var(--pine); stroke-width: 3; }
+.ev-tick { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
+.ev-swatch { vertical-align: middle; margin-right: 0.35rem; }

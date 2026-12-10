@@ -2,6 +2,8 @@ import { Suspense, useCallback, useEffect, useState, type FormEvent } from 'reac
 import { Link } from 'react-router-dom';
 import { useAiAvailable } from '../../ai/AiContext';
 import { LazyAiCohortPanel, LazyAiManualPanel, LazyAiUsagePanel } from '../../ai/lazy';
+import { useExtrasEnabled } from '../../extras/ExtrasContext';
+import { LazyEvidencePanel } from '../../extras/lazy';
 import { DriveStatusPanel } from '../../components/DriveStatusPanel';
 import { useT } from '../../i18n';
 import { useReportsEnabled } from '../../reports/ReportsContext';
@@ -194,6 +196,7 @@ function CohortSection({ cohort, students, course, triage }: { cohort: CohortInf
   const t = s.supervisor;
   const modules = course.stages.flatMap((st) => st.index.modules).filter((m) => m.reviewed);
   const closed = cohort.termEnd < todayLocal();
+  const extras = useExtrasEnabled();
   const aiOn = useAiAvailable() && cohort.aiEnabled && LazyAiCohortPanel !== null; // the build switch and this cohort's switch
   return (
     <section aria-labelledby={`cohort-${cohort.id}`} className="card">
@@ -205,6 +208,7 @@ function CohortSection({ cohort, students, course, triage }: { cohort: CohortInf
         {closed && <>{' '}<span className="badge">{t.termClosed}</span></>}
       </p>
       {aiOn && LazyAiCohortPanel && <Suspense fallback={null}><LazyAiCohortPanel cohort={cohort} students={students} /></Suspense>}
+      {extras && LazyEvidencePanel && students.length > 0 && <Suspense fallback={null}><LazyEvidencePanel cohort={cohort} students={students} course={course} state={triage} /></Suspense>}
       <StagesPanel cohort={cohort} stages={course.stages} />
       {students.length === 0 ? (
         <p>{t.noStudents}</p>

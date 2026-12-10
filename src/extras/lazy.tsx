@@ -29,3 +29,9 @@ export const LazyOtherModel = EXTRAS_IN_BUILD
 export const LazyCompareCheck = EXTRAS_IN_BUILD
   ? lazy(() => import('./CompareCheck').then((m) => ({ default: m.CompareCheck })))
   : null;
+export const LazyProgressPage = EXTRAS_IN_BUILD
+  ? lazy(() => import('../evidence/ProgressPage').then((m) => ({ default: m.ProgressPage })))
+  : null;
+export const LazyEvidencePanel = EXTRAS_IN_BUILD
+  ? lazy(() => import('../routes/supervisor/EvidencePanel').then((m) => ({ default: m.EvidencePanel })))
+  : null;
