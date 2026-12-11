@@ -21,152 +21,152 @@ terms:
   - from: 個案
     to: 个案
     reason: 保留。大陸也有人用「来访者」或「案主」，但全課程以「个案」為準，和繁中、英文 client 的對應一致。
-    status: 待擁有人確認
+    status: 已確認
   - from: 個案概念化
     to: 个案概念化
     reason: 保留。大陸也寫「案例概念化」，但「个案」已定，整詞一致。
-    status: 待擁有人確認
+    status: 已確認
   - from: 督導
     to: 督导
     reason: 兩岸通用。
-    status: 待擁有人確認
+    status: 已確認
   - from: 會談
     to: 会谈
     reason: 兩岸都用；大陸也常說「咨询」或「访谈」，這裡保留「会谈」對應 session。
-    status: 待擁有人確認
+    status: 已確認
   - from: 治療師
     to: 治疗师
     reason: 大陸常見「治疗师」「咨询师」並用；全課程用「治疗师」對應 therapist。
-    status: 待擁有人確認
+    status: 已確認
   - from: 實習生
     to: 实习生
     reason: 兩岸通用。
-    status: 待擁有人確認
+    status: 已確認
   - from: 實習機構
     to: 实习机构
     reason: 兩岸通用，對應 placement。
-    status: 待擁有人確認
+    status: 已確認
   - from: 治療聯盟
     to: 治疗联盟
     reason: 大陸也說「咨访关系」「工作同盟」。保留「治疗联盟」，對應 working alliance。
-    status: 待擁有人確認
+    status: 已確認
 
   # ── 臨床用語：兩岸說法不同，改成大陸慣用 ──
   - from: 同理心
     to: 共情
     reason: 大陸心理諮詢界慣用「共情」（empathy）。台灣用「同理心」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 同理
     to: 共情
     reason: 同上。會連帶改到技能名「同理探索」「同理調頻」→「共情探索」「共情调频」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 回饋
     to: 反馈
     reason: OpenCC 只會轉成「回馈」。大陸說「反馈」（feedback）。
-    status: 待擁有人確認
+    status: 已確認
   - from: 辯證行為治療
     to: 辩证行为疗法
     reason: 大陸慣稱「辩证行为疗法」，不稱「治疗」。DBT 階段名。
-    status: 待擁有人確認
+    status: 已確認
   - from: 情緒聚焦治療
     to: 情绪聚焦疗法
     reason: 大陸慣稱「情绪聚焦疗法」。EFT 階段名。
-    status: 待擁有人確認
+    status: 已確認
   - from: 空椅工作
     to: 空椅子技术
     reason: 大陸慣稱「空椅子技术」。
-    status: 待擁有人確認
+    status: 已確認
 
   # ── 介面和一般用語：OpenCC tw → cn 不會轉詞彙，所以逐條列出 ──
   - from: 訊息
     to: 消息
     reason: 台灣「訊息」，大陸「消息」。OpenCC 只會轉成「讯息」，大陸少用。
-    status: 待擁有人確認
+    status: 已確認
   - from: 資訊
     to: 信息
     reason: 台灣「資訊」，大陸「信息」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 連結
     to: 链接
     reason: 台灣「連結」，大陸「链接」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 儲存
     to: 保存
     reason: 台灣「儲存」，大陸「保存」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 載入
     to: 加载
     reason: 台灣「載入」，大陸「加载」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 登入
     to: 登录
     reason: 台灣「登入」，大陸「登录」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 登出
     to: 退出登录
     reason: 台灣「登出」，大陸「退出登录」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 帳戶
     to: 账户
     reason: OpenCC 會轉成「帐户」，大陸標準寫「账户」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 帳號
     to: 账号
     reason: 同上，大陸寫「账号」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 電郵
     to: 邮箱
     reason: 台灣「電郵」，大陸「邮箱」或「电子邮件」。介面裡多指地址（「電郵地址」→「邮箱地址」）。
-    status: 待擁有人確認
+    status: 已確認
   - from: 網路
     to: 网络
     reason: 台灣「網路」，大陸「网络」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 檔案
     to: 文件
     reason: 台灣「檔案」，大陸「文件」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 模組
     to: 模块
     reason: 台灣「模組」，大陸「模块」。課程單元的名稱，全站一致。
-    status: 待擁有人確認
+    status: 已確認
   - from: 影片
     to: 视频
     reason: 台灣「影片」，大陸「视频」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 列印
     to: 打印
     reason: 台灣「列印」，大陸「打印」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 設定
     to: 设置
     reason: 台灣「設定」，大陸「设置」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 螢幕
     to: 屏幕
     reason: 台灣「螢幕」，大陸「屏幕」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 介面
     to: 界面
     reason: 台灣「介面」，大陸「界面」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 字元
     to: 字符
     reason: 台灣「字元」，大陸「字符」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 聯絡
     to: 联系
     reason: 台灣「聯絡」，大陸「联系」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 開啟
     to: 打开
     reason: 台灣「開啟」，大陸「打开」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 視窗
     to: 窗口
     reason: 台灣「視窗」，大陸「窗口」。
-    status: 待擁有人確認
+    status: 已確認
   - from: 裝置
     to: 设备
     reason: 台灣「裝置」，大陸「设备」。
-    status: 待擁有人確認
+    status: 已確認

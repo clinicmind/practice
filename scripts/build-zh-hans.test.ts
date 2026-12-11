@@ -78,13 +78,13 @@ describe('zh-Hans build', () => {
     for (const f of files) expect(readFileSync(join(b, f), 'utf8')).toBe(readFileSync(join(a, f), 'utf8'));
   });
 
-  test('real content: the production build (current REVIEW.md) has no zh-Hans, and en / zh-Hant are built as before', async () => {
-    expect(/^\|\s*[\w-]+\s*\|\s*zh-Hans\s*\|/m.test(readFileSync(join(REAL, 'REVIEW.md'), 'utf8'))).toBe(false);
+  test('real content: the production build (current REVIEW.md) ships zh-Hans for all registered modules, and en / zh-Hant as before', async () => {
+    expect(/^\|\s*[\w-]+\s*\|\s*zh-Hans\s*\|/m.test(readFileSync(join(REAL, 'REVIEW.md'), 'utf8'))).toBe(true);
     const out = tmp('real-out-');
     for (const locale of LOCALES) await buildContent({ contentDir: REAL, outDir: out, locale });
-    expect(existsSync(join(out, 'zh-Hans'))).toBe(false);
-    expect(existsSync(join(out, 'en', 'stages.json'))).toBe(true);
-    expect(existsSync(join(out, 'zh-Hant', 'stages.json'))).toBe(true);
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) expect(existsSync(join(out, loc, 'stages.json'))).toBe(true);
+    expect(existsSync(join(out, 'zh-Hans', 'foundations', 'intake', 'module.json'))).toBe(true);
+    expect(existsSync(join(out, 'zh-Hans', 'dbt', 'dbt-tib', 'module.json'))).toBe(true);
   });
 
   test('real content: structure (ids, levels, skills, decision points, option ids, fit) is identical in all three languages', async () => {

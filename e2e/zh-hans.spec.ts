@@ -4,34 +4,28 @@ import { en } from '../src/i18n/en';
 import { zhHans } from '../src/i18n/zh-Hans';
 
 // Both builds use the REAL course content (see e2e/build-variants.sh).
-const REAL = 'http://127.0.0.1:4175'; // normal build: REVIEW.md has no zh-Hans row
-const HANS = 'http://127.0.0.1:4181'; // test-only zh-Hans row for module 1 (intake)
+const REAL = 'http://127.0.0.1:4175'; // normal build: the real REVIEW.md (zh-Hans registered 2026-12-11)
+const HANS = 'http://127.0.0.1:4181'; // gate test: real zh-Hans rows removed, only module 1 (intake) registered
 
 const lang = (page: Page) => page.evaluate(() => document.documentElement.lang);
 
-test.describe('normal build: no Simplified Chinese on the live site', () => {
+test.describe('normal build: Simplified Chinese is live (owner approved 2026-12-11)', () => {
   test.use({ baseURL: REAL });
 
-  test('no zh-Hans files are shipped, and en / zh-Hant still are', () => {
-    expect(existsSync('dist-real/content/zh-Hans')).toBe(false);
-    expect(existsSync('dist-real/content/en/stages.json')).toBe(true);
-    expect(existsSync('dist-real/content/zh-Hant/stages.json')).toBe(true);
+  test('zh-Hans files are shipped for all three stages, alongside en and zh-Hant', () => {
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) expect(existsSync(`dist-real/content/${loc}/stages.json`)).toBe(true);
+    const text = readFileSync('dist-real/content/zh-Hans/foundations/intake/module.json', 'utf8');
+    expect(text).toContain('个案');
+    expect(text).not.toContain('個案');
+    expect(existsSync('dist-real/content/zh-Hans/dbt/dbt-tib/module.json')).toBe(true);
   });
 
-  test('the switch offers only Traditional Chinese, in English and in Traditional Chinese', async ({ page }) => {
+  test('the switch offers Simplified Chinese, and a saved zh-Hans choice is kept', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('button', { name: '繁體中文' })).toBeVisible();
-    await page.waitForLoadState('networkidle');
-    await expect(page.getByRole('button', { name: '简体中文' })).toHaveCount(0);
-    await page.getByRole('button', { name: '繁體中文' }).click();
-    await expect(page.getByRole('button', { name: 'English' })).toBeVisible();
-    await expect(page.getByRole('button', { name: '简体中文' })).toHaveCount(0);
-  });
-
-  test('a saved zh-Hans choice falls back to Traditional Chinese', async ({ page }) => {
+    await expect(page.getByRole('button', { name: '简体中文' })).toBeVisible();
     await page.addInitScript(() => localStorage.setItem('cm.practice.locale', 'zh-Hans'));
     await page.goto('/');
-    await expect.poll(() => lang(page)).toBe('zh-Hant');
+    await expect.poll(() => lang(page)).toBe('zh-Hans');
   });
 });
 
