@@ -31,7 +31,7 @@
 
 分支 `claude/zh-hans` 的測試（2026-12-10，基線同為 1164＋142＋106、e2e 103＋4 跳過）：`npm run check` 1201＋142＋106 個通過（新增 37 個：轉換 14、建置 11、樣本 3、介面和切換 9）；`npm run e2e` 108 個通過（新增 5）、4 個跳過（同一批需要服務金鑰的測試）。
 
-最後一次完整測試（2026-12-11，簡體中文登記上線後）：`npm run check` 1274＋142＋106 個通過；`npm run e2e` 123 個通過、4 個跳過（同一批需要服務金鑰的測試）。正式建置有 en、zh-Hant、zh-Hans 三種語言，三個階段 20 個模組。擁有人 12-11 確認簡體用語（`content/zh-Hans-terms.yaml` 37 條改為已確認），同意原文在 `docs/reviews/2026-12-10-zh-hans-sample.md` 末尾。e2e 的 `dist-hans` 改為「去掉真實 zh-Hans 登記、只登記模組 1」，繼續測試閘門。
+最後一次完整測試（2026-12-12，整合 `claude/public-landing`，已上線）：`npm run check` 1336＋142＋106 個通過；`npm run e2e` 135 個通過、4 個跳過（同一批需要服務金鑰的測試）。新增公開入口頁（未登入的 `/` 顯示說明和「不用帳號，直接練習」）、OG／Twitter 預覽（`public/og-image.png`）、`robots.txt`、`sitemap.xml`（24 個公開網址）、私頁 noindex。沒有追蹤碼。尚未在真實 Cloudflare 上核實 `_headers` 和預覽標籤（這個環境連不到 workers.dev），請擁有人在手機打開網址並在 Threads 貼一次看預覽。
 
 2026-12-05 在分支 `claude/dbt-m4-m6b`（DBT 模組 4–6）：`npm run check` 1043＋142＋106 個通過（基線 1042＋142＋106，新增 1 個測試：正式建置只顯示已登記的 DBT 模組）；`npm run e2e` 72 個通過、4 個跳過（基線相同）。審核工作台對三個新模組的自動預檢警告都是 0。
 
