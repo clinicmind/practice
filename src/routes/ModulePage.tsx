@@ -4,6 +4,8 @@ import { useExtrasEnabled } from '../extras/ExtrasContext';
 import { LazyCompareCheck } from '../extras/lazy';
 import { LEVELS, isDecision } from '../content/schema';
 import { useT } from '../i18n';
+import { describeText } from '../seo/describe';
+import { usePageMeta } from '../seo/PageMeta';
 import { itemMet, levelPassed } from '../progress/rules';
 import { Meter } from '../components/Meter';
 import { modulePath } from '../stages';
@@ -15,6 +17,7 @@ export function ModulePage() {
   const { stage, slug, bundle, attempts, decisions, levels, unreviewed } = useGate();
   const extras = useExtrasEnabled();
   const notice = (useLocation().state as { notice?: string } | null)?.notice;
+  usePageMeta(`${bundle.meta.title} · ${s.appName}`, describeText(bundle.meta.intro));
   return (
     <div>
       <h1>{bundle.meta.title}</h1>

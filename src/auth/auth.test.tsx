@@ -123,11 +123,13 @@ describe('route guards', () => {
     await waitFor(() => expect(path).toBe('/'));
   });
 
-  test('sign out returns to /login', async () => {
+  test('sign out returns to the entry page (the home page, which says what this is and links to class sign-in)', async () => {
     const fake = createFakeBackend({ userId: STUDENT.id, profile: STUDENT });
     renderApp('/', fake);
     await userEvent.click(await screen.findByRole('button', { name: en.auth.signOut }));
-    await waitFor(() => expect(path).toBe('/login'));
+    expect(await screen.findByRole('heading', { level: 1, name: en.landing.heading })).toBeInTheDocument();
+    expect(path).toBe('/');
+    expect(screen.getByRole('link', { name: en.guest.classLogin })).toBeInTheDocument();
     expect(fake.calls.signOut).toBe(1);
   });
 });

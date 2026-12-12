@@ -21,6 +21,7 @@ import { ReportsProvider, useReportsEnabled, type ReportsApi } from './reports/R
 import { ReflectPage } from './routes/ReflectPage';
 import { StagePage } from './routes/StagePage';
 import { WalkthroughPage } from './routes/WalkthroughPage';
+import { RouteRobots } from './seo/PageMeta';
 import { DEFAULT_STAGE } from './stages';
 
 // The supervisor and report screens are not part of a student's first visit: they load when opened.
@@ -71,6 +72,7 @@ function AppRoutes({ store, wasReset, backend, storage }: {
   return (
     <LocaleProvider>
     <AuthProvider backend={backend} storage={storage}>
+      <RouteRobots />
       <Layout wasReset={wasReset}>
         <Suspense fallback={<p role="status" className="muted">…</p>}>
           <RouteTable store={store} backend={backend} storage={storage} />

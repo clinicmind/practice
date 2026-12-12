@@ -1,7 +1,7 @@
 # 交接文件
 
 最後更新：2026-12-10。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
-最後更新：2026-12-10（分支 `claude/zh-hans`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-12（分支 `claude/public-landing`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 ## 1. 現況
 
@@ -26,6 +26,7 @@
 | 無障礙與效能檢查（分支 `claude/a11y-perf`，2026-12-06，**未合併**） | 完成，等顧問覆核。axe-core 掃描中英、桌面和 320px：修正 1 個對比問題、1 個標題層級問題、一批小於 44px 的連結；中文字型 CSS 改成只在需要時載入；督導和報告頁改成按需載入。內容、`supabase/`、`content/` 沒動 | `npm run check` 1146＋142＋106 通過；`npm run e2e` 98 通過、4 跳過（基線 86＋4；新增 `e2e/a11y.spec.ts` 12 個）。細節見第 5 節「無障礙與效能」 |
 | 自學模式＋離線 PWA（2026-12-10，已上線） | 完成，等顧問覆核。未登入者在登入頁可選「不用帳號，直接練習」，用本機 store，全部已審核階段開放，沒有督導／報告／AI。可安裝、可離線。自學者之後登入班級時，會先問要不要把這部裝置的作答帶進帳號（見第 5 節「自學模式與離線」）。沒動 `content/`、`supabase/`。 | `npm run check` 1185＋142＋106 通過（基線 1164＋142＋106，新增 21）；`npm run e2e` 109 通過、4 跳過（基線 103＋4，新增 6）。截圖檢查：正式建置登入頁和自學首頁，英文／繁中，1280 和 360px，無水平捲動 |
 | 學習證據（2026-12-10，已上線） | 完成，等顧問覆核。學生「我的進步」頁（`/progress`）、督導「證據」面板（班級頁每班一塊）、匯總 CSV、評估方案草稿 `docs/research/evaluation-protocol.md`。不新增資料表、不新增 migration、不收集新資料。在 extras 開關內 | `npm run check` 1216＋142＋106 通過（基線 1164，新增 52）；`npm run e2e` 113 通過、4 跳過（基線 103＋4，新增 10）。桌面和 360px、英文和繁中都截圖檢查過（虛構資料）。細節見下方「學習證據」段 |
+| 公開入口頁＋分享預覽＋搜尋引擎（2026-12-12，分支 `claude/public-landing`，**未合併**） | 完成，等顧問覆核。未登入者的首頁（`/`，以及公開的階段頁、模組頁網址）先顯示入口頁：一句話說明、三階段和模組數（讀課程內容，不寫死）、「不用帳號，直接練習」為主按鈕、「班級登入」為次按鈕、怎樣用 3 步、這不是什麼、個案都是虛構的。字串在頂層鍵 `landing`（英文、繁中手寫，簡中自動產生）。連結預覽：`index.html` 的 Open Graph／Twitter 標籤＋`public/og-image.png`（1200×630，`node scripts/make-og-image.mjs` 產生）。`robots.txt`、`sitemap.xml`（正式建置：首頁＋3 個階段頁＋20 個模組頁）、每個階段和模組一個有自己 title／description／canonical 的 HTML 檔，建置時由 `scripts/seo.ts` 產生。私頁 `noindex`（頁面內標籤＋`public/_headers`）。沒有追蹤碼、沒有 cookie。沒動 `content/`、`supabase/` | `npm run check` 1336＋142＋106 通過；`npm run e2e` 135 通過、4 跳過（既有）；三語×桌面／360px 截圖檢查 |
 | 階段 4：AI 回饋 | 設計規格已定。AI 回饋的成本估算（成本腳本 19 個單元測試；定價 2026-11-23 讀官方定價頁）和一致性檢驗設計在 `docs/plans/2026-11-23-ai-feedback-*.md`，沒有實作、沒有呼叫付費 API。DBT 的個案 Client J 和 EFT 的 Client R 都已確認 | — |
 
 分支 `claude/zh-hans` 的測試（2026-12-10，基線同為 1164＋142＋106、e2e 103＋4 跳過）：`npm run check` 1201＋142＋106 個通過（新增 37 個：轉換 14、建置 11、樣本 3、介面和切換 9）；`npm run e2e` 108 個通過（新增 5）、4 個跳過（同一批需要服務金鑰的測試）。
@@ -166,6 +167,17 @@
 - 測試：`src/guest.test.tsx`（13）、`src/pwa/PwaBanner.test.tsx`（4）、`sw/rules.test.ts`（4）、`e2e/guest-pwa.spec.ts`（6，新的建置變體 `dist-guest`，埠 4180：雲端模式但 Supabase 位址不存在，所以任何打到後端的請求都會失敗；測「自學者沒有任何請求送到後端」）。離線測試用 `context.setOffline(true)`；對照組（封鎖 service worker）會失敗，證明測試真的靠它。其他 e2e 一律 `serviceWorkers: 'block'`（`playwright.config.ts`），行為不變。`npm run check` 和 `build` 多了 `tsc --noEmit -p sw`。
 - 沒測到：新版本提示在真實瀏覽器的完整更新流程（只有元件單元測試；`SKIP_WAITING` 訊息處理沒有端到端測試）；真實手機和 iOS Safari（iOS 對 PWA 有自己的儲存空間清除規則，自學者 7 天不開可能被清掉進度，這點值得在自學頁面告知，目前說明文字只寫了「清除瀏覽資料」）；擁有人未審過 `guest` 底下的新介面文字。
 - 給顧問的設計選擇：登入頁上自學卡片放在登入表單**下方**（班級學生仍是主要使用者）。若要主推自學者，可對調順序，只改 `LoginPage.tsx`。
+
+**公開入口頁與搜尋／分享（2026-12-12，分支 `claude/public-landing`）**
+- 入口頁：`src/landing/Landing.tsx`。`RequireAuth` 在未登入時，對公開網址（`src/seo/publicPaths.ts`：`/`、`/s/:stage`、`/s/:stage/m/:slug`）原地顯示入口頁，不跳轉；其他網址仍跳 `/login`（舊行為）。主按鈕呼叫 `startGuest()`，網址不變，所以從搜尋或分享連結進模組頁的人按下去就直接開那個模組。「班級登入」連到 `/login`（帶 `from`）。文字只用現有已審核簡介、介面文字和頁尾免責聲明能支持的內容；沒有成效承諾、人數、評價（有測試擋關鍵字）。
+- **改了 2 個既有測試**，因為前提變了：`guest.test.tsx`「登入頁提供自學」改從 `/login` 開始；`auth.test.tsx`「登出後」改為回到入口頁（原本回 `/login`）。`e2e/guest-pwa.spec.ts` 的 `startGuest` 和第一個測試也改為經過入口頁。
+- 頁面 title／description：執行時由 `usePageMeta`（入口頁、階段頁、模組頁，隨語言）設定；`RouteRobots` 對非公開網址加 `<meta name="robots" content="noindex">`。
+- 靜態檔（`scripts/seo.ts`，由 `vite.config.ts` 外掛在建置後執行）：`robots.txt`（全部允許，故意不 Disallow，否則爬蟲看不到 noindex）、`sitemap.xml`、`s/<階段>.html`、`s/<階段>/m/<模組>.html`（英文的 title／簡介，canonical 和 og:url 用各頁網址）。檔名用 `.html` 而不是資料夾加 `index.html`，因為 `vite preview` 對後者不做無斜線對應；**Cloudflare 對 `/foo` 提供 `foo.html` 是照文件推理，沒在真實 Cloudflare 上測過**。若不生效，網站仍正常（退回 SPA 的 index.html，執行時再設 title）。上線後請開 `view-source:` 檢查一個模組網址。
+- 網站網址：建置變數 `SITE_URL`，預設 `https://practice.clinicmind-inquire.workers.dev`。搬到自己的網域時要設，否則預覽圖和 sitemap 指向舊網址。
+- 預覽圖和描述不能依語言切換（社群爬蟲不跑 JS），所以 `index.html` 的描述中英並列，`<html lang="en">`。
+- `public/_headers` 加了私頁的 `X-Robots-Tag: noindex`；預覽伺服器不套用 `_headers`，只測了檔案內容。清單要和 `scripts/seo.ts` 的 `PRIVATE_PATHS`、`publicPaths.ts` 同步。
+- PWA：`s/**` 不進預快取（`vite.config.ts` 的 `globIgnores`）。
+- 沒測到：真實 Cloudflare 的 `_headers` 和 `.html` 對應；Threads／Facebook 實際抓到的預覽（要上線後用各平台的分享偵錯工具）；真實手機。
 
 **環境**
 - 這個雲端環境的網路是白名單制。名為「ClinicMind」的環境已開放正式的 Supabase 網址。其他網址被擋時，用環境工具提出申請。

@@ -5,6 +5,25 @@
   Referrer-Policy: no-referrer
   Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://amjukuutiqnsprgzxkan.supabase.co
 
+# Pages that belong to one signed-in person, or are plumbing, ask search engines not to list them. The app also sets a
+# noindex tag on them (src/seo/PageMeta.tsx). Keep this list in step with PRIVATE_PATHS in scripts/seo.ts.
+/login
+  X-Robots-Tag: noindex
+/join
+  X-Robots-Tag: noindex
+/auth/*
+  X-Robots-Tag: noindex
+/supervisor*
+  X-Robots-Tag: noindex
+/reports*
+  X-Robots-Tag: noindex
+/progress
+  X-Robots-Tag: noindex
+/review
+  X-Robots-Tag: noindex
+/supervision-prep
+  X-Robots-Tag: noindex
+
 # The service worker and the manifest must always be re-checked, or a new version never reaches the students' devices.
 /sw.js
   Cache-Control: no-cache

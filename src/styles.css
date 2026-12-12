@@ -373,3 +373,16 @@ html[lang='zh-Hans'] {
   --serif: 'Newsreader Variable', 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
   --sans: 'Instrument Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+
+/* ---------- entry page (signed out): what this is, and the way in ---------- */
+.landing-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1rem; }
+.landing-actions .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.landing-stages, .landing-steps { padding-left: 1.25rem; margin: 0 0 0.85rem; }
+.landing-stages { list-style: none; padding-left: 0; }
+.landing-stages li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.landing-stages li:last-child { border-bottom: 1px solid var(--line); }
+.landing-stages .module-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 520; }
+html[lang='zh-Hant'] .landing-stages .module-title ,
+html[lang='zh-Hans'] .landing-stages .module-title { font-weight: 700; font-size: 1.15rem; }
+.landing-steps li, .landing section ul:not(.landing-stages) li { margin-bottom: 0.6rem; }
+.landing section ul:not(.landing-stages) { padding-left: 1.25rem; }

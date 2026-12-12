@@ -14,6 +14,8 @@ import type { ProgressStore } from '../progress/types';
 import { NotFound } from '../routes/NotFound';
 import { StoreProvider } from '../StoreContext';
 import { useAuth, type Profile } from './AuthContext';
+import { Landing } from '../landing/Landing';
+import { isPublicPath } from '../seo/publicPaths';
 import { readGuestFlag, writeGuestFlag } from './guest';
 import { rememberReturnTo } from './returnTo';
 import type { Backend } from './supabase';
@@ -124,7 +126,9 @@ export function RequireAuth({ store, backend, storage }: { store: ProgressStore;
 
   switch (status) {
     case 'loading': return <Loading />;
-    case 'signedOut': return <Navigate to="/login" replace state={{ from: here }} />;
+    // The home page and public stage and module addresses say what this is, with the way in. Any other address needs
+    // a sign-in (or self-study) first, as before.
+    case 'signedOut': return isPublicPath(loc.pathname) ? <Landing /> : <Navigate to="/login" replace state={{ from: here }} />;
     case 'needsCohort': return <Navigate to="/join" replace />;
     case 'local': return <StoreProvider store={store}><Outlet /></StoreProvider>;
     // Self-study: the browser store, every stage open, and nothing that needs the backend.

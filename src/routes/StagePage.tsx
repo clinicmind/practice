@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useT } from '../i18n';
+import { usePageMeta } from '../seo/PageMeta';
 import { DEFAULT_STAGE, modulePath } from '../stages';
 import { useStageData } from '../useStageData';
 import { NotFound } from './NotFound';
@@ -11,6 +12,11 @@ export function StagePage({ extra = null }: { extra?: ReactNode } = {}) {
   const s = useT();
   const state = useStageData();
   const notice = (useLocation().state as { notice?: string } | null)?.notice;
+  const ready = state.status === 'ready' ? state.data : undefined;
+  usePageMeta(
+    ready ? `${ready.stage.title} · ${s.appName}` : undefined,
+    ready ? s.landing.stageMetaDescription(ready.stage.title, ready.visible.length) : undefined,
+  );
 
   if (state.status === 'loading') return <p>{s.common.loading}</p>;
   if (state.status === 'notfound') return <NotFound />;

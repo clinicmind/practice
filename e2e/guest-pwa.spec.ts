@@ -8,8 +8,8 @@ const LONG = 'A response that is long enough to count.';
 
 async function startGuest(page: Page) {
   await page.goto('/');
-  await expect(page).toHaveURL(/\/login$/);
   await page.getByRole('button', { name: 'Practise without an account' }).click();
+  await expect(page.getByRole('note')).toContainText('Self-study mode');
   await expect(page).toHaveURL(`${BASE}/`);
 }
 
@@ -28,6 +28,8 @@ test.describe('self-study (no account)', () => {
 
   test('the sign-in page offers it, and says where progress lives; class sign-in is still the form', async ({ page }) => {
     await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1, name: 'Deliberate practice for trainee therapists' })).toBeVisible(); // the entry page (e2e/landing.spec.ts)
+    await page.getByRole('link', { name: 'Class sign-in' }).click();
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
     await expect(page.getByLabel('Email address')).toBeVisible();

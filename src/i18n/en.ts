@@ -178,6 +178,34 @@ const enStrings = {
     offlineReady: 'Ready to use offline. Modules you have opened are saved on this device.',
     dismiss: 'Dismiss',
   },
+  // The public entry page: what a first-time visitor sees before signing in. Facts only: what the tool does and
+  // does not do. No promises about results, no numbers about users, no reviews.
+  landing: {
+    metaTitle: 'ClinicMind Practice · Deliberate practice for trainee therapists',
+    metaDescription:
+      "Free deliberate practice for trainee therapists: follow a fictional client's sessions, practise at three levels, compare your response with an example, then reflect. No account needed.",
+    stageMetaDescription: (stage: string, modules: number) =>
+      `${stage}: ${modules === 1 ? '1 module' : `${modules} modules`} of walkthrough, practice and reflection for trainee therapists. Free, no account needed.`,
+    heading: 'Deliberate practice for trainee therapists',
+    lede: "Follow a fictional client through their sessions. Practise what you would say at three levels of difficulty. Compare your response with an example. Then reflect on what you noticed.",
+    classHelp: 'Joining a class with a supervisor? Sign in with your email instead.',
+    stagesHeading: 'What you can practise',
+    stageModules: (n: number) => (n === 1 ? '1 module' : `${n} modules`),
+    howHeading: 'How it works',
+    how: [
+      'Walk through a session. Read what the client says. Choose or write what you would say. Then see what the therapist actually said, and why.',
+      'Practise at three levels: Easy, Medium and Hard. Write your own response to a client’s words and tick which of three criteria it met. Then see an example response, why it works, and a common slip to avoid.',
+      'Reflect. Answer a few prompts about what you noticed in the module.',
+    ] as string[],
+    notHeading: 'What this is not',
+    not: [
+      'It is not therapy.',
+      'It is not clinical advice.',
+      'It does not cover risk assessment or crisis response. If someone is at risk, follow your placement’s policy and contact your supervisor.',
+    ] as string[],
+    fictionHeading: 'Every client is fictional',
+    fiction: 'The clients in this course are made up for teaching. They are not based on real cases. Please do not write real client information in your answers.',
+  },
   supervisor: {
     heading: 'Your cohorts',
     loadError: 'Could not load your cohorts. Check your connection and try again.',

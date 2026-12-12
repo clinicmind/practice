@@ -62,9 +62,9 @@ const TEXT = 'I would reflect the worry and then ask what it is like to carry it
 describe('self-study mode (no account)', () => {
   test('the sign-in page offers practice without an account, and explains where progress lives', async () => {
     const fake = createFakeBackend();
-    renderApp('/', fake, new Mem());
-    await waitFor(() => expect(path).toBe('/login'));
-    expect(screen.getByRole('heading', { name: en.auth.loginHeading })).toBeInTheDocument();
+    // The home page is the entry page now (src/landing.test.tsx); the sign-in page is one click away and still offers it.
+    renderApp('/login', fake, new Mem());
+    expect(await screen.findByRole('heading', { name: en.auth.loginHeading })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: en.guest.start })).toBeInTheDocument();
     expect(screen.getByText(en.guest.limits)).toBeInTheDocument();
   });
