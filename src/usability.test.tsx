@@ -106,6 +106,23 @@ describe('practice navigation', () => {
     expect(await screen.findByText(en.drill.questionOf(4, 10))).toBeInTheDocument();
   });
 
+  test('Next and Previous take the learner back to the top of the page', async () => {
+    const user = userEvent.setup();
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    await seedAttempts(['intake-e01', 'intake-e02', 'intake-e03']);
+    mountApp('/s/foundations/m/intake/drills/easy');
+    await screen.findByText(en.drill.questionOf(4, 10));
+    expect(scroll).not.toHaveBeenCalled(); // opening on the right question does not move the page
+    await user.click(screen.getByRole('button', { name: en.drill.previous }));
+    await screen.findByText(en.drill.questionOf(3, 10));
+    expect(scroll).toHaveBeenLastCalledWith({ top: 0, left: 0 });
+    await user.click(screen.getByRole('button', { name: en.drill.next }));
+    await screen.findByText(en.drill.questionOf(4, 10));
+    expect(scroll).toHaveBeenCalledTimes(2);
+    expect(document.activeElement).toHaveTextContent(en.drill.questionOf(4, 10));
+    scroll.mockRestore();
+  });
+
   test('the first question has no Previous button', async () => {
     mountApp('/s/foundations/m/intake/drills/easy');
     await screen.findByText(en.drill.questionOf(1, 10));
