@@ -183,11 +183,14 @@ test('walkthrough can be done with the keyboard only', async ({ page }) => {
     }
     throw new Error(`could not reach ${role} ${name} with Tab`);
   };
-  await tabTo(/Option A text/, 'radio');
-  await page.keyboard.press('ArrowDown'); // radio groups move with arrows: now Option B
+  await expect(page.getByRole('radio').first()).toBeVisible(); // wait for the page before pressing Tab
+  // The options are shuffled, so Tab until focus lands on whichever radio comes first.
+  for (let i = 0; i < 40 && !(await page.evaluate(() => (document.activeElement as HTMLInputElement | null)?.type === 'radio')); i++) await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => (document.activeElement as HTMLInputElement).type)).toBe('radio');
+  await page.keyboard.press('ArrowDown'); // radio groups move with arrows: the next option is chosen
   await tabTo(/confirm choice/i, 'button');
   await page.keyboard.press('Enter');
-  await expect(page.getByText('Why B is workable.')).toBeVisible();
+  await expect(page.locator('.decision.answered')).toBeVisible();
   await tabTo(/your response/i, 'textbox');
   await page.keyboard.type('my own words');
   await tabTo(/submit response/i, 'button');

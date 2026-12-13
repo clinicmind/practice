@@ -47,3 +47,27 @@ describe('PwaBanner', () => {
     expect(screen.getByRole('status')).toHaveTextContent(zhHant.guest.updateText);
   });
 });
+
+describe('"ready to use offline" is shown once', () => {
+  test('after it was shown, a later visit (a new page load) does not show it again', () => {
+    pwaStatus.offlineReady();
+    expect(pwaStatus.get().kind).toBe('offlineReady');
+    pwaStatus.reset(); // a new page load: the in-memory state is gone, the device remembers
+    pwaStatus.offlineReady();
+    expect(pwaStatus.get().kind).toBe('none');
+  });
+
+  test('a storage that cannot be written does not break the banner', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
+    pwaStatus.offlineReady();
+    expect(pwaStatus.get().kind).toBe('offlineReady');
+    vi.restoreAllMocks();
+  });
+
+  test('a new version is still announced after the offline notice was seen', () => {
+    pwaStatus.offlineReady();
+    pwaStatus.reset();
+    pwaStatus.needRefresh(() => {});
+    expect(pwaStatus.get().kind).toBe('update');
+  });
+});

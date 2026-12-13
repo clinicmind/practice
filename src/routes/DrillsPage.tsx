@@ -32,11 +32,13 @@ export function DrillsPage() {
   const [reload, setReload] = useState(0);
 
   const questionRef = useRef<HTMLParagraphElement>(null);
-  const movedOn = useRef(false);
+  // Focus follows the learner's own Next/Previous; reopening on the right question after a reload does not take it.
+  const navigated = useRef(false);
   useEffect(() => {
-    if (movedOn.current) questionRef.current?.focus();
-    movedOn.current = index > 0;
+    if (navigated.current) questionRef.current?.focus();
+    navigated.current = false;
   }, [index]);
+  const goTo = (by: 1 | -1) => { navigated.current = true; setIndex((i) => i + by); };
 
   useEffect(() => {
     let live = true;
@@ -49,9 +51,12 @@ export function DrillsPage() {
         if (!restored.current) {
           // Coming back after signing in again: reopen the question that has an unsaved answer.
           restored.current = true;
+          // Otherwise open on the first question that has no answer yet, not on the first question.
           const ds = b.drills.filter((d) => d.level === level);
-          const i = ds.findIndex((d) => loadDraft(d.id));
-          if (i > 0) setIndex(i);
+          const draft = ds.findIndex((d) => loadDraft(d.id));
+          const fresh = ds.findIndex((d) => !a.some((x) => x.itemId === d.id));
+          const start = draft >= 0 ? draft : fresh;
+          if (start > 0) setIndex(start);
         }
       })
       .catch(() => live && setError(true));
@@ -95,7 +100,10 @@ export function DrillsPage() {
       <p className="progress-line"><Meter met={met} total={drills.length} /> <span aria-live="polite">{s.drillsPage.progress(met, drills.length)}</span></p>
       {drill ? (
         <>
-          <p ref={questionRef} tabIndex={-1} className="muted">{s.drill.questionOf(index + 1, drills.length)}</p>
+          <div className="question-nav">
+            <p ref={questionRef} tabIndex={-1} className="muted">{s.drill.questionOf(index + 1, drills.length)}</p>
+            {index > 0 && <button type="button" className="btn" onClick={() => goTo(-1)}>{s.drill.previous}</button>}
+          </div>
           <DrillCard
             key={drill.id}
             drill={drill}
@@ -117,7 +125,7 @@ export function DrillsPage() {
               const m = (await loadModels(slug, other, stage))[drill.id];
               return m ? { locale: other, model: m } : null;
             }}
-            onNext={() => setIndex((i) => i + 1)}
+            onNext={() => goTo(1)}
             onReauth={() => void reauth()}
           />
         </>

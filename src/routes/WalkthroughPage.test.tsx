@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { en } from '../i18n/en';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
@@ -169,5 +170,85 @@ describe('WalkthroughPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/could not save/i);
     expect(box).toHaveValue('keep me');
     expect(screen.queryByText('ACTUAL-D2')).not.toBeInTheDocument();
+  });
+});
+
+describe('WalkthroughPage: option order and doing it again', () => {
+  const optionOrder = () => screen.getAllByRole('radio').map((r) => r.closest('label')!.textContent!.trim().slice(0, 5));
+
+  test('the options are shuffled each time the page is shown: the strong one is not always first', async () => {
+    const firsts = new Set<string>();
+    const orders = new Set<string>();
+    for (let i = 0; i < 24; i++) {
+      vi.spyOn(Math, 'random').mockReturnValue((i + 0.5) / 24);
+      const { unmount } = render(
+        <StoreProvider store={createLocalStore(new Mem())}>
+          <MemoryRouter initialEntries={['/m/intake/walkthrough/intake-s1']}>
+            <Routes><Route path="/m/:slug/walkthrough/:sessionId" element={<WalkthroughPage />} /></Routes>
+          </MemoryRouter>
+        </StoreProvider>,
+      );
+      await screen.findByRole('radio', { name: /OPT-A text/ });
+      const o = optionOrder();
+      expect([...o].sort()).toEqual(['OPT-A', 'OPT-B', 'OPT-C']);
+      firsts.add(o[0]);
+      orders.add(o.join());
+      unmount();
+      vi.restoreAllMocks();
+    }
+    expect(firsts.size).toBeGreaterThan(1);
+    expect(orders.size).toBeGreaterThan(2);
+  });
+
+  test('the order stays the same while the learner is working on the question', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await screen.findByRole('radio', { name: /OPT-A text/ });
+    const before = optionOrder();
+    await user.click(screen.getByRole('radio', { name: /OPT-C text/ }));
+    await user.click(screen.getByRole('radio', { name: /OPT-B text/ }));
+    expect(optionOrder()).toEqual(before);
+  });
+
+  test('a finished session offers "Walk through it again"; it does not delete earlier answers', async () => {
+    const user = userEvent.setup();
+    const store = createLocalStore(storage);
+    await store.saveDecision({ sessionId: 'intake-s1', decisionId: 'd1', optionId: 'a' });
+    await store.saveDecision({ sessionId: 'intake-s1', decisionId: 'd2', response: 'earlier answer' });
+    renderPage(store);
+    expect(await screen.findByText(/GOALS-NOTE/)).toBeVisible();
+    expect(screen.getByText(en.walkthrough.redoNote)).toBeVisible();
+    await user.click(screen.getByRole('button', { name: en.walkthrough.redo }));
+    // Back at the first decision point; the notes and later turns are hidden again.
+    expect(await screen.findByRole('button', { name: /confirm choice/i })).toBeVisible();
+    expect(screen.queryByText(/GOALS-NOTE/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/TURN-THREE/)).not.toBeInTheDocument();
+    expect(await store.listDecisions('intake-s1')).toHaveLength(2); // nothing was deleted
+    // Answer again: the new answers are added next to the old ones.
+    await user.click(screen.getByRole('radio', { name: /OPT-C text/ }));
+    await user.click(screen.getByRole('button', { name: /confirm choice/i }));
+    expect(await screen.findByText('Weak fit')).toBeVisible();
+    await user.type(await screen.findByRole('textbox', { name: /your response/i }), 'second time');
+    await user.click(screen.getByRole('button', { name: /submit response/i }));
+    expect(await screen.findByText(/GOALS-NOTE/)).toBeVisible();
+    expect(await store.listDecisions('intake-s1')).toHaveLength(4);
+  });
+
+  test('reloading after a redo shows the latest answers', async () => {
+    const store = createLocalStore(storage);
+    await store.saveDecision({ sessionId: 'intake-s1', decisionId: 'd1', optionId: 'a' });
+    await store.saveDecision({ sessionId: 'intake-s1', decisionId: 'd2', response: 'earlier answer' });
+    await store.saveDecision({ sessionId: 'intake-s1', decisionId: 'd1', optionId: 'c' });
+    await store.saveDecision({ sessionId: 'intake-s1', decisionId: 'd2', response: 'latest answer' });
+    renderPage(store);
+    expect(await screen.findByText('latest answer')).toBeVisible();
+    expect(screen.queryByText('earlier answer')).not.toBeInTheDocument();
+    expect(screen.getByText('Weak fit')).toBeVisible();
+  });
+
+  test('an unfinished session has no "again" button', async () => {
+    renderPage();
+    await screen.findByRole('button', { name: /confirm choice/i });
+    expect(screen.queryByRole('button', { name: en.walkthrough.redo })).not.toBeInTheDocument();
   });
 });

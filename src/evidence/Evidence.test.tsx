@@ -59,7 +59,7 @@ describe('my progress (local mode)', () => {
     const ret = await section(x.retention.heading);
     expect(ret.getByText(x.retention.row('1.0', '3.0', 10))).toBeInTheDocument();
     expect(ret.getByRole('img', { name: x.retention.chart(e.windows.d1, '1.0', '3.0') })).toBeInTheDocument();
-    expect(ret.getAllByText(e.notEnough(0))).toHaveLength(2); // 4 days and 2 weeks have no data
+    expect(ret.getAllByText(x.starter.soFar(0))).toHaveLength(2); // 4 days and 2 weeks have no data
 
     const cal = await section(x.calibration.heading);
     expect(cal.getByText(x.calibration.summary('40%', 5))).toBeInTheDocument();
@@ -78,10 +78,11 @@ describe('my progress (local mode)', () => {
     localStorage.setItem(COMPARE_KEY, JSON.stringify({ 'foundations/intake': { correct: 2, total: 3, at: ago(1) } }));
     mount('/progress');
     const ret = await section(x.retention.heading);
-    expect(ret.getByText(e.notEnough(1))).toBeInTheDocument();
+    expect(ret.getByText(x.starter.soFar(1))).toBeInTheDocument();
+    expect(ret.getByText(x.starter.retention(1))).toBeInTheDocument(); // says what to do, once
     expect(ret.queryByRole('img')).not.toBeInTheDocument();
     const dis = await section(x.discrimination.heading);
-    expect(dis.getByText(e.notEnough(3))).toBeInTheDocument();
+    expect(dis.getByText(x.starter.discrimination(3))).toBeInTheDocument();
     expect(dis.queryByRole('img')).not.toBeInTheDocument();
     const cur = await section(x.curves.heading);
     expect(cur.getAllByText(x.curves.thin(1)).length).toBeGreaterThan(0);

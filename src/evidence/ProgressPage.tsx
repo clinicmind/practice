@@ -54,11 +54,12 @@ export function ProgressPage() {
       <h1>{x.heading}</h1>
       <p className="lede">{x.lede}</p>
       <p className="muted">{x.localNote}</p>
-      {m.count === 0 && <p role="status">{x.noAttempts}</p>}
+      {m.count === 0 && <p role="status" className="starter">{x.noAttempts}</p>}
 
       <section className="card ev-card" aria-labelledby="ev-ret">
         <h2 id="ev-ret">{x.retention.heading}</h2>
         <Meaning shows={x.retention.shows} not={x.retention.notShows} />
+        {m.retention.every((w) => !w.enough) && <p className="starter">{x.starter.retention(Math.max(...m.retention.map((w) => w.n)))}</p>}
         {m.retention.map((w) => {
           const label = e.windows[w.key];
           return (
@@ -71,7 +72,7 @@ export function ProgressPage() {
                   <p>{x.retention.row(one(w.firstMean), one(w.laterMean), w.n)}</p>
                 </>
               ) : (
-                <p className="ev-thin">{e.notEnough(w.n)}</p>
+                <p className="ev-thin">{x.starter.soFar(w.n)}</p>
               )}
             </div>
           );
@@ -82,7 +83,7 @@ export function ProgressPage() {
         <h2 id="ev-dis">{x.discrimination.heading}</h2>
         <Meaning shows={x.discrimination.shows} not={x.discrimination.notShows} />
         {!enoughData(wk.n) ? (
-          <p className="ev-thin">{e.notEnough(wk.n)}</p>
+          <p className="ev-thin">{x.starter.discrimination(wk.n)}</p>
         ) : (
           <>
             <p>{x.discrimination.total(wk.points.reduce((a, p) => a + p.correct, 0), wk.n)}</p>
@@ -106,7 +107,7 @@ export function ProgressPage() {
         {cal.n === 0 ? (
           <p className="ev-thin">{x.calibration.none}</p>
         ) : !cal.enough ? (
-          <p className="ev-thin">{e.notEnough(cal.n)}</p>
+          <p className="ev-thin">{x.starter.calibration(cal.n)}</p>
         ) : (
           <>
             <p>{x.calibration.summary(pct(cal.rate ?? 0), cal.n)}</p>
@@ -122,7 +123,7 @@ export function ProgressPage() {
       <section className="card ev-card" aria-labelledby="ev-cur">
         <h2 id="ev-cur">{x.curves.heading}</h2>
         <Meaning shows={x.curves.shows} not={x.curves.notShows} />
-        {m.curves.length === 0 && <p className="ev-thin">{e.notEnough(0)}</p>}
+        {m.curves.length === 0 && <p className="ev-thin">{x.starter.curves}</p>}
         {m.curves.map((g) => {
           const n = g.criteria[0].points.length;
           const name = x.curves.group(skillName(g.skill), e.levelName[g.level] ?? g.level);

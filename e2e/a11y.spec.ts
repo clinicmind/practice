@@ -166,7 +166,7 @@ test.describe('fonts: Chinese fonts are fetched only when Chinese text is on scr
     await page.locator('textarea').waitFor();
     await expect.poll(() => hits.some((u) => u.endsWith('.css'))).toBe(true);
     await expect.poll(() => hits.some((u) => u.endsWith('.woff2'))).toBe(true);
-    expect(hits.filter((u) => u.endsWith('.woff2')).length).toBeLessThan(20);
+    expect(hits.filter((u) => u.endsWith('.woff2')).length).toBeLessThan(30); // a few more pieces since the criteria heading became visible text; still a small fraction of the hundreds in the font
     expect(hits.some((u) => u.endsWith('.woff'))).toBe(false); // the old fallback format is not shipped
   });
 });

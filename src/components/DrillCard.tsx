@@ -159,9 +159,13 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, get
 
       {phase === 'writing' && (
         <>
-          <button type="button" className="btn primary" disabled={blank} onClick={() => setPhase('rating')}>
-            {t.submit}
-          </button>
+          <div className="row">
+            <button type="button" className="btn primary" disabled={blank} onClick={() => setPhase('rating')}>
+              {t.submit}
+            </button>
+            {/* A question that was answered before can be passed over: coming back to it must not be a dead end. */}
+            {earlier.length > 0 && onNext && <button type="button" className="btn" onClick={onNext}>{t.next}</button>}
+          </div>
           {earlier.length > 0 && (
             <section>
               <h2 className="h-sub">{t.earlierAttempts}</h2>

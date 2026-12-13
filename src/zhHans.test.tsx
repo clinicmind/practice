@@ -68,13 +68,28 @@ describe('interface text (generated)', () => {
 });
 
 describe('language switch with zh-Hans', () => {
-  test('gate closed (no zh-Hans in REVIEW.md): the switch offers only the one other language, as today', async () => {
+  test('gate closed (no zh-Hans in REVIEW.md): the switch lists the two languages (the current one marked); no Simplified Chinese', async () => {
     serve(closed);
     mount();
     expect(await screen.findByRole('heading', { name: 'Foundations (fixture)' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '繁體中文' })).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole('button', { name: '简体中文' })).toBeNull());
-    expect(screen.getAllByRole('button', { name: /English|繁體中文|简体中文/ })).toHaveLength(1);
+    const all = screen.getAllByRole('button', { name: /English|繁體中文|简体中文/ });
+    expect(all.map((b) => b.textContent)).toEqual(['English', '繁體中文']);
+    expect(all.filter((b) => b.getAttribute('aria-current') === 'true').map((b) => b.textContent)).toEqual(['English']);
+  });
+
+  test('gate open: all three languages are listed, and the current one is marked', async () => {
+    serve(open);
+    const user = userEvent.setup();
+    mount();
+    await screen.findByRole('button', { name: '简体中文' });
+    const names = () => screen.getAllByRole('button', { name: /English|繁體中文|简体中文/ });
+    expect(names().map((b) => b.textContent)).toEqual(['English', '繁體中文', '简体中文']);
+    expect(names().filter((b) => b.getAttribute('aria-current') === 'true').map((b) => b.textContent)).toEqual(['English']);
+    await user.click(screen.getByRole('button', { name: '简体中文' }));
+    await screen.findByRole('heading', { name: '基础（测试）' });
+    expect(names().filter((b) => b.getAttribute('aria-current') === 'true').map((b) => b.textContent)).toEqual(['简体中文']);
   });
 
   test('gate closed: a saved zh-Hans choice falls back to Traditional Chinese', async () => {

@@ -3,13 +3,11 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { useReportsEnabled } from '../reports/ReportsContext';
 import { PwaBanner } from '../pwa/PwaBanner';
-import { LOCALE_NAME, useLocale, useT, type Locale } from '../i18n';
+import { LOCALE_NAME, useLocale, useT } from '../i18n';
 
 export function Layout({ children, wasReset }: { children: ReactNode; wasReset?: boolean }) {
   const s = useT();
   const { locale, setLocale, available } = useLocale();
-  // Two languages: one button to the other language (as before). Three: one button per other language.
-  const others: Locale[] = available.filter((l) => l !== locale);
   const [showReset, setShowReset] = useState(!!wasReset);
   const { status, profile, signOut } = useAuth();
   const reportsOn = useReportsEnabled() && status !== 'guest';
@@ -19,12 +17,22 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
       <header className="site-header">
         <Link to="/" className="brand">{s.appName}</Link>
         <span className="lang-switches" role="group" aria-label={s.common.language}>
-          {/* Keyed by position: with two languages the one button is reused, so keyboard focus stays on it after a switch. */}
-          {others.map((l, i) => (
-            <button key={i} type="button" className="btn lang-switch" lang={l} onClick={() => setLocale(l)}>
-              {LOCALE_NAME[l]}
-            </button>
-          ))}
+          {/* Every language is listed, so the reader can always see where they are. The current one is marked and does nothing:
+              aria-disabled (not disabled) keeps keyboard focus on it after a switch. */}
+          {available.map((l) => {
+            const current = l === locale;
+            return (
+              <button
+                key={l} type="button" lang={l}
+                className={current ? 'btn lang-switch current' : 'btn lang-switch'}
+                aria-current={current ? 'true' : undefined}
+                aria-disabled={current ? 'true' : undefined}
+                onClick={() => { if (!current) setLocale(l); }}
+              >
+                {LOCALE_NAME[l]}
+              </button>
+            );
+          })}
         </span>
         {reportsOn && <Link to="/reports" className="reports-link">{s.reports.nav}</Link>}
         {status === 'guest' && <Link to="/login" className="reports-link">{s.guest.classLogin}</Link>}

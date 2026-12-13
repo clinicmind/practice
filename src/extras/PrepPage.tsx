@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useT } from '../i18n';
 import { itemMet } from '../progress/rules';
+import { unsavedReflectionCount } from '../progress/reflectionDrafts';
 import type { Attempt, Reflection } from '../progress/types';
 import { ErrorBlock } from '../routes/ModuleGate';
 import { useCourse, type CourseData, type OpenItem } from './useCourse';
@@ -43,6 +44,16 @@ export function PrepPage() {
   const state = useCourse();
   const [chosen, setChosen] = useState<string[]>([]);
   const [reflectionId, setReflectionId] = useState<string | null>(null);
+  // Coming back to this tab (for instance after saving a reflection in another one) must show what is true now.
+  const [, bump] = useState(0);
+  const reload = state.status === 'ready' ? state.reload : undefined;
+  useEffect(() => {
+    const again = () => { bump((n) => n + 1); reload?.(); };
+    const onVisible = () => { if (document.visibilityState === 'visible') again(); };
+    window.addEventListener('focus', again);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => { window.removeEventListener('focus', again); document.removeEventListener('visibilitychange', onVisible); };
+  }, [reload]);
 
   if (state.status === 'loading') return <p>{s.common.loading}</p>;
   if (state.status === 'error') return <ErrorBlock message={t.loadError} onRetry={state.reload} />;
@@ -52,6 +63,7 @@ export function PrepPage() {
   const picked = items.filter((i) => chosen.includes(i.drill.id));
   const reflection = reflections.find((x) => x.r.id === reflectionId);
   const full = chosen.length >= MAX_PREP_ITEMS;
+  const unsaved = unsavedReflectionCount();
 
   return (
     <div>
@@ -87,8 +99,10 @@ export function PrepPage() {
         </section>
         <section aria-labelledby="prep-refl">
           <h2 id="prep-refl">{t.reflectionsHeading}</h2>
+          <p className="muted">{t.relation}</p>
+          {unsaved > 0 && <p role="status" className="notice">{t.unsavedReflection}</p>}
           {reflections.length === 0 ? (
-            <p className="muted">{t.noReflections}</p>
+            unsaved === 0 && <p className="muted">{t.noReflections}</p>
           ) : (
             <fieldset>
               <legend className="visually-hidden">{t.reflectionsHeading}</legend>

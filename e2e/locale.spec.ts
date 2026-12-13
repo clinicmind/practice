@@ -43,10 +43,15 @@ test('the switch works with the keyboard alone', async ({ page }) => {
   await expect(btn).toBeVisible();
   await btn.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'English' })).toBeFocused();
-  expect(await lang(page)).toBe('zh-Hant');
-  await page.keyboard.press('Space');
+  // Focus stays on the pressed button, which is now marked as the current language.
   await expect(page.getByRole('button', { name: '繁體中文' })).toBeFocused();
+  await expect(page.getByRole('button', { name: '繁體中文' })).toHaveAttribute('aria-current', 'true');
+  expect(await lang(page)).toBe('zh-Hant');
+  await page.keyboard.press('Space'); // the current language does nothing
+  expect(await lang(page)).toBe('zh-Hant');
+  await page.getByRole('button', { name: 'English' }).focus();
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('button', { name: 'English' })).toHaveAttribute('aria-current', 'true');
   expect(await lang(page)).toBe('en');
 });
 

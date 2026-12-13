@@ -72,6 +72,8 @@ test.describe('AI-on build: student', () => {
 
     // Reload: back at the question, the stored check is shown without pressing anything.
     await page.reload();
+    // The level now reopens on the next unanswered question; go back to the one that was answered.
+    await page.getByRole('button', { name: 'Previous question' }).click();
     await expect(page.getByRole('heading', { name: t.previousSummary })).toBeVisible();
     await expect(page.getByText(t.caveat)).toBeVisible();
     await expect(page.getByRole('button', { name: t.askButton })).toHaveCount(0);

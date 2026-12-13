@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { loadModule, loadStage, loadStages, type ContentLocale } from '../content/client';
 import type { Drill, ModuleBundle } from '../content/schema';
+import { useAuth } from '../auth/AuthContext';
 import { useLocale } from '../i18n';
+import { LEVELS } from '../content/schema';
 import { unlockedLevels, unlockedModules } from '../progress/rules';
 import { stageIsOpen, useOpenStageReader } from '../progress/stageAccess';
 import type { Attempt, Reflection } from '../progress/types';
@@ -25,7 +27,8 @@ export interface CourseData {
 export type CourseState =
   | { status: 'loading' }
   | { status: 'error'; reload: () => void }
-  | { status: 'ready'; data: CourseData };
+  /** `reload` reads everything again without going back to "loading". */
+  | { status: 'ready'; data: CourseData; reload: () => void };
 
 /**
  * Everything the student can open right now: stages their class has opened, reviewed modules only,
@@ -36,6 +39,7 @@ export function useCourse(): CourseState {
   const readGrants = useGrantReader();
   const readOpenStages = useOpenStageReader();
   const { locale } = useLocale();
+  const isGuest = useAuth().status === 'guest'; // self-study: nothing is locked, as in useStageData
   const [state, setState] = useState<CourseState>({ status: 'loading' });
   const [tick, setTick] = useState(0);
   const reload = useCallback(() => setTick((n) => n + 1), []);
@@ -68,20 +72,20 @@ export function useCourse(): CourseState {
           }
           return { bundle: await loadModule(m.slug, 'en', st.stage), contentLocale: 'en' as ContentLocale, title: m.title };
         }));
-        const unlocked = unlockedModules(decisions, prefix.map((m, i) => ({ slug: m.slug, sessions: loaded[i].bundle.sessions })));
+        const unlocked = isGuest ? prefix.map((m) => m.slug) : unlockedModules(decisions, prefix.map((m, i) => ({ slug: m.slug, sessions: loaded[i].bundle.sessions })));
         prefix.forEach((m, i) => {
           if (!unlocked.includes(m.slug)) return;
           const { bundle, contentLocale, title } = loaded[i];
-          const levels = unlockedLevels(attempts, bundle.drills, grants[m.slug] ?? []);
+          const levels = isGuest ? [...LEVELS] : unlockedLevels(attempts, bundle.drills, grants[m.slug] ?? []);
           for (const drill of bundle.drills) {
             if (levels.includes(drill.level)) items.push({ stage: st.stage, slug: m.slug, moduleTitle: title, contentLocale, drill, bundle });
           }
         });
       }
-      if (live) setState({ status: 'ready', data: { items, attempts, reflections } });
+      if (live) setState({ status: 'ready', data: { items, attempts, reflections }, reload });
     })().catch(() => live && setState({ status: 'error', reload }));
     return () => { live = false; };
-  }, [store, readGrants, readOpenStages, locale, tick, reload]);
+  }, [store, readGrants, readOpenStages, locale, isGuest, tick, reload]);
 
   return state;
 }

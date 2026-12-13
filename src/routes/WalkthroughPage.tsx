@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { DecisionPointView } from '../components/DecisionPointView';
 import { loadModule } from '../content/client';
@@ -21,6 +21,12 @@ export function WalkthroughPage() {
   const [decisions, setDecisions] = useState<Decision[] | null>(null);
   const [error, setError] = useState(false);
   const [reload, setReload] = useState(0);
+  // "Walk through it again": answers that were already saved when the learner pressed it are set aside for this run.
+  // They are never deleted; they stay in the record (and still count for unlocking).
+  const [earlier, setEarlier] = useState<ReadonlySet<string>>(new Set());
+  const topRef = useRef<HTMLHeadingElement>(null);
+  const restarted = useRef(false);
+  useEffect(() => { if (restarted.current) { restarted.current = false; topRef.current?.focus(); } });
 
   useEffect(() => {
     let live = true;
@@ -56,7 +62,11 @@ export function WalkthroughPage() {
   const session = bundle.sessions.find((s) => s.id === sessionId);
   if (!session) return <NotFound />;
 
-  const answerOf = (id: string) => decisions.find((d) => d.sessionId === session.id && d.decisionId === id);
+  // The newest answer for a decision point wins (a session that was walked through twice shows the second time).
+  const answerOf = (id: string) => decisions.reduce<Decision | undefined>(
+    (best, d) => (d.sessionId === session.id && d.decisionId === id && !earlier.has(d.id) && (!best || d.createdAt >= best.createdAt) ? d : best),
+    undefined,
+  );
   // Show turns up to and including the first unanswered decision point; nothing after it is rendered.
   const firstOpen = session.turns.findIndex((x) => isDecision(x) && !answerOf(x.id));
   const visible = firstOpen === -1 ? session.turns : session.turns.slice(0, firstOpen + 1);
@@ -64,11 +74,11 @@ export function WalkthroughPage() {
 
   return (
     <div>
-      <h1>{t.heading(session.title)}</h1>
+      <h1 ref={topRef} tabIndex={-1}>{t.heading(session.title)}</h1>
       <FallbackNotice />
       <ol className="turns">
         {visible.map((turn) => (
-          <li key={turn.id}>
+          <li key={`${turn.id}:${earlier.size}`}>
             {isDecision(turn) ? (
               <DecisionPointView
                 sessionId={session.id}
@@ -91,6 +101,17 @@ export function WalkthroughPage() {
           <p><strong>{t.notesAlliance}:</strong> {session.notes.alliance}</p>
           <p><strong>{t.notesFormulation}:</strong> {session.notes.formulation_update}</p>
         </section>
+      )}
+      {finished && (
+        <div>
+          <p className="muted">{t.redoNote}</p>
+          <button
+            type="button" className="btn"
+            onClick={() => { restarted.current = true; setEarlier(new Set(decisions.filter((d) => d.sessionId === session.id).map((d) => d.id))); }}
+          >
+            {t.redo}
+          </button>
+        </div>
       )}
       <p><Link to={modulePath(stage, slug)}>{t.backToModule}</Link></p>
     </div>

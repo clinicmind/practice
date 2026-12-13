@@ -152,3 +152,16 @@ describe('it cannot change whether a level is passed', () => {
     }
   });
 });
+
+describe('option order', () => {
+  test('the closer response is not always in the same place: about half the time it is first (real random source)', () => {
+    const b = bundle(Array.from({ length: 8 }, () => ({ fits: ['strong', 'workable', 'weak'] as ('strong' | 'workable' | 'weak')[] })));
+    let first = 0;
+    let total = 0;
+    for (let i = 0; i < 400; i++) {
+      for (const q of drawQuestions(b)) { total++; if (q.options[0].fit === 'strong') first++; }
+    }
+    expect(first / total).toBeGreaterThan(0.4);
+    expect(first / total).toBeLessThan(0.6);
+  });
+});

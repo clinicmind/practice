@@ -1,6 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import type { ContentLocale } from '../content/client';
+import { useAuth } from '../auth/AuthContext';
 import { useLocale, useT } from '../i18n';
 import type { Strings } from '../i18n/en';
 import { LEVELS, type Level, type ModuleBundle } from '../content/schema';
@@ -62,6 +63,7 @@ export function ModuleGate({ children }: { children: ReactNode }) {
   const { slug = '' } = useParams();
   const stage = useStageParam();
   const state = useStageData();
+  const isGuest = useAuth().status === 'guest';
   if (state.status === 'loading') return <p>{s.common.loading}</p>;
   if (state.status === 'notfound') return <NotFound />;
   if (state.status === 'locked') return <Navigate to="/" replace state={{ notice: s.stage.stageNotOpenNotice }} />;
@@ -84,7 +86,8 @@ export function ModuleGate({ children }: { children: ReactNode }) {
       </div>
     );
   }
-  const levels = unlockedLevels(data.attempts, bundle.drills, data.grants[slug] ?? []);
+  // Self-study: no level has to be earned first.
+  const levels = isGuest ? [...LEVELS] : unlockedLevels(data.attempts, bundle.drills, data.grants[slug] ?? []);
   return (
     <GateContext.Provider value={{ stage, slug, bundle, contentLocale: data.contentLocale[slug] ?? 'en', attempts: data.attempts, decisions: data.decisions, levels, unreviewed: !!entry.unreviewed }}>
       {children}

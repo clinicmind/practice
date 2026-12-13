@@ -10,7 +10,8 @@ export function ReviseOnce({ criteria, firstVersion }: { criteria: readonly stri
   const x = useT().practiceExtras.revise;
   const uid = useId();
   const [text, setText] = useState('');
-  const [focus, setFocus] = useState<number | null>(null);
+  // A criterion's index, or 'other' when none of the three is what the learner wants to improve.
+  const [focus, setFocus] = useState<number | 'other' | null>(null);
   const [shown, setShown] = useState(false);
   const ready = text.trim().length > 0 && focus !== null;
 
@@ -18,7 +19,7 @@ export function ReviseOnce({ criteria, firstVersion }: { criteria: readonly stri
     return (
       <section className="revise" aria-labelledby={`${uid}-h`}>
         <h3 id={`${uid}-h`}>{x.heading}</h3>
-        <p className="muted">{x.focusLabel(criteria[focus])}</p>
+        <p className="muted">{focus === 'other' ? x.focusLabelOther : x.focusLabel(criteria[focus])}</p>
         <div className="revise-pair" role="group" aria-label={x.compareLabel}>
           <div>
             <h4>{x.first}</h4>
@@ -29,6 +30,7 @@ export function ReviseOnce({ criteria, firstVersion }: { criteria: readonly stri
             <blockquote>{text}</blockquote>
           </div>
         </div>
+        <p className="practice-note">{x.practiceNote}</p>
         <p className="muted">{x.leaveNote}</p>
         <button type="button" className="btn" onClick={() => setShown(false)}>{x.edit}</button>
       </section>
@@ -45,10 +47,15 @@ export function ReviseOnce({ criteria, firstVersion }: { criteria: readonly stri
             <input type="radio" name={`${uid}-focus`} checked={focus === i} onChange={() => setFocus(i)} /> {c}
           </label>
         ))}
+        <label className="check">
+          <input type="radio" name={`${uid}-focus`} checked={focus === 'other'} onChange={() => setFocus('other')} /> {x.focusOther}
+        </label>
       </fieldset>
       <div className="field">
         <label htmlFor={`${uid}-text`}>{x.textLabel}</label>
-        <textarea id={`${uid}-text`} rows={4} value={text} onChange={(e) => setText(e.target.value)} />
+        {/* Said right next to the box, because this is the one place where typing looks like an answer that counts. */}
+        <p id={`${uid}-note`} className="practice-note">{x.practiceNote}</p>
+        <textarea id={`${uid}-text`} aria-describedby={`${uid}-note`} rows={4} value={text} onChange={(e) => setText(e.target.value)} />
       </div>
       <button type="button" className="btn primary" disabled={!ready} onClick={() => setShown(true)}>{x.show}</button>
     </section>

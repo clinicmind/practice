@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { DecisionPoint } from '../content/schema';
 import { useT } from '../i18n';
+import { newSeed, shuffledBySeed } from '../progress/order';
 import type { Decision, NewDecision } from '../progress/types';
 
 interface Props {
@@ -16,6 +17,8 @@ export function DecisionPointView({ sessionId, decision, answer, onAnswer }: Pro
   const t = s.walkthrough;
   const uid = useId();
   const [optionId, setOptionId] = useState<string | null>(null);
+  // The options are shown in a different order each time the question is opened, and stay put while it is open.
+  const [seed] = useState(newSeed);
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
@@ -71,7 +74,7 @@ export function DecisionPointView({ sessionId, decision, answer, onAnswer }: Pro
       {decision.type === 'choice' ? (
         <fieldset>
           <legend id={`${uid}-p`} className="prompt">{decision.prompt}</legend>
-          {(decision.options ?? []).map((o) => (
+          {shuffledBySeed(decision.options ?? [], seed).map((o) => (
             <label key={o.id} className="check">
               <input
                 type="radio"

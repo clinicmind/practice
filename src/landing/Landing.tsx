@@ -36,7 +36,7 @@ export function Landing() {
             {stages.stages.map((x) => (
               <li key={x.stage}>
                 <span className="module-title">{x.title}</span>{' '}
-                <span className="muted">{t.stageModules(x.modules)}</span>
+                <span className="muted stage-count">{t.stageModules(x.modules)}</span>
               </li>
             ))}
           </ul>

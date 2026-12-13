@@ -15,14 +15,16 @@ export function CriteriaPeek({ criteria, fold }: { criteria: readonly string[]; 
   const [open, setOpen] = useState(false);
   const shown = !fold || open;
   return (
-    <section className="criteria-peek">
+    <section className="criteria-peek" aria-labelledby={`${uid}-h`}>
+      {/* The heading is on the page, not only a hidden label: it names the list, and for a folded list it says what the button opens. */}
+      <h2 className="h-sub" id={`${uid}-h`}>{x.heading}</h2>
       {fold && (
         <button type="button" className="btn" aria-expanded={open} aria-controls={`${uid}-list`} onClick={() => setOpen((v) => !v)}>
           {open ? x.hide : x.show}
         </button>
       )}
       {shown && (
-        <ul id={`${uid}-list`} aria-label={x.heading} className="criteria-list">
+        <ul id={`${uid}-list`} aria-labelledby={`${uid}-h`} className="criteria-list">
           {criteria.map((c, i) => <li key={i}>{c}</li>)}
         </ul>
       )}

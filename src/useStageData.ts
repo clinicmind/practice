@@ -53,7 +53,10 @@ export function useStageData(): StageState {
   const store = useStore();
   const readGrants = useGrantReader();
   const readOpenStages = useOpenStageReader();
-  const isSupervisor = useAuth().status === 'supervisor';
+  const authStatus = useAuth().status;
+  const isSupervisor = authStatus === 'supervisor';
+  // Self-study has no class order to follow: every reviewed module and level is open.
+  const isGuest = authStatus === 'guest';
   const { locale } = useLocale();
   const [state, setState] = useState<StageState>({ status: 'loading' });
   const [tick, setTick] = useState(0);
@@ -132,7 +135,7 @@ export function useStageData(): StageState {
       const bundles: Record<string, ModuleBundle | undefined> = {};
       prefix.forEach((slug, i) => { bundles[slug] = loaded[i]; });
       // Walkthrough completion is keyed by session and decision ids, which are the same in both languages.
-      const unlocked = unlockedModules(
+      const unlocked = isGuest ? prefix : unlockedModules(
         decisions,
         prefix.map((slug, i) => ({ slug, sessions: loaded[i].sessions })),
       );
@@ -149,7 +152,7 @@ export function useStageData(): StageState {
       if (live) setState({ status: 'ready', data: { stage: { ...stage, title: stageTitle, ...(stageNotice ? { notice: stageNotice } : {}) }, visible, contentLocale, bundles, grants, unlocked, attempts, decisions } });
     })().catch(() => live && setState({ status: 'error', reload }));
     return () => { live = false; };
-  }, [stageName, store, readGrants, readOpenStages, isSupervisor, tick, reload, locationKey, locale]);
+  }, [stageName, store, readGrants, readOpenStages, isSupervisor, isGuest, tick, reload, locationKey, locale]);
 
   return state;
 }

@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useT } from '../i18n';
+import { clearReflectionDraft, loadReflectionDraft, saveReflectionDraft } from '../progress/reflectionDrafts';
 import type { Reflection } from '../progress/types';
 import { modulePath } from '../stages';
 import { useStore } from '../StoreContext';
 import { FallbackNotice, useGate } from './ModuleGate';
 
-function PromptForm({ promptId, text, entries, onSave }: {
-  promptId: string; text: string; entries: Reflection[]; onSave: (promptId: string, value: string) => Promise<void>;
+function PromptForm({ moduleSlug, promptId, text, entries, onSave }: {
+  moduleSlug: string; promptId: string; text: string; entries: Reflection[]; onSave: (promptId: string, value: string) => Promise<void>;
 }) {
   const s = useT();
   const t = s.reflect;
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState(() => loadReflectionDraft(moduleSlug, promptId));
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -25,6 +26,7 @@ function PromptForm({ promptId, text, entries, onSave }: {
     setSaved(false);
     try {
       await onSave(promptId, value);
+      clearReflectionDraft(moduleSlug, promptId);
       setValue('');
       setSaved(true);
     } catch {
@@ -36,7 +38,7 @@ function PromptForm({ promptId, text, entries, onSave }: {
   return (
     <section className="card">
       <label htmlFor={id}>{text}</label>
-      <textarea id={id} rows={4} value={value} onChange={(e) => setValue(e.target.value)} />
+      <textarea id={id} rows={4} value={value} onChange={(e) => { setValue(e.target.value); setSaved(false); saveReflectionDraft(moduleSlug, promptId, e.target.value); }} />
       {error && <p role="alert" className="error">{t.saveError}</p>}
       {saved && <p role="status">{t.saved}</p>}
       <button type="button" className="btn primary" disabled={value.trim().length === 0 || saving} onClick={() => void submit()}>
@@ -82,8 +84,9 @@ export function ReflectPage() {
     <div>
       <h1>{t.heading(bundle.meta.title)}</h1>
       <FallbackNotice />
+      <p className="muted">{t.prepRelation}</p>
       {bundle.meta.reflection_prompts.map((p) => (
-        <PromptForm key={p.id} promptId={p.id} text={p.text} entries={entries.filter((e) => e.promptId === p.id)} onSave={save} />
+        <PromptForm key={p.id} moduleSlug={slug} promptId={p.id} text={p.text} entries={entries.filter((e) => e.promptId === p.id)} onSave={save} />
       ))}
       <p><Link to={modulePath(stage, slug)}>{t.backToModule}</Link></p>
     </div>

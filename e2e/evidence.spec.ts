@@ -53,7 +53,7 @@ for (const { label, viewport } of views) {
       await page.getByRole('link', { name: en.evidence.nav }).click();
       await expect(page.getByRole('heading', { level: 1, name: en.evidence.student.heading })).toBeVisible();
       await expect(page.getByRole('img', { name: /first time .* later/ }).first()).toBeVisible();
-      await expect(page.getByText(en.evidence.notEnough(0)).first()).toBeVisible();
+      await expect(page.getByText(en.evidence.student.starter.soFar(0)).first()).toBeVisible();
       await expect(page.getByText(en.evidence.student.retention.shows)).toBeVisible();
       await noOverflow(page);
       await shot(page, `progress-en-${label}`);
@@ -69,10 +69,10 @@ for (const { label, viewport } of views) {
       await shot(page, `progress-zh-${label}`);
     });
 
-    test('a student with very little practice sees "not enough data" and no chart', async ({ page }) => {
+    test('a student with very little practice is told what to do next, and sees no chart', async ({ page }) => {
       await seedStudent(page, { rich: false });
       await page.goto('/progress');
-      await expect(page.getByText(en.evidence.notEnough(2)).first()).toBeVisible();
+      await expect(page.getByText(en.evidence.student.starter.retention(2))).toBeVisible();
       await expect(page.getByRole('img', { name: /first time/ })).toHaveCount(0);
       await noOverflow(page);
       await shot(page, `progress-thin-${label}`);

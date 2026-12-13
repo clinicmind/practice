@@ -27,6 +27,7 @@
 | 自學模式＋離線 PWA（2026-12-10，已上線） | 完成，等顧問覆核。未登入者在登入頁可選「不用帳號，直接練習」，用本機 store，全部已審核階段開放，沒有督導／報告／AI。可安裝、可離線。自學者之後登入班級時，會先問要不要把這部裝置的作答帶進帳號（見第 5 節「自學模式與離線」）。沒動 `content/`、`supabase/`。 | `npm run check` 1185＋142＋106 通過（基線 1164＋142＋106，新增 21）；`npm run e2e` 109 通過、4 跳過（基線 103＋4，新增 6）。截圖檢查：正式建置登入頁和自學首頁，英文／繁中，1280 和 360px，無水平捲動 |
 | 學習證據（2026-12-10，已上線） | 完成，等顧問覆核。學生「我的進步」頁（`/progress`）、督導「證據」面板（班級頁每班一塊）、匯總 CSV、評估方案草稿 `docs/research/evaluation-protocol.md`。不新增資料表、不新增 migration、不收集新資料。在 extras 開關內 | `npm run check` 1216＋142＋106 通過（基線 1164，新增 52）；`npm run e2e` 113 通過、4 跳過（基線 103＋4，新增 10）。桌面和 360px、英文和繁中都截圖檢查過（虛構資料）。細節見下方「學習證據」段 |
 | 公開入口頁＋分享預覽＋搜尋引擎（2026-12-12，分支 `claude/public-landing`，**未合併**） | 完成，等顧問覆核。未登入者的首頁（`/`，以及公開的階段頁、模組頁網址）先顯示入口頁：一句話說明、三階段和模組數（讀課程內容，不寫死）、「不用帳號，直接練習」為主按鈕、「班級登入」為次按鈕、怎樣用 3 步、這不是什麼、個案都是虛構的。字串在頂層鍵 `landing`（英文、繁中手寫，簡中自動產生）。連結預覽：`index.html` 的 Open Graph／Twitter 標籤＋`public/og-image.png`（1200×630，`node scripts/make-og-image.mjs` 產生）。`robots.txt`、`sitemap.xml`（正式建置：首頁＋3 個階段頁＋20 個模組頁）、每個階段和模組一個有自己 title／description／canonical 的 HTML 檔，建置時由 `scripts/seo.ts` 產生。私頁 `noindex`（頁面內標籤＋`public/_headers`）。沒有追蹤碼、沒有 cookie。沒動 `content/`、`supabase/` | `npm run check` 1336＋142＋106 通過；`npm run e2e` 135 通過、4 跳過（既有）；三語×桌面／360px 截圖檢查 |
+| 使用問題修正（2026-12-13，分支 `claude/usability-fixes`，**未合併**） | 完成，等顧問覆核。測試者在真實瀏覽器回報 12 項，全修。細節見第 5 節「使用問題修正」 | `npm run check` 1384＋142＋106 通過（基線 1336＋142＋106）；`npm run e2e` 全過（基線 135 通過、4 跳過）。桌面 1280／手機 360px、英文／繁中截圖檢查，無水平捲動 |
 | 階段 4：AI 回饋 | 設計規格已定。AI 回饋的成本估算（成本腳本 19 個單元測試；定價 2026-11-23 讀官方定價頁）和一致性檢驗設計在 `docs/plans/2026-11-23-ai-feedback-*.md`，沒有實作、沒有呼叫付費 API。DBT 的個案 Client J 和 EFT 的 Client R 都已確認 | — |
 
 分支 `claude/zh-hans` 的測試（2026-12-10，基線同為 1164＋142＋106、e2e 103＋4 跳過）：`npm run check` 1201＋142＋106 個通過（新增 37 個：轉換 14、建置 11、樣本 3、介面和切換 9）；`npm run e2e` 108 個通過（新增 5）、4 個跳過（同一批需要服務金鑰的測試）。
@@ -178,6 +179,23 @@
 - `public/_headers` 加了私頁的 `X-Robots-Tag: noindex`；預覽伺服器不套用 `_headers`，只測了檔案內容。清單要和 `scripts/seo.ts` 的 `PRIVATE_PATHS`、`publicPaths.ts` 同步。
 - PWA：`s/**` 不進預快取（`vite.config.ts` 的 `globIgnores`）。
 - 沒測到：真實 Cloudflare 的 `_headers` 和 `.html` 對應；Threads／Facebook 實際抓到的預覽（要上線後用各平台的分享偵錯工具）；真實手機。
+
+**使用問題修正（2026-12-13，分支 `claude/usability-fixes`）**
+1. 語言切換：列出全部語言，目前的是 `aria-current="true"`＋`aria-disabled`（不用 `disabled`，鍵盤焦點才不會消失），外觀是有框的標籤、不可點。切換後焦點留在按下的那顆。（`Layout.tsx`）
+2. 中文空格：全站規則是「數字和漢字之間一律有空格」（內容和介面都是，0 例外）。入口頁「基礎 8 個模組」其實有空格，但襯線／無襯線兩種字型交界讓空格看起來很窄，所以加 `.stage-count` 的 `margin-inline-start`。`src/css.test.ts` 掃 `zh-Hant.ts` 和產生的 `zh-Hans.ts`，擋住日後出現數字緊貼漢字。
+3. 練習題：重新整理後開在第一個「沒有作答」的題（有未送出的草稿則優先）；加「上一題」；寫作畫面若這題已有作答，也有「下一題」。注意：作答過但沒達標也算「已作答」。
+4. 選項次序：走讀的選擇題每次打開頁面洗牌（`src/progress/order.ts`，用種子＋選項 id，所以同一次打開內穩定、兩種語言同序）。「比較兩個回應」本來就隨機（`compareCheck.ts`），沒改；新增測試量測約一半機率貼切選項在前。
+5. 自學模式（`status === 'guest'`）：所有已審核模組和級別直接開（`useStageData`、`ModuleGate`、`useCourse`）。班級和本機模式不變（有測試）。
+6. 再改一次：加「都不是／其他」；框旁寫「這是練習，不會儲存，也不影響過關」。
+7. 走讀完成後有「重新走一次」。不刪除任何紀錄：按下時把當時已有的作答標為「這一輪不算」，新作答另外新增；畫面一律顯示每個決策點「最新」的作答。解鎖仍以任何作答為準。
+8. 兩種反思：反思頁和督導準備單各有一句說明。反思頁未儲存的文字存 sessionStorage（`reflectionDrafts.ts`），回到頁面還在；督導準備單有未儲存反思時顯示「有一則反思還沒儲存」，而不是「還沒有寫過反思」；視窗重新取得焦點時重讀。原因：準備單只讀已儲存的反思。
+9. 停用按鈕：不再用 `opacity`；主按鈕淺松綠底＋深字（≥6:1），其他停用按鈕字 5.7:1。`css.test.ts` 和 e2e 都量。
+10. 「我的進步」空狀態：改成說明先做什麼；督導面板的 `notEnough` 不變。
+11. 離線橫額：`cm.pwa.offline-seen.v1`（localStorage）。顯示過一次就記住，不再出現。沒有端到端測試（真 service worker 難以重現「每次都彈出」）；只有單元測試。
+12. 「What to aim for」：原本只是清單的 `aria-label`，畫面上從來沒有標題。現在是看得見的 `h2`（三語都是，簡中由繁中產生）。
+- 因此改了既有測試：語言切換鍵盤測試（焦點留在按下的鍵）、zh-Hans 只有一個按鈕的斷言、證據頁 `notEnough`、AI 回饋 e2e（重新整理後開在下一題，要按「上一題」）、走讀鍵盤 e2e（選項已洗牌）、字型請求上限 20→30（標題變成可見文字，多載幾個字型分片）。
+- 新的介面文字（未審核，請擁有人看措辭）：`drill.previous`、`walkthrough.redo/redoNote`、`reflect.prepRelation`、`practiceExtras.prep.relation/unsavedReflection`、`practiceExtras.revise.focusOther/practiceNote/focusLabelOther`、`evidence.student.starter.*`、`evidence.student.noAttempts`（改寫）。
+- 沒測到：真實手機、螢幕閱讀器、真實 Cloudflare。簡體版「What to aim for」只有單元測試。
 
 **環境**
 - 這個雲端環境的網路是白名單制。名為「ClinicMind」的環境已開放正式的 Supabase 網址。其他網址被擋時，用環境工具提出申請。

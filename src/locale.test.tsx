@@ -103,12 +103,34 @@ describe('language choice', () => {
     for (let i = 0; i < 10 && document.activeElement !== btn; i++) await user.tab();
     expect(btn).toHaveFocus();
     await user.keyboard('{Enter}');
-    expect(await screen.findByRole('button', { name: 'English' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: '基礎（測試）' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('zh-Hant');
-    expect(screen.getByRole('button', { name: 'English' })).toHaveFocus();
+    // Focus stays on the button that was pressed (it is now the current language), so it is not lost.
+    expect(screen.getByRole('button', { name: '繁體中文' })).toHaveFocus();
+    // Space on the current language does nothing.
     await user.keyboard(' ');
-    expect(await screen.findByRole('button', { name: '繁體中文' })).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('zh-Hant');
+    await user.click(screen.getByRole('button', { name: 'English' }));
     expect(document.documentElement.lang).toBe('en');
+  });
+
+  test('every language is listed, and the current one is marked and cannot be used', async () => {
+    const user = userEvent.setup();
+    mount();
+    const group = await screen.findByRole('group', { name: en.common.language });
+    const en_ = within(group).getByRole('button', { name: 'English' });
+    const zh_ = within(group).getByRole('button', { name: '繁體中文' });
+    expect(en_).toHaveAttribute('aria-current', 'true');
+    expect(en_).toHaveAttribute('aria-disabled', 'true');
+    expect(zh_).not.toHaveAttribute('aria-current');
+    await user.click(en_); // the current language does nothing
+    expect(document.documentElement.lang).toBe('en');
+    expect(localStorage.getItem(LOCALE_KEY)).toBeNull();
+    await user.click(zh_);
+    expect(await screen.findByRole('heading', { name: '基礎（測試）' })).toBeInTheDocument();
+    const group2 = screen.getByRole('group', { name: zhHant.common.language });
+    expect(within(group2).getByRole('button', { name: '繁體中文' })).toHaveAttribute('aria-current', 'true');
+    expect(within(group2).getByRole('button', { name: 'English' })).not.toHaveAttribute('aria-current');
   });
 });
 
