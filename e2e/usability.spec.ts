@@ -60,6 +60,17 @@ for (const width of [1280, 360]) {
       await noOverflow(page);
     });
 
+    test('practice: Next question goes back to the top of the page', async ({ page }) => {
+      await page.goto('/m/intake/drills/easy');
+      await answerDrill(page);
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+      await page.getByRole('button', { name: /next question/i }).click();
+      await expect(page.getByText('Question 2 of 10')).toBeVisible();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      await expect(page.getByText('Question 2 of 10')).toBeFocused();
+    });
+
     test('practice: "What to aim for" is on the page, in English and in Chinese', async ({ page }) => {
       await page.goto('/m/intake/drills/easy');
       await expect(page.getByRole('heading', { name: 'What to aim for' })).toBeVisible();
