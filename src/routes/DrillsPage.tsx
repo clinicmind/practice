@@ -35,7 +35,12 @@ export function DrillsPage() {
   // Focus follows the learner's own Next/Previous; reopening on the right question after a reload does not take it.
   const navigated = useRef(false);
   useEffect(() => {
-    if (navigated.current) questionRef.current?.focus();
+    if (navigated.current) {
+      // Muse 2026-12-13: after Next on a phone the page stayed at the bottom. Go back to the top first,
+      // then move focus without a second scroll (the sticky client bar can cover a scrolled-to element).
+      window.scrollTo({ top: 0, left: 0 });
+      questionRef.current?.focus({ preventScroll: true });
+    }
     navigated.current = false;
   }, [index]);
   const goTo = (by: 1 | -1) => { navigated.current = true; setIndex((i) => i + by); };
