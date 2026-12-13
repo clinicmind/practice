@@ -17,11 +17,11 @@ sessions:
             fit: strong
             note: "It stays on one step and asks for what she noticed. It names two places to look, mind and body, and leaves her to choose."
           - id: b
-            text: "What made you lose it?"
+            text: "You were fine before that email. What made you lose it like that? The missing hello, or something else?"
             fit: weak
             note: "It asks for a reason, and the answer will be a verdict on herself. It also skips the steps in between."
           - id: c
-            text: "Tell me everything from the start, and don't leave anything out."
+            text: "Tell me everything from the start, the whole morning, and don't leave anything out, even the small parts."
             fit: workable
             note: "It is thorough. But it asks for a long, unstructured telling, and 'don't leave anything out' can feel like being put on trial."
         actual: "The email arrives. What was the first thing you noticed, in your mind or in your body?"
@@ -38,11 +38,11 @@ sessions:
             fit: strong
             note: "It puts her links in order, in her words, and moves to the next one. She can hear that the chain is being built from what she said."
           - id: b
-            text: "That sounds really intense. How did you handle it?"
+            text: "That sounds really intense, the thought, the heat in your chest and the shaking, all at once. How did you handle it in the end, after all of that?"
             fit: workable
             note: "It is kind. But 'how did you handle it' is wide, and she may answer with a summary and skip the steps."
           - id: c
-            text: "Do you think the client meant it that way? 'Let's think again' might have been neutral."
+            text: "Do you think the client really meant it that way? 'Let's think again' might have been neutral. Clients often write short emails when they're busy, with no hello at all."
             fit: weak
             note: "It challenges her thought before the chain has been built. She will hear 'you were wrong', and she will stop telling you things."
         actual: "So: the thought 'they think I'm terrible', the heat in your chest, the shaking, then the long reply you deleted. What happened right after you deleted it?"
@@ -116,11 +116,11 @@ sessions:
             fit: strong
             note: "It agrees with her and asks her to choose. The place to intervene will be one she picked, and she is more likely to use it."
           - id: b
-            text: "The main problem is clearly the thought, 'they think I'm terrible'. Let's work on that first."
+            text: "The main problem is clearly the thought, 'they think I'm terrible'. Everything else on the list follows from it. Let's work on that first."
             fit: weak
             note: "You have chosen for her, and you have named a link as 'the problem'. It may be the wrong one, and she will hear it as a verdict on her thinking."
           - id: c
-            text: "I see four places where we could step in: the thought, the shaking, the ordering and the message."
+            text: "I see four places where we could step in: the thought, the shaking, the ordering and the message. Those are the ones I'd look at."
             fit: workable
             note: "It is useful, and it may even be right. But the list is yours, and she is left to agree."
         actual: "It is. Which one, when you look at the list, seems the most possible to change, even by a little?"
@@ -145,11 +145,11 @@ sessions:
             fit: strong
             note: "It validates her choice, and it keeps the work on a link she can reach, the one right before. The question stays concrete."
           - id: b
-            text: "We can't start there. It comes late in the chain, and it's easier to change earlier links."
+            text: "We can't start there, I'm afraid. It comes late in the chain, and it's easier to change the earlier links. Once those change, the ordering tends to change by itself, so let's begin at the top."
             fit: weak
             note: "It may be true. It overrules her choice and tells her that what she hates most is not the place to begin."
           - id: c
-            text: "Sure. Let's start with the eating. How often does that happen in a week?"
+            text: "Sure, that makes sense. Let's start with the eating, since that's the part you hate. How often does that happen in a week, and how much do you usually order?"
             fit: workable
             note: "It follows her. But a count moves the work away from the chain and toward numbers, and the question sounds like an audit."
         actual: "That's the part that costs you the most, so it makes sense to want to start there. Let's look at what's closest to it: the moment right before you ordered. What was going on in your body then?"

@@ -17,7 +17,7 @@ sessions:
             fit: strong
             note: "It keeps her own image and asks for her own picture of change. The goal that comes out of it will be hers."
           - id: b
-            text: "Good. Our work together will teach you skills to regulate your emotions, so that you stop reacting that way."
+            text: "Good. Our work together will teach you skills to regulate your emotions, so that you stop reacting that way to emails like that."
             fit: weak
             note: "It promises a result, it uses jargon, and it makes her reactions the problem in her first minute of talking about goals."
           - id: c
@@ -34,7 +34,7 @@ sessions:
         prompt: "J has said what she wants, and that she will not give up blocking. How do you respond?"
         options:
           - id: a
-            text: "Blocking people is one of the things that keeps this cycle going, so we'll need to work on it."
+            text: "I hear that it has stopped it. But blocking people is one of the things that keeps this cycle going, with your clients and with your sister, so we'll need to work on it."
             fit: weak
             note: "It may be true. Said now, it is an argument, and she has just said that she will not give this up. She will dig in."
           - id: b
@@ -42,7 +42,7 @@ sessions:
             fit: strong
             note: "It respects what blocking does for her and says plainly that you are not taking it. It puts blocking and her wishes in one frame, and asks her to look at both."
           - id: c
-            text: "That's your choice, and I'll respect it. What else would you like to work on?"
+            text: "That's your choice, and I'll respect it. The block button stays, and we won't touch it. Clients who like you, no fights with your sister, not hiding afterwards: which of those would you most like to work on first?"
             fit: workable
             note: "It respects her. But it drops the connection between blocking and what she wants, and she may take it to mean that nothing needs to change."
         actual: "I'm not asking you to give up anything today. Blocking has stopped it fast, and that matters. It also seems to sit next to the clients and the sister you want. Can we look at both?"
@@ -104,11 +104,11 @@ sessions:
             fit: strong
             note: "It does not accept 'failed'. It points to the one time that worked, and it asks about that time, which is where the useful information is."
           - id: b
-            text: "That's okay. Everyone forgets. Just try harder next week."
+            text: "That's okay, really. Everyone forgets, especially in a busy week like yours. Just try a bit harder next week, and it will get easier."
             fit: weak
             note: "It is meant kindly. 'Try harder' tells her that she did not try hard enough, and she has heard that before."
           - id: c
-            text: "Once is a start. What got in the way on the other days?"
+            text: "Once is a start, and I'm glad you really managed it on Thursday. As for the other days, what was it that got in the way?"
             fit: workable
             note: "It credits her, and the question is reasonable. But it goes to what went wrong first, and the best information is in what went right."
         actual: "Once is more than none, and Thursday is exactly what I hoped to see. What happened on Thursday, when you didn't block him?"

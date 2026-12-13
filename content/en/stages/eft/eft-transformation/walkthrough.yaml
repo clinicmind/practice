@@ -68,7 +68,7 @@ sessions:
         prompt: "R says he knows that sentence. What do you say?"
         options:
           - id: a
-            text: "That sounds like your father's voice. You've turned into him, haven't you?"
+            text: "That sounds like your father's voice, the one you told me about. You've turned into him, haven't you?"
             fit: weak
             note: "It tells him the meaning and adds a harsh verdict. He may agree and feel shame, or he may reject it. Either way, it is your finding and not his."
           - id: b
@@ -76,7 +76,7 @@ sessions:
             fit: strong
             note: "It stays with what he said, gives him time, and asks an open question. If the answer is his father, it will be his."
           - id: c
-            text: "How did it feel in your body, hearing yourself say it?"
+            text: "How did it feel in your body just now, hearing yourself say it out loud like that?"
             fit: workable
             note: "It stays with the experience, and that is useful. He has just made a recognition, and the question moves away from it."
         actual: "You know that sentence. Take a moment with it. Where do you know it from?"
@@ -118,7 +118,7 @@ sessions:
         prompt: "R is shaken, and there are about ten minutes left. What do you do?"
         options:
           - id: a
-            text: "This is a real breakthrough. Let's use the time to explore what your father's role in all of this was."
+            text: "This is a real breakthrough, R. Let's use the time we have left to explore what your father's role was in all of this, back then."
             fit: weak
             note: "It praises the finding and goes on exploring. R is shaken, and the guilt he has just voiced needs room."
           - id: b
@@ -126,7 +126,7 @@ sessions:
             fit: strong
             note: "It acknowledges the guilt without softening or deepening it, checks on him, and keeps control of the pace with him."
           - id: c
-            text: "Let's use the rest of the time to think about what you could do differently with your son next time."
+            text: "Let's use the rest of the time to think about what you could do differently with your son next time, so it doesn't happen again."
             fit: workable
             note: "It is practical, and it is useful later. Right now it moves him to solutions while he is still shaken."
         actual: "That's hard to see. And you saw it. Let's slow down. How are you, right now? And what would help for the rest of today?"
@@ -149,7 +149,7 @@ sessions:
         prompt: "R tells you about Tuesday. What do you say?"
         options:
           - id: a
-            text: "That's wonderful. You've really mastered it."
+            text: "That's wonderful. Hands flat on the table, 'Get a cloth'. You've really mastered it now. The old sentence is behind you."
             fit: weak
             note: "It praises and declares mastery. The voice is still there, and R may feel he will fail if it comes back."
           - id: b
@@ -157,7 +157,7 @@ sessions:
             fit: strong
             note: "It keeps his own details and asks about the experience. It lets him tell you how the change happened."
           - id: c
-            text: "What do you think made it possible this time?"
+            text: "Your voice was shaking, and you still said it. What do you think made it possible this time, when it wasn't before?"
             fit: workable
             note: "It is a reasonable question and he will give a reason. The felt moment will come second."
         actual: "You heard the sentence coming, and you put your hands flat on the table. What was that moment like?"
@@ -189,7 +189,7 @@ sessions:
             fit: strong
             note: "It repeats his words and asks about the experience. It lets him say what saying it did."
           - id: c
-            text: "What did you want the voice to know?"
+            text: "Out loud, in the car. What did you want the voice to know, when you said that?"
             fit: workable
             note: "It continues the dialogue with the voice, and a good answer may come. It takes him a step away from what he just did."
         actual: "You told the voice 'That's enough'. What was it like to say that to it?"
@@ -213,7 +213,7 @@ sessions:
         prompt: "R says he misses his father, more than he expected. What do you say?"
         options:
           - id: a
-            text: "That's the grief coming through. It's a healthy sign."
+            text: "That's the grief coming through, at last. It's a healthy sign, and it means the work has done what it should."
             fit: weak
             note: "It labels the feeling and rates it. He said something simple and true, and you made it a result."
           - id: b
@@ -221,7 +221,7 @@ sessions:
             fit: strong
             note: "It keeps his words and takes the pressure off. It tells him that the feeling is allowed to stay unfinished."
           - id: c
-            text: "Would you like to say more about missing him, or leave it for now?"
+            text: "More than you thought it would be. Would you like to say more about missing him, or leave it for now?"
             fit: workable
             note: "It offers a choice. In the last session it may open something that there is no time to close."
         actual: "You miss him, more than you expected. That doesn't have to be sorted out. It can just be there."

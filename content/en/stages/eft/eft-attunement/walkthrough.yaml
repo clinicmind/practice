@@ -13,7 +13,7 @@ sessions:
         prompt: "R asks for methods in his first minute. What do you say?"
         options:
           - id: a
-            text: "There are some good techniques for temper. Before I teach you any, I'd like to understand more, so that I choose the right one."
+            text: "There are some good techniques for temper, and breathing is one of them. Before I teach you any, I'd like to understand more about you and your temper, so that I can choose the right one for you."
             fit: workable
             note: "It takes the request seriously and it is honest that you will not start with techniques. But it treats his request as a step on the way to something else, and it promises a technique before you know what you would teach."
           - id: b
@@ -21,7 +21,7 @@ sessions:
             fit: strong
             note: "It accepts his request without agreeing to a method, and it gives a reason for asking that he can see for himself. The question points at his experience of one moment, not at his feelings in general."
           - id: c
-            text: "Methods can help, but in my experience lasting change comes from understanding the feelings underneath the anger."
+            text: "Methods can help, and we can come to them. But in my experience lasting change comes from understanding the feelings underneath the anger, so that's where I'd want us to start."
             fit: weak
             note: "It may be what you believe. Said in the first minute, it argues with what he asked for and tells him that he has misunderstood therapy. A client who wants distance will take more of it."
         actual: "You've come wanting something you can use, and that's a fair thing to ask for. To make it fit you, I'd like to hear about the last time it happened. What was that moment like for you?"
@@ -73,11 +73,11 @@ sessions:
             fit: strong
             note: "It keeps his word and does not argue with 'doesn't matter'. It makes the invitation his to accept or decline."
           - id: b
-            text: "It sounds like a lonely time of the day for you."
+            text: "It sounds like a lonely time of the day for you, coming home after your son is already asleep."
             fit: workable
             note: "Gentle, and a fair guess. But 'lonely' is your word. He has not offered it, and a client who plays down his experience may simply say 'not really'."
           - id: c
-            text: "Has it affected your sleep, your appetite, your concentration at work?"
+            text: "Has it affected your sleep, your appetite, your concentration at work? And how many evenings a week does it feel like that, roughly?"
             fit: weak
             note: "A checklist. There is a time for those questions, but asked here they tell him that his word was not enough, and they turn a quiet disclosure into a symptom."
         actual: "Empty is the word that came to you, even if you wouldn't call it important. I'd like to hear more about it, if you're willing."
@@ -149,7 +149,7 @@ sessions:
             fit: weak
             note: "A challenge, with a guilt-inducing comparison. It turns a first look at the voice into a verdict on him as a father."
           - id: c
-            text: "Lots of people are hard on themselves. It's very common."
+            text: "Lots of people are hard on themselves, especially at work. It's very common, and you're far from alone in it."
             fit: workable
             note: "True, and meant kindly. It also closes the subject by turning his own experience into something everybody has."
         actual: "That voice does a job for you. To you, it feels like how things get done."

@@ -97,7 +97,7 @@ sessions:
         prompt: "M is openly annoyed with you. For her, this is new. How do you respond?"
         options:
           - id: a
-            text: "I bring her up because that's where the pattern started. We agreed on that together."
+            text: "I bring her up because that's where the pattern started. We agreed on that together when we did the formulation, and it still fits what you describe."
             fit: weak
             note: "You are defending your formulation against your client. You may be right about the origin and still be wrong about today. She will hear that her objection has been overruled."
           - id: b
@@ -105,7 +105,7 @@ sessions:
             fit: strong
             note: "It names her feeling without flinching, grants what is true, and invites more. For a client who has never been able to object, having the objection welcomed matters more than any interpretation."
           - id: c
-            text: "You're right, I'm sorry. We'll leave your mother out of it."
+            text: "You're right, I'm sorry, I've done that too often. We'll leave your mother out of it from now on, and just talk about why you're so tired."
             fit: workable
             note: "It is not defensive, and that is good. But it ends the matter quickly, and it may teach M that her anger makes people back away. You also learn nothing about what she felt."
         actual: "You're annoyed with me, and I think you have a point. I've gone to your mother several times, and today you hadn't. Tell me more about what it's like when I do that."

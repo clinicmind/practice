@@ -17,11 +17,11 @@ sessions:
             fit: strong
             note: "It answers her question first, in one word. It then names the absence plainly, as something it noticed and wants to understand, and she decides when."
           - id: b
-            text: "Of course not! You know I would never say that. Sit down."
+            text: "Of course not! You know I would never say that to you, J. Don't be silly, there's no need to worry. Come on, sit down and we'll get started."
             fit: weak
             note: "It denies the fear before hearing it, and 'sit down' is an order. She asked a real question and is told it was silly."
           - id: c
-            text: "That's a big question to arrive with. What brought it up?"
+            text: "That's a big question to arrive with, and you've been standing by the door since you came in. What brought it up for you this week?"
             fit: workable
             note: "It takes the question seriously. But it answers a question with a question, and she may hear that as a yes."
         actual: "No. I'm glad you came today. I did notice you weren't here last week, and I'd like to find out what happened, when you're ready."
@@ -73,11 +73,11 @@ sessions:
             fit: strong
             note: "It respects her choice, says that it prefers to hear it, and asks what is behind the feeling. It does not argue for the therapy."
           - id: b
-            text: "You can't stop now. We're only just getting started."
+            text: "You can't stop now, J. We're only just getting started, and stopping halfway is what happened last time. Give it a proper chance first."
             fit: weak
             note: "It is a push, and it overrules her. She hears 'you may not leave', and that fits what she fears about being kept or dropped."
           - id: c
-            text: "It's your choice. Can we agree to talk about it next week before you decide?"
+            text: "It's your choice, and I won't try to talk you out of it. Can we agree to talk about it properly next week, before you decide anything?"
             fit: workable
             note: "It respects her choice and asks for a pause, which is reasonable. But it moves to an agreement before it has heard what she just said."
         actual: "It's your decision, and I'd rather you tell me than disappear. I'd like to know what here makes you feel like a problem, before you decide."
@@ -110,11 +110,11 @@ sessions:
             fit: strong
             note: "It accepts what she said, thanks her for coming, and puts the decision in her hands. It also says what the session is for."
           - id: b
-            text: "I need a commitment from you, or we can't work together."
+            text: "I understand. But I need a commitment from you, at least for the next few months, or we can't really work together."
             fit: weak
             note: "It is an ultimatum. For J, who has been told by a therapist that she was too much, it will sound like being dropped."
           - id: c
-            text: "Could we say four more sessions, and then review it together?"
+            text: "That's fair. Could we say four more sessions, including today, and then sit down, review it together, and see where you are with it all by then?"
             fit: workable
             note: "It is a reasonable commitment strategy, and it may suit a later day. She has just said she is not promising, so it asks for a promise too soon."
         actual: "That's fair, and you don't have to promise. I'm glad you're here. Let's use today for the chain, and whatever you decide afterwards is yours."

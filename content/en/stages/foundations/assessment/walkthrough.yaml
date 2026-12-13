@@ -13,7 +13,7 @@ sessions:
         prompt: "M has given you the friends, the seat, school refusal, sleep, marks, her mother and the summer. Where do you focus?"
         options:
           - id: a
-            text: "Why do you think they stopped including you?"
+            text: "Four of you, always together, and then no seat. Why do you think they stopped including you? Did something happen first?"
             fit: weak
             note: "It asks M to guess at other people's motives from eleven years ago. She cannot know, and a 'why' question about being excluded can sound as though the answer lies in her."
           - id: b
@@ -21,7 +21,7 @@ sessions:
             fit: strong
             note: "It picks one thread and stays there. It asks about something M can report, and something that matters for understanding how her low mood works: what she did with it, and whether anyone knew."
           - id: c
-            text: "And when was the second time?"
+            text: "Four months, and then it lifted in the summer. Okay, that's the first one. And when was the second time, after that?"
             fit: workable
             note: "You do need the timeline, and this gets it. But you leave the first episode with only its outline. If you collect three outlines, you will have dates and nothing that explains them."
         actual: "Let's stay with those four months. When it was at its worst, who knew how bad it was for you?"
@@ -56,7 +56,7 @@ sessions:
             fit: strong
             note: "It marks the moment and gives the discovery back to her. What she says next will be in her words, and you will learn how she understands it."
           - id: c
-            text: "That's a really important insight."
+            text: "That's a really important insight, M, and you got there all by yourself. Well done, really."
             fit: workable
             note: "It is encouraging. It also grades her, and with M praise tends to end the exploring. She has not yet said what the insight is."
         actual: "You're noticing something. When you put the three side by side, what do you see?"
@@ -86,7 +86,7 @@ sessions:
             fit: strong
             note: "It gives the reason, asks for her agreement, lowers the standard on purpose, and takes the shame out of not doing it before the week starts. Agreeing on tasks is one of the three parts of the alliance."
           - id: c
-            text: "Some people find a mood diary helpful, a note of what they did and how they felt each day. It's up to you, and you don't have to decide now. Think it over, and tell me next week if you'd like to try."
+            text: "Some people find a mood diary helpful, a short note of what they did and how they felt each day. It's completely up to you, and you don't have to decide now. Think it over, and tell me next week if you'd like to try it."
             fit: workable
             note: "It respects her choice, but it gives her nothing to choose with. She has no reason for the task and has to guess what you would prefer. M is very good at guessing what people prefer."
         actual: "It would help me to see what a week actually looks like: roughly what you did, and how your mood moved with it. Would you be willing to keep a rough note? Rough is fine. And if it doesn't happen, that will tell us something too."

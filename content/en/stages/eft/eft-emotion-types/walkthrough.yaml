@@ -21,7 +21,7 @@ sessions:
             fit: strong
             note: "The irritation is on the surface, and it is the easiest feeling for R to bring. You follow it into one real moment instead of talking about irritation in general. A concrete scene is where the feeling underneath can show itself."
           - id: c
-            text: "What do you think the irritation was about?"
+            text: "What do you think the irritation was about, this week? Was it the marking, or something else?"
             fit: workable
             note: "It is a fair question. It asks R to think his way to an answer, and he is good at that. You will get a reason, and probably not the feeling."
         actual: "A few times. Tell me about the last one. Where were you, and what was happening just before?"
@@ -42,7 +42,7 @@ sessions:
         prompt: "R says he knows that quiet, and then says it is nothing. What do you do?"
         options:
           - id: a
-            text: "What does it look like? Was it like that in your own family?"
+            text: "What does that quiet look like, when he goes quiet like that? Was it like that in your own family, when you were his age?"
             fit: weak
             note: "You may be right that this goes back to his own childhood. Saying so now goes past his 'it's nothing', and it takes the lead from him. He may answer, and he may close down."
           - id: b
@@ -50,7 +50,7 @@ sessions:
             fit: strong
             note: "It acknowledges what he said without arguing with 'it's nothing'. It gives him the choice. A client who is not used to talking about feelings needs to know that he is the one deciding how far to go."
           - id: c
-            text: "You said it was nothing, but it doesn't sound like nothing to me."
+            text: "You said it was nothing, and then you laughed. But it doesn't sound like nothing to me."
             fit: workable
             note: "You noticed something real. Pointing at it directly, so soon after he waved it away, can feel like being caught. Some clients would like it. R may not."
         actual: "Seeing him go quiet is hard for you. We can stay with that for a moment or leave it. Which would you prefer?"
@@ -69,7 +69,7 @@ sessions:
         prompt: "R has given you three things: irritation, feeling bad about it, and a boy at a table. He has just said 'I shouldn't'. Which do you follow?"
         options:
           - id: a
-            text: "You're right, he's only six. What could you do differently next time?"
+            text: "You're right, he's only six, and it's good that you can see that. What could you do differently next time he won't eat?"
             fit: weak
             note: "It agrees with the 'should' and goes straight to a solution. That teaches R that the feeling is a problem to manage. The boy at the table is left behind."
           - id: b
@@ -77,7 +77,7 @@ sessions:
             fit: strong
             note: "In your head you sort: irritation is secondary, 'I shouldn't' is a self-critical thought, and the table is nearest to something that belongs to R himself. You follow that one, and you ask first."
           - id: c
-            text: "You sound hard on yourself about it. Where do you think that comes from?"
+            text: "You sound hard on yourself about it, as if you've already decided you got it wrong. Where do you think that comes from?"
             fit: workable
             note: "The self-criticism is real, and you will return to it. The question asks for an explanation of where it comes from, and R will supply one in his head. The scene at the table is more alive."
         actual: "Irritation first, and then feeling bad. The part that caught my attention is the boy at the table. Is it all right to go back there for a moment?"
@@ -109,7 +109,7 @@ sessions:
         prompt: "R tells the story as a funny one. He started with 'a long time', and he looked away as he said it. What do you do?"
         options:
           - id: a
-            text: "(smiling) That's a good one. What did you say back?"
+            text: "(smiling) That's a good one, I can see why it goes down so well at dinner parties. What did you say back to him?"
             fit: weak
             note: "You join the joke. R will enjoy that, and the moment will pass. He may take it as a sign that you also prefer this story as a funny one."
           - id: b
@@ -117,7 +117,7 @@ sessions:
             fit: strong
             note: "It reflects both sides, the way he tells it and what he remembered first, without taking a side. It leaves him free to say what that long looking was."
           - id: c
-            text: "That sounds like it hurt."
+            text: "That sounds like it really hurt you, being asked that by your own father."
             fit: workable
             note: "It may be true, and you will probably say something like it later. Said now, it names a feeling that R has not said. He may feel found out, and he may joke again."
         actual: "You tell it as a funny story. But the first thing you told me is how long he looked at it."
@@ -130,7 +130,7 @@ sessions:
         prompt: "R says his father wasn't wrong. You sense something under that, maybe shame, but you are not sure. What do you do?"
         options:
           - id: a
-            text: "It sounds like you felt ashamed."
+            text: "It sounds like you felt ashamed, standing there with the paper, waiting for him to say something good."
             fit: weak
             note: "You may even be right. Saying the word first tells R what he feels, and he did not get there himself. A man who keeps feelings at a distance may agree with the word and feel nothing."
           - id: b
@@ -138,7 +138,7 @@ sessions:
             fit: strong
             note: "It keeps the scene alive and asks about his experience, not his explanation. It does not name the feeling. It leaves room for R to find his own word, which will be worth more than yours."
           - id: c
-            text: "You're giving him a lot of credit. What did you want him to say?"
+            text: "You're giving him a lot of credit, and taking the blame for the careless mistakes yourself. What did you want him to say to you?"
             fit: workable
             note: "The need underneath, to be told he did well, is real, and you will reach it. Asked now, it skips the painful part: what it was like to be told the opposite."
         actual: "You were waiting for something, and then you heard about the five. What was it like for the boy, hearing that?"
@@ -159,7 +159,7 @@ sessions:
         prompt: "It is near the end of the session. You want to offer R a picture of what you heard today. What do you say?"
         options:
           - id: a
-            text: "What you're describing is shame. It's very common in people who grew up with strict parents."
+            text: "What you're describing, I think, is shame. It's very common in people who grew up with strict parents, and it often shows up as irritation, like yours with your son at the table."
             fit: weak
             note: "It hands R a label, and it generalises. He may feel understood for a moment and then feel like a case. It also tells him what he feels."
           - id: b
@@ -167,7 +167,7 @@ sessions:
             fit: strong
             note: "It offers a picture as a guess and says that you do not know. It uses his words. It gives him the last word."
           - id: c
-            text: "We covered a lot today. How was it to talk about all this?"
+            text: "We covered a lot today, more than you're used to, I'd guess. Before you go, how was it for you to talk about all of this?"
             fit: workable
             note: "A check on how the session felt is a good habit. This version gives R no picture to hold on to, so he leaves with a feeling and no shape for it."
         actual: "Today we heard some of what's under the irritation: a boy who felt there was something wrong with him. I don't know yet whether that fits. How does it sit with you?"

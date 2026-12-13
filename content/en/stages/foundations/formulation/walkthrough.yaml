@@ -10,7 +10,7 @@ sessions:
         prompt: "M has made a careful record and apologised for it. How do you receive it?"
         options:
           - id: a
-            text: "This is excellent. You've done a really thorough job."
+            text: "This is excellent. You've done a really thorough job, and the colours make it very easy to read. Well done."
             fit: weak
             note: "You have given her a mark. M works hard for marks, and a week from now the record will be about earning another one."
           - id: b
@@ -18,7 +18,7 @@ sessions:
             fit: strong
             note: "It receives the work warmly without grading it, and moves at once to what M observed. The record is a tool for her understanding. It was not made for your approval."
           - id: c
-            text: "I did say rough was fine. Was it hard to leave it rough?"
+            text: "It's not too much. But I did say rough was fine, and this is very neat, colours and all. Was it hard for you to leave it rough?"
             fit: workable
             note: "It is a real question about a real pattern. Asked first, before any interest in what she found, it turns the task into evidence of a fault."
         actual: "Thank you. I can see the care in it. Before we look at it together, what stood out to you while you were keeping it?"

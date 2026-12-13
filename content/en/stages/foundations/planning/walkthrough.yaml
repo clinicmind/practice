@@ -13,7 +13,7 @@ sessions:
         prompt: "M's goal is real and vague. How do you help make it concrete?"
         options:
           - id: a
-            text: "I think your first goal should be to tell K how you really are."
+            text: "It isn't too vague. I think your first goal should be to tell K how you really are, and we can measure it by whether you do."
             fit: weak
             note: "It is a good goal and it follows from the loop. It is also yours. M will accept it at once, and you will not know whether she has agreed or obeyed."
           - id: b
@@ -48,7 +48,7 @@ sessions:
         prompt: "M agrees with the reasoning and feels sick at the thought. What do you say?"
         options:
           - id: a
-            text: "You'll be fine. K is your friend, she'll want to know."
+            text: "That's normal, and it will pass. You'll be fine. K is your friend, she'll want to know, and she'll be glad you told her."
             fit: weak
             note: "You are predicting K's reaction, which you cannot know, and telling M that her fear is unnecessary. If it goes badly, you were wrong. If she cannot do it, she has failed at something you said would be fine."
           - id: b
@@ -56,7 +56,7 @@ sessions:
             fit: strong
             note: "It treats the sick feeling as information about the size of the step and invites M to resize it. She stays in charge of the difficulty."
           - id: c
-            text: "We could start with the drawing instead, if that feels easier."
+            text: "Then let's not push it. We could start with the drawing instead, if that feels easier, and come back to K in a few weeks, when you feel ready."
             fit: workable
             note: "It respects her limit, and starting where the client can start is sound. But she has just told you she chose drawing because it avoids the hard part. If you offer it back, you join the avoidance."
         actual: "That tells me the step is the right kind, and maybe the wrong size. How could we make it small enough to be uncomfortable but possible?"

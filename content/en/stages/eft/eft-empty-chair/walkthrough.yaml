@@ -42,7 +42,7 @@ sessions:
         prompt: "R has pictured his father in the chair, with the newspaper, not looking up. What do you say?"
         options:
           - id: a
-            text: "Okay. Now tell him what you want to say."
+            text: "Okay, good, you can see him. Now tell him what you want to say to him. Go ahead, he's listening."
             fit: weak
             note: "It moves to speech before the father is present. R has only just seen him, and he has told you the first thing: he doesn't look up. You skipped it."
           - id: b
@@ -50,7 +50,7 @@ sessions:
             fit: strong
             note: "It keeps R's picture, lets him stay with the detail that matters, and does not hurry. 'Whatever comes first' lets the start be his."
           - id: c
-            text: "Is that how he was when he was alive, with the newspaper?"
+            text: "Is that how he was when he was alive, with the newspaper in that armchair? Did he sit like that every evening?"
             fit: workable
             note: "It is a fair question about the memory. It turns him toward a report and away from the chair."
         actual: "He's got the newspaper, and he doesn't look up. Just look at him for a moment. When you're ready, say whatever comes first."
@@ -113,7 +113,7 @@ sessions:
         prompt: "R is now speaking as his father. What do you say to him?"
         options:
           - id: a
-            text: "Dad, do you hear how that sounds to your son?"
+            text: "Dad, do you hear how that sounds to your son? He's trying to tell you something, and you're giving him a list of what you paid for."
             fit: weak
             note: "You address the father as if he were real and confront him. The therapist ends up fighting R's father, and R will feel that he has to defend or to join you."
           - id: b
@@ -121,7 +121,7 @@ sessions:
             fit: strong
             note: "It keeps R in the role, asks for the look and the voice, and does not interpret. The father becomes more present, and R learns what he sees."
           - id: c
-            text: "Now go back to your own chair and answer him."
+            text: "Good, that's him. Now go back to your own chair and answer him, in your own words."
             fit: workable
             note: "It moves the task on, and it is probably the next step. The father has said only one line, and he is still thin."
         actual: "Stay as him a moment. How is he looking at his son right now? Say it once more, the way he would say it."
@@ -140,7 +140,7 @@ sessions:
         prompt: "It is near the end of the session. R has found that he does not know what he wants from his father. What do you say?"
         options:
           - id: a
-            text: "That's a big insight. What do you want from him?"
+            text: "Not knowing is a big insight in itself. Let's try to answer it now, while it's fresh. What do you want from him?"
             fit: weak
             note: "It praises him, and it asks him to answer at once a question that he has just said he cannot answer. He may produce a quick answer to please you."
           - id: b
@@ -148,7 +148,7 @@ sessions:
             fit: strong
             note: "It keeps what he found without pushing it further, and it checks on him. The question stays open for next time."
           - id: c
-            text: "Shall we go back to the chair and ask him?"
+            text: "Shall we go back to the chair for a few minutes before we finish, and ask him?"
             fit: workable
             note: "It is the next step in the task, and R has been willing. It is late in the session, and a short time may leave him with an open feeling."
         actual: "That sentence stayed with you. We don't have to answer it today. How are you now, in your own chair?"
@@ -168,7 +168,7 @@ sessions:
         prompt: "R says he has been angry at his father all week. How do you respond?"
         options:
           - id: a
-            text: "That's progress. Anger is healthy. Let's put him in the chair and let it out."
+            text: "That's progress. Anger is healthy, and it's been a long time coming. Let's put him in the chair today and let it all out."
             fit: weak
             note: "It praises the anger and sets the plan. R has not asked for the chairs, and he may feel he is expected to be angry."
           - id: b
@@ -176,7 +176,7 @@ sessions:
             fit: strong
             note: "It reflects what he said, including the shift away from his son. It offers the task again, with a clear alternative."
           - id: c
-            text: "How did it feel to be angry at him?"
+            text: "Angry at him all week, and not at your son. What was that like, to be angry at him after all these years? Where in your body did you feel it?"
             fit: workable
             note: "It is a good question and may deepen the anger. It does not yet ask whether he wants the chairs."
         actual: "You've been angry at him all week, and not at your son. Would you like to go back to the chair today, or start somewhere else? Either is fine."
@@ -277,7 +277,7 @@ sessions:
         prompt: "R, as his father, has said that nobody said things like that to him. What do you say?"
         options:
           - id: a
-            text: "So you can see now that you were wrong?"
+            text: "Nobody said it to you, so you never said it to him. Can you see now that you were wrong?"
             fit: weak
             note: "It pushes the father to admit fault. It turns the task into getting an apology, and it steers toward a repair that R did not ask for."
           - id: b
@@ -285,7 +285,7 @@ sessions:
             fit: strong
             note: "It stays in the role, and it asks about the father's experience as R imagines it. It does not decide what the father feels or what R should conclude."
           - id: c
-            text: "Come back to your own chair now."
+            text: "That's something new from him. Come back to your own chair now, and let's hear your answer."
             fit: workable
             note: "It is reasonable, and the father has said something new. R may have more to find in the role."
         actual: "Stay as him a moment. What is it like for him, hearing his son say that?"
@@ -301,7 +301,7 @@ sessions:
         prompt: "R says maybe his father couldn't, and that it does not make it all right. What do you say?"
         options:
           - id: a
-            text: "It's a big step to understand him. Do you think you could forgive him now?"
+            text: "It's a big step to understand him, after how angry you've been all week. Do you think you could forgive him now?"
             fit: weak
             note: "It rewards the understanding and asks for the next step. R did not ask to forgive, and he said that it is not all right. You are steering him."
           - id: b
@@ -309,7 +309,7 @@ sessions:
             fit: strong
             note: "It holds both parts of what R said and takes pressure off. It does not push toward forgiving or against it."
           - id: c
-            text: "How does it feel to hear him say 'I didn't know how'?"
+            text: "How does it feel to hear him say 'I didn't know how', after all those years behind the newspaper?"
             fit: workable
             note: "It is a natural question. It invites more processing of the father's softening, and R may feel he should be moved by it."
         actual: "Maybe he couldn't, and you needed it anyway. Both are true. You don't have to decide anything about him today."

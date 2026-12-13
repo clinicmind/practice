@@ -17,7 +17,7 @@ sessions:
             fit: strong
             note: "It holds both sides in one reply and joins them with 'and'. It does not take back either one, and it does not argue with her."
           - id: b
-            text: "No, not at all. I think you're fine just as you are. You're handling a lot, you sent the message, and there's nothing about how you are now that needs to be different."
+            text: "No, not at all. I think you're fine just as you are. You're handling a lot right now, you sent the message, she wrote back, and there's nothing about how you are now that needs to be any different."
             fit: weak
             note: "It drops the change side completely. It sounds warm, and it leaves her with no reason to be here, and nothing to work on."
           - id: c
@@ -46,11 +46,11 @@ sessions:
             fit: strong
             note: "It confirms her own view of the cost and keeps the acceptance light. The question lets her say what change she wants."
           - id: b
-            text: "Exactly. That's why you need to practise the pause every day."
+            text: "Exactly, and losing a client is a high price. That's why you need to practise the pause every day this week, before the next email comes in."
             fit: weak
             note: "It seizes on the change side and drops the acceptance. She came towards change by herself, and she is now told what to do."
           - id: c
-            text: "That sounds hard. Take your time, there's no rush at all."
+            text: "That sounds hard, losing a client on top of everything else. Take your time with it. There's no rush at all to change anything."
             fit: workable
             note: "It is warm and it stays on the acceptance side. But she has just opened the door to change, and the reply does not go through it."
         actual: "It costs a lot, and you can see that clearly. I'd like to hear what you'd want to be different about a day like that, if you could pick."
@@ -87,7 +87,7 @@ sessions:
             fit: weak
             note: "The line is plain and direct, but she is hurt, and a joke at her expense will sound like her family. This is the wrong day."
           - id: c
-            text: "Okay. Then let's use today to go through your chain log."
+            text: "Okay, good. Then let's use today to go through your chain log from this week, just like we planned."
             fit: workable
             note: "It accepts what she said and keeps to the plan. But it does not notice that she may be hurt."
         actual: "It sounds like it might not be completely fine. Do you want to tell me what happened?"
@@ -112,11 +112,11 @@ sessions:
             fit: strong
             note: "It is plain, warm and a little light, and it is about her plan, not about her. It asks whether it was too blunt, so she can say so."
           - id: b
-            text: "You always do this. Big promises, and then they collapse."
+            text: "You always do this, J. Big promises on a Tuesday night, and then by the weekend they collapse and you text her anyway."
             fit: weak
             note: "'Always' makes it a verdict on her, and it is said with no warmth. It will sound like every person who has told her she is the problem."
           - id: c
-            text: "It sounds like you're very angry. Let's not decide anything tonight."
+            text: "It sounds like you're very angry with her, and that makes sense. Let's not decide anything tonight. You can sleep on it and see how it feels tomorrow."
             fit: workable
             note: "It is kind and it is probably wise. But it passes up the chance to say the plain thing, and it tells her what to do."
         actual: "'Done, for good' is a big word for one Tuesday night. Am I being too blunt? I'd rather get it down to a size you can keep."

@@ -13,7 +13,7 @@ sessions:
         prompt: "After one session, M reports that she is better and thanks you. What do you say?"
         options:
           - id: a
-            text: "That's wonderful. I'm so glad last week helped."
+            text: "That's wonderful. I'm so glad last week helped, and that you slept more. It sounds like we're off to a good start."
             fit: weak
             note: "You have accepted the gift. If M's report is partly for your benefit, she now knows that good news pleases you, and bad weeks will be harder to bring."
           - id: b
@@ -21,7 +21,7 @@ sessions:
             fit: strong
             note: "It receives the good news without making much of it, and it says plainly that the other parts are welcome too. You have not accused her of anything. You have widened what she may report."
           - id: c
-            text: "People often feel a lift after a first session. It doesn't always last."
+            text: "People often feel a lift after a first session. It doesn't always last, so let's not count on it yet."
             fit: workable
             note: "It is true, and it is fair to say so at some point. Said here, it corrects her before you have heard anything about the week, and it may sound like doubt."
         actual: "I'm glad there was some more sleep. Tell me about the week, the better parts and the parts that weren't."
@@ -57,7 +57,7 @@ sessions:
         prompt: "M says she was waiting for you to look uncomfortable. How do you respond?"
         options:
           - id: a
-            text: "I wasn't uncomfortable at all. You can cry here whenever you need to."
+            text: "I wasn't uncomfortable at all, not for a moment. You can cry here whenever you need to. That's part of what this room is for."
             fit: workable
             note: "It is kind and probably true. But it answers for yourself and closes the subject. The interesting part is that she was watching your face while she cried."
           - id: b
@@ -65,7 +65,7 @@ sessions:
             fit: strong
             note: "It reflects what she has just shown you about how she is with other people, in the moment it happened, and it does so gently. It links to her past without claiming to know what that past was."
           - id: c
-            text: "Who in your life looks uncomfortable when you're upset?"
+            text: "You kept waiting for me to look uncomfortable. Who in your life looks uncomfortable when you're upset?"
             fit: workable
             note: "It is a good question, and you will get to it. Asked now, it moves her out of the room and into a history lesson at the moment when something new has happened between the two of you."
         actual: "Even while you were crying, part of you was watching to see how I was taking it. That sounds like something you've had to do before."
@@ -84,7 +84,7 @@ sessions:
         prompt: "M asks you to choose her goals. What do you do?"
         options:
           - id: a
-            text: "From what you've told me, I'd suggest we work on your sleep and on getting back to activities like drawing."
+            text: "From what you've told me, I'd suggest we work on your sleep first, and on getting back to activities like drawing. Those two often lift together."
             fit: weak
             note: "They are sensible targets. They are also yours. M will agree to them, as she agrees to most things, and you will have a plan with only one person in it. Agreement on goals is one of the three parts of the alliance. Compliance is not agreement."
           - id: b
@@ -92,7 +92,7 @@ sessions:
             fit: strong
             note: "It does not refuse her and does not pretend you have no view. It looks at what just happened, with curiosity. Asking for what she wants is exactly the thing M finds hard, so the difficulty in setting goals is part of the work."
           - id: c
-            text: "It's important that the goals come from you. Take your time."
+            text: "It's important that the goals come from you, not from me, even if I know more about this. Take your time. There's no wrong answer."
             fit: workable
             note: "The principle is right. But it leaves her alone with a task she has just shown she cannot do yet, and it can sound like a rule she is failing to follow."
         actual: "I do have some thoughts, and I'll share them. First I'm curious about something. You handed that question straight back to me. What happens when you try to answer it yourself?"

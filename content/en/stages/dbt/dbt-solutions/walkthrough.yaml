@@ -21,7 +21,7 @@ sessions:
             fit: weak
             note: "It treats her step as not enough, and it moves to your plan before she has said what she did."
           - id: c
-            text: "That sounds exhausting. How are you feeling now?"
+            text: "That sounds exhausting, a whole hour of your heart going like that. How are you feeling now, sitting here with me?"
             fit: workable
             note: "It is kind and it stays with her. But it passes over what she did, and it does not move toward a plan."
         actual: "You typed it and you didn't send it. That's a real step. What helped you not send it?"
@@ -46,11 +46,11 @@ sessions:
             fit: strong
             note: "It keeps the window as one option among several, and it asks for more without judging. 'Even silly ones' makes it easier to say an idea out loud."
           - id: b
-            text: "That's a good one. Just do that every time and you'll be fine."
+            text: "That's a good one, the window and the street. Just do that every time an email comes, and you'll be fine. You won't need anything else."
             fit: weak
             note: "It stops at one option and promises more than one option can give. If it fails once, she will have nothing else."
           - id: c
-            text: "Here are three others: walking around the block, calling a friend, or tidying something. Which one?"
+            text: "Here are three others that work for a lot of people: walking around the block, calling a friend, or tidying something small in the room. Which one would you pick?"
             fit: workable
             note: "The ideas are reasonable and she is given a choice. But the ideas are yours, and she does not get to produce any."
         actual: "That's one. Let's collect a few more, without judging them. What else could you do with your body or your phone at that moment? Even silly ones."
@@ -79,11 +79,11 @@ sessions:
             fit: strong
             note: "It does not argue with her, and it says what it is like for her: it feels true. It leaves the thought alone and puts the work where she is willing."
           - id: b
-            text: "Thoughts aren't facts, though. The client may have been in a hurry."
+            text: "Thoughts aren't facts, though, even when they feel true. The client may have been in a hurry, or writing on a phone. Is there another way to read it?"
             fit: weak
             note: "It disputes the thought before she has any way to deal with it. She will hear 'you are wrong again', and she will stop telling you things."
           - id: c
-            text: "Okay. Let's put that aside and go back to the places you found."
+            text: "Okay. We don't need to argue about it today. Let's put that one aside for now. We can go back to the two places you found earlier and start there."
             fit: workable
             note: "It respects her and lets the thought go. But it says nothing about how true it feels to her, so the moment passes without being heard."
         actual: "It feels completely true when it comes. We don't have to do anything with that one today. The two places you chose can do the work first."
@@ -100,11 +100,11 @@ sessions:
             fit: strong
             note: "It uses her own plan as the example, in a few plain sentences, and it asks her to try it. It does not use a technical word."
           - id: b
-            text: "When emotions get very high, the part of the brain that plans and decides can't work well. So you need to give it time to come back before you act."
+            text: "When emotions get very high, the part of the brain that plans and decides can't work well. It goes offline for a while. So you need to give it time to come back before you act, and that is what waiting is for."
             fit: weak
             note: "It is a lecture, and she has not asked for one. It also leaves out what she is to do."
           - id: c
-            text: "There are four steps. One, put the phone away. Two, move to the window. Three, wait ten minutes. Four, decide. Let's write them down."
+            text: "There are four steps. One, put the phone face down in another room. Two, move to the window. Three, wait ten minutes and watch the street. Four, decide about the message. Let's write them down."
             fit: workable
             note: "It is clear and she can take it home. But it is your list, and a list is easy to forget when her hands are shaking."
         actual: "What you built is a way of stopping first when the feeling is very strong. You step away from the thing, you give your body something else to do, and you decide about the message later. It came from you. Do you want to try it here?"

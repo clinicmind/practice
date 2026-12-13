@@ -13,7 +13,7 @@ sessions:
         prompt: "R describes the voice again, and says his wife heard it. How do you respond?"
         options:
           - id: a
-            text: "That voice sounds very harsh. Have you thought about being kinder to yourself?"
+            text: "That voice sounds very harsh, 'useless' and 'lazy' over a stack of marking. Have you thought about being kinder to yourself?"
             fit: weak
             note: "It is advice, and it judges the voice. R told you in session two that the voice is how things get done. He will defend it, and he will hear that you think he is doing something wrong."
           - id: b
@@ -21,7 +21,7 @@ sessions:
             fit: strong
             note: "It reflects both sides without taking a side: the one who speaks and the one who hears. You hold the split in mind, and you say nothing about it being a problem."
           - id: c
-            text: "What did your wife say when she heard you?"
+            text: "Your wife heard you from the hallway. What did she say when she heard you, and what was that like for you, afterwards?"
             fit: workable
             note: "It is a natural question, and the answer may matter. It moves the session to the marriage and away from the two parts. You can come back to it."
         actual: "A voice that says 'useless' and 'lazy', and you at the table, taking it. Both of you were there on Thursday."
@@ -55,7 +55,7 @@ sessions:
         prompt: "R says no. How do you respond?"
         options:
           - id: a
-            text: "Many people feel that at first, and it usually passes after a minute. Shall we just try it for a minute?"
+            text: "Many people feel that at first, teachers especially, and it usually passes after a minute. Shall we just try it for a minute?"
             fit: weak
             note: "It offers again over a clear no. R said it plainly. If you push, he learns that his no only counts until you ask twice."
           - id: b
@@ -126,7 +126,7 @@ sessions:
         prompt: "R, as the critic, is speaking in general terms and looking at the floor. What do you say?"
         options:
           - id: a
-            text: "Good. Now move to the other chair and answer."
+            text: "Good, that's the critic. Now move to the other chair and answer him. Tell him what you really think of all that."
             fit: weak
             note: "The critic has barely appeared. If he moves now, the other chair will answer something vague, and it will be easy to agree with."
           - id: b
@@ -134,7 +134,7 @@ sessions:
             fit: strong
             note: "It asks for specific words and for the voice to be directed at the other chair. The critic has to be vivid before the other side has anything real to answer."
           - id: c
-            text: "What are you afraid will happen if he doesn't try harder?"
+            text: "'You need to focus, you're not doing enough.' What are you afraid will happen if he doesn't try harder?"
             fit: workable
             note: "The critic's fear is worth reaching, and you will ask about it later. Asked now, the critic has not yet been heard, so the question asks him to explain himself in the abstract."
         actual: "Tell him what you actually say. The words you use at midnight. And say it to him, not about him."
@@ -147,7 +147,7 @@ sessions:
         prompt: "The critic is now specific and direct. It is time for the other side to be heard. What do you say?"
         options:
           - id: a
-            text: "Now sit in the other chair and answer him."
+            text: "Good, he's here now. Now sit in the other chair and answer him. Tell him why he's wrong."
             fit: weak
             note: "'Answer him' invites an argument or a rebuttal. R is good at reasoning, and the answer will come from his head."
           - id: b
@@ -155,7 +155,7 @@ sessions:
             fit: strong
             note: "It tells him who he is in this chair and asks what it is like to hear it, which is an experience and not an argument."
           - id: c
-            text: "Let's pause. How did it feel to say that as the critic?"
+            text: "Let's pause there for a moment. That was strong. How did it feel for you to say all of that, as the critic?"
             fit: workable
             note: "It is a fair question, and the critic's side matters. It breaks the flow, and it keeps R in his head at the moment when the other chair is about to speak."
         actual: "Come over to this chair, and be him. You've just heard all of that. What's it like to hear it, in here?"
@@ -184,7 +184,7 @@ sessions:
             fit: strong
             note: "It keeps his own words, and it offers the beginning of a sentence addressed to the critic. It does not say what the feeling is."
           - id: c
-            text: "Where do you feel that wanting, in your body?"
+            text: "Lying down on the floor and not moving. Where do you feel that wanting, in your body, right now?"
             fit: workable
             note: "It is a good question in another task. Here the movement is toward speaking to the critic, and a body question turns him inward and away from the other chair."
         actual: "You want to lie down and not move. Tell him that. 'When you talk like that, I...'"
@@ -211,7 +211,7 @@ sessions:
             fit: strong
             note: "It accepts the critic's job, in its own words, and asks for the fear under it. The critic usually has a worry, and it is worth hearing."
           - id: c
-            text: "Say more about what 'nothing gets done' looks like."
+            text: "Say more about what 'nothing gets done' looks like. What would a day of it be like?"
             fit: workable
             note: "It asks the critic to be more specific, which is useful. It stays on the surface of the critic's argument, and the fear comes later."
         actual: "Someone has to push. What are you afraid will happen if no one does?"
@@ -224,7 +224,7 @@ sessions:
         prompt: "Ten minutes are up. R said he would stop. What do you do?"
         options:
           - id: a
-            text: "Well done, that was very powerful. Same time next week."
+            text: "Well done, that was really very powerful work. You went somewhere important today. We'll pick it up from here, same time next week."
             fit: weak
             note: "It praises him and ends. It does not bring him out of the role, and it does not ask how he is."
           - id: b
@@ -232,7 +232,7 @@ sessions:
             fit: strong
             note: "It keeps the time he set. It helps him step out of the chairs in a physical way, and it asks about him, not the critic."
           - id: c
-            text: "Shall we do one more switch, to hear what he says back to the critic?"
+            text: "I know we said ten minutes, but this feels too important to stop. Shall we do one more switch, to hear what he says back to the critic?"
             fit: workable
             note: "It is the natural next step in the task. R set ten minutes, and you offered to stay beyond them. He may agree to be polite."
         actual: "Let's stop there, as we agreed. Stand up, shake out your arms, and come back to your own chair. How are you now? What was that like?"

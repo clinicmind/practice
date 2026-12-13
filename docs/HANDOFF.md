@@ -35,6 +35,8 @@
 
 最後一次完整測試（2026-12-13，選項長度偏誤修正登記後，已上線）：`npm run check` 1400＋142＋106 個通過；`npm run e2e` 150 個通過、4 個跳過（同一批需要服務金鑰的測試）。量度（`scripts/option-length-audit.ts`、`docs/reviews/2026-12-13-option-length-audit.md`）：貼切選項是最長的比例原為英 92%／繁 91%（隨機基線 33%）；修了比值 ≥3.0 的 38 個決策點（18 個模組升 1.0.1，三語登記），降至 77%／74%。仍有約 52 個在 1.4–3.0，下次內容修訂處理。sitemap 測試改為數不同的模組（同一模組可有多個已審核版本列）。
 
+**選項長度第二輪（2026-12-13，分支 `claude/length-bias-2`，未合併，等顧問審閱後合併）**：再改 65 個決策點的 workable／weak 選項（strong、`actual`、`note`、`rationale` 沒改），19 個模組升版並原地改 `content/REVIEW.md` 57 列（擁有人 2026-12-13 批准）；比值 ≥1.4 英 52→0、繁 48→0，貼切選項最長 77%→30%／74%→27%，比值平均 1.04；`npm run check` 1401＋142＋106、端到端 152＋4 跳過。細節：`docs/reviews/2026-12-13-option-length-audit-round2.md`。
+
 2026-12-05 在分支 `claude/dbt-m4-m6b`（DBT 模組 4–6）：`npm run check` 1043＋142＋106 個通過（基線 1042＋142＋106，新增 1 個測試：正式建置只顯示已登記的 DBT 模組）；`npm run e2e` 72 個通過、4 個跳過（基線相同）。審核工作台對三個新模組的自動預檢警告都是 0。
 
 2026-11-24 在分支 `claude/dbt-m1-m3`：`npm run check` 906＋142＋106 個通過（新增 3 個 DBT 建置測試）；`npm run e2e` 52 個通過、4 個跳過（基線相同）。正式建置（`npm run content`）只輸出 `foundations`。DBT 沒有專門的端到端測試，也沒有在真實瀏覽器內看過畫面。
@@ -123,7 +125,7 @@
 - `drills.yaml` 用 YAML 錨點共用評分標準。同一技能同一級共用一組。
 - 繁中用語表在 `docs/plans/2026-11-15-zh-hant.md`。新內容照用。
 - choice 決策點的 `actual` 要和其中一個 `strong` 選項的文字完全相同。
-- **選項長度（2026-12-13）**：寫新的選擇題時，workable 和 weak 選項要和 strong 一樣具體、一樣長；過早安慰、過早建議的回應也要說得完整像真的。不要把貼切的選項寫成最長。量度用 `npx tsx scripts/option-length-audit.ts`（目前仍有約 52 個決策點比值在 1.4–3.0）。
+- **選項長度（2026-12-13）**：寫新的選擇題時，workable 和 weak 選項要和 strong 一樣具體、一樣長；過早安慰、過早建議的回應也要說得完整像真的。不要把貼切的選項寫成最長。量度用 `npx tsx scripts/option-length-audit.ts`（第二輪後沒有決策點比值 ≥ 1.4）。
 - **改版本要連簡中一起登記**：`zh-Hans` 的版本跟著繁中，改了 `module.yaml` 的 `version`，英文、繁中、簡中三種各一列都要改（不是追加，是替換原來的列）。測試用的假審核列（`e2e/build-variants.sh`）已改成讀目前版本，不再寫死。
 
 **介面設計**

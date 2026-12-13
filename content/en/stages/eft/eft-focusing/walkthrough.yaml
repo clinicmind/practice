@@ -72,7 +72,7 @@ sessions:
         prompt: "R found the word 'heavy' and asks you what it is. What do you say?"
         options:
           - id: a
-            text: "It could be grief. Heaviness often goes with grief."
+            text: "It could be grief. Heaviness often goes with grief, or with a sadness that has been waiting a long time to be felt."
             fit: weak
             note: "It may even be true. But you would be closing something that has only just opened, and giving a name to a feeling R has not found himself. He may adopt your word and stop looking."
           - id: b
@@ -80,7 +80,7 @@ sessions:
             fit: strong
             note: "It is honest and keeps the feeling as R found it. It tells him that not knowing is acceptable and that you will stay with him. It does not push toward an answer."
           - id: c
-            text: "What do you think it is?"
+            text: "That's a good question to ask yourself. What do you think it is, R, if you had to guess right now?"
             fit: workable
             note: "It hands the question back, which respects him. At this moment it also asks him to leave the felt sense and go to his head."
         actual: "I don't know. We don't have to know yet. It's heavy, and it's real. We can come back to it."

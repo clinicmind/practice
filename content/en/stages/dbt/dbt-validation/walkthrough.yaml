@@ -17,11 +17,11 @@ sessions:
             fit: strong
             note: "It takes her doubt seriously and notes that she came in spite of it. It invites the story of last time without asking her to explain or defend anything."
           - id: b
-            text: "It's good that you're giving therapy another chance. What went wrong last time?"
+            text: "It's good that you're giving therapy another chance after a month of looking. What went wrong last time, after those six sessions?"
             fit: workable
             note: "It is welcoming. But 'what went wrong' asks her to judge the other therapist, or herself, in the first minute."
           - id: c
-            text: "Lots of people need a few tries to find the right therapist, so don't be discouraged."
+            text: "Lots of people need a few tries to find the right therapist, so don't be discouraged. Six sessions is a fair try, and coming back at all says a lot about you."
             fit: weak
             note: "It is kind, and it turns her particular doubt into something everybody has. She was not asking for encouragement."
         actual: "You weren't sure about trying again, and you came anyway. I'd like to hear what led you here, and whatever you'd like me to know about last time."
@@ -34,7 +34,7 @@ sessions:
         prompt: "J says that the last therapist also found her too much, and then 'everybody does'. What do you say?"
         options:
           - id: a
-            text: "I'm sure she didn't mean it that way. Therapists often have waiting lists."
+            text: "I'm sure she didn't mean it that way. Therapists often have waiting lists, and 'work on your reactions' is a very common thing to say after a few sessions."
             fit: weak
             note: "It defends a therapist you have never met, and it tells J that what she heard was a misunderstanding. She has heard that before."
           - id: b
@@ -42,7 +42,7 @@ sessions:
             fit: strong
             note: "It takes what she heard as real to her. It does not judge the other therapist, and it does not agree that she is too much. It uses her words, 'everybody does', and offers what they imply."
           - id: c
-            text: "That sounds painful. Do you think there's a pattern in how people respond to you?"
+            text: "That sounds painful, to hear that after six sessions. Do you think there's a pattern in how people respond to you, your sister and your therapist?"
             fit: workable
             note: "The first sentence is kind. The question asks her to analyse herself within seconds of being hurt, and she may hear that the pattern is her fault."
         actual: "You heard 'too much' after the sixth session, and 'everybody does' sounds as if you have heard it many times. That's a lot to carry in here today."
@@ -69,7 +69,7 @@ sessions:
         prompt: "J says you are the first person who has understood her. How do you respond?"
         options:
           - id: a
-            text: "Thank you. I'm glad you feel understood. I'll always be here for you."
+            text: "Thank you. I'm really glad you feel understood here. I'll always be here for you, whatever happens, and you'll never be too much for me."
             fit: weak
             note: "It over-promises on the first day. The first time you fail to understand, J will remember that you said 'always'."
           - id: b
@@ -77,7 +77,7 @@ sessions:
             fit: strong
             note: "It accepts her warmth without taking on the role of the person who always understands. It invites her to tell you when you fall short."
           - id: c
-            text: "I'm glad. Try not to put me on a pedestal, though. I'm just a therapist."
+            text: "I'm glad. Try not to put me up on a pedestal, though, not this early on. I'm just a therapist doing my job here."
             fit: workable
             note: "The warning is honest, and it comes too early. After 'though' she may hear that her first good feeling in a long time was a mistake."
         actual: "I'm glad it feels that way. I'm sure I'll get things wrong sometimes, and if I do, I'd like you to tell me."
@@ -109,7 +109,7 @@ sessions:
         prompt: "J asks why she is like this. You think the biosocial explanation could help. What do you say first?"
         options:
           - id: a
-            text: "There's a reason, and it's a well-known pattern. Let me explain the theory behind this kind of therapy."
+            text: "There's a reason, and it's a well-known pattern. Let me explain the theory behind this kind of therapy, because once you understand it, a lot of this will start to make sense to you."
             fit: weak
             note: "It starts with the theory, not with her. It sounds like a lecture, and it takes the question 'why am I like this' as a request for information, when it is also a worry."
           - id: b
@@ -117,7 +117,7 @@ sessions:
             fit: strong
             note: "It asks permission, it keeps the explanation to 'one way', and it hands her the job of checking it. She stays an expert on her own life."
           - id: c
-            text: "What do you think the reason is?"
+            text: "That's a question worth taking seriously. Before I say anything, what do you think the reason is? You know your life better than I do."
             fit: workable
             note: "It is respectful. But she has had years to answer that question, and her answer is probably 'I'm broken'. You would be asking her to say it again."
         actual: "You may have been asking that for a long time. Would it help if I offered one way of making sense of it? You can tell me which parts fit and which don't."
@@ -142,11 +142,11 @@ sessions:
             fit: strong
             note: "It answers her worry first and does not choose a villain. It stays with what she told you, and it asks her whether it fits."
           - id: b
-            text: "In a way, yes. A home that dismisses a child's feelings does lasting damage."
+            text: "In a way, yes. 'What's there to cry about' is a dismissive thing to say to a child, and a home that dismisses a child's feelings does lasting damage."
             fit: weak
             note: "It may be true in general. It blames her family on thin evidence, and she will either defend them or take the blame onto herself."
           - id: c
-            text: "What matters is not whose fault it was but what we do now."
+            text: "I hear the question. But what matters most is not whose fault it was. It's what we do now, together, with the feelings you have today."
             fit: workable
             note: "It is sensible and it avoids blame. It also moves away from her question before she has had an answer, and she has just said something hard about her mother."
         actual: "I'm not saying it's anyone's fault. It sounds as if they wanted the best for you, and they didn't know what to do with feelings that big. Does that sound like them?"
@@ -173,7 +173,7 @@ sessions:
             fit: weak
             note: "It turns the explanation into an excuse. It also treats her as someone who cannot change, which is the opposite of what validation is for."
           - id: c
-            text: "It's a bit more complicated than that. Your reaction makes sense, but you are still responsible for what you do, and blocking people has a real effect on the ones who get blocked."
+            text: "It's a bit more complicated than that. Your reaction makes sense, but you are still responsible for what you do, and blocking people has a real effect on the ones who get blocked, your sister included, and on you too."
             fit: workable
             note: "It is true, and it comes right after the first time she felt understood. She may hear that she was let off for a moment and is now being told off."
         actual: "Your reaction makes sense given your history, and that's different from saying nothing can be done. Blocking made sense as a way to end the hurt fast. We can look for other ways that cost you less."

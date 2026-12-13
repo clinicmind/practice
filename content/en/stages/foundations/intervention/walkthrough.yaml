@@ -54,7 +54,7 @@ sessions:
         prompt: "M hesitates at your invitation to say the deleted message aloud. How do you direct this moment?"
         options:
           - id: a
-            text: "Just have a go. It's only practice, it doesn't count."
+            text: "Just have a go, say it now. It's only practice, it doesn't count. Nobody else will hear it, and you can't get it wrong."
             fit: weak
             note: "If it does not count, there is no reason to do it. M's hesitation shows that it counts a great deal. Playing it down tells her that you have not noticed how much you are asking."
           - id: b
@@ -62,7 +62,7 @@ sessions:
             fit: strong
             note: "It is a clear direction with each step named: when, how, what you will do, and what comes after. The permission to refuse is real, and that makes agreeing to it meaningful."
           - id: c
-            text: "Or we could talk about what you might have said, if that's easier."
+            text: "We don't have to do it right now. Or we could first talk about what you might have said to K, if that's easier for you today."
             fit: workable
             note: "It is safer, and with some clients, on some days, it is the right step. But talking about saying something is different from saying it, and M has just explained what backing away costs her."
         actual: "Now, if you're willing. Take a moment first. Use the words you typed. I'll listen, and afterwards we'll look at what it was like. And you can say no."
