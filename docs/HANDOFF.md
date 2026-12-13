@@ -213,7 +213,7 @@
 ## 6. 下一步（按次序）
 
 **2026-12-13 更新：現在真正還沒做的事**（以下各段是舊紀錄，已完成的保留作參考）
-1. 擁有人臨床把關：選項長度第二輪報告 `docs/reviews/2026-12-13-option-length-audit-round2.md` 列出的 6 個選項（dbt-validation-s2-d4 c、dbt-commitment-s3-d2 a、intervention-s9-d3 c、planning-s7-d3 c、dbt-tib-s11-d4 b、dbt-solutions-s7-d5 b）。要改就改內容、升版、再登記。
+1. ~~擁有人臨床把關~~ **已完成：擁有人 2026-12-13 同意 6 個選項的措辭，照現版定案。**原文：擁有人臨床把關：選項長度第二輪報告 `docs/reviews/2026-12-13-option-length-audit-round2.md` 列出的 6 個選項（dbt-validation-s2-d4 c、dbt-commitment-s3-d2 a、intervention-s9-d3 c、planning-s7-d3 c、dbt-tib-s11-d4 b、dbt-solutions-s7-d5 b）。要改就改內容、升版、再登記。
 2. 開班前：手動檢查學生隔離（第 2 節第 2 項；Muse 任務 M-003）和自設 SMTP（第 2 節第 3 項；Muse 任務 M-005）。兩件都要擁有人授權。
 3. 報告功能（階段 3）：仍關閉。要開之前，先套用 `0005`、`0006`，做冒煙測試，擁有人審核規準，再把 `reportsEnabled` 改成讀班級設定（見本節「報告後端」的「仍要做」）。
 4. AI 回饋（階段 4）：等擁有人決定預算和帳號（第 4 節及 `docs/plans/2026-11-23-ai-feedback-cost.md` 第 7 節）。在此之前只用虛構答案做校準。
