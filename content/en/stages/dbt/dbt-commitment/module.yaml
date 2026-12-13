@@ -1,5 +1,5 @@
 slug: dbt-commitment
-version: 1.0.0
+version: 1.0.1
 title: "Commitment strategies"
 intro: >-
   In DBT, a client changes what she does only if she has agreed to try. Commitment

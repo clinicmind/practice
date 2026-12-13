@@ -10,7 +10,7 @@ sessions:
         prompt: "R describes a shout that surprised him, and says he does not understand it. How do you respond?"
         options:
           - id: a
-            text: "It's natural to lose your temper when you're tired. Were you tired on Sunday?"
+            text: "It's natural to lose your temper when you're tired. Were you tired on Sunday? With the marking and a long week behind you, a shout over spilled milk is what most people would do on a day like that."
             fit: weak
             note: "It explains the reaction away, and it may be true. R said he does not understand, and you have closed the question before he has looked at it."
           - id: b
@@ -18,7 +18,7 @@ sessions:
             fit: strong
             note: "It reflects the puzzlement, says what the task is, and gives a real choice. A client who wants to understand is likely to say yes."
           - id: c
-            text: "What went through your mind when it spilled?"
+            text: "What went through your mind when it spilled? Tell me what you thought, and what you told yourself in that second before the shout came out, as exactly as you can remember it. I'd like to hear the thoughts first."
             fit: workable
             note: "It is a good question. R will probably say 'nothing', and you will have started with his thoughts and not with the scene."
         actual: "A glass of milk, and a shout that surprised you. You'd like to understand it. I'd like to go through that moment slowly with you, bit by bit, as if you were back at the table. You can say no, and we can stop at any time. Would you like to try?"
@@ -39,7 +39,7 @@ sessions:
         prompt: "R has set the scene. What do you say next?"
         options:
           - id: a
-            text: "And then the milk spilled. What did you feel?"
+            text: "And then the milk spilled. What did you feel? Go straight to that moment and tell me what came up in you when it fell."
             fit: weak
             note: "It jumps to the reaction and asks for a feeling. The scene is only just built. R will answer from memory, not from the table."
           - id: b
@@ -47,7 +47,7 @@ sessions:
             fit: strong
             note: "It repeats his picture, in his words, and asks him to go on in the order that it happened. The scene stays alive."
           - id: c
-            text: "What were you thinking about just before the milk spilled?"
+            text: "What were you thinking about just before the milk spilled? Was something on your mind, work or the week, as you sat there with your toast?"
             fit: workable
             note: "It asks about the moment before, which can matter. It asks for thoughts, though, and R is quick to give thoughts."
         actual: "You're at the table by the window. Toast, the radio low, your son across from you. What happens next, in the order you see it?"
@@ -89,7 +89,7 @@ sessions:
         prompt: "R has found a memory and the sentence. What do you say?"
         options:
           - id: a
-            text: "So you were repeating what your father did to you. That explains it."
+            text: "So you were repeating what your father did to you. That explains it. You grew up with a quiet father who put you down, and now you do the loud version with your own son. It's a pattern that gets passed down."
             fit: weak
             note: "It closes the question with an explanation. It also turns R into a case. He did not say he was repeating anything."
           - id: b
@@ -97,7 +97,7 @@ sessions:
             fit: strong
             note: "It puts both scenes in his words and invites him to look. It is an invitation and not a conclusion, and R can say what it means."
           - id: c
-            text: "What did the nine-year-old feel when he heard that?"
+            text: "What did the nine-year-old feel when he heard that? Go back to the table, and tell me what he felt in his body when the soup fell and when his father spoke, as much as you can find."
             fit: workable
             note: "It goes into the old scene, which may be worth doing later. It leaves the Sunday reaction behind before he has linked the two."
         actual: "You were nine, at the table, with the soup on the floor. And on Sunday your son was at the table with the milk. What's it like to see those two side by side?"

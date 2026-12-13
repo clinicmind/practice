@@ -13,7 +13,7 @@ sessions:
         prompt: "M has not done the task and is apologising repeatedly. What do you say?"
         options:
           - id: a
-            text: "That's okay. Don't worry about it."
+            text: "That's okay. Don't worry about it. Everyone has weeks like that, and it's only one task. You can just try again next week, and there's no need to apologise."
             fit: weak
             note: "It is meant kindly, and it closes the subject. M learns that the task was not important, or that you are hiding your disappointment. The most useful material of the week goes unexamined."
           - id: b
@@ -21,7 +21,7 @@ sessions:
             fit: strong
             note: "It answers the fear behind the apologies in two short sentences, and then directs the session to one specific evening. A task that did not happen is information about the loop."
           - id: c
-            text: "Let's set it again for this week, then."
+            text: "Let's set it again for this week, then. Same plan, same task, and we'll pick a day that suits you, and then you'll tell me how it went when we meet next time."
             fit: workable
             note: "It keeps the plan alive. But you have not learned why it failed, so it will probably fail again in the same way, and M will have two failures to apologise for."
         actual: "I'm not disappointed. I'm interested. Something got in the way on Wednesday, and that is exactly what we need to understand. Can we go through that evening slowly?"
@@ -87,7 +87,7 @@ sessions:
         prompt: "M apologises for having used the session this way. What do you say?"
         options:
           - id: a
-            text: "You don't need to apologise."
+            text: "You don't need to apologise. This room is for exactly this kind of thing, and there's nothing wrong with using the session this way. Take as long as you need. I'm glad you told me, and I'm not going anywhere."
             fit: workable
             note: "It is true and gentle. It answers the apology and misses the chance to say what actually happened in the hour."
           - id: b
@@ -95,7 +95,7 @@ sessions:
             fit: strong
             note: "It reframes the session accurately, links it to her goal, and names the apology without scolding. She leaves knowing what she did."
           - id: c
-            text: "How many apologies is that today? We were going to count."
+            text: "How many apologies is that today? We were going to count. I make it three so far, and we're only halfway through the session, so I think we may beat last week's record."
             fit: weak
             note: "The count was agreed, and with some clients the lightness would be welcome. Straight after tears and a real risk, it can feel as though she is being caught out."
         actual: "I'd put it differently. Today you told someone a true thing while it was still true, which is the task. You did it here before doing it at home. And I notice that the apology came straight after."

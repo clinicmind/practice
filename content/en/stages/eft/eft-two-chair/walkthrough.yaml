@@ -34,7 +34,7 @@ sessions:
         prompt: "The marker is clear. R is curious about what his wife heard. You decide to offer the two-chair task. What do you say?"
         options:
           - id: a
-            text: "I'd like you to sit in that chair, be the critic, and tell the empty chair what it says."
+            text: "I'd like you to sit in that chair, be the critic, and tell the empty chair what it says. Use the voice's own words, the way it talks to you when you're alone, and don't soften them. Say it as loudly as it says it to you. Then we'll switch chairs and you'll answer it, and we'll see what happens. Let's start now, because this is the method you were asking about."
             fit: weak
             note: "It is an instruction. It gives no purpose and no way out. A client who has been asking 'where is the method' may hear it as an exercise he is expected to do."
           - id: b
@@ -42,7 +42,7 @@ sessions:
             fit: strong
             note: "It joins what his wife said to what you noticed, says what the task is and what it is for, admits that it may feel odd, and ends with a real choice. It does not promise that the voice will go."
           - id: c
-            text: "What do you think the voice is for? Tell me more about what it does for you."
+            text: "What do you think the voice is for? Tell me more about what it does for you. When does it show up most, what does it say, and how does it help you get things done? I'd like to understand how it works for you, and what you think would happen if it stopped, before we decide anything else."
             fit: workable
             note: "It is respectful curiosity about the voice, and R will answer. It keeps you exploring, and the marker will still be there later. It does not yet offer the work."
         actual: "Your wife heard something real: a voice that talks to you harshly, and a part of you that takes it. There is a way of working we could use, with two chairs. You'd sit in one and speak as the voice to the other chair, then switch and answer as the one who hears it. It can feel odd. The aim isn't to silence the voice, only to hear both. Would you like to try it, or would you rather not?"
@@ -97,7 +97,7 @@ sessions:
         prompt: "R says he wants to try, for ten minutes, and that he will stop if it is stupid. How do you respond?"
         options:
           - id: a
-            text: "Great. Let's get started. I'll set up the chairs."
+            text: "Great. Let's get started. I'll set up the chairs, one here and one facing it, and you can sit in the first one whenever you're ready. We'll begin with the voice, and take it from there."
             fit: weak
             note: "He gave you his terms. You skipped them. He is saying yes with conditions, and the conditions are the safety. Say them back."
           - id: b
@@ -105,7 +105,7 @@ sessions:
             fit: strong
             note: "It repeats his terms, restates what the task is for in a sentence, and asks once more. He has already said yes, and the check is brief."
           - id: c
-            text: "I'm glad you thought about it. What made you change your mind?"
+            text: "I'm glad you thought about it. What made you change your mind? Was it something I said last time, or something that happened this week? I'd like to know what shifted for you before we begin."
             fit: workable
             note: "It is warm and curious. It also asks him to justify a yes that he has only just managed to give, and it delays the work he came to do."
         actual: "Ten minutes, and you can stop at any point. If it doesn't feel right, say so and we stop. It's to hear the voice clearly, and to hear the one who takes it. Shall we go ahead?"

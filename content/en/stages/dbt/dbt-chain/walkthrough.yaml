@@ -65,11 +65,11 @@ sessions:
             fit: strong
             note: "It names what you did, with no excuses, and it says that her question was fair. It then gives her the choice."
           - id: b
-            text: "I didn't mean it like that. You're very sensitive to how things are said."
+            text: "I didn't mean it like that. I'm only following the standard procedure, and honestly you're very sensitive to how things are said. If I'd known a question like that would upset you, I'd have put it differently."
             fit: weak
             note: "It denies the effect and puts the cause on her. It repeats the very thing that hurt, being told that her reaction is the problem."
           - id: c
-            text: "Let's take a break, and we can come back to this next week."
+            text: "Let's take a break for today. These things can feel heavy, and a week might help us both. We can come back to this next week, when it's calmer, and see where we are."
             fit: workable
             note: "A break may help. Left alone, though, the rupture stays, and she goes away with 'you're like everyone else'."
         actual: "I'm sorry. That came out as an order. You asked a fair question and I answered like a rule. Would you like me to say what the questions are for, and then you decide whether to carry on?"

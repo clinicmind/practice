@@ -78,7 +78,7 @@ sessions:
         prompt: "You want M to keep a simple record of her activities and mood for a week. How do you propose it?"
         options:
           - id: a
-            text: "For homework, I need you to fill in this sheet every day."
+            text: "For homework, I need you to fill in this sheet every day. Write down what you did each hour and rate your mood out of ten. It's an important part of the assessment, so please don't skip any days. Bring it back next week, and we'll go through it together."
             fit: weak
             note: "It is an instruction with no reason given. M will either complete it perfectly, for you, or miss a day and arrive ashamed. Either way you learn more about her compliance than about her week."
           - id: b
@@ -86,7 +86,7 @@ sessions:
             fit: strong
             note: "It gives the reason, asks for her agreement, lowers the standard on purpose, and takes the shame out of not doing it before the week starts. Agreeing on tasks is one of the three parts of the alliance."
           - id: c
-            text: "Some people find a mood diary helpful. It's up to you."
+            text: "Some people find a mood diary helpful, a note of what they did and how they felt each day. It's up to you, and you don't have to decide now. Think it over, and tell me next week if you'd like to try."
             fit: workable
             note: "It respects her choice, but it gives her nothing to choose with. She has no reason for the task and has to guess what you would prefer. M is very good at guessing what people prefer."
         actual: "It would help me to see what a week actually looks like: roughly what you did, and how your mood moved with it. Would you be willing to keep a rough note? Rough is fine. And if it doesn't happen, that will tell us something too."

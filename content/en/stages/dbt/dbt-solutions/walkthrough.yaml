@@ -156,11 +156,11 @@ sessions:
             fit: strong
             note: "It takes the wish in her sentence seriously. It shows the change with an example and then asks her to put it in her own words."
           - id: b
-            text: "Messages like that push people away. It's better to say how you feel, with 'I feel' sentences."
+            text: "Messages like that push people away, and I don't think that's what you want. It's better to say how you feel, with 'I feel' sentences. Try, 'I feel hurt when you don't answer me,' and send that."
             fit: weak
             note: "It judges what she wants to write and gives her a rule. She has heard before that her way of speaking is the problem."
           - id: c
-            text: "Let's not send anything tonight. We can come back to what you'd say next week."
+            text: "Let's not send anything tonight. You're angry, and a message sent in this moment may say more than you mean. We can come back to what you'd say next week, when we've both had time to think."
             fit: workable
             note: "Waiting is a reasonable thing to do. But it leaves what she needs unsaid, and it passes over the chance to practise now."
         actual: "That shows how much you want her to answer. Let's try one small change: say what happened, then what you'd like. Something like, 'I texted three times and heard nothing. I'd like a reply, even a short one.' What would you change to make it sound like you?"
@@ -177,11 +177,11 @@ sessions:
             fit: strong
             note: "It names what she did well, then offers one change, with a reason, and asks her to try it. It does not correct her whole sentence."
           - id: b
-            text: "Don't say 'ignored'. That's an accusation. Start again."
+            text: "Don't say 'ignored'. That's an accusation, and it will only make her defensive. Take that word out, rewrite the whole line now, and start again with something that doesn't blame her."
             fit: weak
             note: "It is an order and a judgment, and it asks her to start over. She will hear that she got it wrong."
           - id: c
-            text: "That's much better! It's perfect. You could send it."
+            text: "That's much better! You said what happened and what you want, and it's perfect just as it is. You could send it tonight, and I think she'll answer."
             fit: workable
             note: "It encourages her, and she needs that. But she has not been shown the word that her sister may hear as an attack."
         actual: "You said what happened and what you want, and that's the hard part. One word: 'ignored' is a guess about what she meant, and 'I didn't hear back' is just what happened. Would you try that one change?"

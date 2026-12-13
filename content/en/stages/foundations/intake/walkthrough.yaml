@@ -25,7 +25,7 @@ sessions:
         prompt: "M has just asked whether her mother could find out. What do you say?"
         options:
           - id: a
-            text: "Don't worry, everything here is one hundred percent confidential."
+            text: "Don't worry, everything here is one hundred percent confidential. Your mother won't find out, whatever happens, and nothing you say in this room will ever leave it. You can say whatever you like, and I promise it stays between the two of us. There's nothing to be nervous about."
             fit: weak
             note: "It is warm, and it is untrue. Confidentiality has limits. If you ever have to act on one, M will learn that a promise made in the first ten minutes did not hold. For someone who expects her feelings to cost her, that is a heavy lesson."
           - id: b
@@ -33,7 +33,7 @@ sessions:
             fit: strong
             note: "It answers the question she asked before giving the general rule. It states the limit plainly, in one breath, and says what you would do. M hears both that her privacy is real and that you will not surprise her."
           - id: c
-            text: "Confidentiality is governed by our professional code and the law. There are several exceptions, including risk of harm to self or others, child protection concerns, and court orders."
+            text: "Confidentiality is governed by our professional code and the law. There are several exceptions, including risk of harm to self or others, child protection concerns, and court orders. I can go through each of those with you in more detail if that would help, and answer any questions about how they work."
             fit: workable
             note: "It is accurate and complete. It also answers a different question from the one M asked. She wanted to know about her mother. A list of legal exceptions can sound like a warning, and she still does not know the answer."
         actual: "Your mother won't hear anything from me. You're an adult, and coming here is your business. There is one exception I want you to know about: if I were seriously worried that you or someone else was in danger, I would need to involve other people to keep you safe, and I would tell you first wherever I could."
@@ -90,7 +90,7 @@ sessions:
         prompt: "You need to ask about thoughts of death or suicide. Which wording do you use?"
         options:
           - id: a
-            text: "You're not having any thoughts of hurting yourself, are you?"
+            text: "You're not having any thoughts of hurting yourself, are you? I have to ask everyone this, but I'm sure the answer is no, so we can move straight on."
             fit: weak
             note: "The question tells her the answer you hope for. M watches closely for what others want from her. She will say no, and you will have learned nothing."
           - id: b
@@ -98,7 +98,7 @@ sessions:
             fit: strong
             note: "It is direct and calm. It names the thing in plain words, covers both the present and the past, and leaves either answer open. Asking plainly does not put the idea in someone's mind. It tells her this is something that can be said here."
           - id: c
-            text: "Do you ever have, you know, dark thoughts?"
+            text: "Do you ever have, you know, dark thoughts? Some people get them when things are low, and it's not unusual. I just wondered if anything like that ever crossed your mind, now or before."
             fit: workable
             note: "It opens the subject, and the vagueness shows your own unease. She cannot tell what you are asking, so she can answer something easier. You would then have to ask again more plainly."
         actual: "When things have felt this flat, now or back then, have you had thoughts that life isn't worth living, or thoughts of ending your life?"
@@ -123,7 +123,7 @@ sessions:
         prompt: "M asks how long therapy takes and adds that she does not want to take someone else's place. How do you answer?"
         options:
           - id: a
-            text: "It really depends on the person. Let's not worry about that for now."
+            text: "It really depends on the person. Every client is different, and I couldn't say anything useful about it now. Let's not worry about that for now, and we can come back to it when we know more about what's going on."
             fit: weak
             note: "She asked a practical question and got no answer. 'Let's not worry' also teaches her that her questions about the frame are not welcome."
           - id: b
@@ -131,7 +131,7 @@ sessions:
             fit: strong
             note: "It gives a concrete, limited proposal and makes the decision a shared one. Then it answers the worry inside the question, briefly, without turning it into an interpretation she did not ask for."
           - id: c
-            text: "Most people with these difficulties need somewhere between twelve and twenty sessions."
+            text: "Most people with these difficulties need somewhere between twelve and twenty sessions. Some need fewer and some need more, but that's a fair range to plan around, so you can think about it in terms of a few months."
             fit: workable
             note: "It is a straight answer and she may value that. But you do not know yet what her difficulties are, and a number given in session one tends to be remembered as a promise. It also passes over what she said about taking someone's place."
         actual: "I'd suggest we meet weekly for four sessions to understand what's going on, and then decide together what would be useful from there. And I heard the second part too: this slot is yours. You don't have to earn it by being worse off than someone else."

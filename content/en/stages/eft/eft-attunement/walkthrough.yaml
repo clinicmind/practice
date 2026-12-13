@@ -166,11 +166,11 @@ sessions:
             fit: strong
             note: "It answers honestly and briefly, in terms he can use. It tells him where the method lies and puts him in control of the pace."
           - id: b
-            text: "The method is the relationship itself. Just trust the process."
+            text: "The method is the relationship itself. What helps is the way we work together over time, so just trust the process. You don't need to know exactly what we're doing for it to work."
             fit: weak
             note: "It sounds like an answer and tells him nothing. A client who asks for tools is asking to know what he is agreeing to."
           - id: c
-            text: "We'll build up some techniques over time, but first we need to understand what's behind the anger."
+            text: "We'll build up some techniques over time, but first we need to understand what's behind the anger. Once we know what's driving it, I can show you which ones fit, and that's when the real work starts."
             fit: workable
             note: "Partly honest. But it promises techniques you may not teach, and 'behind the anger' tells him that the anger is only a symptom."
         actual: "Fair question. We slow down on moments like Thursday night, and I help you notice what's happening inside you as it happens. Often it's that noticing that changes what you do next. You decide how far we go, and we can stop at any time."

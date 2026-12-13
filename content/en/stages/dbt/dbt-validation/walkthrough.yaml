@@ -169,11 +169,11 @@ sessions:
             fit: strong
             note: "It keeps validation and change in the same answer, in that order. The reaction makes sense. The action has a price. It does not say that she is to blame, and it does not say that she is helpless."
           - id: b
-            text: "Right. None of this is your fault, so you shouldn't be hard on yourself."
+            text: "Right. None of this is your fault, so you shouldn't be hard on yourself. Given your history, blocking people is just what anyone would do, and there's nothing for you to change."
             fit: weak
             note: "It turns the explanation into an excuse. It also treats her as someone who cannot change, which is the opposite of what validation is for."
           - id: c
-            text: "It's a bit more complicated than that. You are still responsible for what you do."
+            text: "It's a bit more complicated than that. Your reaction makes sense, but you are still responsible for what you do, and blocking people has a real effect on the ones who get blocked."
             fit: workable
             note: "It is true, and it comes right after the first time she felt understood. She may hear that she was let off for a moment and is now being told off."
         actual: "Your reaction makes sense given your history, and that's different from saying nothing can be done. Blocking made sense as a way to end the hurt fast. We can look for other ways that cost you less."

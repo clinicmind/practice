@@ -75,7 +75,7 @@ sessions:
         prompt: "M asks what happens if K does not reply. How do you respond?"
         options:
           - id: a
-            text: "I'm sure she will."
+            text: "I'm sure she will. She answered within four minutes last time, and she asked you to ring her, so I don't think you need to worry about it at all. It'll be fine."
             fit: weak
             note: "You are not sure, and neither is M. The question is the loop speaking: 'it will be too much for her.' Reassurance answers the question and leaves the belief untested."
           - id: b
@@ -83,7 +83,7 @@ sessions:
             fit: strong
             note: "It links the worry to the formulation and turns the task into an experiment with a written prediction. No outcome counts as failure, which matters a great deal for M."
           - id: c
-            text: "What would it mean to you if she didn't?"
+            text: "What would it mean to you if she didn't? Take a moment and think about it. What would you tell yourself, and what would you do next? I'd like to hear what goes through your mind."
             fit: workable
             note: "The meaning matters and is worth knowing. Explored at length before she has tried anything, it can become ten minutes of rehearsing the worst case."
         actual: "That's the thought from your loop: 'it will be too much for her.' Let's write down what you predict will happen. Next week we'll look at what did. Whatever happens, we'll have learned something."

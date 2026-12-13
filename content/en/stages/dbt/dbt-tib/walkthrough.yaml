@@ -44,11 +44,11 @@ sessions:
             fit: strong
             note: "It names what it did and why, without a defence, and it says that what she said mattered. It asks to start again, so the choice is hers."
           - id: b
-            text: "I'm not angry with you. I'm only explaining how things work here."
+            text: "I'm not angry with you. I'm only explaining how things work here, because it matters that you understand how I can help. There's nothing personal in what I said, so you don't need to take it to heart."
             fit: weak
             note: "It denies what she heard, which she heard correctly. She will trust her ears less, and you less."
           - id: c
-            text: "Please sit down, and we can talk it through."
+            text: "Please sit down, and we can talk it through. I'd like us to stay with this together and work out where we go from here. There's no rush, and nobody is leaving."
             fit: workable
             note: "It asks her to stay, which is right. But it does not say what you did, so the thing she noticed stays between you."
         actual: "I'm sorry. You told me something that mattered, that my reply sounded like I was sick of you, and I answered with rules. I was irritated, and it showed. Can I start again? I'd like to hear more about that reply."
@@ -131,11 +131,11 @@ sessions:
             fit: strong
             note: "It states the limit as its own, with a time, and says what the limit is for. It answers the 'too much' fear in one sentence and ends with a question."
           - id: b
-            text: "If you keep messaging at night, I'll have to end therapy."
+            text: "If you keep messaging at night, I'll have to end therapy. I read messages in the morning and reply by midday, and I can't reply at night. I've told you the messages are a problem, so whether we can keep working together is up to you."
             fit: weak
             note: "It turns a limit into a threat, and it will sound to her like what her last therapist said."
           - id: c
-            text: "I may not be able to answer at night."
+            text: "I may not be able to answer at night. Usually I read messages in the morning, and sometimes I reply during the day, but I can't promise when. It depends on how busy things are, so I can't say more than that right now."
             fit: workable
             note: "It is true, and it is short. But it gives no time for a reply, and she is left guessing again."
         actual: "You can write whenever you need to. I read messages in the morning and reply by midday, and I can't reply at night. That's about what I can do well, and it isn't about you being too much. For anything urgent, the clinic's urgent line applies, and I'll check that you have it. Does that make sense?"
@@ -152,11 +152,11 @@ sessions:
             fit: strong
             note: "It agrees that it sounds the same, tentatively, and then says what is different. It asks her to say how it sounds, and it does not tell her what to feel."
           - id: b
-            text: "I'm not your last therapist."
+            text: "I'm not your last therapist. I'm not sending you away, and what I'm telling you has nothing to do with her. Please don't compare us, because it isn't fair to either of us, and we are different people."
             fit: weak
             note: "It is true, and it is too short. It reads as 'don't compare', and it asks her to trust before she has had a reason to."
           - id: c
-            text: "I understand why it sounds the same."
+            text: "I understand why it sounds the same. Someone told you about a limit before, and then you lost your therapist, so of course it sounds as if the same thing is happening again."
             fit: workable
             note: "It validates her, and that is right. But it says nothing about how this is different, so she is left with the likeness alone."
         actual: "That sounds a lot like what happened last time. I'm not trying to hand you off. I'm telling you what I can do so you're not waiting for a reply that can't come at night. Does it sound the same to you, or a bit different?"

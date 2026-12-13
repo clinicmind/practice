@@ -57,7 +57,7 @@ sessions:
         prompt: "The formulation has turned into self-blame within a minute. What do you say?"
         options:
           - id: a
-            text: "No, of course it's not your fault."
+            text: "No, of course it's not your fault. You were a child when you learned to go quiet, and you've done the best you could with what you had. People leave for all sorts of reasons, and none of them are because of you. When he said he never knew what you were thinking, that was about his experience, not a verdict on you. Please don't blame yourself."
             fit: weak
             note: "It is quick and kind, and M will not believe it. Reassurance asks her to take your word against her own conviction. It also ends a moment that is showing you the pattern at work."
           - id: b
@@ -65,7 +65,7 @@ sessions:
             fit: strong
             note: "It uses the formulation to answer the self-blame. It points to the pattern happening in the room, gives your own view plainly, and offers a distinction she can keep: protected then, costs now."
           - id: c
-            text: "What makes you say it's your fault?"
+            text: "What makes you say it's your fault? Tell me what you're thinking about: what he said, what you did, and how those add up to fault in your mind, one thing at a time. I'd like to hear the whole case as you see it, and you don't need to leave anything out."
             fit: workable
             note: "Exploring is reasonable, and she can answer the question. But she will answer by building the case against herself in more detail, and you will be listening to it with her."
         actual: "Notice what just happened. We drew something that explains how you came to do this, and within a minute it became a case against you. That's the fourteen-year-old's lesson again: when something goes wrong, look at what you did. I see it differently. Going quiet protected you then. It costs you now. Neither of those is the same as fault."
@@ -78,7 +78,7 @@ sessions:
         prompt: "In session four, M said that she told K about the breakup two months late, and as a joke. Now she says she does tell K things. What do you do?"
         options:
           - id: a
-            text: "That's not quite true, though, is it? You told me you waited two months."
+            text: "That's not quite true, though, is it? You told me you waited two months to tell K about the breakup, and when you did, you made a joke of it. I don't think that's really telling her things, and I think you know that too."
             fit: weak
             note: "The facts are right and the tone is a cross-examination. M will feel caught, apologise, and learn to be more careful about what she tells you."
           - id: b
@@ -86,7 +86,7 @@ sessions:
             fit: strong
             note: "It affirms the true part first, states the other part exactly as she told it, joins them with 'and', and asks her to make sense of the two. This is a challenge. It names a mismatch and does not judge."
           - id: c
-            text: "I'm glad you have K."
+            text: "I'm glad you have K. She sounds like someone who really matters to you, and it's good to have a person you can be close to. That's a real strength, and I'm happy to hear you say it."
             fit: workable
             note: "K is a real protective factor and deserves recognition. But you have let pass a difference between what M believes about herself and what she has described, and that difference is useful."
         actual: "You are closer to K than to anyone. And I remember you saying that it took two months to tell her about the breakup, and that it came out as a joke. How do those two fit together for you?"

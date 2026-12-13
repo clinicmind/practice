@@ -19,7 +19,7 @@ sessions:
         prompt: "M is polite, brief and 'fine', much as she was in session one. Last week you moved her session by two days at short notice. What do you do?"
         options:
           - id: a
-            text: "Good. Shall we look at the drawing, and then plan this week's step?"
+            text: "Good. Shall we look at the drawing, and then plan this week's step? I'd like to keep to our agenda today, and there's a fair bit to cover, so let's use the time well and make sure we get to the plan."
             fit: weak
             note: "You have accepted 'fine' and returned to the agenda. The session will be pleasant and empty. A withdrawal rupture is easy to miss precisely because the client is being cooperative."
           - id: b
@@ -27,7 +27,7 @@ sessions:
             fit: strong
             note: "It names the change in the relationship, here and now, in a tentative way, and offers your own action as a possible cause. This is immediacy: speaking about what is happening between the two of you."
           - id: c
-            text: "Are you all right? You seem a bit quiet today."
+            text: "Are you all right? You seem a bit quiet today. Is something on your mind, or has something happened at work? Take a moment, and tell me if anything's the matter."
             fit: workable
             note: "You have noticed, and that counts. But the question locates the change in M, and she has a practised answer: 'I'm fine.' It does not mention the relationship or your part in it."
         actual: "Before we go on. Something feels different between us today. You're being very polite with me, a little like our first session. I wonder if it has to do with my moving our appointment last week."
@@ -54,7 +54,7 @@ sessions:
         prompt: "M has told you she read the rescheduling as proof that she was too much. What do you say?"
         options:
           - id: a
-            text: "That's your loop again, isn't it? 'It will be too much for them.'"
+            text: "That's your loop again, isn't it? 'It will be too much for them.' We drew it together, so you know how it works. You read a short message and heard 'too much' straight away. It's the same pattern we saw with K, and you can spot it yourself now. Let's look at what the loop is doing here."
             fit: weak
             note: "The link is accurate, and this is the worst moment to make it. It turns a rupture you caused into a symptom of hers, and it lets you avoid owning your part."
           - id: b
@@ -62,7 +62,7 @@ sessions:
             fit: strong
             note: "It first shows that her reading made sense given the timing. Then it owns the specific thing you did, without excuses, and corrects the meaning plainly. The last sentence invites more of this."
           - id: c
-            text: "I would never think that about you."
+            text: "I would never think that about you. You've worked hard in here, and you've shown me things that weren't easy to show. You're not too much for me, and you haven't used me up. Whatever that message looked like, it said nothing about you, and I have never thought you were wasting my time. I want you to hear that clearly."
             fit: workable
             note: "It is sincere and she needs to hear something like it. But said alone, it is reassurance. It does not acknowledge what you did, and it tells her that her fear was simply mistaken."
         actual: "So my message came a few days after you had shown me more than you ever had, and it read as: too much. That makes sense of today. I moved the session at short notice and gave you no reason. That part is mine, and I'm sorry. It had nothing to do with how much you cried. And I would much prefer to hear this from you than have you carry it alone."
@@ -118,7 +118,7 @@ sessions:
         prompt: "M has compared you to her mother. How do you respond, and how do you go on from here?"
         options:
           - id: a
-            text: "I understand why it feels that way. But remember that we built the loop together. It isn't only my theory."
+            text: "I understand why it feels that way. But remember that we built the loop together, and you agreed with every step of it. It isn't only my theory. It came from what you told me, so I don't think it's fair to say I've decided the answer. I'm trying to understand you, not to fit you into anything, and I'd hate for you to think I'd stopped listening."
             fit: weak
             note: "The first sentence sounds like understanding, and the 'but' cancels it. You are correcting her account of events while she is telling you how the relationship feels."
           - id: b
@@ -126,7 +126,7 @@ sessions:
             fit: strong
             note: "It accepts the comparison as fair, owns the specific risk, and proposes a concrete change to how you work together. Then it marks what she just did, which is the thing she came to therapy unable to do."
           - id: c
-            text: "Thank you for telling me. Shall we go back to what you wanted to talk about?"
+            text: "Thank you for telling me. I appreciate you saying it straight out, and you're allowed to push back like that. I'd rather hear it than have you sit on it. Shall we go back to what you wanted to talk about today? I'd like to make sure we use the rest of the time on what matters to you."
             fit: workable
             note: "It receives the complaint gracefully and returns the session to her. Nothing is renegotiated, though, so the same thing is likely to happen again."
         actual: "That lands. If I hold on to the theory more tightly than I hold on to you, I'm doing a version of what she did, and I don't want that. Could we try this? When I'm about to link something to the past, I'll ask first, and you tell me if it isn't where you are. And one more thing. You've just told me I was wrong, to my face, and you didn't apologise."

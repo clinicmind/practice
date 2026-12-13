@@ -67,11 +67,11 @@ sessions:
             fit: strong
             note: "It reflects what she said without adding to it, and asks for one small step that she can say yes to. It says clearly that she does not have to stop blocking."
           - id: b
-            text: "So blocking costs more than it gives you. Wouldn't you agree it's worth trying to stop?"
+            text: "So blocking costs you more than it gives you: you feel sick the next day, and two clients are gone. If it costs that much, wouldn't you agree it's worth trying to stop, at least with the people who matter to you?"
             fit: workable
             note: "It uses her words to make your argument, and the question has only one polite answer. She may say yes and not mean it."
           - id: c
-            text: "Then let's agree that you will stop blocking people from now on."
+            text: "Then let's agree on something clear. You've lost two clients and you feel sick the next day, so from now on you will stop blocking people, and we will check on how it's going each week."
             fit: weak
             note: "It asks for a large promise right after she has said she will not give this up. She will refuse, or agree and break it, and both leave you worse off."
         actual: "You feel sick the next day, and two clients are gone. That's a real cost. Would you try one small thing, to find out more? The next time you want to block someone, write down the time and what had just happened. You don't have to stop yourself."
@@ -125,11 +125,11 @@ sessions:
             fit: strong
             note: "It is the devil's advocate, offered gently. It names the real benefit of blocking, in her terms, and asks a real question. It does not say that she cannot."
           - id: b
-            text: "That's wonderful! I'm so proud of you."
+            text: "That's wonderful! I'm so proud of you. You took a walk, you calmed down, and now you've made a decision for good. That's exactly the kind of commitment we've been hoping for."
             fit: weak
             note: "It rewards a promise that she cannot keep. When she breaks it, the pride becomes shame, and shame is what follows the blocking already."
           - id: c
-            text: "That's ambitious. Maybe we should start by cutting down, not stopping completely."
+            text: "That's ambitious, and I admire the energy. But stopping completely may be hard to keep when things get bad. Maybe we should start by cutting down, not stopping altogether, and see how it goes."
             fit: workable
             note: "It is sensible. But you have made the case against her promise for her, and she may hear it as 'you don't think I can'."
         actual: "That's a big promise, and blocking has been the one thing that ends the hurt fast. Are you sure you want to give it up completely, even in a really bad moment?"
@@ -146,11 +146,11 @@ sessions:
             fit: strong
             note: "It does not call her retreat a failure. It confirms what she wants to keep, and it asks for the part that she can change."
           - id: b
-            text: "So you weren't serious. I thought you wanted to change."
+            text: "So you weren't serious. A minute ago you said you were done blocking people for good, and now you're backing out. I thought you really wanted to change."
             fit: weak
             note: "It blames her for being honest. She will say yes next time to avoid it, and mean no."
           - id: c
-            text: "Okay, so blocking stays as an option for now."
+            text: "Okay, so blocking stays as an option for now. That sounds fair to me. We can leave it there for today and see how the week goes."
             fit: workable
             note: "It accepts her honesty, which is good. But it closes the conversation without a step, and you have lost what she said she might do."
         actual: "That's honest, and it tells us something real. Protecting yourself from cruelty stays. What would you be willing to try in the moments that aren't that bad?"

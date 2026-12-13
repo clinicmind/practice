@@ -17,11 +17,11 @@ sessions:
             fit: strong
             note: "It holds both sides in one reply and joins them with 'and'. It does not take back either one, and it does not argue with her."
           - id: b
-            text: "No, I think you're fine just as you are."
+            text: "No, not at all. I think you're fine just as you are. You're handling a lot, you sent the message, and there's nothing about how you are now that needs to be different."
             fit: weak
             note: "It drops the change side completely. It sounds warm, and it leaves her with no reason to be here, and nothing to work on."
           - id: c
-            text: "I do think some things need to change, mostly the blocking and the quitting."
+            text: "I do think some things need to change, mostly the blocking and the quitting. Those two are costing you the most, and they're what I'd like us to work on first."
             fit: workable
             note: "It is honest about the change, and it is what she was braced for. But it says nothing about the other side, so she hears 'you're not okay' after all."
         actual: "I think both are true. You're doing what you can with what you've got, and some of how it goes is costing you, and I'd like to help change that. I don't think one cancels the other."

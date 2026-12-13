@@ -10,7 +10,7 @@ sessions:
         prompt: "R says there are things he never said to his father, and that there is no point now. The marker is present. How do you respond?"
         options:
           - id: a
-            text: "It does matter. You should say those things. Let's put him in that chair and you can tell him."
+            text: "It does matter, and I don't agree that there's no point. You should say those things. You've thought about them all week, so I think you're ready, and it would do you good to hear yourself say them. Let's put him in that chair, and you can tell him everything you never said."
             fit: weak
             note: "It argues with 'no point' and tells R what he should do. It gives no purpose and no way out."
           - id: b
@@ -18,7 +18,7 @@ sessions:
             fit: strong
             note: "It reflects both sides, says what the task is and what it is not for, and ends with a real choice. 'It can't change him' answers the 'no point' without arguing."
           - id: c
-            text: "What would you have said to him, if you could?"
+            text: "What would you have said to him, if you could? You've been thinking about it all week, and I'd like to hear what has been on your mind. Take your time, and for now you can say it to me, in whatever words come. There's no right way to say it."
             fit: workable
             note: "It is a warm, natural question and he may answer. It invites him to talk about the unsaid, and it does not yet offer the task."
         actual: "You have things you never said to him, and you've thought about them all week. There's a way of working where you imagine him in that chair and say them to him. It can't change him. It's a way of saying what hasn't been said, and seeing what comes. It's up to you. Would you like to try, or would you rather leave it?"
@@ -92,7 +92,7 @@ sessions:
         prompt: "R has said 'you wouldn't have', and he is quiet. You would like to hear his father's response. What do you say?"
         options:
           - id: a
-            text: "Let's switch. Sit in his chair and be him. What does he say?"
+            text: "Let's switch. Sit in his chair and be him. You've said your part, and now it's his turn, so go over there and answer as him. What does he say?"
             fit: weak
             note: "It does not ask, and it does not say that the answer is R's own picture. A client who has barely begun may feel pushed into becoming the person he is hurt by."
           - id: b
@@ -100,7 +100,7 @@ sessions:
             fit: strong
             note: "It asks, names the exit, and says what the father's words would be: R's picture. That protects R and keeps the exercise honest."
           - id: c
-            text: "What do you imagine he would say to that?"
+            text: "What do you imagine he would say to that? Take your time, and you can answer from where you are, as the words come to you, without moving from your own chair."
             fit: workable
             note: "It reaches the father's reply without the move. It keeps R in his own chair, which is gentler, and the father is less present."
         actual: "Would you be willing to sit in his chair and be him, just for a moment, and hear what you just said? Whatever comes will be your picture of him, not him. You don't have to."
@@ -200,7 +200,7 @@ sessions:
         prompt: "R's anger has come out. It is clear, and it is also a complaint about what his father did. What do you say?"
         options:
           - id: a
-            text: "That must have been so frustrating. You have every right to be angry."
+            text: "That must have been so frustrating. You have every right to be angry, after thirty-eight years of that. Anyone would be furious in your place."
             fit: weak
             note: "It takes sides, and it speaks about the anger. The anger is real and does not need your permission. It closes the door on what is under it."
           - id: b
@@ -208,7 +208,7 @@ sessions:
             fit: strong
             note: "It stays with the anger and asks what the anger is about. The need is under it, and R will say it to his father."
           - id: c
-            text: "Say more about how angry you are."
+            text: "Say more about how angry you are. Let it out, as loud as it needs to be. Tell him how big it is, and don't hold any of it back."
             fit: workable
             note: "It lets the anger grow. That has value. It does not yet reach what he wanted."
         actual: "Stay with that. The weather, when you wanted something else. What did you want from him, those Sundays? Tell him."
@@ -256,7 +256,7 @@ sessions:
         prompt: "R is quieter now. You wonder whether to invite him to hear his father's answer. What do you say?"
         options:
           - id: a
-            text: "Now go over there and be him. Let him answer you."
+            text: "Now go over there and be him. Let him answer you. You've said what you needed to say, so it's his turn, and I think hearing his side will help you."
             fit: weak
             note: "It is an order. R has only just stopped crying, and he is not asked whether he wants to hear his father."
           - id: b
@@ -264,7 +264,7 @@ sessions:
             fit: strong
             note: "It offers the switch and the alternative of staying. It marks the reply as R's own imagining."
           - id: c
-            text: "What do you imagine he would say back?"
+            text: "What do you imagine he would say back? Take whatever comes, a word or a sentence, and you can say it from where you're sitting. We don't need to move."
             fit: workable
             note: "It reaches the reply without the move. It is gentle, and the father stays more distant."
         actual: "If you want, you could sit in his chair and say what he'd say back, as you imagine it. Or we can stay here. Which would you like?"

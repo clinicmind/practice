@@ -13,7 +13,7 @@ sessions:
         prompt: "M asks to keep coming now and then, 'in case'. Your placement ends this month, and the ending was agreed four sessions ago. What do you say?"
         options:
           - id: a
-            text: "We did agree on sixteen sessions, and you've made excellent progress. I think you're ready."
+            text: "We did agree on sixteen sessions, and you've made excellent progress. You've come a long way since the first day, and you've learned what you need to carry on by yourself. The ending was agreed four sessions ago, so I think it's right to keep to it. I think you're ready."
             fit: workable
             note: "It holds the frame, and holding it is right. But it answers a feeling with a contract and a compliment. M hears that the matter is closed and goes quiet, which is the thing she came here to stop doing."
           - id: b
@@ -21,7 +21,7 @@ sessions:
             fit: strong
             note: "It names the wish with warmth, says the limit honestly in one sentence, and then turns toward the dread. The boundary and the care are in the same reply."
           - id: c
-            text: "Let me see whether we could arrange a few extra sessions."
+            text: "Let me see whether we could arrange a few extra sessions. I could talk to my supervisor and ask the service if there's any way to keep you on, even just once a month for a while, so it isn't such a sudden stop."
             fit: weak
             note: "It comes from kindness and from your own discomfort with her distress. It promises what you probably cannot deliver, and it tells M that an ending is something to be escaped."
         actual: "Part of you would like to leave the door open, so that this isn't quite an ending. I understand that. I can't offer it, because my time here finishes this month. What I can do is stay with the ending today. What is it that you're dreading?"
@@ -54,7 +54,7 @@ sessions:
         prompt: "M says the flat evenings still come. How do you talk about the future?"
         options:
           - id: a
-            text: "If you keep doing what you've been doing, they should fade away."
+            text: "If you keep doing what you've been doing, they should fade away. You've made real changes, and if you stay on the same track, those evenings will get fewer and fewer until they stop altogether. I wouldn't worry about them coming back."
             fit: weak
             note: "It is a promise you cannot keep, given three episodes since she was fourteen. If a hard patch comes, M will conclude that she failed to keep doing it right."
           - id: b
@@ -62,7 +62,7 @@ sessions:
             fit: strong
             note: "It is honest about the likelihood, resets the goal to something reachable, and turns straight to a concrete plan in her own terms. A hard patch is then something expected, with a page to turn to."
           - id: c
-            text: "If it does come back, you can always come back to therapy."
+            text: "If it does come back, you can always come back to therapy. The door is open, and you'd be welcome to get in touch with the service again whenever you feel you need it."
             fit: workable
             note: "It is true and worth saying once. Said alone, it places the solution outside her and passes over what she can now do herself."
         actual: "With your history, I'd expect harder patches to come again at some point. The aim isn't never. It's that you notice sooner and go quiet for a shorter time. Shall we write down your early signs, what you'd do, and who you'd tell?"
@@ -81,7 +81,7 @@ sessions:
         prompt: "M says, lightly, that you will have forgotten her by next month. What do you say?"
         options:
           - id: a
-            text: "That's the old belief, isn't it. 'Nobody stays.'"
+            text: "That's the old belief, isn't it. 'Nobody stays.' It's the same thought that kept you quiet for so long, and you can see it coming up now, at the end. Notice that it's the loop speaking, not what's true about us. Let's look at how it shows up here."
             fit: weak
             note: "It is the right belief and the wrong response. She has made a bid to know whether she mattered to you, and you have answered with an interpretation. In the last minutes of a therapy, be a person first."
           - id: b
@@ -89,7 +89,7 @@ sessions:
             fit: strong
             note: "It does not deny the fact she named. It answers the question beneath it with specific memories that only she will recognise, and it shares a real feeling in one sentence. Then it asks, so that the moment stays hers."
           - id: c
-            text: "I won't forget you."
+            text: "I won't forget you. That's true, and I mean it. I've valued working with you, and I'm sure this will stay with me. You were not just another client, and I'll think of you often after the placement ends."
             fit: workable
             note: "It is true and she needs it. It is also what anyone would say. Without something specific, it is hard for M to believe."
         actual: "There will be someone else in the chair. And I won't have forgotten you. Both are true. I'll remember the cat waiting by her bowl, and the day you didn't apologise. I'm sad that this is ending, as well as glad about where you've got to. What is it like to hear that?"
