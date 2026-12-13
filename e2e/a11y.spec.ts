@@ -1,9 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { en } from '../src/i18n/en';
+import { zhHant } from '../src/i18n/zh-Hant';
 
 // Accessibility and phone checks on the production build (port 4173, fixture content) and, for the supervisor
 // screens, on the e2e build with a seeded stand-in backend (port 4177). All text is fictional.
 const SUP = 'http://127.0.0.1:4177';
+const GUEST = 'http://127.0.0.1:4180'; // cloud mode, nobody signed in: the public entry page and self-study (see playwright.config.ts)
 const RESPONSE = 'A response that is long enough to count. 這是一段足夠長的回應內容。';
 const LOCALES = ['en', 'zh-Hant'] as const;
 const WIDTHS = [1280, 320] as const;
@@ -112,6 +115,105 @@ for (const locale of LOCALES) {
   }
 }
 
+// The screens added after the first scan: the public entry page, self-study, "my progress", the supervisor evidence panel
+// and the "compare two responses" card. Same checks, at desktop width and 360px (the phone width those screens were
+// designed and screenshot-checked at). All seeded data is fictional.
+const NEW_WIDTHS = [1280, 360] as const;
+
+/** Ten easy questions answered twice, plus two fictional "compare" results: enough for every measure on /progress. */
+async function seedProgress(page: Page) {
+  await page.addInitScript(() => {
+    const day = 86_400_000;
+    const ago = (d: number) => new Date(Date.now() - d * day).toISOString();
+    const attempts: unknown[] = [];
+    for (let k = 0; k < 10; k++) {
+      const id = `intake-e${String(k + 1).padStart(2, '0')}`;
+      attempts.push({ id: `a${k}`, itemId: id, response: `Fictional first reply to ${id}, long enough to count.`, createdAt: ago(30 - k), criteriaMet: [k % 3 !== 0, k > 3, k > 5] });
+      attempts.push({ id: `b${k}`, itemId: id, response: `Fictional later reply to ${id}, long enough to count.`, createdAt: ago(30 - k - (k < 5 ? 1 : 4)), criteriaMet: [true, k % 2 === 0, k > 2] });
+    }
+    localStorage.setItem('cm.practice.v1', JSON.stringify({ version: 1, attempts, decisions: [], reflections: [] }));
+    if (!localStorage.getItem('cm.compare.v1')) localStorage.setItem('cm.compare.v1', JSON.stringify({
+      'foundations/intake': { correct: 4, total: 5, at: ago(2) },
+      'foundations/alliance': { correct: 2, total: 3, at: ago(9) },
+    }));
+  });
+}
+
+for (const locale of LOCALES) {
+  const T = locale === 'en' ? en : zhHant;
+  for (const width of NEW_WIDTHS) {
+    test.describe(`newer screens, ${locale}, ${width}px wide`, () => {
+      test.use({ viewport: { width, height: 800 } });
+      test.beforeEach(async ({ page }) => {
+        await page.addInitScript((l) => localStorage.setItem('cm.practice.locale', l), locale);
+      });
+      const checker = (page: Page, found: string[]) => async (name: string) => {
+        for (const v of await violations(page)) found.push(`${name}: ${v}`);
+        if (width === 360) {
+          await noOverflow(page);
+          for (const s of await smallTargets(page)) found.push(`${name}: small target ${s}`);
+        }
+      };
+
+      test('public entry page (home, stage and module addresses) and self-study home', async ({ page }) => {
+        const found: string[] = [];
+        const check = checker(page, found);
+        for (const path of ['/', '/s/foundations', '/s/foundations/m/intake']) {
+          await page.goto(GUEST + path);
+          await page.getByRole('heading', { level: 1, name: T.landing.heading }).waitFor();
+          await check(`entry page ${path}`);
+        }
+        await page.goto(GUEST + '/');
+        await page.getByRole('button', { name: T.guest.start }).click();
+        await page.getByRole('note').waitFor();
+        await page.getByRole('heading', { level: 1 }).waitFor();
+        await check('self-study home');
+        expect(found).toEqual([]);
+      });
+
+      test('my progress, and the compare card before and after answering', async ({ page }) => {
+        await seedProgress(page);
+        const found: string[] = [];
+        const check = checker(page, found);
+        await page.goto('/progress');
+        await page.getByRole('heading', { level: 1, name: T.evidence.student.heading }).waitFor();
+        await page.getByRole('img').first().waitFor();
+        await check('my progress');
+        await page.goto('/m/intake');
+        const card = page.getByRole('region', { name: T.compareCheck.heading });
+        await card.getByRole('button', { name: T.compareCheck.start }).waitFor();
+        await check('compare card');
+        await card.getByRole('button', { name: T.compareCheck.start }).click();
+        await page.getByRole('heading', { name: T.compareCheck.questionOf(1, 1) }).waitFor();
+        await check('compare question');
+        await page.getByRole('radio').first().check();
+        await page.getByRole('button', { name: T.compareCheck.confirm }).click();
+        await page.getByRole('button', { name: T.compareCheck.finish }).waitFor();
+        await check('compare answered');
+        await page.getByRole('button', { name: T.compareCheck.finish }).click();
+        await page.getByRole('button', { name: T.compareCheck.backToModule }).waitFor();
+        await check('compare result');
+        expect(found).toEqual([]);
+      });
+
+      test('supervisor evidence panel on the class page, curves open', async ({ page }) => {
+        await page.addInitScript(() => sessionStorage.setItem('e2e-fake-user', 'sup-evidence'));
+        const found: string[] = [];
+        const check = checker(page, found);
+        await page.goto(SUP + '/supervisor');
+        const panel = page.getByRole('region', { name: T.evidence.supervisor.heading });
+        await panel.getByRole('img').first().waitFor();
+        await page.waitForTimeout(600);
+        await check('evidence panel');
+        await panel.getByText(T.evidence.supervisor.curves.open).click();
+        await panel.getByRole('img', { name: T.evidence.supervisor.curves.chart('') }).first().waitFor();
+        await check('evidence panel, curves open');
+        expect(found).toEqual([]);
+      });
+    });
+  }
+}
+
 test.describe('keyboard', () => {
   test('every stop on the way through a module shows a focus ring', async ({ page }) => {
     for (const path of ['/', '/m/intake', '/m/intake/drills/easy', '/m/intake/walkthrough/intake-s1']) {
@@ -132,6 +234,46 @@ test.describe('keyboard', () => {
       }
       expect(stops, path).toEqual([]);
     }
+  });
+
+  test('the newer screens show a focus ring at every stop too', async ({ page }) => {
+    await seedProgress(page);
+    const ringless = () => page.evaluate(() => {
+      const el = document.activeElement as HTMLElement;
+      if (!el || el === document.body) return 'END';
+      const cs = getComputedStyle(el);
+      const ring = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2;
+      return ring ? '' : `${el.tagName}.${el.className} "${(el.textContent ?? '').trim().slice(0, 20)}"`;
+    });
+    const walk = async (name: string) => {
+      const stops: string[] = [];
+      for (let i = 0; i < 60; i++) {
+        await page.keyboard.press('Tab');
+        const stop = await ringless();
+        if (stop === 'END') break;
+        if (stop) stops.push(stop);
+      }
+      expect(stops, name).toEqual([]);
+    };
+    await page.goto(GUEST + '/');
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    await walk('entry page');
+    await page.getByRole('button', { name: en.guest.start }).click();
+    await page.getByRole('note').waitFor();
+    await page.locator('main').focus();
+    await walk('self-study home');
+    await page.goto('/progress');
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    await walk('my progress');
+    await page.goto('/m/intake');
+    await page.getByRole('button', { name: en.compareCheck.start }).click();
+    await page.getByRole('radio').first().waitFor();
+    await page.locator('main').focus();
+    await walk('compare question');
+    await page.addInitScript(() => sessionStorage.setItem('e2e-fake-user', 'sup-evidence'));
+    await page.goto(SUP + '/supervisor');
+    await page.getByRole('region', { name: en.evidence.supervisor.heading }).getByRole('img').first().waitFor();
+    await walk('supervisor class page with evidence panel');
   });
 
   test('the first Tab on any page offers the skip link, and it lands on the main content', async ({ page }) => {

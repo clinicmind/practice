@@ -51,7 +51,8 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
           <button type="button" className="btn" onClick={() => setShowReset(false)}>{s.notice.dismiss}</button>
         </div>
       )}
-      {status === 'guest' && <p role="note" className="notice">{s.guest.notice}</p>}
+      {/* In an <aside> so the note sits in a landmark like the rest of the page (axe "region"); it looks the same. */}
+      {status === 'guest' && <aside><p role="note" className="notice">{s.guest.notice}</p></aside>}
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <p>{s.footer}</p>

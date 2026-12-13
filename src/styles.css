@@ -64,7 +64,7 @@ a:hover { text-decoration-thickness: 2px; }
 .muted { color: var(--muted); }
 .error { color: var(--err); font-weight: 600; }
 
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px;
 }
 .skip { position: absolute; left: -999px; top: 0; background: var(--pine); color: #fff; padding: 0.5rem 1rem; z-index: 10; }
@@ -337,7 +337,7 @@ ol.triage-list > li::before { content: counter(tri); position: absolute; left: 0
 .compare-check .compare-score { font-family: var(--serif); font-size: 1.6rem; color: var(--pine); margin: 0.5rem 0; }
 /* ---------- touch targets ----------
    Links that stand alone (the brand, the account links, list links, "Back to module") are at least 44px tall. */
-.brand, .account a, .sessions a, .level-name, main p > a:only-child, .arc a.module-title, .stage-admin-list label {
+.brand, .account a, .reports-link, .sessions a, .level-name, main p > a:only-child, .arc a.module-title, .stage-admin-list label {
   display: inline-flex; align-items: center; min-height: 44px; max-width: 100%;
 }
 .triage-meta a, .table-scroll a { display: inline-flex; align-items: center; min-height: 44px; }
