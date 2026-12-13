@@ -122,7 +122,8 @@ test.describe('link previews and search engines (built files)', () => {
     if (!existsSync('dist-real/sitemap.xml')) test.skip(true, 'dist-real is built by the main e2e start-up');
     const xml = readFileSync('dist-real/sitemap.xml', 'utf8');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(LIVE, ''));
-    const reviewedEn = readFileSync('content/REVIEW.md', 'utf8').split('\n').filter((l) => /\|\s*en\s*\|/.test(l)).length;
+    // Distinct modules with an English review row (a module can be listed once per reviewed version).
+    const reviewedEn = new Set(readFileSync('content/REVIEW.md', 'utf8').split('\n').filter((l) => /\|\s*en\s*\|/.test(l)).map((l) => l.split('|')[1].trim())).size;
     expect(locs.filter((p) => /^\/s\/[a-z]+$/.test(p)).sort()).toEqual(['/s/dbt', '/s/eft', '/s/foundations']);
     expect(locs.filter((p) => /\/m\//.test(p))).toHaveLength(reviewedEn);
     expect(locs).toHaveLength(1 + 3 + reviewedEn);
