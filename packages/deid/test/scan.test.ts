@@ -12,9 +12,10 @@ const negative = load<{ rule: string; text: string }[]>('negative.yaml');
 const of = (text: string, rule: string) => scan(text).filter((f) => f.rule === rule);
 
 describe('rule table', () => {
-  test('has the 14 rules of spec 8.3 with their levels', () => {
+  test('has the 14 rules of spec 8.3, plus the Taiwan and mainland ID rules, with their levels', () => {
     expect(RULES).toEqual([
-      { id: 'hkid', level: 'high' }, { id: 'mo-bir', level: 'high' }, { id: 'phone', level: 'high' },
+      { id: 'hkid', level: 'high' }, { id: 'mo-bir', level: 'high' }, { id: 'tw-id', level: 'high' }, { id: 'cn-id', level: 'high' },
+      { id: 'phone', level: 'high' },
       { id: 'email', level: 'high' }, { id: 'url', level: 'high' },
       { id: 'full-date', level: 'medium' }, { id: 'dob', level: 'medium' }, { id: 'age-90', level: 'medium' },
       { id: 'address', level: 'medium' }, { id: 'institution', level: 'medium' }, { id: 'title-name', level: 'medium' },

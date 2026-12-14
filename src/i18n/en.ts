@@ -470,6 +470,8 @@ const enStrings = {
     rules: {
       hkid: 'Hong Kong ID number',
       'mo-bir': 'Macao ID number',
+      'tw-id': 'Taiwan ID number',
+      'cn-id': 'Mainland China ID number',
       phone: 'Phone number',
       email: 'Email address',
       url: 'Web link',
@@ -486,6 +488,8 @@ const enStrings = {
     suggestions: {
       hkid: 'Remove the ID number. It is never needed in a learning report.',
       'mo-bir': 'Remove the ID number. It is never needed in a learning report.',
+      'tw-id': 'Remove the ID number. It is never needed in a learning report.',
+      'cn-id': 'Remove the ID number. It is never needed in a learning report.',
       phone: 'Remove the phone number.',
       email: 'Remove the email address.',
       url: 'Remove the link.',

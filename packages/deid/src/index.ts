@@ -11,6 +11,8 @@ export const RULES: { id: string; level: Level }[] = RULE_SET.map(({ id, level }
 export const SUGGESTIONS: Record<string, string> = {
   hkid: 'Remove the ID number. It is never needed in a learning report.',
   'mo-bir': 'Remove the ID number. It is never needed in a learning report.',
+  'tw-id': 'Remove the ID number. It is never needed in a learning report.',
+  'cn-id': 'Remove the ID number. It is never needed in a learning report.',
   phone: 'Remove the phone number.',
   email: 'Remove the email address.',
   url: 'Remove the link.',
@@ -75,4 +77,29 @@ export function summarize(findings: Finding[], resolutions: Record<string, Resol
     else if (r === 'not-identifying') row.notIdentifying++;
   }
   return out;
+}
+
+/**
+ * Replaces every occurrence of `needle` (trimmed, matched as plain text, full-width and half-width alike)
+ * with `replacement`. For the student's own "mask this everywhere" action; the idea comes from pii-guard (MIT).
+ */
+export function maskAll(text: string, needle: string, replacement: string): { text: string; count: number } {
+  const want = normalize(needle.trim()).text;
+  if (want.length === 0) return { text, count: 0 };
+  const norm = normalize(text);
+  let out = '';
+  let from = 0; // position in the original text already copied
+  let count = 0;
+  let i = norm.text.indexOf(want);
+  while (i !== -1) {
+    const start = norm.starts[i]!;
+    const end = norm.ends[i + want.length - 1]!;
+    if (start >= from) {
+      out += text.slice(from, start) + replacement;
+      from = end;
+      count++;
+    }
+    i = norm.text.indexOf(want, i + want.length);
+  }
+  return { text: out + text.slice(from), count };
 }

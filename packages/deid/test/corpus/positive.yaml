@@ -63,3 +63,17 @@
 - { rule: id-like, text: "case HN1234567", expect: ["HN1234567"] }
 - { rule: id-like, text: "ref 884422", expect: ["884422"] }
 - { rule: id-like, text: "檔案編號 A12345", expect: ["A12345"] }
+# Taiwan national ID and new-style resident certificate (checksum), mainland resident ID (checksum). Fictional numbers.
+- { rule: tw-id, text: "身分證字號 A123456789", expect: ["A123456789"] }
+- { rule: tw-id, text: "id f222333444.", expect: ["f222333444"] }
+- { rule: tw-id, text: "居留證A800000005在案", expect: ["A800000005"] }
+- { rule: tw-id, text: "ＩＤ：Ａ１２３４５６７８９", expect: ["Ａ１２３４５６７８９"] }
+- { rule: cn-id, text: "身份證號 11010519491231002X", expect: ["11010519491231002X"] }
+- { rule: cn-id, text: "證件440304199001011233。", expect: ["440304199001011233"] }
+- { rule: cn-id, text: "id 11010519491231002x here", expect: ["11010519491231002x"] }
+- { rule: cn-id, text: "号码 820000 20010315 4563", expect: ["820000 20010315 4563"] }
+# Mainland and Taiwan mobile numbers (rule phone).
+- { rule: phone, text: "內地手機 13812345678", expect: ["13812345678"] }
+- { rule: phone, text: "+86 138 1234 5678 打給她", expect: ["+86 138 1234 5678"] }
+- { rule: phone, text: "台灣手機0912-345-678", expect: ["0912-345-678"] }
+- { rule: phone, text: "+886 912 345 678", expect: ["+886 912 345 678"] }

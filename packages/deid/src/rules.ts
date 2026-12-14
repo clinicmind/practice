@@ -39,6 +39,27 @@ function hkidValid(letters: string, digits: string, check: string): boolean {
 }
 // A bracketed check digit ends the number by itself; only the unbracketed form needs a boundary after it.
 const HKID = /(?<![A-Za-z0-9])([A-Za-z]{1,2})\s?(\d{6})\s?(?:\(\s?([0-9Aa])\s?\)|([0-9Aa])(?![A-Za-z0-9]))/g;
+ // Taiwan and mainland formats: the checks below follow the published check-digit rules. The idea of covering
+// Taiwan IDs and mobiles comes from pii-guard (github.com/danyuchn/pii-guard, MIT); the code here is our own.
+const TW_ID = /(?<![A-Za-z0-9])([A-Za-z])([1289]\d{8})(?![A-Za-z0-9])/g;
+const TW_LETTERS = 'ABCDEFGHJKLMNPQRSTUVXYWZIO';
+function twIdValid(letter: string, digits: string): boolean {
+  const code = TW_LETTERS.indexOf(letter.toUpperCase()) + 10;
+  let sum = Math.floor(code / 10) + (code % 10) * 9;
+  for (let i = 0; i < 8; i++) sum += Number(digits[i]) * (8 - i);
+  sum += Number(digits[8]);
+  return sum % 10 === 0;
+}
+const CN_ID = /(?<![A-Za-z0-9])(\d{6})\s?((?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))\s?(\d{3}[0-9Xx])(?![A-Za-z0-9])/g;
+const CN_W = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
+function cnIdValid(m: RegExpExecArray): boolean {
+  const s = (m[1]! + m[2]! + m[3]!).toUpperCase();
+  let sum = 0;
+  for (let i = 0; i < 17; i++) sum += Number(s[i]) * CN_W[i]!;
+  return '10X98765432'[sum % 11] === s[17];
+}
+const CN_MOBILE = /(?<![\dA-Za-z+])(?:\+?86[\s-]?)?1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}(?!\d)/g;
+const TW_MOBILE = /(?<![\dA-Za-z+])(?:09\d{2}|\+?886[\s-]?9\d{2})[\s-]?\d{3}[\s-]?\d{3}(?!\d)/g;
 const MO_BIR = /(?<![\dA-Za-z])[1578]\s?\d{3}\s?\d{3}\s?\(\s?\d\s?\)/g;
 const PHONE = /(?<![\dA-Za-z+])(?:\+?85[23][\s-]?)?([235679]\d{3})([\s-]?)(\d{4})(?!\d)/g;
 const YEAR = /^(?:19|20)\d{2}$/;
@@ -150,11 +171,17 @@ const ID_LIKE = /\b[A-Z]{1,4}\s?\d{5,20}\b|(?<![\dA-Za-z])\d{6,20}(?!\d)/g;
 export const RULE_SET: Rule[] = [
   { id: 'hkid', level: 'high', find: (t) => all(HKID, t, (m) => hkidValid(m[1], m[2], m[3] ?? m[4])) },
   { id: 'mo-bir', level: 'high', find: (t) => all(MO_BIR, t) },
+  { id: 'tw-id', level: 'high', find: (t) => all(TW_ID, t, (m) => twIdValid(m[1]!, m[2]!)) },
+  { id: 'cn-id', level: 'high', find: (t) => all(CN_ID, t, cnIdValid) },
   {
     id: 'phone',
     level: 'high',
     // "2024-2025" has the shape of a phone number; two plausible years joined by a hyphen are a range.
-    find: (t) => all(PHONE, t, (m) => !(m[2] === '-' && YEAR.test(m[1]) && YEAR.test(m[3]))),
+    find: (t) => [
+      ...all(PHONE, t, (m) => !(m[2] === '-' && YEAR.test(m[1]) && YEAR.test(m[3]))),
+      ...all(CN_MOBILE, t),
+      ...all(TW_MOBILE, t),
+    ],
   },
   { id: 'email', level: 'high', find: (t) => all(EMAIL, t, trimTrailingDot) },
   { id: 'url', level: 'high', find: (t) => all(URL_RE, t, trimTrailingDot) },

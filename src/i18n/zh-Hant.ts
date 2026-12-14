@@ -457,6 +457,8 @@ export const zhHant: Strings = {
     rules: {
       hkid: '香港身分證號碼',
       'mo-bir': '澳門身分證號碼',
+      'tw-id': '台灣身分證號碼',
+      'cn-id': '內地身分證號碼',
       phone: '電話號碼',
       email: '電郵地址',
       url: '網址',
@@ -473,6 +475,8 @@ export const zhHant: Strings = {
     suggestions: {
       hkid: '請移除身分證號碼。學習報告完全不需要它。',
       'mo-bir': '請移除身分證號碼。學習報告完全不需要它。',
+      'tw-id': '請移除身分證號碼。學習報告完全不需要它。',
+      'cn-id': '請移除身分證號碼。學習報告完全不需要它。',
       phone: '請移除電話號碼。',
       email: '請移除電郵地址。',
       url: '請移除網址。',

@@ -57,3 +57,14 @@
 - { rule: id-like, text: "CBT12" }
 - { rule: id-like, text: "12345" }
 - { rule: id-like, text: "PHQ9" }
+- { rule: tw-id, text: "A123456788" }
+- { rule: tw-id, text: "B12345678" }
+- { rule: tw-id, text: "AB123456789" }
+- { rule: tw-id, text: "A1234567890" }
+- { rule: cn-id, text: "110105194912310021" }
+- { rule: cn-id, text: "11010519491231002" }
+- { rule: cn-id, text: "1101051949123100211" }
+- { rule: cn-id, text: "session 2024 total 440304" }
+- { rule: phone, text: "12345678901" }
+- { rule: phone, text: "price 138 dollars" }
+- { rule: phone, text: "0912" }
