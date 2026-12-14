@@ -101,6 +101,9 @@ describe('a supervisor with no cohort', () => {
     expect(await screen.findByRole('heading', { name: en.supervisor.createHeading })).toBeVisible();
     expect(screen.getByLabelText(en.supervisor.cohortName)).toBeVisible();
     expect(screen.getByLabelText(en.supervisor.termEnd)).toBeVisible();
+    // The empty-state picture sits above the heading and is decorative (the heading already says it).
+    const art = document.querySelector('img[src^="/img/empty-cohort-"]');
+    expect(art?.getAttribute('alt')).toBe('');
   });
 
   test('term end must be a future date', async () => {
@@ -134,6 +137,7 @@ describe('a supervisor with no cohort', () => {
     expect(fake.calls.rpc).toEqual([{ name: 'create_cohort', args: { name: 'Autumn cohort', term_end: isoDay(30) } }]);
     expect(screen.getByRole('heading', { name: 'Autumn cohort' })).toBeVisible();
     expect(screen.queryByRole('heading', { name: en.supervisor.createHeading })).toBeNull();
+    expect(document.querySelector('img[src^="/img/"]')).toBeNull(); // pictures stay off the page that lists students
   });
 
   test('a failed create keeps the form and says so', async () => {

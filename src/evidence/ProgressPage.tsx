@@ -5,6 +5,7 @@ import { loadCompareResults } from '../extras/compareCheck';
 import { useCourse } from '../extras/useCourse';
 import { useT } from '../i18n';
 import { levelPassed } from '../progress/rules';
+import { Illustration } from '../illustrations/Illustration';
 import { ErrorBlock } from '../routes/ModuleGate';
 import { DotRow, PairBars, RateChart } from './charts';
 import { calibration, weeklyDiscrimination, type CompareRound } from './discrimination';
@@ -54,6 +55,7 @@ export function ProgressPage() {
       <h1>{x.heading}</h1>
       <p className="lede">{x.lede}</p>
       <p className="muted">{x.localNote}</p>
+      {!enoughData(m.count) && <Illustration name="empty-progress" className="empty-art" sizes="15rem" />}
       {m.count === 0 && <p role="status" className="starter">{x.noAttempts}</p>}
 
       <section className="card ev-card" aria-labelledby="ev-ret">

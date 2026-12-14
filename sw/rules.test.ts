@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { isCacheableJson, isContentRequest, isLazyAsset } from './rules';
+import { isCacheableImage, isCacheableJson, isContentRequest, isIllustration, isLazyAsset } from './rules';
 
 const O = 'https://practice.example';
 const u = (p: string, origin = O) => new URL(p, origin);
@@ -24,6 +24,17 @@ describe('service worker cache rules', () => {
     expect(isLazyAsset(u('/assets/noto-sans-tc-100-normal-abc123.woff2'), O)).toBe(true);
     expect(isLazyAsset(u('/assets/cjk-Xy12.css'), O)).toBe(true);
     expect(isLazyAsset(u('/assets/index-abc.js'), O)).toBe(false);
+  });
+
+  test('illustrations: our own /img/*.webp only, and only a real image answer is kept', () => {
+    expect(isIllustration(u('/img/landing-hero-800.webp'), O)).toBe(true);
+    expect(isIllustration(u('/img/level-1-96.webp'), O)).toBe(true);
+    expect(isIllustration(u('/img/landing-hero-800.webp', 'https://other.example'), O)).toBe(false);
+    expect(isIllustration(u('/og-image.png'), O)).toBe(false);
+    expect(isIllustration(u('/img/x.svg'), O)).toBe(false);
+    expect(isCacheableImage(res(200, 'image/webp'))).toBe(true);
+    expect(isCacheableImage(res(200, 'text/html; charset=utf-8'))).toBe(false);
+    expect(isCacheableImage(res(404, 'image/webp'))).toBe(false);
   });
 
   test('only a real JSON answer is kept: the SPA fallback page (200 text/html) is not', () => {

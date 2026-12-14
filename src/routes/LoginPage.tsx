@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext';
 import { rememberReturnTo, safePath } from '../auth/returnTo';
 import { usePostLoginTarget } from '../auth/usePostLogin';
 import { useT } from '../i18n';
+import { Illustration } from '../illustrations/Illustration';
 import { NotFound } from './NotFound';
 
 export function LoginPage() {
@@ -51,6 +52,7 @@ export function LoginPage() {
     );
   }
   return (
+    <div className="login-layout">
     <div>
     <form onSubmit={submit} noValidate>
       <h1>{t.loginHeading}</h1>
@@ -73,6 +75,9 @@ export function LoginPage() {
         <button type="button" className="btn" onClick={() => { startGuest(); navigate('/', { replace: true }); }}>{s.guest.start}</button>
       </section>
     ) : null}
+    </div>
+    {/* Desktop only: hidden on a phone, where it would push the form down (styles.css). */}
+    <Illustration name="login" className="login-art" sizes="13rem" />
     </div>
   );
 }

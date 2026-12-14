@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { rememberReturnTo } from '../auth/returnTo';
 import { DrillCard } from '../components/DrillCard';
+import { Illustration, LEVEL_ICONS } from '../illustrations/Illustration';
 import { loadModels, loadModule, loadStage } from '../content/client';
 import { LEVELS, type Level, type ModuleBundle } from '../content/schema';
 import { useLocale, useT } from '../i18n';
@@ -100,7 +101,10 @@ export function DrillsPage() {
 
   return (
     <div>
-      <h1>{s.drillsPage.heading(s.levels[lv] ?? level)}</h1>
+      <h1 className="with-icon">
+        {LEVELS.includes(lv) && <Illustration name={LEVEL_ICONS[lv]} className="level-icon" sizes="3rem" />}
+        <span>{s.drillsPage.heading(s.levels[lv] ?? level)}</span>
+      </h1>
       <FallbackNotice />
       <p className="progress-line"><Meter met={met} total={drills.length} /> <span aria-live="polite">{s.drillsPage.progress(met, drills.length)}</span></p>
       {drill ? (
@@ -135,7 +139,10 @@ export function DrillsPage() {
           />
         </>
       ) : (
-        <p>{s.drillsPage.levelDone}</p>
+        <div className="card level-done">
+          <Illustration name="level-complete" sizes="10rem" />
+          <p>{s.drillsPage.levelDone}</p>
+        </div>
       )}
       <p><Link to={modulePath(stage, slug)}>{s.drillsPage.backToModule}</Link></p>
     </div>

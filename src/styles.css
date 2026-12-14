@@ -401,3 +401,43 @@ html[lang='zh-Hans'] .landing-stages .module-title { font-weight: 700; font-size
 .question-nav p { margin: 0; }
 .starter { background: var(--pine-tint); border-radius: 12px; padding: 0.75rem 1rem; margin: 1rem 0; }
 .starter p { margin: 0; }
+
+/* ---------- illustrations (public/img/, src/illustrations/) ----------
+   Calm and secondary: never wider than the text column, never above a heading's weight, no motion.
+   Only on pages where students orient, wait or have just finished; never on a walkthrough, inside a practice question,
+   or on a supervisor page that shows answers. Every picture keeps its box before it loads (width/height or aspect-ratio). */
+.illustration { display: block; max-width: 100%; height: auto; }
+.landing-head { display: grid; grid-template-areas: 'title' 'art' 'lede'; }
+.landing-head h1 { grid-area: title; }
+.landing-head .lede { grid-area: lede; }
+/* Phone: under the title, the middle 4:3 of the picture. */
+.landing-hero { grid-area: art; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border-radius: 16px; margin: 0.25rem 0 1.5rem; }
+@media (min-width: 40rem) {
+  .landing-head { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: 'title art' 'lede lede'; column-gap: 1.5rem; align-items: center; }
+  .landing-head h1 { margin: 0; }
+  .landing-hero { aspect-ratio: 16 / 9; margin: 0; }
+  .landing-head .lede { margin-top: 1.5rem; }
+}
+.landing-stages li { display: flex; align-items: center; gap: 1rem; }
+.landing-stages .stage-thumb { width: 6rem; aspect-ratio: 3 / 2; border-radius: 8px; flex: none; }
+.landing-steps { list-style: none; padding-left: 0; counter-reset: step; }
+.landing-steps li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0 1rem; align-items: start; counter-increment: step; margin-bottom: 1rem; }
+.landing-steps li > span::before { content: counter(step) '. '; font-weight: 600; }
+.landing-steps .step-art { width: 4.5rem; aspect-ratio: 1; }
+.aside-art { display: flex; gap: 1.25rem; align-items: flex-start; }
+.aside-art p { flex: 1 1 0; min-width: 0; }
+.aside-art .illustration { width: 6rem; aspect-ratio: 1; flex: none; }
+.stage-cover { width: 100%; max-width: 18rem; border-radius: 12px; margin: 0 0 1.5rem; }
+.levels .level-icon { order: -3; width: 3rem; height: 3rem; flex: none; align-self: center; }
+h1.with-icon { display: flex; align-items: center; gap: 0.75rem; }
+h1.with-icon .level-icon { width: 3rem; height: 3rem; flex: none; }
+.level-done { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.level-done .illustration { width: 10rem; border-radius: 12px; flex: none; }
+.level-done p { flex: 1 1 12rem; margin: 0; }
+.empty-art { width: 100%; max-width: 15rem; margin: 1.25rem 0 0.75rem; }
+.login-art { display: none; }
+@media (min-width: 46rem) {
+  .login-layout { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 2.5rem; align-items: start; }
+  .login-art { display: block; width: 100%; margin-top: 4.5rem; }
+}
+@media (max-width: 30rem) { .levels .level-icon, h1.with-icon .level-icon { width: 2.5rem; height: 2.5rem; } }

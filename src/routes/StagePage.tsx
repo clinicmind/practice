@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useT } from '../i18n';
+import { Illustration, STAGE_COVERS } from '../illustrations/Illustration';
 import { usePageMeta } from '../seo/PageMeta';
 import { DEFAULT_STAGE, modulePath } from '../stages';
 import { useStageData } from '../useStageData';
@@ -25,9 +26,11 @@ export function StagePage({ extra = null }: { extra?: ReactNode } = {}) {
   const { data } = state;
   // The furthest module the student can open is where they will most likely want to go.
   const nextUp = [...data.visible].reverse().find((m) => !m.lockedReason)?.slug;
+  const cover = STAGE_COVERS[data.stage.stage];
   return (
     <div>
       <h1>{data.stage.title}</h1>
+      {cover && <Illustration name={cover} className="stage-cover" sizes="(min-width: 23rem) 18rem, calc(100vw - 2.5rem)" />}
       {data.stage.stage === DEFAULT_STAGE && <p className="lede">{s.stage.lede}</p>}
       {data.stage.notice && <aside className="stage-note" aria-label={s.eft.noticeLabel}><p>{data.stage.notice}</p></aside>}
       {notice && <p role="status" className="notice">{notice}</p>}

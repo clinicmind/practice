@@ -209,6 +209,8 @@ const enStrings = {
     ] as string[],
     fictionHeading: 'Every client is fictional',
     fiction: 'The clients in this course are made up for teaching. They are not based on real cases. Please do not write real client information in your answers.',
+    // The entry page's picture, the one illustration that stands alone (the others repeat nearby text, so their alt is empty).
+    heroAlt: 'A quiet therapy room: two chairs facing each other, with two cups of tea between them.',
   },
   supervisor: {
     heading: 'Your cohorts',

@@ -8,6 +8,7 @@ import { describeText } from '../seo/describe';
 import { usePageMeta } from '../seo/PageMeta';
 import { itemMet, levelPassed } from '../progress/rules';
 import { Meter } from '../components/Meter';
+import { Illustration, LEVEL_ICONS } from '../illustrations/Illustration';
 import { modulePath } from '../stages';
 import { FallbackNotice, useGate } from './ModuleGate';
 
@@ -51,6 +52,7 @@ export function ModulePage() {
             const open = levels.includes(lv);
             return (
               <li key={lv} className={open ? 'level-open' : 'level-locked'}>
+                <Illustration name={LEVEL_ICONS[lv]} className="level-icon" sizes="3rem" />
                 <Meter met={met} total={inLevel.length} />
                 {open ? (
                   <Link className="level-name" to={modulePath(stage, slug, 'drills', lv)}>{t.levelLine(s.levels[lv])}</Link>

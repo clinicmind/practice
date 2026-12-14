@@ -198,6 +198,7 @@ export const zhHant: Strings = {
     ],
     fictionHeading: '所有個案都是虛構的',
     fiction: '課程裡的個案是為教學而編寫的，不取材自真實個案。請不要在作答中寫入真實的個案資料。',
+    heroAlt: '一間安靜的會談室，兩張椅子相對，中間放著兩杯茶。',
   },
   supervisor: {
     heading: '你的班級',

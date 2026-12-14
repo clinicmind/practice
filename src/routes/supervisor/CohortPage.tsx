@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAiAvailable } from '../../ai/AiContext';
 import { LazyAiCohortPanel, LazyAiManualPanel, LazyAiUsagePanel } from '../../ai/lazy';
 import { useExtrasEnabled } from '../../extras/ExtrasContext';
+import { Illustration } from '../../illustrations/Illustration';
 import { LazyEvidencePanel } from '../../extras/lazy';
 import { DriveStatusPanel } from '../../components/DriveStatusPanel';
 import { useT } from '../../i18n';
@@ -290,6 +291,7 @@ export function CohortPage() {
       {aiAvailable && LazyAiManualPanel && <Suspense fallback={null}><LazyAiManualPanel /></Suspense>}
       {cohorts.length === 0 ? (
         <section aria-labelledby="create-h">
+          <Illustration name="empty-cohort" className="empty-art" sizes="15rem" />
           <h2 id="create-h">{t.createHeading}</h2>
           <CreateCohortForm onCreated={reload} />
         </section>
