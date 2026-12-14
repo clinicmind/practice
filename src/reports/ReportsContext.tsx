@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import type { Kind } from './periods';
 
 /**
  * Everything the report screens need from a backend, injected so the screens work (and are tested)
@@ -7,12 +8,18 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react';
  */
 export type ReportFinding = { rule: string; start: number; end: number };
 export type SubmitResult =
-  | { ok: true; id: string }
+  | { ok: true; id: string; /** True when it was for a period whose due day had passed. */ late?: boolean }
   | { ok: false; status: 422; findings: ReportFinding[] }
   | { ok: false; status: number; message: string; /** The Edge Function's error code, when it gave one. */ code?: string };
-export type ReportSubmitter = (r: { title: string; body: string }) => Promise<SubmitResult>;
+/** `kind` and `period` (the period's first day, YYYY-MM-DD) are for the biweekly submissions. */
+export type ReportSubmitter = (r: { title: string; body: string; kind?: Kind; period?: string }) => Promise<SubmitResult>;
 
-export type ReportRow = { id: string; title: string; createdAt: string };
+export type ReportRow = { id: string; title: string; createdAt: string; kind?: Kind; periodStart?: string | null; late?: boolean };
+
+/** The signed-in student's cohort schedule. `start` null: the supervisor has not set one. */
+export type Schedule = { start: string | null; current: string | null; termEnd: string | null };
+/** One of the supervisor's cohorts, with its schedule start. */
+export type CohortSchedule = { id: string; name: string; start: string | null };
 export type ReportContent = { ok: true; title: string; body: string } | { ok: false; status: 404 | 410 | number };
 
 /** The six dimensions of the report rubric (spec §9), in display order. */
@@ -32,6 +39,9 @@ export type ReviewRow = {
   status: 'submitted' | 'reviewed';
   deleteAfter: string;
   summary: Record<string, { found: number }>;
+  kind?: Kind;
+  periodStart?: string | null;
+  late?: boolean;
 };
 export type DriveStatus = 'ok' | 'auth' | 'quota' | 'unavailable' | 'not_configured';
 export type PurgeResult =
@@ -55,6 +65,14 @@ export type ReportsApi = {
   purgeExpired: () => Promise<PurgeResult>;
   /** Supervisor: does the saved Google authorisation still work? 'error' when the question itself failed. */
   driveStatus: () => Promise<DriveStatus | 'error'>;
+  /** Where the text is kept: 'supabase' (Supabase Storage) or 'drive'. Null when unknown. */
+  store?: () => Promise<'supabase' | 'drive' | null>;
+  /** Student: their cohort's two-week schedule, or null when it could not be read. */
+  mySchedule: () => Promise<Schedule | null>;
+  /** Supervisor: their cohorts and each one's start date. */
+  cohortSchedules: () => Promise<CohortSchedule[]>;
+  /** Supervisor: set (or clear, with null) a cohort's start date. */
+  setSubmissionStart: (cohortId: string, start: string | null) => Promise<boolean>;
 };
 
 /** Status used by the default implementations: the feature has no backend yet. */
@@ -73,6 +91,10 @@ export const defaultReportsApi: ReportsApi = {
   saveFeedback: async () => ({ ok: false }),
   purgeExpired: async () => ({ ok: false, status: NOT_OPEN }),
   driveStatus: async () => 'error',
+  store: async () => null,
+  mySchedule: async () => ({ start: null, current: null, termEnd: null }),
+  cohortSchedules: async () => [],
+  setSubmissionStart: async () => false,
 };
 
 type Value = { enabled: boolean; api: ReportsApi };

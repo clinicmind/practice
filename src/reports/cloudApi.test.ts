@@ -15,7 +15,7 @@ const sent = (c: { init: RequestInit }) => JSON.parse(c.init.body as string);
 describe('submit', () => {
   test('posts the action, title and text to the function with the student’s own token', async () => {
     const { api, calls } = mk('tok', () => json(201, { id: 'r1' }));
-    expect(await api.submit({ title: 'Week 3', body: 'text body' })).toEqual({ ok: true, id: 'r1' });
+    expect(await api.submit({ title: 'Week 3', body: 'text body' })).toEqual({ ok: true, id: 'r1', late: false });
     expect(calls[0]!.url).toBe(`${URL}/functions/v1/reports`);
     expect(calls[0]!.init.method).toBe('POST');
     expect(sent(calls[0]!)).toEqual({ action: 'submit', title: 'Week 3', body: 'text body' });
@@ -60,8 +60,8 @@ describe('get, remove, list', () => {
   });
   test('list reads titles and dates straight from the table, newest first (the database decides what is visible)', async () => {
     const { api, calls } = mk('tok', () => json(200, [{ id: 'a', title: 'One', created_at: '2026-11-01T00:00:00Z' }]));
-    expect(await api.list()).toEqual([{ id: 'a', title: 'One', createdAt: '2026-11-01T00:00:00Z' }]);
-    expect(calls[0]!.url).toBe(`${URL}/rest/v1/reports?select=id,title,created_at&order=created_at.desc`);
+    expect(await api.list()).toEqual([{ id: 'a', title: 'One', createdAt: '2026-11-01T00:00:00Z', kind: undefined, periodStart: null, late: false }]);
+    expect(calls[0]!.url).toBe(`${URL}/rest/v1/reports?select=id,title,created_at,kind,period_start,late&order=created_at.desc`);
     expect(calls[0]!.init.method ?? 'GET').toBe('GET');
     expect((calls[0]!.init.headers as Record<string, string>).Authorization).toBe('Bearer tok');
   });
@@ -79,10 +79,10 @@ describe('review: supervisor', () => {
         ? json(200, [{ id: 'r1', title: 'One', created_at: '2026-11-01T00:00:00Z', status: 'submitted', delete_after: '2027-04-01', user_id: 'u1', deid_summary: { 'cjk-name': { found: 2, rewritten: 0, notIdentifying: 0 } } }])
         : json(200, [{ id: 'u1', display_name: 'Alice' }]));
     expect(await api.listForReview()).toEqual([
-      { id: 'r1', title: 'One', createdAt: '2026-11-01T00:00:00Z', studentName: 'Alice', status: 'submitted', deleteAfter: '2027-04-01', summary: { 'cjk-name': { found: 2 } } },
+      { id: 'r1', title: 'One', createdAt: '2026-11-01T00:00:00Z', studentName: 'Alice', status: 'submitted', deleteAfter: '2027-04-01', summary: { 'cjk-name': { found: 2 } }, kind: undefined, periodStart: null, late: false },
     ]);
     expect(calls.map((c) => c.url)).toEqual([
-      `${URL}/rest/v1/reports?select=id,title,created_at,status,delete_after,user_id,deid_summary&order=created_at.desc`,
+      `${URL}/rest/v1/reports?select=id,title,created_at,status,delete_after,user_id,deid_summary,kind,period_start,late&order=created_at.desc`,
       `${URL}/rest/v1/profiles?select=id,display_name&role=eq.student`,
     ]);
     expect(calls.every((c) => (c.init.headers as Record<string, string>).Authorization === 'Bearer tok')).toBe(true);
@@ -149,5 +149,45 @@ describe('review: student', () => {
   test('null when nothing is released; a failure throws', async () => {
     expect(await mk('tok', () => json(200, [])).api.releasedFeedback('r1')).toBeNull();
     await expect(mk('tok', () => json(500, {})).api.releasedFeedback('r1')).rejects.toThrow();
+  });
+});
+
+describe('biweekly submissions', () => {
+  test('submit sends the type and period, and reads back whether it was late', async () => {
+    const { api, calls } = mk('tok', () => json(201, { id: 'r2', period: '2026-09-21', late: true }));
+    expect(await api.submit({ title: 'W5', body: 'text', kind: 'reflection', period: '2026-09-21' })).toEqual({ ok: true, id: 'r2', late: true });
+    expect(sent(calls[0]!)).toEqual({ action: 'submit', title: 'W5', body: 'text', kind: 'reflection', period: '2026-09-21' });
+  });
+  test('list carries the type, period and late flag; an unknown type is dropped', async () => {
+    const { api } = mk('tok', () => json(200, [
+      { id: 'a', title: 'One', created_at: 'd', kind: 'case_note', period_start: '2026-09-07', late: true },
+      { id: 'b', title: 'Two', created_at: 'd', kind: 'weird', period_start: null, late: false },
+    ]));
+    const rows = await api.list();
+    expect(rows[0]).toMatchObject({ kind: 'case_note', periodStart: '2026-09-07', late: true });
+    expect(rows[1]!.kind).toBeUndefined();
+  });
+  test('mySchedule calls the database function; no start date means no current period', async () => {
+    const set = mk('tok', () => json(200, [{ submission_start: '2026-09-07', current_period: '2026-10-05', term_end: '2027-01-31', reports_enabled: true }]));
+    expect(await set.api.mySchedule()).toEqual({ start: '2026-09-07', current: '2026-10-05', termEnd: '2027-01-31' });
+    expect(set.calls[0]!.url).toBe(`${URL}/rest/v1/rpc/my_submission_schedule`);
+    expect(set.calls[0]!.init.method).toBe('POST');
+    const unset = mk('tok', () => json(200, [{ submission_start: null, current_period: '2026-10-05', term_end: null, reports_enabled: true }]));
+    expect(await unset.api.mySchedule()).toEqual({ start: null, current: null, termEnd: null });
+    expect(await mk('tok', () => json(500, {})).api.mySchedule()).toBeNull();
+  });
+  test('cohortSchedules reads the supervisor’s cohorts; setSubmissionStart calls the database function', async () => {
+    const c = mk('tok', () => json(200, [{ id: 'c1', name: 'Group A', submission_start: null }]));
+    expect(await c.api.cohortSchedules()).toEqual([{ id: 'c1', name: 'Group A', start: null }]);
+    expect(c.calls[0]!.url).toBe(`${URL}/rest/v1/cohorts?select=id,name,submission_start&order=name.asc`);
+    const s1 = mk('tok', () => new Response(null, { status: 204 }));
+    expect(await s1.api.setSubmissionStart('c1', '2026-09-07')).toBe(true);
+    expect(s1.calls[0]!.url).toBe(`${URL}/rest/v1/rpc/set_submission_start`);
+    expect(sent(s1.calls[0]!)).toEqual({ cohort: 'c1', start: '2026-09-07' });
+    expect(await mk('tok', () => json(403, {})).api.setSubmissionStart('c1', null)).toBe(false);
+  });
+  test('store reads where the text is kept', async () => {
+    expect(await mk('tok', () => json(200, { status: 'ok', store: 'supabase' })).api.store!()).toBe('supabase');
+    expect(await mk('tok', () => json(500, {})).api.store!()).toBeNull();
   });
 });

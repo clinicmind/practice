@@ -1,3 +1,4 @@
+import { KINDS, type Kind } from './periods';
 import { DIMENSIONS, type DriveStatus, type FeedbackRecord, type ReportsApi, type Scores, type SubmitResult } from './ReportsContext';
 
 /**
@@ -20,6 +21,9 @@ type FeedbackRow = { id: string; scores: Scores; comments: string; status: 'draf
 const FEEDBACK_COLS = 'id,scores,comments,status,released_at';
 const toFeedback = (r: FeedbackRow): FeedbackRecord => ({ id: r.id, scores: r.scores ?? {}, comments: r.comments, status: r.status, releasedAt: r.released_at });
 const DRIVE_STATES: readonly string[] = ['ok', 'auth', 'quota', 'unavailable', 'not_configured'];
+const asKind = (k: unknown): Kind | undefined => (typeof k === 'string' && (KINDS as readonly string[]).includes(k) ? (k as Kind) : undefined);
+type SubmissionCols = { kind?: string | null; period_start?: string | null; late?: boolean | null };
+const submissionFields = (r: SubmissionCols) => ({ kind: asKind(r.kind), periodStart: r.period_start ?? null, late: r.late === true });
 
 export function createCloudReportsApi(deps: CloudDeps): ReportsApi {
   const doFetch = (u: string, i: RequestInit) => (deps.fetch ?? fetch)(u, i);
@@ -33,11 +37,11 @@ export function createCloudReportsApi(deps: CloudDeps): ReportsApi {
   }
 
   const api: ReportsApi = {
-    async submit({ title, body }): Promise<SubmitResult> {
+    async submit({ title, body, kind, period }): Promise<SubmitResult> {
       const token = await deps.getToken();
       if (!token) return { ok: false, status: 401, message: 'unauthorized', code: 'unauthorized' };
-      const { res, body: out } = await fn(token, { action: 'submit', title, body });
-      if (res.status === 201 && typeof out.id === 'string') return { ok: true, id: out.id };
+      const { res, body: out } = await fn(token, { action: 'submit', title, body, ...(kind ? { kind } : {}), ...(period ? { period } : {}) });
+      if (res.status === 201 && typeof out.id === 'string') return { ok: true, id: out.id, late: out.late === true };
       if (res.status === 422 && Array.isArray(out.findings)) return { ok: false, status: 422, findings: out.findings as { rule: string; start: number; end: number }[] };
       const code = typeof out.error === 'string' ? out.error : undefined;
       return { ok: false, status: res.status, message: code ?? 'error', ...(code ? { code } : {}) };
@@ -46,10 +50,10 @@ export function createCloudReportsApi(deps: CloudDeps): ReportsApi {
     async list() {
       const token = await deps.getToken();
       if (!token) throw new Error('not signed in');
-      const res = await doFetch(`${deps.url}/rest/v1/reports?select=id,title,created_at&order=created_at.desc`, { headers: headers(token) });
+      const res = await doFetch(`${deps.url}/rest/v1/reports?select=id,title,created_at,kind,period_start,late&order=created_at.desc`, { headers: headers(token) });
       if (!res.ok) throw new Error(`list failed (${res.status})`);
-      const rows = (await res.json()) as { id: string; title: string; created_at: string }[];
-      return rows.map((r) => ({ id: r.id, title: r.title, createdAt: r.created_at }));
+      const rows = (await res.json()) as ({ id: string; title: string; created_at: string } & SubmissionCols)[];
+      return rows.map((r) => ({ id: r.id, title: r.title, createdAt: r.created_at, ...submissionFields(r) }));
     },
 
     async get(id) {
@@ -80,15 +84,16 @@ export function createCloudReportsApi(deps: CloudDeps): ReportsApi {
       const token = await deps.getToken();
       if (!token) throw new Error('not signed in');
       const [rep, prof] = await Promise.all([
-        doFetch(`${deps.url}/rest/v1/reports?select=id,title,created_at,status,delete_after,user_id,deid_summary&order=created_at.desc`, { headers: headers(token) }),
+        doFetch(`${deps.url}/rest/v1/reports?select=id,title,created_at,status,delete_after,user_id,deid_summary,kind,period_start,late&order=created_at.desc`, { headers: headers(token) }),
         doFetch(`${deps.url}/rest/v1/profiles?select=id,display_name&role=eq.student`, { headers: headers(token) }),
       ]);
       if (!rep.ok || !prof.ok) throw new Error('review list failed');
       const names = new Map(((await prof.json()) as { id: string; display_name: string }[]).map((p) => [p.id, p.display_name]));
-      const rows = (await rep.json()) as { id: string; title: string; created_at: string; status: 'submitted' | 'reviewed'; delete_after: string; user_id: string; deid_summary: Record<string, { found?: number }> | null }[];
+      const rows = (await rep.json()) as ({ id: string; title: string; created_at: string; status: 'submitted' | 'reviewed'; delete_after: string; user_id: string; deid_summary: Record<string, { found?: number }> | null } & SubmissionCols)[];
       return rows.map((r) => ({
         id: r.id, title: r.title, createdAt: r.created_at, studentName: names.get(r.user_id) ?? '', status: r.status, deleteAfter: r.delete_after,
         summary: Object.fromEntries(Object.entries(r.deid_summary ?? {}).map(([rule, v]) => [rule, { found: Number(v?.found ?? 0) }])),
+        ...submissionFields(r),
       }));
     },
 
@@ -141,6 +146,39 @@ export function createCloudReportsApi(deps: CloudDeps): ReportsApi {
       if (!token) return 'error';
       const { res, body } = await fn(token, { action: 'drive_status' });
       return res.ok && typeof body.status === 'string' && DRIVE_STATES.includes(body.status) ? (body.status as DriveStatus) : 'error';
+    },
+
+    async store() {
+      const token = await deps.getToken();
+      if (!token) return null;
+      const { res, body } = await fn(token, { action: 'drive_status' });
+      return res.ok && (body.store === 'supabase' || body.store === 'drive') ? body.store : null;
+    },
+
+    async mySchedule() {
+      const token = await deps.getToken();
+      if (!token) return null;
+      const res = await doFetch(`${deps.url}/rest/v1/rpc/my_submission_schedule`, { method: 'POST', headers: headers(token), body: '{}' });
+      if (!res.ok) return null;
+      const rows = (await res.json().catch(() => null)) as { submission_start: string | null; current_period: string | null; term_end: string | null }[] | null;
+      const r = Array.isArray(rows) ? rows[0] : null;
+      return { start: r?.submission_start ?? null, current: r?.submission_start ? r.current_period ?? null : null, termEnd: r?.term_end ?? null };
+    },
+
+    async cohortSchedules() {
+      const token = await deps.getToken();
+      if (!token) throw new Error('not signed in');
+      const res = await doFetch(`${deps.url}/rest/v1/cohorts?select=id,name,submission_start&order=name.asc`, { headers: headers(token) });
+      if (!res.ok) throw new Error(`cohorts failed (${res.status})`);
+      const rows = (await res.json()) as { id: string; name: string; submission_start: string | null }[];
+      return rows.map((r) => ({ id: r.id, name: r.name, start: r.submission_start }));
+    },
+
+    async setSubmissionStart(cohortId, start) {
+      const token = await deps.getToken();
+      if (!token) return false;
+      const res = await doFetch(`${deps.url}/rest/v1/rpc/set_submission_start`, { method: 'POST', headers: headers(token), body: JSON.stringify({ cohort: cohortId, start }) });
+      return res.ok;
     },
   };
   return api;

@@ -3,7 +3,7 @@ import { en } from '../i18n/en';
 import { zhHant } from '../i18n/zh-Hant';
 
 // Every error code the Edge Function can return must have words in both languages.
-const CODES = ['unauthorized', 'not_allowed', 'reports_disabled', 'body_length', 'title_identifying', 'rate_limited', 'drive_auth', 'drive_quota', 'drive_unavailable', 'storage_failed', 'server_error'];
+const CODES = ['unauthorized', 'not_allowed', 'reports_disabled', 'body_length', 'title_identifying', 'rate_limited', 'drive_auth', 'drive_quota', 'drive_unavailable', 'storage_failed', 'server_error', 'bad_period', 'past_due', 'store_unavailable'];
 
 describe('reportsBackend strings', () => {
   test.each([['en', en], ['zh-Hant', zhHant]])('%s has a message for every error code', (_l, t) => {

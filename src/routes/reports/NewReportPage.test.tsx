@@ -18,6 +18,7 @@ async function toStep2(user: User, submit?: ReportSubmitter) {
   await user.click(await screen.findByRole('checkbox'));
   await user.click(screen.getByRole('button', { name: s.guidance.next }));
   await screen.findByLabelText(s.write.bodyLabel);
+  await user.click(screen.getByRole('radio', { name: en.submissions.kinds.case_report }));
 }
 async function write(user: User, text: string, t = 'Week 3 notes') {
   await user.clear(title());
@@ -145,7 +146,7 @@ describe('new report', () => {
     await user.click(screen.getByRole('button', { name: s.write.next }));
     await user.click(await screen.findByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: s.confirm.submit }));
-    expect(submit).toHaveBeenCalledWith({ title: 'Week 3 notes', body: CLEAN });
+    expect(submit).toHaveBeenCalledWith({ title: 'Week 3 notes', body: CLEAN, kind: 'case_report' });
     const alert = await screen.findByRole('alert');
     expect(within(alert).getByText(s.rejected.item(s.rules.phone, 5, 12))).toBeVisible();
     expect(await screen.findByLabelText(s.write.bodyLabel)).toBeVisible();

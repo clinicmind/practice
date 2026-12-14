@@ -53,6 +53,7 @@ test.describe('reports-on build', () => {
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
+    await page.getByRole('radio', { name: 'Case report' }).check();
     await page.getByLabel('Title', { exact: false }).fill('Week 3 notes');
     const body = page.getByLabel('Report text');
     await body.fill(`${CLEAN} Call me on 9123 4567.`);

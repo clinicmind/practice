@@ -1,15 +1,16 @@
 import { vi } from 'vitest';
 import { canRelease } from '../reports/rubric';
-import type { DriveStatus, FeedbackInput, FeedbackRecord, PurgeResult, ReportsApi, ReviewRow } from '../reports/ReportsContext';
+import type { CohortSchedule, DriveStatus, FeedbackInput, FeedbackRecord, PurgeResult, ReportsApi, ReviewRow } from '../reports/ReportsContext';
 
 /**
  * An in-memory stand-in for the review half of the backend, with the same rules the database has:
  * a release needs six scores and a comment, and a student never gets a draft. All data is fictional.
  */
-export function createFakeReviewApi(init: { rows?: ReviewRow[]; bodies?: Record<string, { title: string; body: string } | number>; drive?: DriveStatus | 'error'; purge?: PurgeResult } = {}) {
+export function createFakeReviewApi(init: { rows?: ReviewRow[]; bodies?: Record<string, { title: string; body: string } | number>; drive?: DriveStatus | 'error'; purge?: PurgeResult; store?: 'supabase' | 'drive' | null; cohorts?: CohortSchedule[] } = {}) {
   const rows = [...(init.rows ?? [])];
   const feedback = new Map<string, FeedbackRecord>();
-  const state = { drive: init.drive ?? 'ok', purge: init.purge ?? ({ ok: true, purged: 0, failed: 0, more: false, driveError: null } as PurgeResult), saveFails: false, listFails: false };
+  const state = { drive: init.drive ?? 'ok', purge: init.purge ?? ({ ok: true, purged: 0, failed: 0, more: false, driveError: null } as PurgeResult), saveFails: false, listFails: false, scheduleFails: false };
+  const cohorts = [...(init.cohorts ?? [])];
   const api = {
     submit: vi.fn(async () => ({ ok: false as const, status: 503, message: 'x' })),
     list: vi.fn(async () => rows.map((r) => ({ id: r.id, title: r.title, createdAt: r.createdAt }))),
@@ -37,8 +38,15 @@ export function createFakeReviewApi(init: { rows?: ReviewRow[]; bodies?: Record<
     }),
     purgeExpired: vi.fn(async () => state.purge),
     driveStatus: vi.fn(async () => state.drive),
+    store: vi.fn(async () => (init.store === undefined ? 'drive' : init.store)),
+    mySchedule: vi.fn(async () => ({ start: null, current: null, termEnd: null })),
+    cohortSchedules: vi.fn(async () => cohorts.map((c) => ({ ...c }))),
+    setSubmissionStart: vi.fn(async (id: string, start: string | null) => {
+      if (state.scheduleFails) return false;
+      const c = cohorts.find((x) => x.id === id); if (c) c.start = start; return true;
+    }),
   } satisfies ReportsApi;
-  return { api, rows, feedback, state };
+  return { api, rows, feedback, state, cohorts };
 }
 
 export const reviewRow = (over: Partial<ReviewRow> = {}): ReviewRow => ({

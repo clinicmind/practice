@@ -212,6 +212,15 @@
 
 ## 6. 下一步（按次序）
 
+**2026-12-14：雙週提交（分支 `claude/deid-submissions`，未合併、未推送）。** 擁有人 2026-12-13 批准總體規劃（Claude Doc「Practice 去識別化提交區：總體規劃」），6 個決定照建議：正文存 Supabase Storage；可匯入 .docx／.txt／.md（只在瀏覽器取文字）；每期三樣都要交，第 14 日澳門時間 23:59 截止，督導設開始日期；套用 production migration 和開放給學生前要擁有人確認；法律和機構確認由擁有人做。
+- 去識別化：沒有引入 pii-guard（Python、為英文設計），改在 `packages/deid` 加台灣身分證、內地身分證（含檢查碼）、內地和台灣手機，致謝 pii-guard（MIT）。加 `maskAll`（全文遮蓋）。
+- 資料：`supabase/migrations/0009_submissions.sql`（`cohorts.submission_start`；`reports.kind`、`period_start`、`late`、`store`；`macau_date`、`submission_period`、`my_submission_schedule()`、`set_submission_start()`；私人桶 `practice-submissions`）。**未套用到正式 Supabase。**
+- 函數：`supabase/functions/reports/src/store.ts`（Supabase Storage／Drive 兩種存放，`REPORTS_STORE=drive` 才用 Drive）；`handler.ts` 收 `kind`、`period`，算遲交，學生過截止日撤回回 `past_due`，存放失敗回 `store_unavailable`，每日上限 10。
+- 介面：`src/routes/reports/submissionParts.tsx`（類別、期別、匯入、全文遮蓋）；學生清單按期分組並列出本期三樣；督導頁加類別／期別欄、篩選、雙週時間表、儲存空間狀態。字串在頂層鍵 `submissions`。
+- 測試：`npm run check` 1464＋171＋106 通過（2026-12-14）。`npm run e2e` **未能執行**：這部雲端電腦沒有 Playwright 的 Chromium。`e2e/reports.spec.ts` 已更新（類別必選；新增匯入＋全文遮蓋＋本期清單的測試），未跑過。
+- 仍要做：跑 e2e；擁有人確認後套用 `0005`、`0006`、`0009`，貼上函式，冒煙測試（`docs/SETUP-reports.md` 第 2.6 節）；擁有人向學校和實習機構確認（澳門第 8/2005 號法律：健康資料屬敏感資料，第 7、22 條）；才合併和對學生開放。
+
+
 **2026-12-13 更新：現在真正還沒做的事**（以下各段是舊紀錄，已完成的保留作參考）
 1. ~~擁有人臨床把關~~ **已完成：擁有人 2026-12-13 同意 6 個選項的措辭，照現版定案。**原文：擁有人臨床把關：選項長度第二輪報告 `docs/reviews/2026-12-13-option-length-audit-round2.md` 列出的 6 個選項（dbt-validation-s2-d4 c、dbt-commitment-s3-d2 a、intervention-s9-d3 c、planning-s7-d3 c、dbt-tib-s11-d4 b、dbt-solutions-s7-d5 b）。要改就改內容、升版、再登記。
 2. 開班前：手動檢查學生隔離（第 2 節第 2 項；Muse 任務 M-003）和自設 SMTP（第 2 節第 3 項；Muse 任務 M-005）。兩件都要擁有人授權。
