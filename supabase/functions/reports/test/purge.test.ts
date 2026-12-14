@@ -145,26 +145,26 @@ describe('purge and status: nothing sensitive leaves the function', () => {
 describe('drive_status', () => {
   const status = (token: string | null, env?: Record<string, string | undefined>) => call(token, { action: 'drive_status' }, env);
   test('ok when Drive answers', async () => {
-    expect((await status('tok-S1')).json).toEqual({ status: 'ok' });
+    expect((await status('tok-S1')).json).toEqual({ status: 'ok', store: 'drive' });
   });
   test('auth when the refresh token is rejected', async () => {
     be.drive.token = 'invalid_grant';
-    expect((await status('tok-S1')).json).toEqual({ status: 'auth' });
+    expect((await status('tok-S1')).json).toEqual({ status: 'auth', store: 'drive' });
   });
   test('auth when Drive refuses the access token', async () => {
     be.drive.api = '401';
-    expect((await status('tok-S1')).json).toEqual({ status: 'auth' });
+    expect((await status('tok-S1')).json).toEqual({ status: 'auth', store: 'drive' });
   });
   test('unavailable when Google does not answer', async () => {
     be.drive.token = 'down';
-    expect((await status('tok-S1')).json).toEqual({ status: 'unavailable' });
+    expect((await status('tok-S1')).json).toEqual({ status: 'unavailable', store: 'drive' });
     be.drive.token = undefined;
     be.drive.api = 'down';
-    expect((await status('tok-S1')).json).toEqual({ status: 'unavailable' });
+    expect((await status('tok-S1')).json).toEqual({ status: 'unavailable', store: 'drive' });
   });
   test('not_configured when a secret is missing, without calling Google', async () => {
     const { GOOGLE_REFRESH_TOKEN: _drop, ...partial } = ENV;
-    expect((await status('tok-S1', partial)).json).toEqual({ status: 'not_configured' });
+    expect((await status('tok-S1', partial)).json).toEqual({ status: 'not_configured', store: 'drive' });
     expect(be.calls.some((c) => c.url.includes('googleapis'))).toBe(false);
   });
   test('students cannot ask', async () => {

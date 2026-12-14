@@ -125,21 +125,21 @@ describe('submit: refusals', () => {
     expect((await call('tok-A', { action: 'submit', title: 'x', body: 5 })).status).toBe(400);
     expect((await call('tok-A', null, { method: 'GET' })).status).toBe(405);
   });
-  test('the 6th successful submission in 24 hours is refused; the 5th is accepted', async () => {
-    for (let i = 0; i < 5; i++) expect((await submit('tok-A', CLEAN)).status).toBe(201);
+  test('the 11th successful submission in 24 hours is refused; the 10th is accepted', async () => {
+    for (let i = 0; i < 10; i++) expect((await submit('tok-A', CLEAN)).status).toBe(201);
     const r = await submit('tok-A', CLEAN);
     expect(r.status).toBe(429);
     expect(r.json.error).toBe('rate_limited');
-    expect(be.reports).toHaveLength(5);
+    expect(be.reports).toHaveLength(10);
     expect((await submit('tok-B', CLEAN)).status).toBe(201); // another student is not affected
   });
   test('deleting reports does not reset the limit', async () => {
-    for (let i = 0; i < 5; i++) await submit('tok-A', CLEAN);
+    for (let i = 0; i < 10; i++) await submit('tok-A', CLEAN);
     for (const r of [...be.reports]) await call('tok-A', { action: 'delete', id: r.id });
     expect((await submit('tok-A', CLEAN)).status).toBe(429);
   });
   test('a rejected submission does not count against the limit', async () => {
-    for (let i = 0; i < 6; i++) await submit('tok-A', CLEAN + ' 91234567');
+    for (let i = 0; i < 11; i++) await submit('tok-A', CLEAN + ' 91234567');
     expect((await submit('tok-A', CLEAN)).status).toBe(201);
   });
 });

@@ -3,7 +3,8 @@ import {
   roundUsd, rollingWindowStart,
   type DecideReason, type LlmClient, type LlmResult, type Locale, type Rubric,
 } from '../../../../packages/ai-feedback/src';
-import { createDrive, DriveError, type DriveEnv } from '../../reports/src/drive';
+import { DriveError, type DriveEnv } from '../../reports/src/drive';
+import { openStore, StoreError, type StoreName } from '../../reports/src/store';
 import { monthStart, sumSpending } from '../../ai-feedback/src/handler';
 
 /**
@@ -51,6 +52,7 @@ export async function handleRequest(req: Request, env: Env, deps: Deps): Promise
     return await route(req, env, deps);
   } catch (e) {
     if (e instanceof DriveError) return fail(502, DRIVE_STATUS[e.kind]!);
+    if (e instanceof StoreError) return fail(502, 'store_unavailable');
     return fail(500, 'server_error'); // no detail: the cause could contain the report
   }
 }
@@ -101,7 +103,7 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
   if (me[0]?.role !== 'supervisor') return fail(403, 'not_allowed');
 
   // 3. The report, through the caller's own token. Not visible to them (another cohort, or not there): 404.
-  const reports = await readJson<{ id: string; user_id: string; drive_file_id: string }[]>(await asUser(`reports?id=eq.${reportId}&select=id,user_id,drive_file_id`));
+  const reports = await readJson<{ id: string; user_id: string; drive_file_id: string; store?: StoreName }[]>(await asUser(`reports?id=eq.${reportId}&select=id,user_id,drive_file_id,store`));
   if (!reports) return fail(500, 'server_error');
   const report = reports[0];
   if (!report) return fail(404, 'not_found');
@@ -149,8 +151,8 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
   );
   if (!verdict.allow) return fail(429, LIMIT_ERROR[verdict.reason]);
 
-  // 8. The report text, from the owner's Drive. Only this function's memory holds it.
-  const text = await createDrive(env, fetchFn).readFile(report.drive_file_id);
+  // 8. The report text, from where it is stored (Supabase Storage, or Drive for older rows). Only this function's memory holds it.
+  const text = await openStore(report.store ?? 'drive', env, fetchFn).readFile(report.drive_file_id);
   if (text === null) return fail(410, 'file_gone');
 
   // 9. The guard.

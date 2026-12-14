@@ -13,6 +13,7 @@ export const ENV = {
   GOOGLE_CLIENT_ID: 'client-id-fiction',
   GOOGLE_CLIENT_SECRET: 'client-secret-fiction',
   GOOGLE_REFRESH_TOKEN: 'refresh-token-fiction',
+  REPORTS_STORE: 'drive', // the tests written for Drive; submissions.test.ts covers the Supabase store
 };
 
 export const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -20,19 +21,22 @@ export const S1 = id(1), A = id(11), B = id(12), X = id(21), SUP_OTHER = id(2);
 export const C1 = id(101), C2 = id(102);
 export const TOKENS: Record<string, string> = { 'tok-A': A, 'tok-B': B, 'tok-X': X, 'tok-S1': S1, 'tok-S2': SUP_OTHER };
 
-type Report = { id: string; user_id: string; title: string; drive_file_id: string; deid_summary: unknown; status: string; created_at: string; delete_after: string };
+type Report = { id: string; user_id: string; title: string; drive_file_id: string; deid_summary: unknown; status: string; created_at: string; delete_after: string; kind?: string; period_start?: string | null; late?: boolean; store?: string };
 
 export class FakeBackend {
   calls: Calls = [];
   reports: Report[] = [];
   audit: { actor_id: string; action: string; target_id: string; created_at: string }[] = [];
   files = new Map<string, { name: string; parent: string; text: string; trashed: boolean }>();
+  /** Supabase Storage objects, by path inside the bucket. */
+  objects = new Map<string, { bytes: Uint8Array; contentType: string }>();
+  storageDown = false;
   folders: { id: string; name: string; parent: string | null }[] = [];
   profiles: Record<string, { role: string; cohort_id: string | null }> = {
     [A]: { role: 'student', cohort_id: C1 }, [B]: { role: 'student', cohort_id: C1 }, [X]: { role: 'student', cohort_id: C2 },
     [S1]: { role: 'supervisor', cohort_id: null }, [SUP_OTHER]: { role: 'supervisor', cohort_id: null },
   };
-  cohorts: Record<string, { reports_enabled: boolean; term_end: string; supervisor_id: string }> = {
+  cohorts: Record<string, { reports_enabled: boolean; term_end: string; supervisor_id: string; submission_start?: string | null }> = {
     [C1]: { reports_enabled: true, term_end: '2027-01-01', supervisor_id: S1 },
     [C2]: { reports_enabled: true, term_end: '2027-01-01', supervisor_id: SUP_OTHER },
   };
@@ -46,7 +50,9 @@ export class FakeBackend {
   fetch = async (input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> => {
     const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
     const headers = Object.fromEntries(Object.entries((init.headers ?? {}) as Record<string, string>).map(([k, v]) => [k.toLowerCase(), v]));
-    const body = typeof init.body === 'string' ? init.body : init.body instanceof URLSearchParams ? init.body.toString() : '';
+    const body = typeof init.body === 'string' ? init.body : init.body instanceof URLSearchParams ? init.body.toString() : init.body instanceof Uint8Array ? new TextDecoder().decode(init.body) : '';
+    this.pendingUpload = init.body instanceof Uint8Array ? init.body : null;
+    this.lastContentType = ((init.headers ?? {}) as Record<string, string>)['Content-Type'] ?? '';
     const method = init.method ?? 'GET';
     this.calls.push({ url: url.href, method, headers, body });
     const json = (status: number, v: unknown) => new Response(JSON.stringify(v), { status, headers: { 'Content-Type': 'application/json' } });
@@ -63,6 +69,7 @@ export class FakeBackend {
       return uid ? json(200, { id: uid }) : json(401, { msg: 'invalid' });
     }
     const asService = bearer === ENV.SUPABASE_SERVICE_ROLE_KEY;
+    if (url.pathname.startsWith('/storage/v1/')) return this.storage(url, method, asService, json);
     const uid = asService ? null : TOKENS[bearer];
     if (!asService && !uid) return json(401, { message: 'invalid jwt' });
     const table = url.pathname.replace('/rest/v1/', '');
@@ -74,7 +81,7 @@ export class FakeBackend {
     }
     if (table === 'cohorts' && method === 'GET') {
       const c = this.cohorts[eq('id') ?? ''];
-      return json(200, c ? [{ reports_enabled: c.reports_enabled, term_end: c.term_end }] : []);
+      return json(200, c ? [{ reports_enabled: c.reports_enabled, term_end: c.term_end, submission_start: c.submission_start ?? null }] : []);
     }
     if (table === 'audit_log') {
       if (method === 'POST') {
@@ -115,6 +122,27 @@ export class FakeBackend {
     }
     return json(404, { message: `fake: no route ${method} ${table}` });
   }
+
+  pendingUpload: Uint8Array | null = null;
+  private storage(url: URL, method: string, asService: boolean, json: (s: number, v: unknown) => Response) {
+    // Like the real bucket: no client policy, so only the service role gets in.
+    if (!asService) return json(400, { statusCode: '403', error: 'Unauthorized' });
+    if (this.storageDown) return json(503, {});
+    if (url.pathname === '/storage/v1/bucket/practice-submissions') return json(200, { id: 'practice-submissions', public: false });
+    const m = /^\/storage\/v1\/object\/practice-submissions\/(.+)$/.exec(url.pathname);
+    if (!m) return json(400, { statusCode: '404', error: 'not_found' });
+    const path = decodeURIComponent(m[1]!);
+    if (method === 'POST') {
+      if (this.objects.has(path)) return json(400, { statusCode: '409', error: 'Duplicate' });
+      this.objects.set(path, { bytes: this.pendingUpload ?? new Uint8Array(), contentType: this.lastContentType });
+      return json(200, { Key: `practice-submissions/${path}` });
+    }
+    const o = this.objects.get(path);
+    if (!o) return json(400, { statusCode: '404', error: 'not_found' });
+    if (method === 'DELETE') { this.objects.delete(path); return json(200, {}); }
+    return new Response(o.bytes.slice().buffer as ArrayBuffer, { status: 200 });
+  }
+  lastContentType = '';
 
   private token(body: string, json: (s: number, v: unknown) => Response) {
     const p = new URLSearchParams(body);

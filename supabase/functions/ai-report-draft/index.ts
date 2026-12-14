@@ -4470,6 +4470,67 @@ ${text}\r
   };
 }
 
+// supabase/functions/reports/src/store.ts
+var BUCKET = "practice-submissions";
+var StoreError = class extends Error {
+  constructor() {
+    super("store_unavailable");
+  }
+};
+function openStore(name, env, fetchFn) {
+  return name === "drive" ? createDrive(env, fetchFn) : createSupabaseStore(env, fetchFn);
+}
+var SAFE_PATH = /^[0-9a-f-]{36}\/[0-9a-f-]{36}\.txt$/i;
+function createSupabaseStore(env, fetchFn) {
+  const { SUPABASE_URL: url, SUPABASE_ANON_KEY: anon, SUPABASE_SERVICE_ROLE_KEY: service } = env;
+  const headers = (extra = {}) => ({ apikey: anon ?? "", Authorization: `Bearer ${service ?? ""}`, ...extra });
+  const object = (path) => {
+    if (!SAFE_PATH.test(path)) throw new StoreError();
+    return `${url}/storage/v1/object/${BUCKET}/${path}`;
+  };
+  async function send(target, init) {
+    if (!url || !anon || !service) throw new StoreError();
+    try {
+      return await fetchFn(target, init);
+    } catch {
+      throw new StoreError();
+    }
+  }
+  const missing = async (res) => {
+    if (res.status === 404) return true;
+    if (res.status !== 400) return false;
+    const j = await res.clone().json().catch(() => ({}));
+    return String(j.statusCode) === "404" || j.error === "not_found";
+  };
+  return {
+    async createFile(cohortFolder, name, text) {
+      const path = `${cohortFolder}/${name}`;
+      const res = await send(object(path), {
+        method: "POST",
+        headers: headers({ "Content-Type": "text/plain", "x-upsert": "false" }),
+        body: new TextEncoder().encode(text)
+      });
+      if (!res.ok) throw new StoreError();
+      return path;
+    },
+    async readFile(id) {
+      const res = await send(object(id), { headers: headers() });
+      if (await missing(res)) return null;
+      if (!res.ok) throw new StoreError();
+      return new TextDecoder("utf-8").decode(await res.arrayBuffer());
+    },
+    async deleteFile(id) {
+      const res = await send(object(id), { method: "DELETE", headers: headers() });
+      if (res.ok || await missing(res)) return;
+      throw new StoreError();
+    },
+    async check() {
+      const res = await send(`${url}/storage/v1/bucket/${BUCKET}`, { headers: headers() });
+      if (!res.ok) throw new StoreError();
+    }
+  };
+}
+
 // supabase/functions/ai-feedback/src/handler.ts
 var PAGE = 1e3;
 var MAX_PAGES = 100;
@@ -4519,6 +4580,7 @@ async function handleRequest(req, env, deps) {
     return await route(req, env, deps);
   } catch (e) {
     if (e instanceof DriveError) return fail(502, DRIVE_STATUS[e.kind]);
+    if (e instanceof StoreError) return fail(502, "store_unavailable");
     return fail(500, "server_error");
   }
 }
@@ -4556,7 +4618,7 @@ async function route(req, env, deps) {
   const me = await readJson(await asService(`profiles?id=eq.${userId}&select=role`));
   if (!me) return fail(500, "server_error");
   if (me[0]?.role !== "supervisor") return fail(403, "not_allowed");
-  const reports = await readJson(await asUser(`reports?id=eq.${reportId}&select=id,user_id,drive_file_id`));
+  const reports = await readJson(await asUser(`reports?id=eq.${reportId}&select=id,user_id,drive_file_id,store`));
   if (!reports) return fail(500, "server_error");
   const report = reports[0];
   if (!report) return fail(404, "not_found");
@@ -4595,7 +4657,7 @@ async function route(req, env, deps) {
     "report_draft"
   );
   if (!verdict.allow) return fail(429, LIMIT_ERROR[verdict.reason]);
-  const text = await createDrive(env, fetchFn).readFile(report.drive_file_id);
+  const text = await openStore(report.store ?? "drive", env, fetchFn).readFile(report.drive_file_id);
   if (text === null) return fail(410, "file_gone");
   const nonce = deps.nonce();
   if (!guardReport(text, nonce).ok) return fail(400, "report_length");

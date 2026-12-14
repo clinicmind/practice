@@ -722,14 +722,87 @@ ${text}\r
   };
 }
 
+// supabase/functions/reports/src/store.ts
+var BUCKET = "practice-submissions";
+var StoreError = class extends Error {
+  constructor() {
+    super("store_unavailable");
+  }
+};
+var newStoreName = (env) => env.REPORTS_STORE === "drive" ? "drive" : "supabase";
+function openStore(name, env, fetchFn) {
+  return name === "drive" ? createDrive(env, fetchFn) : createSupabaseStore(env, fetchFn);
+}
+var SAFE_PATH = /^[0-9a-f-]{36}\/[0-9a-f-]{36}\.txt$/i;
+function createSupabaseStore(env, fetchFn) {
+  const { SUPABASE_URL: url, SUPABASE_ANON_KEY: anon, SUPABASE_SERVICE_ROLE_KEY: service } = env;
+  const headers = (extra = {}) => ({ apikey: anon ?? "", Authorization: `Bearer ${service ?? ""}`, ...extra });
+  const object = (path) => {
+    if (!SAFE_PATH.test(path)) throw new StoreError();
+    return `${url}/storage/v1/object/${BUCKET}/${path}`;
+  };
+  async function send(target, init) {
+    if (!url || !anon || !service) throw new StoreError();
+    try {
+      return await fetchFn(target, init);
+    } catch {
+      throw new StoreError();
+    }
+  }
+  const missing = async (res) => {
+    if (res.status === 404) return true;
+    if (res.status !== 400) return false;
+    const j = await res.clone().json().catch(() => ({}));
+    return String(j.statusCode) === "404" || j.error === "not_found";
+  };
+  return {
+    async createFile(cohortFolder, name, text) {
+      const path = `${cohortFolder}/${name}`;
+      const res = await send(object(path), {
+        method: "POST",
+        headers: headers({ "Content-Type": "text/plain", "x-upsert": "false" }),
+        body: new TextEncoder().encode(text)
+      });
+      if (!res.ok) throw new StoreError();
+      return path;
+    },
+    async readFile(id) {
+      const res = await send(object(id), { headers: headers() });
+      if (await missing(res)) return null;
+      if (!res.ok) throw new StoreError();
+      return new TextDecoder("utf-8").decode(await res.arrayBuffer());
+    },
+    async deleteFile(id) {
+      const res = await send(object(id), { method: "DELETE", headers: headers() });
+      if (res.ok || await missing(res)) return;
+      throw new StoreError();
+    },
+    async check() {
+      const res = await send(`${url}/storage/v1/bucket/${BUCKET}`, { headers: headers() });
+      if (!res.ok) throw new StoreError();
+    }
+  };
+}
+
 // supabase/functions/reports/src/handler.ts
 var MIN_BODY = 200;
 var MAX_BODY = 3e4;
 var MAX_TITLE = 100;
-var MAX_PER_DAY = 5;
+var MAX_PER_DAY = 10;
 var KEEP_DAYS = 90;
 var PURGE_BATCH = 50;
 var MAX_REQUEST_BYTES = 2e5;
+var KINDS = ["reflection", "case_note", "case_report"];
+var DAY_MS = 864e5;
+var PERIOD_DAYS = 14;
+var ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+var macauDay = (d) => new Date(d.getTime() + 8 * 36e5).toISOString().slice(0, 10);
+var addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
+function periodOf(start, day) {
+  const diff = Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / DAY_MS);
+  return diff < 0 ? start : addDays(start, Math.floor(diff / PERIOD_DAYS) * PERIOD_DAYS);
+}
+var dueDay = (periodStart) => addDays(periodStart, PERIOD_DAYS - 1);
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 var CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -746,6 +819,7 @@ async function handleRequest(req, env, fetchFn, now = () => /* @__PURE__ */ new 
     return await route(req, env, fetchFn, now);
   } catch (e) {
     if (e instanceof DriveError) return fail(502, DRIVE_STATUS[e.kind]);
+    if (e instanceof StoreError) return fail(502, "store_unavailable");
     return fail(500, "server_error");
   }
 }
@@ -775,6 +849,7 @@ async function route(req, env, fetchFn, now) {
   const asUser = (path, init) => rest(token, path, init);
   const audit = (action2, target) => asService("audit_log", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ actor_id: userId, action: action2, target_table: "reports", target_id: target }) }).catch(() => null);
   const drive = createDrive(env, fetchFn);
+  const store = (name) => name === "drive" ? drive : openStore(name, env, fetchFn);
   if (action === "submit") return submit();
   if (action === "purge") return purge();
   if (action === "drive_status") return driveStatus();
@@ -789,7 +864,7 @@ async function route(req, env, fetchFn, now) {
     if (sup === null) return fail(500, "server_error");
     if (!sup) return fail(403, "not_allowed");
     const today = now().toISOString().slice(0, 10);
-    const found = await asUser(`reports?delete_after=lt.${today}&select=id,drive_file_id&order=delete_after.asc,id.asc&limit=${PURGE_BATCH + 1}`);
+    const found = await asUser(`reports?delete_after=lt.${today}&select=id,drive_file_id,store&order=delete_after.asc,id.asc&limit=${PURGE_BATCH + 1}`);
     if (!found.ok) return fail(500, "server_error");
     const rows = await found.json();
     const batch = rows.slice(0, PURGE_BATCH);
@@ -797,10 +872,11 @@ async function route(req, env, fetchFn, now) {
     let driveError = null;
     for (const row of batch) {
       try {
-        await drive.deleteFile(row.drive_file_id);
+        await store(row.store ?? "drive").deleteFile(row.drive_file_id);
       } catch (e) {
-        if (!(e instanceof DriveError)) throw e;
-        driveError = DRIVE_STATUS[e.kind];
+        if (e instanceof DriveError) driveError = DRIVE_STATUS[e.kind];
+        else if (e instanceof StoreError) driveError = "store_unavailable";
+        else throw e;
         break;
       }
       const del = await asService(`reports?id=eq.${row.id}`, { method: "DELETE" }).catch(() => null);
@@ -817,12 +893,22 @@ async function route(req, env, fetchFn, now) {
     const sup = await isSupervisor();
     if (sup === null) return fail(500, "server_error");
     if (!sup) return fail(403, "not_allowed");
-    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.GOOGLE_REFRESH_TOKEN) return reply(200, { status: "not_configured" });
+    const current = newStoreName(env);
+    if (current === "supabase") {
+      try {
+        await store("supabase").check();
+        return reply(200, { status: "ok", store: current });
+      } catch (e) {
+        if (e instanceof StoreError) return reply(200, { status: "unavailable", store: current });
+        throw e;
+      }
+    }
+    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.GOOGLE_REFRESH_TOKEN) return reply(200, { status: "not_configured", store: current });
     try {
       await drive.check();
-      return reply(200, { status: "ok" });
+      return reply(200, { status: "ok", store: current });
     } catch (e) {
-      if (e instanceof DriveError) return reply(200, { status: e.kind });
+      if (e instanceof DriveError) return reply(200, { status: e.kind, store: current });
       throw e;
     }
   }
@@ -830,14 +916,26 @@ async function route(req, env, fetchFn, now) {
     const title = typeof input.title === "string" ? input.title.trim() : null;
     const body = input.body;
     if (title === null || title.length < 1 || title.length > MAX_TITLE || typeof body !== "string") return fail(400, "bad_request");
+    const kind = input.kind === void 0 ? "case_report" : input.kind;
+    if (typeof kind !== "string" || !KINDS.includes(kind)) return fail(400, "bad_request");
+    if (input.period !== void 0 && (typeof input.period !== "string" || !ISO_DAY.test(input.period))) return fail(400, "bad_request");
     const prof = await asService(`profiles?id=eq.${userId}&select=role,cohort_id`);
     const profile = prof.ok ? (await prof.json())[0] : void 0;
     if (!prof.ok) return fail(500, "server_error");
     if (!profile || profile.role !== "student" || !profile.cohort_id) return fail(403, "not_allowed");
-    const coh = await asService(`cohorts?id=eq.${profile.cohort_id}&select=reports_enabled,term_end`);
+    const coh = await asService(`cohorts?id=eq.${profile.cohort_id}&select=reports_enabled,term_end,submission_start`);
     const cohort = coh.ok ? (await coh.json())[0] : void 0;
     if (!coh.ok || !cohort) return fail(500, "server_error");
     if (!cohort.reports_enabled) return fail(403, "reports_disabled");
+    let periodStart = null;
+    let late = false;
+    if (cohort.submission_start) {
+      const current = periodOf(cohort.submission_start, macauDay(now()));
+      const asked = input.period ?? current;
+      if (periodOf(cohort.submission_start, asked) !== asked || asked < cohort.submission_start || asked > current) return fail(400, "bad_period");
+      periodStart = asked;
+      late = macauDay(now()) > dueDay(asked);
+    }
     if (body.length < MIN_BODY) return fail(400, "body_length");
     if (body.length > MAX_BODY) return fail(413, "body_length");
     if (scanHigh(title).length > 0) return fail(400, "title_identifying");
@@ -850,33 +948,36 @@ async function route(req, env, fetchFn, now) {
     const id = crypto.randomUUID();
     const deleteAfter = new Date((/* @__PURE__ */ new Date(`${cohort.term_end}T00:00:00Z`)).getTime() + KEEP_DAYS * 864e5).toISOString().slice(0, 10);
     const deid_summary = summarize(scan(body), {});
-    const fileId = await drive.createFile(profile.cohort_id, `${id}.txt`, body);
+    const where = newStoreName(env);
+    const fileId = await store(where).createFile(profile.cohort_id, `${id}.txt`, body);
     const ins = await asService("reports", {
       method: "POST",
       headers: { Prefer: "return=minimal" },
-      body: JSON.stringify({ id, user_id: userId, title, drive_file_id: fileId, deid_summary, delete_after: deleteAfter })
+      body: JSON.stringify({ id, user_id: userId, title, drive_file_id: fileId, deid_summary, delete_after: deleteAfter, kind, period_start: periodStart, late, store: where })
     }).catch(() => null);
     if (!ins?.ok) {
-      await drive.deleteFile(fileId).catch(() => {
+      await store(where).deleteFile(fileId).catch(() => {
       });
       return fail(500, "storage_failed");
     }
     await audit("submit_report", id);
-    return reply(201, { id });
+    return reply(201, { id, period: periodStart, late });
   }
   async function existing(which) {
     const id = input.id;
     if (typeof id !== "string" || !UUID.test(id)) return fail(400, "bad_request");
-    const found = await asUser(`reports?id=eq.${id}&select=id,title,drive_file_id`);
+    const found = await asUser(`reports?id=eq.${id}&select=id,user_id,title,drive_file_id,store,period_start`);
     if (!found.ok) return fail(500, "server_error");
     const row = (await found.json())[0];
     if (!row) return fail(404, "not_found");
+    const where = row.store ?? "drive";
     if (which === "get") {
-      const text = await drive.readFile(row.drive_file_id);
+      const text = await store(where).readFile(row.drive_file_id);
       if (text === null) return fail(410, "file_gone");
       return reply(200, { title: row.title, body: text });
     }
-    await drive.deleteFile(row.drive_file_id);
+    if (row.user_id === userId && row.period_start && macauDay(now()) > dueDay(row.period_start)) return fail(403, "past_due");
+    await store(where).deleteFile(row.drive_file_id);
     const del = await asService(`reports?id=eq.${id}`, { method: "DELETE" });
     if (!del.ok) return fail(500, "storage_failed");
     await audit("delete_report", id);

@@ -72,7 +72,8 @@ describe('who can see it', () => {
   });
   test('the reports list gives the student no hint of a draft (the row has the same columns as before)', async () => {
     const cols = Object.keys((await rows(as(A), `select * from reports`))[0]!).sort();
-    expect(cols).toEqual(['created_at', 'deid_summary', 'delete_after', 'drive_file_id', 'id', 'status', 'title', 'user_id']);
+    // 0009 added kind, late, period_start and store; none of them says anything about a draft.
+    expect(cols).toEqual(['created_at', 'deid_summary', 'delete_after', 'drive_file_id', 'id', 'kind', 'late', 'period_start', 'status', 'store', 'title', 'user_id']);
   });
   test('nobody who is not signed in reads it', async () => {
     await denied(as(null).query(`select 1 from feedback`));
