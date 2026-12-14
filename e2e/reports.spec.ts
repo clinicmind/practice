@@ -99,4 +99,32 @@ test.describe('reports-on build', () => {
     await expect(page.getByText('請移除電話號碼。')).toBeVisible();
     await expect(page.getByText('這個檢查可能會漏', { exact: false })).toBeVisible();
   });
+
+  test('a reflection: text imported from a file, a name masked everywhere, then listed under this period', async ({ page }) => {
+    await page.goto(`${ON}/reports/new`);
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await page.getByRole('radio', { name: 'Self-reflection' }).check();
+    await expect(page.getByLabel('Which two-week period is it for?')).toBeVisible();
+    await page.getByLabel('Title', { exact: false }).fill('Reflection week 2');
+
+    await page.getByLabel('Import text from a file').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from(`${CLEAN} Mr Lam said Mr Lam was tired.`) });
+    await expect(page.getByText('The text from the file was added to the box.', { exact: false })).toBeVisible();
+    const body = page.getByLabel('Report text');
+    await expect(body).toHaveValue(`${CLEAN} Mr Lam said Mr Lam was tired.`);
+
+    await page.getByLabel('Text to mask').fill('Mr Lam');
+    await page.getByRole('button', { name: 'Mask everywhere' }).click();
+    await expect(body).toHaveValue(`${CLEAN} [masked] said [masked] was tired.`);
+    await expect(page.getByText('Masked 2 places.')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Continue to final check' }).click();
+    await expect(page.getByText('Self-reflection')).toBeVisible();
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Submit report' }).click();
+    await page.getByRole('link', { name: 'Go to your reports' }).click();
+    await expect(page.getByRole('heading', { name: 'This period' })).toBeVisible();
+    await expect(page.getByText('Self-reflection: Submitted')).toBeVisible();
+    await expect(page.getByText('Case note: Not submitted yet')).toBeVisible();
+  });
 });
