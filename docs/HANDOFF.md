@@ -217,8 +217,8 @@
 - 資料：`supabase/migrations/0009_submissions.sql`（`cohorts.submission_start`；`reports.kind`、`period_start`、`late`、`store`；`macau_date`、`submission_period`、`my_submission_schedule()`、`set_submission_start()`；私人桶 `practice-submissions`）。**未套用到正式 Supabase。**
 - 函數：`supabase/functions/reports/src/store.ts`（Supabase Storage／Drive 兩種存放，`REPORTS_STORE=drive` 才用 Drive）；`handler.ts` 收 `kind`、`period`，算遲交，學生過截止日撤回回 `past_due`，存放失敗回 `store_unavailable`，每日上限 10。
 - 介面：`src/routes/reports/submissionParts.tsx`（類別、期別、匯入、全文遮蓋）；學生清單按期分組並列出本期三樣；督導頁加類別／期別欄、篩選、雙週時間表、儲存空間狀態。字串在頂層鍵 `submissions`。
-- 測試：`npm run check` 1464＋171＋106 通過（2026-12-14）。`npm run e2e` **未能執行**：這部雲端電腦沒有 Playwright 的 Chromium。`e2e/reports.spec.ts` 已更新（類別必選；新增匯入＋全文遮蓋＋本期清單的測試），未跑過。
-- 仍要做：跑 e2e；擁有人確認後套用 `0005`、`0006`、`0009`，貼上函式，冒煙測試（`docs/SETUP-reports.md` 第 2.6 節）；擁有人向學校和實習機構確認（澳門第 8/2005 號法律：健康資料屬敏感資料，第 7、22 條）；才合併和對學生開放。
+- 測試：`npm run check` 1464＋171＋106 通過（2026-12-14）。`npm run e2e` 在 GitHub Actions 跑：166 通過、4 跳過（同一批需要服務金鑰的測試）。雲端 session 的環境擋住 Playwright 下載瀏覽器，所以 `ci.yml` 新增 `e2e` 工作，每次推送都跑（倉庫公開，免費）。
+- 仍要做：擁有人確認後套用 `0005`、`0006`、`0009`，貼上函式，冒煙測試（`docs/SETUP-reports.md` 第 2.6 節）；擁有人向學校和實習機構確認（澳門第 8/2005 號法律：健康資料屬敏感資料，第 7、22 條）；才合併和對學生開放。
 
 
 **2026-12-13 更新：現在真正還沒做的事**（以下各段是舊紀錄，已完成的保留作參考）
