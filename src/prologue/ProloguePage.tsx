@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAmbience } from '../ambience/AmbienceContext';
 import { useT } from '../i18n';
 import { usePageMeta } from '../seo/PageMeta';
 import { usePrologue } from './PrologueContext';
@@ -49,6 +50,7 @@ export function ProloguePage() {
           <h1 ref={heading} tabIndex={-1}>{p.pause.heading}</h1>
           <div className="breath" aria-hidden="true"><span /></div>
           {p.pause.body.map((t) => <p key={t} className="prologue-quiet">{t}</p>)}
+          <PrologueMusic />
         </section>
       )}
 
@@ -125,6 +127,23 @@ export function ProloguePage() {
           <button type="button" className="btn primary" onClick={() => setScreen((n) => n + 1)}>{p.next}</button>
         )}
       </div>
+    </div>
+  );
+}
+
+/**
+ * The offer of music on the first screen. The same switch as the sound button in the header: nothing plays until it is
+ * pressed, and on this page the music is always the prologue's own (ambience/scenes.ts sceneFor).
+ */
+function PrologueMusic() {
+  const { state, controller } = useAmbience();
+  const p = useT().prologue.pause;
+  if (!state.visible || state.failed) return null;
+  const on = state.playing || state.loading;
+  return (
+    <div className="prologue-music">
+      <p className="muted">{p.musicNote}</p>
+      <button type="button" className="btn" aria-pressed={on} onClick={() => controller.toggle()}>{p.music}</button>
     </div>
   );
 }

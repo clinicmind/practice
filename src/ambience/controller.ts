@@ -6,8 +6,8 @@
 
 import { trackTyping } from './ducking';
 import { loadPrefs, savePrefs } from './prefs';
-import { clampVolume, defaultSceneFor } from './scenes';
-import type { AmbienceEngine, AmbiencePrefs, AmbienceState, SceneId } from './types';
+import { clampVolume, sceneFor } from './scenes';
+import type { AmbienceEngine, AmbiencePrefs, AmbienceState, PickableSceneId, SceneId } from './types';
 
 export interface EngineModule { createEngine(opts: { context: AudioContext }): AmbienceEngine }
 
@@ -28,7 +28,7 @@ export interface AmbienceController {
   setContext(c: { visible: boolean; stage: string | undefined }): void;
   /** The main button: on if it was off (or waiting to be resumed), off if it was on. */
   toggle(): void;
-  setScene(scene: SceneId): void;
+  setScene(scene: PickableSceneId): void;
   setVolume(volume: number): void;
   dismissHint(): void;
   /** The level-complete bell. Silent unless a soundscape is playing. */
@@ -55,7 +55,7 @@ export function createAmbienceController(deps: ControllerDeps): AmbienceControll
   let lastChime = -Infinity;
   const listeners = new Set<() => void>();
 
-  const sceneNow = (): SceneId => prefs.scene ?? defaultSceneFor(stage);
+  const sceneNow = (): SceneId => sceneFor(stage, prefs.scene);
   const wantsSound = () => unlocked && prefs.on && visible && !hidden && !failed;
 
   const compute = (): AmbienceState => {

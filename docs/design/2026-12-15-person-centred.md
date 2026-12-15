@@ -33,8 +33,20 @@
 
 - 走讀 2 節：錄音同意（M 很快答應、怕拒絕會麻煩治療師、表姐在機構行政部）；一封請假信（實習生不能證明、沒有診斷名稱）和疲累時的合理化（「停一停」六步）。
 - 練習 30 題，兩個技能 `explain-limits`、`hold-boundaries`。
-- 放在基礎階段最後：放第一會讓目前學生的接案模組被鎖（模組按順序解鎖），放第一而不鎖後面要改程式，等擁有人決定。
+- 放在基礎階段第一個，而且「不鎖後面」（擁有人 2026-12-15 選的）：`stage.yaml` 的 `standalone: [ethics]` 讓它永遠開放、不算在解鎖鏈裡；接案模組照舊第一個解鎖。程式在 `src/progress/rules.ts`（`unlockedModules`、`reviewedPrefix`、`previousInChain`）。`reviewedPrefix` 讓未審核的獨立模組不會擋住後面已審核的模組，所以正式網站在登記前不變。
 - 還沒有模組小圖：`src/illustrations/illustrations.test.tsx` 的 `PENDING_ART` 暫時列著 `ethics`。擁有人批准圖片後移除，再登記。
+
+## 音樂
+
+- 序章有自己的聲景「晨光」（`dawn`）：C 大調柔和底墊，音量跟著 10 秒的呼吸圈以 0.1 Hz 起伏；每 8–14 秒一個五聲音階的輕音。學生在暫停畫面按「播放序章的音樂」才響，寫字時自動變小（沿用聲景的 duck）。
+- 在序章時一律用晨光，學生在設定裡選的聲景不被改動；離開序章就回到他選的那個。聲景面板在序章只顯示說明和音量。
+- 聲音現在也出現在 `/prologue`、`/practice`、`/practice/log`。
+- 版權：在 `src/ambience/sceneBuilders.ts` 裡用程式合成，沒有錄音、取樣或第三方音樂，沒有授權或版稅問題，也不花錢。試聽檔 `docs/audio-previews/dawn.ogg`（30 秒）。
+
+## 插圖
+
+- 交給 Muse 的任務 M-012（clinicmind/clinicmind 的 `inbox/tasks/`）：倫理模組小圖、序章三張（石頭與布、清晨的窗、信）、`/practice` 和 `/practice/log` 各一張，共 6 張，沿用 M-007 的畫風。
+- 收到後：`python3 scripts/make-illustrations.py <資料夾>`，加進 `MODULE_ART`，從 `PENDING_ART` 拿掉 `ethics`，把 `<Illustration>` 放到各畫面。擁有人批准圖片後才合併。
 
 ## 擁有人要審的文字
 

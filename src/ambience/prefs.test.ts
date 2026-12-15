@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_PREFS, PREFS_KEY, loadPrefs, savePrefs } from './prefs';
-import { MAX_VOLUME, defaultSceneFor } from './scenes';
+import { MAX_VOLUME, defaultSceneFor, isSceneId, sceneFor } from './scenes';
 
 function memory(initial?: string): Storage {
   const m = new Map<string, string>(initial === undefined ? [] : [[PREFS_KEY, initial]]);
@@ -53,5 +53,17 @@ describe('default soundscape by stage', () => {
     expect(defaultSceneFor('dbt')).toBe('rain');
     expect(defaultSceneFor('demo')).toBe('room');
     expect(defaultSceneFor(undefined)).toBe('room');
+  });
+});
+
+describe('the prologue has its own music', () => {
+  it('always plays dawn on the prologue, whatever the learner picked elsewhere', () => {
+    expect(sceneFor('prologue', null)).toBe('dawn');
+    expect(sceneFor('prologue', 'rain')).toBe('dawn');
+    expect(sceneFor('foundations', 'rain')).toBe('rain');
+    expect(sceneFor('eft', null)).toBe('garden');
+  });
+  it('dawn is not one of the soundscapes a learner picks, so it is never saved as a choice', () => {
+    expect(isSceneId('dawn')).toBe(false);
   });
 });

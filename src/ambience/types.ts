@@ -1,4 +1,7 @@
-export type SceneId = 'room' | 'garden' | 'rain';
+/** The soundscapes a learner can pick. */
+export type PickableSceneId = 'room' | 'garden' | 'rain';
+/** Every soundscape: the three to pick from, and `dawn`, the music composed for the prologue (it always plays there). */
+export type SceneId = PickableSceneId | 'dawn';
 
 export interface EngineState {
   /** True from start() until fadeOut(): the learner is meant to hear it. */
@@ -31,7 +34,7 @@ export interface AmbiencePrefs {
   /** The learner wants sound. A saved `on` never starts sound by itself: it waits for a press. */
   on: boolean;
   /** The learner's own choice. Null means "follow the stage". */
-  scene: SceneId | null;
+  scene: PickableSceneId | null;
   volume: number;
   /** The one-time "you can turn on a soundscape" hint has been seen or dismissed. */
   hintSeen: boolean;

@@ -109,8 +109,37 @@ describe('engine: the three soundscapes', () => {
     expect(ctx.nodes.length).toBe(n); // nothing is added over time: no thunder, no drops
   });
 
+  it('dawn (the prologue): a pad that swells with a 10-second breath, and a few soft notes on a C pentatonic, 8 to 14 seconds apart', () => {
+    const e = make(7);
+    e.start('dawn');
+    const pad = ctx.oscillators.filter((o) => o.frequency.value >= 50 && o.startedAt !== null && o.stoppedAt === null);
+    expect(pad.length).toBeGreaterThanOrEqual(2);
+    expect(pad.every((o) => o.frequency.value < 400)).toBe(true);
+    // the breath: one LFO at 0.1 Hz (a 10 s cycle, the same as the breathing circle on the first screen)
+    expect(ctx.oscillators.some((o) => Math.abs(o.frequency.value - 0.1) < 1e-9)).toBe(true);
+    const before = ctx.oscillators.length;
+    e.planUntil(240);
+    const notes = ctx.oscillators.slice(before).filter((o) => o.frequency.value >= 200 && o.stoppedAt! - o.startedAt! > 2);
+    const starts = [...new Set(notes.map((o) => o.startedAt!))].sort((a, b) => a - b);
+    expect(starts.length).toBeGreaterThan(12);
+    for (let i = 1; i < starts.length; i++) {
+      const gap = starts[i]! - starts[i - 1]!;
+      expect(gap).toBeGreaterThanOrEqual(8);
+      expect(gap).toBeLessThanOrEqual(14.01);
+    }
+    // warmer than a bell: only whole-number overtones (no 2.76), and each note fades within 5 seconds
+    const c = [523.25, 587.33, 659.25, 783.99, 880];
+    for (const t of starts) {
+      const partials = notes.filter((o) => o.startedAt === t);
+      const f0 = Math.min(...partials.map((o) => o.frequency.value));
+      expect(c.some((p) => Math.abs(p - f0) < 0.5)).toBe(true);
+      for (const o of partials) expect(Number.isInteger(Math.round((o.frequency.value / f0) * 1000) / 1000)).toBe(true);
+      for (const o of partials) expect(o.stoppedAt! - o.startedAt!).toBeLessThanOrEqual(5.2);
+    }
+  });
+
   it('every scene keeps its slow movement slow: LFOs are below 0.2 Hz', () => {
-    for (const id of ['room', 'garden', 'rain'] as const) {
+    for (const id of ['room', 'garden', 'rain', 'dawn'] as const) {
       ctx = new FakeContext();
       const e = make();
       e.start(id);

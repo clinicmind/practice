@@ -1067,6 +1067,7 @@ export const zhHant: Strings = {
     resume: '按一下繼續播放',
     hint: '可以開一段安靜的背景聲景。你按了才會有聲音。',
     hintDismiss: '知道了',
+    prologueMusic: '序章有自己的音樂，為這十分鐘而寫。',
     unsupported: '這個瀏覽器不能播放聲音。',
   },
   // 序章「生命的份量」（docs/design/2026-12-15-person-centred.md）。由 VITE_PRACTICE_PROLOGUE 控制。
@@ -1166,6 +1167,8 @@ export const zhHant: Strings = {
         '在技巧之前，先有一個人。',
         '慢慢呼吸三次。圓圈變大時吸氣，安定下來時呼氣。',
       ],
+      music: '播放序章的音樂',
+      musicNote: '想的話，可以有一段安靜的音樂陪著你。你寫字時，它會自動變小。',
     },
     story: {
       heading: '來的是誰',

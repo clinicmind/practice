@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const seconds = Number(process.argv[2] ?? 10);
 const sampleRate = Number(process.argv[3] ?? 32000);
-const SCENES = ['room', 'garden', 'rain'] as const;
+const SCENES = ['room', 'garden', 'rain', 'dawn'] as const;
 
 function wav(left: Int16Array, right: Int16Array, rate: number): Buffer {
   const n = left.length;

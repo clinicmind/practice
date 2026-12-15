@@ -1082,6 +1082,7 @@ const enStrings = {
     resume: 'Tap to continue the sound',
     hint: 'You can turn on a quiet background soundscape. It is off until you do.',
     hintDismiss: 'Got it',
+    prologueMusic: 'The prologue has music of its own, written for these ten minutes.',
     unsupported: 'Sound is not available in this browser.',
   },
   // The prologue "The weight of a life" (docs/design/2026-12-15-person-centred.md). Behind VITE_PRACTICE_PROLOGUE.
@@ -1181,6 +1182,8 @@ const enStrings = {
         'Before the skills, there is a person.',
         'Take three slow breaths. In as the circle grows, out as it settles.',
       ] as string[],
+      music: 'Play the prologue’s music',
+      musicNote: 'If you like, quiet music can keep you company. It gets softer while you write.',
     },
     story: {
       heading: 'Who is coming in',

@@ -192,4 +192,72 @@ function rain(env: SceneEnv): SceneHandle {
   return { plan() {}, stop(at) { sources.forEach((s) => s.stop(at)); } };
 }
 
-export const SCENE_BUILDERS: Record<SceneId, (env: SceneEnv) => SceneHandle> = { room, garden, rain };
+// C major pentatonic, one octave up from middle C (C D E G A): soft, open, and nothing can clash.
+const DAWN_NOTES = [523.25, 587.33, 659.25, 783.99, 880];
+
+/**
+ * One soft note, like a felt piano heard from the next room: a pure tone and a quieter octave, a gentle attack,
+ * gone within about 4 seconds. Whole-number overtones only, so it is warmer than the garden's bells.
+ */
+function playSoftNote(env: Pick<SceneEnv, 'ctx' | 'out' | 'reverbIn' | 'random'>, freq: number, at: number, peak: number) {
+  const { ctx, out, reverbIn } = env;
+  const lp = filter(ctx, 'lowpass', 2400, 0.3); // TONE: takes the edge off
+  lp.connect(out);
+  const send = gainNode(ctx, 0.8); // LEVEL: mostly heard through the room
+  lp.connect(send);
+  send.connect(reverbIn);
+  for (const [ratio, amp, length] of [[1, 1, 4.2], [2, 0.18, 2.6]] as const) {
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = freq * ratio;
+    const g = ctx.createGain();
+    const end = at + length;
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(peak * amp, at + 0.12); // a soft touch, not a strike
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    osc.connect(g);
+    g.connect(lp);
+    osc.start(at);
+    osc.stop(end + 0.1);
+  }
+}
+
+/**
+ * 晨光 (the prologue): an open C chord (C, G, D: no third) that swells and settles once every 10 seconds,
+ * the same pace as the breathing circle on the first screen, and every 8 to 14 seconds one soft note.
+ * Composed here, in code, for this page: there is no recording and no third-party music.
+ */
+function dawn(env: SceneEnv): SceneHandle {
+  const { ctx, out, reverbIn, random } = env;
+  const sources: Source[] = [];
+  const lp = filter(ctx, 'lowpass', 700, 0.4);
+  const breath = gainNode(ctx, 0.75); // LEVEL: the middle of the breath
+  lp.connect(breath);
+  breath.connect(out);
+  const send = gainNode(ctx, 0.45);
+  breath.connect(send);
+  send.connect(reverbIn);
+  lfo(ctx, 0.1, 0.25, breath.gain, sources); // MOTION: in and out over 10 seconds, between 0.5 and 1.0
+  lfo(ctx, 0.019, 150, lp.frequency, sources); // MOTION: the light changes over about a minute
+  tone(ctx, lp, sources, 130.81, 'sine', 0.15, 0.037); // C3
+  tone(ctx, lp, sources, 196, 'triangle', 0.06, 0.053); // G3
+  tone(ctx, lp, sources, 293.66, 'sine', 0.04, 0.067); // D4
+
+  let next: number | null = null;
+  let last = -1;
+  let stopped = false;
+  const pick = () => { let i: number; do { i = Math.floor(random() * DAWN_NOTES.length); } while (i === last); last = i; return DAWN_NOTES[i]!; };
+  return {
+    plan(until) {
+      if (stopped) return;
+      if (next === null || next < ctx.currentTime) next = ctx.currentTime + 4 + random() * 3;
+      while (next < until) {
+        playSoftNote({ ctx, out, reverbIn, random }, pick(), next, 0.06 + random() * 0.03); // LEVEL: quieter than the garden bells
+        next += 8 + random() * 6; // MOTION: how often a note comes
+      }
+    },
+    stop(at) { stopped = true; sources.forEach((s) => s.stop(at)); },
+  };
+}
+
+export const SCENE_BUILDERS: Record<SceneId, (env: SceneEnv) => SceneHandle> = { room, garden, rain, dawn };

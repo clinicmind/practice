@@ -3,7 +3,7 @@ import { soundBelongsOn, stageFromPath } from './routes';
 
 describe('where sound belongs', () => {
   const PRACTICE = ['/', '/s/foundations', '/s/eft/m/eft-intro', '/s/foundations/m/intake/walkthrough/s1', '/s/foundations/m/intake/drills/easy',
-    '/s/foundations/m/intake/reflect', '/progress', '/review', '/m/intake'];
+    '/s/foundations/m/intake/reflect', '/progress', '/review', '/m/intake', '/prologue', '/practice', '/practice/log'];
   it.each(['student', 'guest', 'local'] as const)('%s hears it on every practice page', (status) => {
     for (const p of PRACTICE) expect(soundBelongsOn(p, status), `${status} ${p}`).toBe(true);
   });
@@ -24,5 +24,6 @@ describe('stage of a page', () => {
     expect(stageFromPath('/s/dbt')).toBe('dbt');
     expect(stageFromPath('/')).toBe('foundations');
     expect(stageFromPath('/m/intake')).toBe('foundations');
+    expect(stageFromPath('/prologue')).toBe('prologue');
   });
 });

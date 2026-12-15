@@ -601,3 +601,8 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 .dp-entry-aim { margin: 0.25rem 0 0; font-family: var(--serif); color: var(--ink); }
 .badge.effort-stretch { border-color: var(--pine); color: var(--pine); }
 .badge.effort-tooMuch { border-color: var(--plum); color: var(--plum); }
+
+/* The prologue's offer of music: quiet, under the breathing circle. */
+.prologue-music { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.25rem; }
+.prologue-music p { margin: 0; }
+.ambience-own { margin: 0 0 0.75rem; }

@@ -79,6 +79,7 @@ export function AmbienceControl({ hintBlocked = false }: { hintBlocked?: boolean
       {state.failed && <span role="alert" className="ambience-error error">{t.unsupported}</span>}
       {open && (
         <div id={panelId} className="ambience-panel" role="group" aria-label={t.options}>
+          {state.scene === 'dawn' ? <p className="ambience-own">{t.prologueMusic}</p> : (
           <fieldset className="ambience-scenes">
             <legend>{t.scenesLegend}</legend>
             {SCENE_IDS.map((id) => (
@@ -88,6 +89,7 @@ export function AmbienceControl({ hintBlocked = false }: { hintBlocked?: boolean
               </label>
             ))}
           </fieldset>
+          )}
           <label className="ambience-volume">
             <span>{t.volume}</span>
             <input

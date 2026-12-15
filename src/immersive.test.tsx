@@ -284,3 +284,36 @@ describe('finishing a level', () => {
     expect(contexts).toBe(0);
   });
 });
+
+describe('the prologue has music of its own', () => {
+  const mountPrologue = (controller = makeController({ on: false, scene: 'rain', volume: 0.25, hintSeen: true })) => {
+    render(
+      <MemoryRouter initialEntries={['/prologue']}>
+        <App store={createLocalStore(storage)} storage={storage} prologueEnabled ambience={controller} />
+      </MemoryRouter>,
+    );
+    return controller;
+  };
+
+  test('the first screen offers the music, and pressing it plays dawn even though the learner picked rain elsewhere', async () => {
+    const user = userEvent.setup();
+    mountPrologue();
+    await screen.findByRole('heading', { level: 1, name: en.prologue.pause.heading });
+    const play = screen.getByRole('button', { name: en.prologue.pause.music });
+    expect(play).toHaveAttribute('aria-pressed', 'false');
+    await user.click(play);
+    await waitFor(() => expect(calls).toContain('start:dawn'));
+    expect(screen.getByRole('button', { name: en.prologue.pause.music })).toHaveAttribute('aria-pressed', 'true');
+    expect(JSON.parse(prefs.getItem(PREFS_KEY)!).scene).toBe('rain'); // their own choice is kept for the practice pages
+  });
+
+  test('on the prologue the settings panel has the volume only, and says the music is the prologue’s own', async () => {
+    const user = userEvent.setup();
+    mountPrologue();
+    await screen.findByRole('heading', { level: 1, name: en.prologue.pause.heading });
+    await user.click(screen.getByRole('button', { name: en.ambience.options }));
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
+    expect(screen.getByText(en.ambience.prologueMusic)).toBeVisible();
+    expect(screen.getByRole('slider', { name: en.ambience.volume })).toBeVisible();
+  });
+});
