@@ -1,8 +1,11 @@
-import { useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { AmbienceControl, useAmbience } from '../ambience/AmbienceContext';
+import { FocusToggle, isFocusPath, useFocusMode } from '../immersive/FocusMode';
 import { useReportsEnabled } from '../reports/ReportsContext';
 import { PwaBanner } from '../pwa/PwaBanner';
+import { pwaStatus } from '../pwa/pwaStatus';
 import { LOCALE_NAME, useLocale, useT } from '../i18n';
 
 export function Layout({ children, wasReset }: { children: ReactNode; wasReset?: boolean }) {
@@ -11,10 +14,16 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
   const [showReset, setShowReset] = useState(!!wasReset);
   const { status, profile, signOut } = useAuth();
   const reportsOn = useReportsEnabled() && status !== 'guest';
+  const { on: focus } = useFocusMode();
+  const { state: sound } = useAmbience();
+  const { pathname } = useLocation();
+  const pwa = useSyncExternalStore(pwaStatus.subscribe, pwaStatus.get, pwaStatus.get);
+  // One new notice at a time: the sound hint waits while the offline, update, reset or self-study notice is showing.
+  const otherNotice = pwa.kind !== 'none' || showReset || status === 'guest';
   return (
-    <div className="shell">
+    <div className={focus ? 'shell focus-mode' : 'shell'}>
       <a className="skip" href="#main">{s.common.skipToContent}</a>
-      <header className="site-header">
+      <header className={focus && !sound.visible ? 'site-header no-ambience' : 'site-header'}>
         <Link to="/" className="brand">{s.appName}</Link>
         <span className="lang-switches" role="group" aria-label={s.common.language}>
           {/* Every language is listed, so the reader can always see where they are. The current one is marked and does nothing:
@@ -34,6 +43,8 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
             );
           })}
         </span>
+        <AmbienceControl hintBlocked={otherNotice} />
+        {isFocusPath(pathname) && <FocusToggle />}
         {reportsOn && <Link to="/reports" className="reports-link">{s.reports.nav}</Link>}
         {status === 'guest' && <Link to="/login" className="reports-link">{s.guest.classLogin}</Link>}
         {profile && (status === 'student' || status === 'supervisor') && (

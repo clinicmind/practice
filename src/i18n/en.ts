@@ -997,6 +997,29 @@ const enStrings = {
     clear: 'Clear the result kept in this browser',
     cleared: 'Cleared.',
   },
+  // Background soundscape, focus mode (docs/design/2026-12-15-immersive.md). Not reviewed by the owner: please read the wording.
+  ambience: {
+    label: 'Sound',
+    options: 'Sound settings',
+    scenesLegend: 'Soundscape',
+    scene: {
+      room: { name: 'Consulting room', desc: 'warm, low tones' },
+      garden: { name: 'Garden', desc: 'a few soft bells' },
+      rain: { name: 'Light rain', desc: 'steady, gentle rain' },
+    },
+    volume: 'Volume',
+    volumeValue: (pct: number) => `${pct} percent`,
+    note: 'The soundscape is only background. It gets quieter while you write.',
+    resume: 'Tap to continue the sound',
+    hint: 'You can turn on a quiet background soundscape. It is off until you do.',
+    hintDismiss: 'Got it',
+    unsupported: 'Sound is not available in this browser.',
+  },
+  focusMode: {
+    label: 'Focus',
+    exit: 'Exit focus',
+    exitHint: 'Press Esc to leave.',
+  },
 } as const;
 
 export type Strings = Widen<typeof enStrings>;

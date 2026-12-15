@@ -33,7 +33,7 @@ export function Landing() {
       </div>
       <p className="landing-actions">
         <button type="button" className="btn primary" onClick={startGuest}>{s.guest.start}</button>
-        <Link className="btn" to="/login" state={{ from: pathname + search }}>{s.guest.classLogin}</Link>
+        <Link className="btn" to="/login" state={{ from: pathname + search }} data-no-vt>{s.guest.classLogin}</Link>
       </p>
       <p className="muted">{s.guest.limits}</p>
       <p className="muted">{t.classHelp}</p>
