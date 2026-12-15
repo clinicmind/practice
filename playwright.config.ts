@@ -9,6 +9,7 @@ const EXTRAS_PORT = 4178; // fixture content, optional student extras switched o
 const GUEST_PORT = 4180; // fixture content, cloud mode (a Supabase address that is never reached): self-study and offline use
 const HANS_PORT = 4181; // real content with a test-only zh-Hans review row: the Simplified Chinese option shows
 const FEEDBACK_PORT = 4182; // fixture content, supervisor scoring and student feedback switched on, stand-in backend
+const PERSON_PORT = 4183; // real content, ethics registered (test-only), prologue and deliberate practice switched on
 const EXTRAS_OFF_PORT = 4179; // fixture content, optional student extras switched off (VITE_PRACTICE_EXTRAS=false)
 
 // The app is built against the fixture content, never against the real course content.
@@ -29,7 +30,7 @@ export default defineConfig({
     {
       // The normal build: what the live site looks like. Reports are off; the student extras are on (their default).
       // The second build (reports on, stand-in backend) reuses the content this one generated.
-      command: `rm -rf dist-reports dist-ai dist-real dist-eft dist-extras dist-extras-off dist-guest dist-hans dist-feedback && CONTENT_DIR=tests/fixtures/content/ok-reviewed npm run build && VITE_REPORTS_ENABLED=true VITE_REPORTS_FAKE_API=true npx vite build --outDir dist-reports --emptyOutDir && VITE_AI_ENABLED=true VITE_AI_FAKE_API=true npx vite build --outDir dist-ai --emptyOutDir && VITE_FEEDBACK_ENABLED=true VITE_FEEDBACK_FAKE_API=true npx vite build --outDir dist-feedback --emptyOutDir && VITE_PRACTICE_EXTRAS=true npx vite build --outDir dist-extras --emptyOutDir && VITE_PRACTICE_EXTRAS=false npx vite build --outDir dist-extras-off --emptyOutDir && VITE_SUPABASE_URL=https://guest-test.invalid VITE_SUPABASE_ANON_KEY=test-anon-key npx vite build --outDir dist-guest --emptyOutDir && e2e/build-variants.sh && touch dist-reports/.ready && npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort`,
+      command: `rm -rf dist-reports dist-ai dist-real dist-eft dist-extras dist-extras-off dist-guest dist-hans dist-feedback dist-person && CONTENT_DIR=tests/fixtures/content/ok-reviewed npm run build && VITE_REPORTS_ENABLED=true VITE_REPORTS_FAKE_API=true npx vite build --outDir dist-reports --emptyOutDir && VITE_AI_ENABLED=true VITE_AI_FAKE_API=true npx vite build --outDir dist-ai --emptyOutDir && VITE_FEEDBACK_ENABLED=true VITE_FEEDBACK_FAKE_API=true npx vite build --outDir dist-feedback --emptyOutDir && VITE_PRACTICE_EXTRAS=true npx vite build --outDir dist-extras --emptyOutDir && VITE_PRACTICE_EXTRAS=false npx vite build --outDir dist-extras-off --emptyOutDir && VITE_SUPABASE_URL=https://guest-test.invalid VITE_SUPABASE_ANON_KEY=test-anon-key npx vite build --outDir dist-guest --emptyOutDir && e2e/build-variants.sh && touch dist-reports/.ready && npx vite preview --host 127.0.0.1 --port ${PORT} --strictPort`,
       url: `http://127.0.0.1:${PORT}/`,
       reuseExistingServer: false,
       timeout: 240_000,
@@ -94,6 +95,12 @@ export default defineConfig({
       // Cloud mode with nobody signed in (the Supabase address does not exist): the self-study and offline specs.
       command: `until [ -f dist-reports/.ready ]; do sleep 1; done; npx vite preview --outDir dist-guest --host 127.0.0.1 --port ${GUEST_PORT} --strictPort`,
       url: `http://127.0.0.1:${GUEST_PORT}/`,
+      reuseExistingServer: false,
+      timeout: 240_000,
+    },
+    {
+      command: `until [ -f dist-reports/.ready ]; do sleep 1; done; npx vite preview --outDir dist-person --host 127.0.0.1 --port ${PERSON_PORT} --strictPort`,
+      url: `http://127.0.0.1:${PERSON_PORT}/`,
       reuseExistingServer: false,
       timeout: 240_000,
     },

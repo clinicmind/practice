@@ -1,0 +1,117 @@
+import { expect, test, type Page } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+import { en } from '../src/i18n/en';
+import { zhHant } from '../src/i18n/zh-Hant';
+
+// The person-centred screens (docs/design/2026-12-15-person-centred.md) as students would see them once opened:
+// real course content with test-only review rows for the ethics module, prologue and deliberate practice switched on
+// (dist-person, see e2e/build-variants.sh). Screenshots go to test-results/person-centred/ for a person to look at.
+const BASE = 'http://127.0.0.1:4183';
+const SHOTS = 'test-results/person-centred';
+test.use({ baseURL: BASE, reducedMotion: 'reduce' });
+mkdirSync(SHOTS, { recursive: true });
+
+const VIEWPORTS = { desktop: { width: 1280, height: 800 }, phone: { width: 360, height: 740 } } as const;
+const LOCALES = { en, 'zh-Hant': zhHant } as const;
+
+async function noSideScroll(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+}
+
+async function picturesLoaded(page: Page) {
+  const pics = page.locator('main img[src^="/img/"]');
+  for (let i = 0; i < (await pics.count()); i++) {
+    const pic = pics.nth(i);
+    if (!(await pic.isVisible())) continue;
+    await pic.scrollIntoViewIfNeeded();
+    await expect.poll(() => pic.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { message: await pic.getAttribute('src') ?? '' }).toBe(true);
+  }
+}
+
+async function shot(page: Page, name: string) {
+  await picturesLoaded(page);
+  await noSideScroll(page);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
+}
+
+for (const [loc, s] of Object.entries(LOCALES)) {
+  for (const [vp, size] of Object.entries(VIEWPORTS)) {
+    test.describe(`${loc}, ${vp}`, () => {
+      test.use({ viewport: size });
+      test.beforeEach(async ({ page }) => {
+        await page.addInitScript((l) => localStorage.setItem('cm.practice.locale', l), loc);
+      });
+
+      test('the prologue, start to finish, with its pictures and its music', async ({ page }) => {
+        const errors: string[] = [];
+        page.on('pageerror', (e) => errors.push(e.message));
+        const p = s.prologue;
+        await page.goto('/');
+        await expect(page.getByRole('link', { name: p.card.start })).toBeVisible();
+        await shot(page, `${loc}-${vp}-01-home`);
+
+        await page.getByRole('link', { name: p.card.start }).click();
+        await expect(page.getByRole('heading', { level: 1, name: p.pause.heading })).toBeVisible();
+        const music = page.getByRole('button', { name: p.pause.music });
+        await expect(music).toHaveAttribute('aria-pressed', 'false');
+        await music.click();
+        await expect(music).toHaveAttribute('aria-pressed', 'true');
+        await shot(page, `${loc}-${vp}-02-pause`);
+        await music.click(); // quiet again for the rest of the walk
+        await page.getByRole('button', { name: p.next }).click();
+
+        await expect(page.getByRole('heading', { level: 1, name: p.story.heading })).toBeVisible();
+        while (await page.getByRole('button', { name: p.story.more }).count()) await page.getByRole('button', { name: p.story.more }).click();
+        await expect(page.getByText(p.story.mSays)).toBeVisible();
+        await shot(page, `${loc}-${vp}-03-story`);
+        await page.getByRole('button', { name: p.next }).click();
+
+        await expect(page.getByRole('heading', { level: 1, name: p.replies.heading })).toBeVisible();
+        await page.getByRole('checkbox', { name: p.replies.feelings[0] }).first().check();
+        await page.getByRole('button', { name: p.replies.reveal }).click();
+        await expect(page.getByText(p.replies.closing)).toBeVisible();
+        await shot(page, `${loc}-${vp}-04-replies`);
+        await page.getByRole('button', { name: p.next }).click();
+
+        await expect(page.getByRole('heading', { level: 1, name: p.weight.heading })).toBeVisible();
+        await shot(page, `${loc}-${vp}-05-weight`);
+        await page.getByRole('button', { name: p.next }).click();
+
+        await expect(page.getByRole('heading', { level: 1, name: p.letter.heading })).toBeVisible();
+        await page.getByRole('textbox', { name: p.letter.label }).fill(loc === 'en' ? 'Slow down and listen.' : '慢一點，先聽。');
+        await shot(page, `${loc}-${vp}-06-letter`);
+        await page.getByRole('button', { name: p.letter.finish }).click();
+        await expect(page.getByRole('link', { name: p.card.again })).toBeVisible();
+        expect(errors).toEqual([]);
+      });
+
+      test('ethics comes first and is open, and the first chained module is open too', async ({ page }) => {
+        await page.goto('/s/foundations');
+        const arc = page.locator('.arc > li');
+        await expect(arc.first()).toContainText(loc === 'en' ? 'Care and Do No Harm' : '善待與不傷害');
+        await expect(arc.nth(0)).not.toHaveClass(/arc-locked/);
+        await expect(arc.nth(1)).not.toHaveClass(/arc-locked/);
+        await expect(arc.nth(2)).toHaveClass(/arc-locked/);
+        await expect(arc.first().locator('img[src^="/img/module-ethics-"]')).toHaveCount(1);
+        await shot(page, `${loc}-${vp}-07-stage`);
+        await page.goto('/s/foundations/m/ethics');
+        await expect(page.getByRole('heading', { level: 1 })).toContainText(loc === 'en' ? 'Care and Do No Harm' : '善待與不傷害');
+        await shot(page, `${loc}-${vp}-08-ethics-module`);
+      });
+
+      test('deliberate practice: the aim box on a level, the guide and the log', async ({ page }) => {
+        const d = s.deliberate;
+        await page.goto('/s/foundations/m/ethics/drills/easy');
+        await expect(page.getByRole('textbox', { name: d.aim.label })).toBeVisible();
+        await shot(page, `${loc}-${vp}-09-level-aim`);
+        await page.goto('/practice');
+        await expect(page.getByRole('heading', { level: 1, name: d.guide.heading })).toBeVisible();
+        await shot(page, `${loc}-${vp}-10-guide`);
+        await page.goto('/practice/log');
+        await expect(page.getByRole('heading', { level: 1, name: d.log.heading })).toBeVisible();
+        await shot(page, `${loc}-${vp}-11-log`);
+      });
+    });
+  }
+}

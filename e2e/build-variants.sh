@@ -3,6 +3,8 @@
 #   dist-real: the normal build (what the live site gets).
 #   dist-eft:  the same, with test-only review rows that register EFT module 1, as if the owner had reviewed it.
 #   dist-hans: the same, but with the real zh-Hans rows removed and only foundations module 1 registered (the gate for generated Simplified Chinese open).
+#   dist-person: real content with test-only review rows for the ethics module, and the prologue and deliberate
+#                practice switched on: the person-centred screens as students would see them once opened.
 # Run after the main build. Leaves public/content holding the last of these.
 set -euo pipefail
 
@@ -37,3 +39,12 @@ printf '| intake | zh-Hans | %s | 2026-01-01 |\n' "$INTAKE_HANT" >> .e2e-hans/RE
 CONTENT_DIR=.e2e-hans npm run content --silent
 npx vite build --outDir dist-hans --emptyOutDir
 rm -rf .e2e-hans
+
+ETHICS_EN=$(ver en foundations ethics)
+ETHICS_HANT=$(ver zh-Hant foundations ethics)
+rm -rf .e2e-person
+cp -r content .e2e-person
+printf '| ethics | en | %s | 2026-01-01 |\n| ethics | zh-Hant | %s | 2026-01-01 |\n' "$ETHICS_EN" "$ETHICS_HANT" >> .e2e-person/REVIEW.md
+CONTENT_DIR=.e2e-person npm run content --silent
+VITE_PRACTICE_PROLOGUE=true VITE_PRACTICE_DELIBERATE=true npx vite build --outDir dist-person --emptyOutDir
+rm -rf .e2e-person
