@@ -47,3 +47,18 @@ describe('<Illustration>', () => {
     expect(img.getAttribute('fetchpriority')).toBe('high');
   });
 });
+
+describe('module pictures', () => {
+  test('every module in the course content has a small picture, and each is a real manifest entry', async () => {
+    const { MODULE_ART } = await import('./Illustration');
+    const slugs = readdirSync(join(__dirname, '../../content/en/stages'), { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .flatMap((d) => readdirSync(join(__dirname, '../../content/en/stages', d.name), { withFileTypes: true }).filter((m) => m.isDirectory()).map((m) => m.name));
+    expect(slugs.length).toBe(20);
+    for (const slug of slugs) {
+      const name = MODULE_ART[slug];
+      expect(name, slug).toBe(`module-${slug}`);
+      expect(ILLUSTRATIONS[name as IllustrationName], slug).toBeDefined();
+    }
+  });
+});

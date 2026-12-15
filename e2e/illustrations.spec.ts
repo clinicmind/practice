@@ -55,9 +55,11 @@ test('stage, module, sign-in, not found and an empty "My progress" show their pi
   await startGuest(page);
   await page.goto('/s/foundations');
   await expect(page.locator('main img[src^="/img/stage-foundations-"]')).toHaveCount(1);
-  await allPicturesLoad(page, 1);
+  await expect(page.locator('main .module-list img[src^="/img/module-"]')).toHaveCount(2); // one small picture per module card
+  await allPicturesLoad(page, 3 + 0 + (await page.locator('main img[src^="/img/self-study-"]').count()));
   await page.goto('/s/foundations/m/intake');
-  await allPicturesLoad(page, 3); // one stone icon per level
+  await expect(page.locator('main h1 img[src^="/img/module-intake-"]')).toHaveCount(1);
+  await expect(page.locator('main .levels img[src^="/img/level-"]')).toHaveCount(3); // one stone icon per level
   await page.goto('/progress');
   await expect(page.locator('main img[src^="/img/empty-progress-"]')).toHaveCount(1);
   await allPicturesLoad(page, 1);
@@ -101,4 +103,38 @@ test('the end of a level shows the seedling in its message card', async ({ page 
   await expect(card).toContainText('You have reached the end of this level.');
   await expect(card.locator('img[src^="/img/level-complete-"]')).toHaveAttribute('alt', '');
   await allPicturesLoad(page, 2); // the level icon and the seedling
+});
+
+test('second batch: module card pictures, self-study home, reflect header and the compare card each load; none on answer pages', async ({ page }) => {
+  const bad = watchImages(page);
+  await startGuest(page);
+  await page.goto('/');
+  await expect(page.locator('main img[src^="/img/self-study-"]')).toHaveCount(1);
+  await expect(page.locator('main img[src^="/img/self-study-"]')).toHaveAttribute('alt', '');
+  await page.goto('/s/foundations/m/intake');
+  await expect(page.locator('main .compare-check img[src^="/img/compare-check-"]')).toHaveCount(1);
+  await page.locator('main .compare-check .btn.primary').click(); // a question is open: the picture is gone, the question is bare
+  await expect(page.locator('main .compare-check img')).toHaveCount(0);
+  await page.goto('/s/foundations/m/intake/reflect');
+  await expect(page.locator('main img[src^="/img/reflect-header-"]')).toHaveCount(1);
+  await expect(page.locator('main img[src^="/img/reflect-header-"]')).toBeVisible(); // desktop viewport
+  await allPicturesLoad(page, 1);
+  expect(bad).toEqual([]);
+});
+
+test('the new pictures never push a page sideways on a phone, and the main button stays on the first screen', async ({ page }) => {
+  await startGuest(page);
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+    for (const path of ['/', '/s/foundations', '/s/foundations/m/intake', '/s/foundations/m/intake/reflect', '/progress']) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `${path} at ${width}px`).toBeLessThanOrEqual(0);
+    }
+    await page.goto('/s/foundations/m/intake/reflect');
+    const save = page.getByRole('button', { name: /save/i }).first();
+    expect((await save.boundingBox())!.y, 'reflect save button').toBeLessThan(700 + 400); // the reflect picture is hidden on a phone
+    expect(await page.locator('main img[src^="/img/reflect-header-"]').isVisible()).toBe(false);
+  }
 });

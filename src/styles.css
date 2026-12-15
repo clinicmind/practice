@@ -441,3 +441,21 @@ h1.with-icon .level-icon { width: 3rem; height: 3rem; flex: none; }
   .login-art { display: block; width: 100%; margin-top: 4.5rem; }
 }
 @media (max-width: 30rem) { .levels .level-icon, h1.with-icon .level-icon { width: 2.5rem; height: 2.5rem; } }
+
+/* ---------- second batch of pictures ---------- */
+/* Module card: a small picture at the right end of its row, out of the text's way. */
+.arc > li:has(.module-art) { padding-right: 4.4rem; }
+.arc .module-art { position: absolute; right: 0; top: 0; width: 3rem; height: 3rem; }
+.arc-locked .module-art { opacity: 0.45; }
+h1.with-icon .module-icon { width: 3.5rem; height: 3.5rem; }
+@media (max-width: 30rem) { h1.with-icon .module-icon { width: 2.75rem; height: 2.75rem; } }
+/* Reflect: desktop only, beside the heading. */
+.reflect-art { display: none; }
+@media (min-width: 46rem) {
+  .reflect-head { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .reflect-head h1 { margin: 0; flex: 1 1 0; min-width: 0; }
+  .reflect-art { display: block; width: 9rem; flex: none; border-radius: 12px; }
+}
+/* Self-study home: small, right-aligned, one row tall. */
+.self-study-art { width: 5.5rem; aspect-ratio: 1; margin: 0 0 0.5rem auto; }
+.compare-intro .illustration { width: 5rem; }

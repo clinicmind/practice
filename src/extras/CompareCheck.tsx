@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ModuleBundle } from '../content/schema';
 import { useT } from '../i18n';
+import { Illustration } from '../illustrations/Illustration';
 import {
   candidatePairs, drawQuestions, loadCompareResults, saveCompareResult, type CompareQuestion, type CompareResult,
 } from './compareCheck';
@@ -41,7 +42,10 @@ export function CompareCheck({ stage, slug, bundle }: { stage: string; slug: str
     return card(
       <>
         <h2 id={`${uid}-h`} ref={headRef} tabIndex={-1} style={{ marginTop: 0 }}>{t.heading}</h2>
-        <p>{t.intro}</p>
+        <div className="aside-art compare-intro">
+          <p>{t.intro}</p>
+          <Illustration name="compare-check" sizes="6rem" />
+        </div>
         {last && <p className="muted" role="status">{t.lastResult(last.correct, last.total)}</p>}
         <button type="button" className="btn primary" onClick={start}>{t.start}</button>
       </>,

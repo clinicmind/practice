@@ -45,6 +45,11 @@ export function illustrationSrc(name: IllustrationName, width: number): string {
 /** The three practice levels, in order, as their stone icons. */
 export const LEVEL_ICONS = { easy: 'level-1', medium: 'level-2', hard: 'level-3' } as const;
 
+/** Module pictures, by module slug. A module without one simply shows none. */
+export const MODULE_ART: Record<string, IllustrationName> = Object.fromEntries(
+  (Object.keys(ILLUSTRATIONS) as IllustrationName[]).filter((n) => n.startsWith('module-')).map((n) => [n.slice('module-'.length), n]),
+);
+
 /** Stage covers, by stage id. A stage without one simply shows none. */
 export const STAGE_COVERS: Record<string, IllustrationName> = {
   foundations: 'stage-foundations',

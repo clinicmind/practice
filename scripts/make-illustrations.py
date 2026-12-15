@@ -13,6 +13,7 @@ the background that touches the edges is keyed out with a soft edge, and the thr
 so the stones keep the same scale next to each other.
 """
 import io
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +25,13 @@ OUT = ROOT / 'public' / 'img'
 MANIFEST = ROOT / 'src' / 'illustrations' / 'manifest.ts'
 
 THUMB_WIDTHS = [192, 384]
+
+# Module slugs (content/<lang>/stages/*/<slug>), in course order. src/illustrations/Illustration.tsx maps slug -> picture.
+MODULES = [
+    'intake', 'alliance', 'assessment', 'formulation', 'planning', 'intervention', 'rupture', 'termination',
+    'eft-attunement', 'eft-emotion-types', 'eft-focusing', 'eft-two-chair', 'eft-empty-chair', 'eft-transformation',
+    'dbt-validation', 'dbt-commitment', 'dbt-chain', 'dbt-solutions', 'dbt-dialectics', 'dbt-tib',
+]
 
 # name: (widths, quality). The order here is the order in the manifest.
 IMAGES = {
@@ -46,6 +54,12 @@ IMAGES = {
     'empty-cohort': ([480, 960], 84),
     'login': ([480, 960], 84),
     'not-found': ([480, 960], 84),
+    # Second batch (2026-12-14). The 20 module pictures are small transparent icons; the rest sit on the paper colour.
+    **{f'module-{slug}': ([96, 192], 88) for slug in MODULES},
+    'reflect-header': ([480, 960], 84),
+    'join': ([480, 960], 84),
+    'self-study': ([480, 960], 84),
+    'compare-check': ([480, 960], 84),
 }
 ICONS = ['level-1', 'level-2', 'level-3']
 # Small 3:2 crops around the drawing, for the entry page's stage list (the full covers have wide margins).
@@ -120,6 +134,17 @@ def content_crop(im: Image.Image, ratio: float = 1.5) -> Image.Image:
     return im.crop((int(left), int(top), int(left + w), int(top + h)))
 
 
+def module_icon(im: Image.Image) -> Image.Image:
+    """A transparent module picture, cropped to a square around what is drawn (they come with wide empty margins)."""
+    im = im.convert('RGBA')
+    ys, xs = np.nonzero(np.asarray(im.getchannel('A')) > 24)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    side = max(x1 - x0, y1 - y0) * (1 + 2 * PAD)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    left = int(max(0, min(im.width - side, cx - side / 2))); top = int(max(0, min(im.height - side, cy - side / 2)))
+    return im.crop((left, top, left + int(side), top + int(side)))
+
+
 def save_webp(im: Image.Image, path: Path, quality: int) -> int:
     im = im.copy()
     im.info = {}
@@ -135,18 +160,35 @@ def main() -> None:
     src = Path(sys.argv[1])
     OUT.mkdir(parents=True, exist_ok=True)
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    sources = {n: Image.open(src / f'{n}.png') for n in IMAGES if n not in THUMBS}
-    sources = {n: (im.convert('RGBA') if n in ICONS else match_paper(im)) for n, im in sources.items()}
+    # The source PNGs are not kept in the repo, so a folder may hold only the newest batch. A picture whose PNG is
+    # missing keeps its files in public/img/ and its line in the manifest as they are.
+    kept = {n for n in IMAGES if not (src / f'{n}.png').exists() and n not in THUMBS}
+    kept |= {t for t, c in THUMBS.items() if c in kept}
+    if {n for n in ICONS if n in kept} not in (set(), set(ICONS)):
+        sys.exit('The three level icons are cropped together: give all three PNGs or none.')
+    old = dict(re.findall(r"^  '([^']+)': (\{.*\}),$", MANIFEST.read_text(), re.M)) if kept else {}
+    missing = [n for n in kept if n not in old]
+    if missing:
+        sys.exit(f'No PNG and no manifest entry for: {", ".join(missing)}')
+    sources = {n: Image.open(src / f'{n}.png') for n in IMAGES if n not in THUMBS and n not in kept}
+    sources = {n: (im.convert('RGBA') if n in ICONS else module_icon(im) if n.startswith('module-') else match_paper(im)) for n, im in sources.items()}
     for thumb, cover in THUMBS.items():
+        if thumb in kept: continue
         sources[thumb] = content_crop(sources[cover])
-    icons = {n: key_out_background(sources[n]) for n in ICONS}
-    box = shared_icon_box(icons)
-    for n in ICONS:
-        sources[n] = icons[n].crop(box)
+    if 'self-study' in sources:  # a small picture on its own row: crop the wide margins so the drawing is not tiny
+        sources['self-study'] = content_crop(sources['self-study'], 1.0)
+    if not kept & set(ICONS):
+        icons = {n: key_out_background(sources[n]) for n in ICONS}
+        box = shared_icon_box(icons)
+        for n in ICONS:
+            sources[n] = icons[n].crop(box)
 
     entries = []
     total = 0
     for name, (widths, quality) in IMAGES.items():
+        if name in kept:
+            entries.append(f"  '{name}': {old[name]},")
+            continue
         im = sources[name]
         for w in widths:
             h = round(im.height * w / im.width)

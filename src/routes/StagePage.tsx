@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useT } from '../i18n';
-import { Illustration, STAGE_COVERS } from '../illustrations/Illustration';
+import { Illustration, MODULE_ART, STAGE_COVERS } from '../illustrations/Illustration';
 import { usePageMeta } from '../seo/PageMeta';
 import { DEFAULT_STAGE, modulePath } from '../stages';
 import { useStageData } from '../useStageData';
@@ -42,6 +42,7 @@ export function StagePage({ extra = null }: { extra?: ReactNode } = {}) {
           {data.visible.map((m, i) => (
             <li key={m.slug} className={m.lockedReason ? 'arc-locked' : m.slug === nextUp ? 'arc-next' : 'arc-open'}>
               <span className="arc-step" aria-hidden="true">{i + 1}</span>
+              {MODULE_ART[m.slug] && <Illustration name={MODULE_ART[m.slug]!} className="module-art" sizes="3rem" />}
               {m.lockedReason ? (
                 <div className="locked">
                   <span className="module-title">{m.title}</span>{' '}

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 import { JoinError, useAuth } from '../auth/AuthContext';
 import { useT } from '../i18n';
+import { Illustration } from '../illustrations/Illustration';
 import { NotFound } from './NotFound';
 
 export function JoinPage() {
@@ -37,6 +38,7 @@ export function JoinPage() {
   }
 
   return (
+    <div className="login-layout">
     <form onSubmit={submit} noValidate>
       <h1>{t.joinHeading}</h1>
       <p>{t.joinIntro}</p>
@@ -52,5 +54,8 @@ export function JoinPage() {
         <button type="submit" className="btn" disabled={busy}>{busy ? t.joining : t.joinSubmit}</button>
       </p>
     </form>
+    {/* Desktop only, like the sign-in page's picture. */}
+    <Illustration name="join" className="login-art" sizes="13rem" />
+    </div>
   );
 }

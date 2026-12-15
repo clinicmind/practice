@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useT } from '../i18n';
+import { Illustration } from '../illustrations/Illustration';
 import { clearReflectionDraft, loadReflectionDraft, saveReflectionDraft } from '../progress/reflectionDrafts';
 import type { Reflection } from '../progress/types';
 import { modulePath } from '../stages';
@@ -82,7 +83,11 @@ export function ReflectPage() {
   if (!entries) return <p>{s.common.loading}</p>;
   return (
     <div>
-      <h1>{t.heading(bundle.meta.title)}</h1>
+      <div className="reflect-head">
+        <h1>{t.heading(bundle.meta.title)}</h1>
+        {/* Desktop only: hidden on a phone, where it would push the writing box down (styles.css). */}
+        <Illustration name="reflect-header" className="reflect-art" sizes="12rem" />
+      </div>
       <FallbackNotice />
       <p className="muted">{t.prepRelation}</p>
       {bundle.meta.reflection_prompts.map((p) => (

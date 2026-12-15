@@ -4,6 +4,8 @@
 
 **2026-12-14 插圖第一批上線**：擁有人批准的 16 張插圖放在入口頁（主圖、三步驟、階段小圖、虛構個案）、階段頁標題下、模組頁和練習頁標題的級別石頭、完成一個級別的訊息卡、`/progress` 資料少於 5 筆時、督導還沒有班級時、登入頁（只在桌面）、找不到頁面。走讀頁、練習題內、督導看作答的頁面不放圖（`e2e/illustrations.spec.ts` 檢查）。只有入口頁主圖有 alt（i18n `landing.heroAlt`），其他旁邊已有同義文字，alt 留空。檔案在 `public/img/`（WebP，每張 2–3 個寬度），由 `python3 scripts/make-illustrations.py <PNG 資料夾>` 產生，同時寫 `src/illustrations/manifest.ts`；顯示用 `<Illustration>`（`src/illustrations/Illustration.tsx`）。Service worker 不預先快取圖片，第一次顯示時才存（`cm-img-v1`）。**加第二批**：把 PNG 放進同一資料夾，在腳本的 `IMAGES` 加名稱和寬度，重跑腳本，再在頁面放 `<Illustration name=… sizes=…>`；純裝飾的圖 alt 留空。
 
+**2026-12-15 插圖第二批（分支 `claude/illustrations-batch-2`，未合併，等顧問覆核）**：擁有人批准、Claude 覆核的 25 張（sha256 全部吻合 `clinicmind/clinicmind` 的 `inbox/files/M-007/batch-2/README.md`）。放在：20 個模組各一張小圖（階段頁模組列右側 3rem、模組頁標題旁；slug 對應 `MODULE_ART`，單元測試確認 content/ 的 20 個 slug 都有圖）；`reflect-header`（反思頁標題旁，只在桌面）；`join`（加入班級頁，只在桌面）；`self-study`（自學者的首頁，一小張、無文字）；`compare-check`（「比較兩個回應」卡片的說明處，開始作答後就不顯示）。`og-art` 不上網站，用 `node scripts/make-og-image.mjs <og-art.png>` 產生新的 `public/og-image.png`（標題文字沿用原圖，左 55% 純松綠）。走讀頁、練習題內、督導看作答頁仍沒有圖（`e2e/illustrations.spec.ts`）。`make-illustrations.py` 現在可只給新批次的 PNG：找不到 PNG 的舊圖保留原檔和 manifest 那行。第二批 webp 共約 329 KB（單檔最大 26 KB）。`/join` 沒有端到端測試（需要登入但還沒有 profile 的帳號），只經建置和型別檢查，沒在瀏覽器看過。截圖：`docs/screenshots/illustrations-batch-2/`。
+
 **先讀這段（2026-12-13 現況摘要）**：下面第 1 節表格裡寫「未合併」「等顧問覆核」的分支，**全部已合併並上線**：無障礙與效能、比較兩個回應、學生功能（再改一次等）、自學模式＋離線、學習證據、簡體中文（20 個模組已登記）、公開入口頁、12 項使用問題、選項長度偏誤兩輪、「下一題」捲回頁頂。內容方面，基礎 8 個、EFT 1–6、DBT 1–6 共 20 個模組三種語言都已登記（DBT 4–6 在 2026-12-06 登記；選項長度修正後的版本在 2026-12-13 登記）。報告功能仍然關閉，`0005`、`0006` 仍未套用。第 1 節的狀態欄保留當時的寫法，只作歷史紀錄；現在真正要做的事見第 6 節開頭。最後一次完整測試：`npm run check` 1401＋142＋106、`npm run e2e` 165 通過、4 跳過（2026-12-13 無障礙掃描擴大到新畫面後，見第 5 節「無障礙與效能」末段）。
 
 ## 1. 現況

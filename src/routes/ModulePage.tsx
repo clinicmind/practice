@@ -8,7 +8,7 @@ import { describeText } from '../seo/describe';
 import { usePageMeta } from '../seo/PageMeta';
 import { itemMet, levelPassed } from '../progress/rules';
 import { Meter } from '../components/Meter';
-import { Illustration, LEVEL_ICONS } from '../illustrations/Illustration';
+import { Illustration, LEVEL_ICONS, MODULE_ART } from '../illustrations/Illustration';
 import { modulePath } from '../stages';
 import { FallbackNotice, useGate } from './ModuleGate';
 
@@ -21,7 +21,10 @@ export function ModulePage() {
   usePageMeta(`${bundle.meta.title} · ${s.appName}`, describeText(bundle.meta.intro));
   return (
     <div>
-      <h1>{bundle.meta.title}</h1>
+      <h1 className={MODULE_ART[slug] ? 'with-icon' : undefined}>
+        {MODULE_ART[slug] && <Illustration name={MODULE_ART[slug]!} className="level-icon module-icon" sizes="4rem" />}
+        <span>{bundle.meta.title}</span>
+      </h1>
       {unreviewed && <p><span className="badge">{s.stage.unreviewed}</span></p>}
       <FallbackNotice />
       {notice && <p role="status" className="notice">{notice}</p>}
