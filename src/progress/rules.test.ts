@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { Drill, Level, Session } from '../content/schema';
 import type { Attempt, Decision } from './types';
-import { MIN_RESPONSE, itemMet, levelPassed, unlockedLevels, unlockedModules, walkthroughDone } from './rules';
+import { MIN_RESPONSE, itemMet, levelPassed, previousInChain, reviewedPrefix, unlockedLevels, unlockedModules, walkthroughDone } from './rules';
 
 const LONG = 'x'.repeat(30);
 let n = 0;
@@ -112,6 +112,36 @@ describe('walkthrough and modules', () => {
     expect(unlockedModules([dec('alliance-s1', 'd1')], mods)).toEqual(['intake']);
   });
   test('empty module list', () => expect(unlockedModules([], [])).toEqual([]));
+  const withEthics = [{ slug: 'ethics', sessions: [session('ethics-s1', ['d1'])], standalone: true }, ...mods];
+  test('a standalone module is open from the start and does not lock the next', () => {
+    expect(unlockedModules([], withEthics)).toEqual(['ethics', 'intake']);
+  });
+  test('finishing a standalone module unlocks nothing extra', () => {
+    expect(unlockedModules([dec('ethics-s1', 'd1')], withEthics)).toEqual(['ethics', 'intake']);
+  });
+  test('the chain skips a standalone module in the middle', () => {
+    const mid = [mods[0], { slug: 'ethics', sessions: [session('ethics-s1', ['d1'])], standalone: true }, mods[1]];
+    expect(unlockedModules([], mid)).toEqual(['intake', 'ethics']);
+    expect(unlockedModules([dec('intake-s1', 'd1'), dec('intake-s1', 'd2')], mid)).toEqual(['intake', 'ethics', 'alliance']);
+  });
+});
+
+describe('reviewedPrefix', () => {
+  const m = (slug: string, reviewed: boolean, standalone?: boolean) => ({ slug, title: slug, reviewed, ...(standalone ? { standalone } : {}) });
+  test('stops at the first unreviewed chained module', () => {
+    expect(reviewedPrefix([m('a', true), m('b', false), m('c', true)]).map((x) => x.slug)).toEqual(['a']);
+  });
+  test('an unreviewed standalone module is skipped, not a stop', () => {
+    expect(reviewedPrefix([m('ethics', false, true), m('a', true), m('b', true)]).map((x) => x.slug)).toEqual(['a', 'b']);
+  });
+  test('a reviewed standalone module is kept', () => {
+    expect(reviewedPrefix([m('ethics', true, true), m('a', true)]).map((x) => x.slug)).toEqual(['ethics', 'a']);
+  });
+  test('previousInChain skips standalone modules', () => {
+    const list = [m('ethics', true, true), m('a', true), m('b', true)];
+    expect(previousInChain(list, 1)).toBeUndefined();
+    expect(previousInChain(list, 2)?.slug).toBe('a');
+  });
 });
 
 describe('unlockedLevels with granted levels', () => {

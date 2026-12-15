@@ -155,7 +155,8 @@ export const StageIndexSchema = z.object({
   title: text,
   /** A short note shown at the top of the stage page (for example a content notice). */
   notice: text.optional(),
-  modules: z.array(z.object({ slug: text, title: text, reviewed: z.boolean() })),
+  /** `standalone`: open from the start and not part of the unlock chain (present only when true). */
+  modules: z.array(z.object({ slug: text, title: text, reviewed: z.boolean(), standalone: z.literal(true).optional() })),
 });
 export type StageIndex = z.infer<typeof StageIndexSchema>;
 
@@ -163,9 +164,12 @@ export type StageIndex = z.infer<typeof StageIndexSchema>;
 export const StageListSchema = z.array(z.object({ stage: text, title: text }));
 export type StageListItem = z.infer<typeof StageListSchema>[number];
 
-/** stage.yaml as authored: ordered module slugs. */
+/**
+ * stage.yaml as authored: ordered module slugs. `standalone` lists modules that are always open and do not
+ * gate the next module (English sets it; other languages follow English).
+ */
 export const StageFileSchema = z
-  .object({ stage: text, title: text, notice: text.optional(), modules: z.array(text) })
+  .object({ stage: text, title: text, notice: text.optional(), modules: z.array(text), standalone: z.array(text).optional() })
   .strict();
 
 export const DrillsFileSchema = z.array(DrillSchema);

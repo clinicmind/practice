@@ -1,6 +1,7 @@
 stage: foundations
 title: 基礎
 modules:
+  - ethics
   - intake
   - alliance
   - assessment
@@ -9,4 +10,3 @@ modules:
   - intervention
   - rupture
   - termination
-  - ethics

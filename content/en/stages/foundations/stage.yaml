@@ -1,6 +1,7 @@
 stage: foundations
 title: Foundations
 modules:
+  - ethics
   - intake
   - alliance
   - assessment
@@ -9,4 +10,6 @@ modules:
   - intervention
   - rupture
   - termination
+# Always open, and not a step in the unlock chain: students can start here or come back to it at any time.
+standalone:
   - ethics

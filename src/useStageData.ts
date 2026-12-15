@@ -4,7 +4,7 @@ import { useAuth } from './auth/AuthContext';
 import { loadModule, loadStage, loadStages, type ContentLocale } from './content/client';
 import { useLocale } from './i18n';
 import type { ModuleBundle, StageIndex } from './content/schema';
-import { unlockedModules } from './progress/rules';
+import { previousInChain, reviewedPrefix, unlockedModules } from './progress/rules';
 import { stageIsOpen, useOpenStageReader } from './progress/stageAccess';
 import { useGrantReader, type Grants } from './progress/unlocks';
 import type { Attempt, Decision } from './progress/types';
@@ -126,25 +126,22 @@ export function useStageData(): StageState {
         if (live) setState({ status: 'ready', data: { stage: { ...stage, title: stageTitle, ...(stageNotice ? { notice: stageNotice } : {}) }, visible, contentLocale, bundles, grants, unlocked: stage.modules.map((m) => m.slug), attempts, decisions } });
         return;
       }
-      const prefix: string[] = [];
-      for (const m of stage.modules) {
-        if (!m.reviewed) break;
-        prefix.push(m.slug);
-      }
+      const prefix = reviewedPrefix(stage.modules).map((m) => m.slug);
+      const isStandalone = (slug: string) => stage.modules.some((m) => m.slug === slug && m.standalone);
       const loaded = await Promise.all(prefix.map((slug) => fetchModule(slug, false)));
       const bundles: Record<string, ModuleBundle | undefined> = {};
       prefix.forEach((slug, i) => { bundles[slug] = loaded[i]; });
       // Walkthrough completion is keyed by session and decision ids, which are the same in both languages.
       const unlocked = isGuest ? prefix : unlockedModules(
         decisions,
-        prefix.map((slug, i) => ({ slug, sessions: loaded[i].sessions })),
+        prefix.map((slug, i) => ({ slug, sessions: loaded[i].sessions, standalone: isStandalone(slug) })),
       );
       const visible: StageEntry[] = [];
       stage.modules.forEach((m, i) => {
         if (!m.reviewed) return;
         const entry: StageEntry = { slug: m.slug, title: titleOf(m.slug, m.title) };
         if (!unlocked.includes(m.slug)) {
-          const prev = stage.modules[i - 1];
+          const prev = previousInChain(stage.modules, i);
           entry.lockedReason = prev && prev.reviewed ? { kind: 'walkthrough', prevTitle: titleOf(prev.slug, prev.title) } : { kind: 'unavailable' };
         }
         visible.push(entry);

@@ -84,14 +84,44 @@ export function walkthroughDone(decisions: Decision[], sessions: Session[]): boo
   );
 }
 
+/**
+ * Modules open in course order: each needs the walkthrough of the module before it.
+ * A `standalone` module (such as clinical ethics) is always open and is not a link in that chain,
+ * so finishing it unlocks nothing and leaving it unfinished locks nothing.
+ */
 export function unlockedModules(
   decisions: Decision[],
-  modules: { slug: string; sessions: Session[] }[],
+  modules: { slug: string; sessions: Session[]; standalone?: boolean }[],
 ): string[] {
   const out: string[] = [];
-  for (let i = 0; i < modules.length; i++) {
-    if (i > 0 && !walkthroughDone(decisions, modules[i - 1].sessions)) break;
-    out.push(modules[i].slug);
+  let prev: { sessions: Session[] } | undefined;
+  let open = true;
+  for (const m of modules) {
+    if (m.standalone) { out.push(m.slug); continue; }
+    if (prev && !walkthroughDone(decisions, prev.sessions)) open = false;
+    if (!open) continue;
+    out.push(m.slug);
+    prev = m;
   }
   return out;
+}
+
+/**
+ * Reviewed modules a student can see, in course order. The chain stops at the first unreviewed module,
+ * but an unreviewed standalone module is only left out, because nothing after it depends on it.
+ */
+export function reviewedPrefix<M extends { reviewed: boolean; standalone?: boolean }>(modules: readonly M[]): M[] {
+  const out: M[] = [];
+  for (const m of modules) {
+    if (m.reviewed) { out.push(m); continue; }
+    if (m.standalone) continue;
+    break;
+  }
+  return out;
+}
+
+/** The chained module before position `i` (standalone modules are skipped), or undefined at the start. */
+export function previousInChain<M extends { standalone?: boolean }>(modules: readonly M[], i: number): M | undefined {
+  for (let j = i - 1; j >= 0; j--) if (!modules[j].standalone) return modules[j];
+  return undefined;
 }

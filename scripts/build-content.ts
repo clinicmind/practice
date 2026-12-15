@@ -259,7 +259,7 @@ function buildStage(
 
   // zh-Hant may be absent, partial or complete; English is the reference for structure.
   const stageFile = join(stageDir, 'stage.yaml');
-  let enStage: { title: string; notice?: string; modules: string[] } | undefined;
+  let enStage: { title: string; notice?: string; modules: string[]; standalone?: string[] } | undefined;
   if (!isEn && existsSync(join(enStageDir, 'stage.yaml'))) {
     enStage = load(join(enStageDir, 'stage.yaml'), 'stage.yaml', StageFileSchema, []);
   }
@@ -268,6 +268,7 @@ function buildStage(
   let stageTitle = stage === DEFAULT_STAGE ? 'Foundations' : stage;
   let stageNotice: string | undefined;
   let slugs: string[] = [];
+  let standalone = new Set<string>();
   const checkStageName = (file: { stage: string } | undefined) => {
     if (file && file.stage !== stage) errs.push(`${tag}${stageLabel}: stage "${file.stage}" does not match directory "${stage}"`);
   };
@@ -282,6 +283,10 @@ function buildStage(
     stageNotice = file?.notice;
     slugs = file?.modules ?? [];
     if (new Set(slugs).size !== slugs.length) errs.push(`${stageLabel}: duplicate module slug`);
+    for (const m of file?.standalone ?? []) {
+      if (!slugs.includes(m)) errs.push(`${stageLabel}: standalone module "${m}" is not in modules`);
+    }
+    standalone = new Set(file?.standalone ?? []);
   } else {
     if (existsSync(stageFile)) {
       const file = load(stageFile, `${tag}${stageLabel}`, StageFileSchema, errs, conv);
@@ -298,6 +303,7 @@ function buildStage(
     // Course order is English's. A module counts as present when its directory has files.
     const present = (slug: string) => existsSync(join(stageDir, slug)) && readdirSync(join(stageDir, slug)).length > 0;
     slugs = (enStage?.modules ?? []).filter(present);
+    standalone = new Set(enStage?.standalone ?? []);
     if (existsSync(stageDir)) {
       for (const e of readdirSync(stageDir, { withFileTypes: true })) {
         if (e.isDirectory() && !(enStage?.modules ?? []).includes(e.name)) {
@@ -374,7 +380,7 @@ function buildStage(
     }
 
     const isReviewed = reviewed.has(`${slug}|${locale}|${meta.version}`);
-    index.modules.push({ slug, title: meta.title, reviewed: isReviewed });
+    index.modules.push({ slug, title: meta.title, reviewed: isReviewed, ...(standalone.has(slug) ? { standalone: true as const } : {}) });
     emit.push({ slug, bundle: { meta, sessions: wt.sessions, drills }, models, reviewed: isReviewed });
   }
 

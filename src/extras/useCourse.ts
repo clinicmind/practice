@@ -4,7 +4,7 @@ import type { Drill, ModuleBundle } from '../content/schema';
 import { useAuth } from '../auth/AuthContext';
 import { useLocale } from '../i18n';
 import { LEVELS } from '../content/schema';
-import { unlockedLevels, unlockedModules } from '../progress/rules';
+import { reviewedPrefix, unlockedLevels, unlockedModules } from '../progress/rules';
 import { stageIsOpen, useOpenStageReader } from '../progress/stageAccess';
 import type { Attempt, Reflection } from '../progress/types';
 import { useGrantReader } from '../progress/unlocks';
@@ -56,11 +56,7 @@ export function useCourse(): CourseState {
       for (const st of stages) {
         if (!stageIsOpen(open, st.stage)) continue;
         const index = await loadStage('en', st.stage);
-        const prefix: typeof index.modules = [];
-        for (const m of index.modules) {
-          if (!m.reviewed) break;
-          prefix.push(m);
-        }
+        const prefix = reviewedPrefix(index.modules);
         let zh: Awaited<ReturnType<typeof loadStage>> | undefined;
         if (locale !== 'en') {
           try { zh = await loadStage(locale, st.stage); } catch { zh = undefined; }
@@ -72,7 +68,7 @@ export function useCourse(): CourseState {
           }
           return { bundle: await loadModule(m.slug, 'en', st.stage), contentLocale: 'en' as ContentLocale, title: m.title };
         }));
-        const unlocked = isGuest ? prefix.map((m) => m.slug) : unlockedModules(decisions, prefix.map((m, i) => ({ slug: m.slug, sessions: loaded[i].bundle.sessions })));
+        const unlocked = isGuest ? prefix.map((m) => m.slug) : unlockedModules(decisions, prefix.map((m, i) => ({ slug: m.slug, sessions: loaded[i].bundle.sessions, standalone: m.standalone })));
         prefix.forEach((m, i) => {
           if (!unlocked.includes(m.slug)) return;
           const { bundle, contentLocale, title } = loaded[i];

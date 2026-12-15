@@ -122,3 +122,36 @@ describe('stage notice', () => {
     expect(document.querySelector('aside')).toBeNull();
   });
 });
+
+describe('a standalone module (ethics placed first)', () => {
+  /** Copy a fixture and move alliance to the front of the course as a standalone module. */
+  async function standaloneFirst(name: 'ok' | 'ok-reviewed'): Promise<string> {
+    const { cpSync, mkdtempSync, readFileSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const { parse, stringify } = await import('yaml');
+    const dir = mkdtempSync(join(tmpdir(), 'fx-standalone-'));
+    cpSync(join(__dirname, '..', '..', 'tests', 'fixtures', 'content', name), dir, { recursive: true });
+    const f = join(dir, 'en', 'stages', 'foundations', 'stage.yaml');
+    const data = parse(readFileSync(f, 'utf8'));
+    writeFileSync(f, stringify({ ...data, modules: ['alliance', 'intake'], standalone: ['alliance'] }));
+    return buildFixture(name, { contentDir: dir });
+  }
+
+  test('an unreviewed standalone module first does not hide the rest of the course', async () => {
+    serve(await standaloneFirst('ok'));
+    renderCloud('/', as(STUDENT));
+    const intake = await screen.findByRole('link', { name: /Intake \(fixture\)/ });
+    expect(intake.closest('li')).not.toHaveTextContent(en.stage.locked);
+    expect(screen.queryByText(/Alliance/)).not.toBeInTheDocument();
+  });
+
+  test('a reviewed standalone module first is open, and the next module is open without finishing it', async () => {
+    serve(await standaloneFirst('ok-reviewed'));
+    renderCloud('/', as(STUDENT));
+    const alliance = await screen.findByRole('link', { name: /Alliance \(fixture\)/ });
+    const intake = screen.getByRole('link', { name: /Intake \(fixture\)/ });
+    expect(alliance.closest('li')).not.toHaveTextContent(en.stage.locked);
+    expect(intake.closest('li')).not.toHaveTextContent(en.stage.locked);
+  });
+});

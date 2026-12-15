@@ -114,6 +114,18 @@ describe('buildContent', () => {
     const dir = variant((h) => h.edit('stage.yaml', (d) => ({ ...d, modules: [...d.modules, 'ghost'] })));
     await expect(buildContent({ contentDir: dir, outDir, locale: 'en' })).rejects.toThrow(/module "ghost".*not found/);
   });
+
+  test('standalone modules are marked in the index', async () => {
+    const dir = variant((h) => h.edit('stage.yaml', (d) => ({ ...d, modules: ['alliance', 'intake'], standalone: ['alliance'] })));
+    await buildContent({ contentDir: dir, outDir, locale: 'en' });
+    const idx = readJson('en/foundations/index.json');
+    expect(idx.modules.map((m: any) => [m.slug, m.standalone ?? false])).toEqual([['alliance', true], ['intake', false]]);
+  });
+
+  test('a standalone slug the stage does not list → clear error', async () => {
+    const dir = variant((h) => h.edit('stage.yaml', (d) => ({ ...d, standalone: ['ghost'] })));
+    await expect(buildContent({ contentDir: dir, outDir, locale: 'en' })).rejects.toThrow(/standalone module "ghost"/);
+  });
 });
 
 describe('buildContent zh-Hant', () => {
@@ -195,6 +207,18 @@ describe('buildContent zh-Hant', () => {
   test.each(mismatches)('structure differs from English (%s): build fails and names the module', async (_n, edit, re) => {
     const dir = copy((_d, editZh) => edit(editZh));
     await expect(build(dir)).rejects.toThrow(re);
+  });
+
+  test('standalone comes from the English stage.yaml', async () => {
+    const dir = copy((d) => {
+      const f = join(d, 'en', 'stages', 'foundations', 'stage.yaml');
+      const data = parse(readFileSync(f, 'utf8'));
+      writeFileSync(f, stringify({ ...data, standalone: ['alliance'] }));
+    });
+    await build(dir);
+    const idx = readJson('zh-Hant/foundations/index.json');
+    expect(idx.modules.find((m: any) => m.slug === 'alliance')?.standalone).toBe(true);
+    expect(idx.modules.find((m: any) => m.slug === 'intake')?.standalone).toBeUndefined();
   });
 
   test('a zh-Hant module with no English counterpart fails', async () => {
