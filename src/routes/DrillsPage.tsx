@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { rememberReturnTo } from '../auth/returnTo';
 import { DrillCard } from '../components/DrillCard';
+import { useAmbience } from '../ambience/AmbienceContext';
 import { Illustration, LEVEL_ICONS } from '../illustrations/Illustration';
 import { loadModels, loadModule, loadStage } from '../content/client';
 import { LEVELS, type Level, type ModuleBundle } from '../content/schema';
@@ -14,6 +15,19 @@ import type { Attempt, NewAttempt } from '../progress/types';
 import { modulePath, useStageParam } from '../stages';
 import { useStore } from '../StoreContext';
 import { FallbackNotice, useGateOptional } from './ModuleGate';
+
+/** The card shown when a level is finished. It also rings the soft completion bell, if a soundscape is playing. */
+function LevelDone() {
+  const s = useT();
+  const { controller } = useAmbience();
+  useEffect(() => { controller.chime(); }, [controller]);
+  return (
+    <div className="card level-done">
+      <Illustration name="level-complete" sizes="10rem" />
+      <p>{s.drillsPage.levelDone}</p>
+    </div>
+  );
+}
 
 export function DrillsPage() {
   const s = useT();
@@ -139,10 +153,7 @@ export function DrillsPage() {
           />
         </>
       ) : (
-        <div className="card level-done">
-          <Illustration name="level-complete" sizes="10rem" />
-          <p>{s.drillsPage.levelDone}</p>
-        </div>
+        <LevelDone />
       )}
       <p><Link to={modulePath(stage, slug)}>{s.drillsPage.backToModule}</Link></p>
     </div>

@@ -1,12 +1,16 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { AiProvider, type AiFeedbackClient } from './ai/AiContext';
+import { AmbienceProvider } from './ambience/AmbienceContext';
+import type { AmbienceController } from './ambience/controller';
 import { AuthProvider, useAuth } from './auth/AuthContext';
 import { RequireAuth, RequireSupervisor } from './auth/AuthGate';
 import type { Backend } from './auth/supabase';
 import { Layout } from './components/Layout';
 import { ExtrasProvider, useExtrasEnabled } from './extras/ExtrasContext';
 import { LazyPrepPage, LazyProgressPage, LazyReviewPage } from './extras/lazy';
+import { FocusModeProvider } from './immersive/FocusMode';
+import { ViewTransitions } from './immersive/ViewTransitions';
 import { LocaleProvider } from './i18n';
 import type { ProgressStore } from './progress/types';
 import { AuthCallback } from './routes/AuthCallback';
@@ -46,7 +50,7 @@ function LegacyModuleRedirect() {
  * null/undefined for local mode, where the app behaves exactly as in phase 1.
  * `storage` is the Storage `store` writes to; it is cleared after a successful import.
  */
-export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false }: {
+export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false, ambience }: {
   store: ProgressStore; wasReset?: boolean; backend?: Backend | null; storage?: Storage;
   /** Reports are hidden unless this is true: no link, and the report routes do not exist. */
   reportsEnabled?: boolean; reportsApi?: Partial<ReportsApi>;
@@ -54,30 +58,37 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
   aiEnabled?: boolean; aiClient?: AiFeedbackClient;
   /** Optional student extras (revise once more, supervision prep sheet, mixed review). Hidden unless true: no UI, no routes, no code loaded. */
   extrasEnabled?: boolean;
+  /** The sound controller. Tests pass one with a stand-in engine; the app makes its own. */
+  ambience?: AmbienceController;
 }) {
   return (
     <ReportsProvider enabled={reportsEnabled} api={reportsApi}>
       <AiProvider enabled={aiEnabled} client={aiClient}>
         <ExtrasProvider enabled={extrasEnabled}>
-          <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} />
+          <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} ambience={ambience} />
         </ExtrasProvider>
       </AiProvider>
     </ReportsProvider>
   );
 }
 
-function AppRoutes({ store, wasReset, backend, storage }: {
-  store: ProgressStore; wasReset?: boolean; backend: Backend | null; storage: Storage;
+function AppRoutes({ store, wasReset, backend, storage, ambience }: {
+  store: ProgressStore; wasReset?: boolean; backend: Backend | null; storage: Storage; ambience?: AmbienceController;
 }) {
   return (
     <LocaleProvider>
     <AuthProvider backend={backend} storage={storage}>
       <RouteRobots />
-      <Layout wasReset={wasReset}>
-        <Suspense fallback={<p role="status" className="muted">…</p>}>
-          <RouteTable store={store} backend={backend} storage={storage} />
-        </Suspense>
-      </Layout>
+      <ViewTransitions />
+      <AmbienceProvider controller={ambience}>
+        <FocusModeProvider>
+          <Layout wasReset={wasReset}>
+            <Suspense fallback={<p role="status" className="muted">…</p>}>
+              <RouteTable store={store} backend={backend} storage={storage} />
+            </Suspense>
+          </Layout>
+        </FocusModeProvider>
+      </AmbienceProvider>
     </AuthProvider>
     </LocaleProvider>
   );

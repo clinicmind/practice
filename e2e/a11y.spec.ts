@@ -96,6 +96,40 @@ for (const locale of LOCALES) {
         expect(found).toEqual([]);
       });
 
+      test('sound control and focus mode: no axe violations, nothing sideways, targets 44px', async ({ page }) => {
+        const found: string[] = [];
+        const check = async (name: string) => {
+          for (const v of await violations(page)) found.push(`${name}: ${v}`);
+          if (width === 320) {
+            await noOverflow(page);
+            for (const s of await smallTargets(page)) found.push(`${name}: small target ${s}`);
+          }
+        };
+        const s = locale === 'en' ? en : zhHant;
+        await page.goto('/');
+        await page.getByRole('heading', { level: 1 }).waitFor();
+        await check('home with the first-time hint');
+        await page.getByRole('button', { name: s.ambience.options }).click();
+        await check('sound panel open');
+        await page.getByRole('button', { name: s.ambience.label, exact: true }).click();
+        await expect(page.getByRole('button', { name: s.ambience.label, exact: true })).toHaveAttribute('aria-pressed', 'true');
+        await check('sound on, panel open');
+        await page.goto('/m/intake/drills/easy');
+        await page.locator('textarea').waitFor();
+        await check('drill with the practice tools row');
+        await page.getByRole('button', { name: s.focusMode.label }).click();
+        await check('focus mode');
+        await page.getByRole('button', { name: s.ambience.options }).click();
+        await check('focus mode with sound panel');
+        await page.keyboard.press('Escape');
+        await page.keyboard.press('Escape');
+        await page.goto('/m/intake/walkthrough/intake-s1');
+        await page.getByRole('radio').first().waitFor();
+        await page.getByRole('button', { name: s.focusMode.label }).click();
+        await check('walkthrough in focus mode');
+        expect(found).toEqual([]);
+      });
+
       test('supervisor screens: no axe violations, nothing sideways, targets 44px', async ({ page }) => {
         await page.addInitScript(() => sessionStorage.setItem('e2e-fake-user', 'sup-triage'));
         const found: string[] = [];

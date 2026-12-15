@@ -982,4 +982,26 @@ export const zhHant: Strings = {
     clear: '清除這個瀏覽器保存的結果',
     cleared: '已清除。',
   },
+  // 背景聲景、專注模式（docs/design/2026-12-15-immersive.md）。擁有人還沒審過，請看一眼措辭。
+  ambience: {
+    label: '聲景',
+    options: '聲景設定',
+    scenesLegend: '選一種聲景',
+    scene: {
+      room: { name: '診室', desc: '溫暖的低音' },
+      garden: { name: '庭園', desc: '稀疏柔和的鐘聲' },
+      rain: { name: '細雨', desc: '平穩輕柔的雨聲' },
+    },
+    volume: '音量',
+    volumeValue: (pct: number) => `百分之 ${pct}`,
+    note: '聲景只是背景，作答時會自動變小。',
+    resume: '按一下繼續播放',
+    hint: '可以開一段安靜的背景聲景。你按了才會有聲音。',
+    hintDismiss: '知道了',
+    unsupported: '這個瀏覽器不能播放聲音。',
+  },
+  focusMode: {
+    label: '專注',
+    exitHint: '按 Esc 離開。',
+  },
 };

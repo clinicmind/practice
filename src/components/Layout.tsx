@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { AmbienceControl, useAmbience } from '../ambience/AmbienceContext';
+import { PracticeTools, isFocusPath, useFocusMode } from '../immersive/FocusMode';
 import { useReportsEnabled } from '../reports/ReportsContext';
 import { PwaBanner } from '../pwa/PwaBanner';
 import { LOCALE_NAME, useLocale, useT } from '../i18n';
@@ -11,10 +13,13 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
   const [showReset, setShowReset] = useState(!!wasReset);
   const { status, profile, signOut } = useAuth();
   const reportsOn = useReportsEnabled() && status !== 'guest';
+  const { on: focus } = useFocusMode();
+  const { state: sound } = useAmbience();
+  const { pathname } = useLocation();
   return (
-    <div className="shell">
+    <div className={focus ? 'shell focus-mode' : 'shell'}>
       <a className="skip" href="#main">{s.common.skipToContent}</a>
-      <header className="site-header">
+      <header className={focus && !sound.visible ? 'site-header no-ambience' : 'site-header'}>
         <Link to="/" className="brand">{s.appName}</Link>
         <span className="lang-switches" role="group" aria-label={s.common.language}>
           {/* Every language is listed, so the reader can always see where they are. The current one is marked and does nothing:
@@ -34,6 +39,7 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
             );
           })}
         </span>
+        <AmbienceControl />
         {reportsOn && <Link to="/reports" className="reports-link">{s.reports.nav}</Link>}
         {status === 'guest' && <Link to="/login" className="reports-link">{s.guest.classLogin}</Link>}
         {profile && (status === 'student' || status === 'supervisor') && (
@@ -53,7 +59,10 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
       )}
       {/* In an <aside> so the note sits in a landmark like the rest of the page (axe "region"); it looks the same. */}
       {status === 'guest' && <aside><p role="note" className="notice">{s.guest.notice}</p></aside>}
-      <main id="main" tabIndex={-1}>{children}</main>
+      <main id="main" tabIndex={-1}>
+        {isFocusPath(pathname) && <PracticeTools />}
+        {children}
+      </main>
       <footer className="site-footer">
         <p>{s.footer}</p>
       </footer>

@@ -459,3 +459,48 @@ h1.with-icon .module-icon { width: 3.5rem; height: 3.5rem; }
 /* Self-study home: small, right-aligned, one row tall. */
 .self-study-art { width: 5.5rem; aspect-ratio: 1; margin: 0 0 0.5rem auto; }
 .compare-intro .illustration { width: 5rem; }
+
+/* ---------- immersive: sound, focus mode, page changes (docs/design/2026-12-15-immersive.md) ----------
+   Quiet by design: the sound button is a plain outline button, the panel a plain card, nothing moves except a short fade. */
+.ambience { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
+.ambience.expanded { flex: 1 1 100%; }
+.ambience-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem; }
+.ambience-btn[aria-pressed='true'] { background: var(--pine-tint); border-color: var(--pine); color: var(--ink); font-weight: 600; }
+.ambience-options { display: inline-grid; place-items: center; min-width: 44px; padding: 0.4rem 0.5rem; }
+.ambience-resume, .ambience-error { font-size: 0.875rem; }
+.ambience-resume { color: var(--muted); }
+.ambience-panel, .ambience-hint { flex: 1 1 100%; margin-top: 0.5rem; padding: 0.85rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-family: var(--sans); }
+.ambience-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; background: var(--pine-tint); border-color: transparent; font-size: 0.925rem; }
+.ambience-scenes { border: 0; margin: 0 0 0.5rem; padding: 0; }
+.ambience-scenes legend { padding: 0; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.ambience-scene { display: flex; align-items: center; gap: 0.65rem; min-height: 44px; cursor: pointer; }
+.ambience-scene input { width: 1.15rem; height: 1.15rem; accent-color: var(--pine); flex: none; }
+.ambience-volume { display: flex; align-items: center; gap: 0.85rem; min-height: 44px; font-size: 0.925rem; }
+.ambience-volume input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--pine); }
+.ambience-note { margin: 0.35rem 0 0; font-size: 0.875rem; }
+
+.practice-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.25rem 0.85rem; margin: -1rem 0 1rem; }
+.practice-tools-note { margin: 0; font-size: 0.85rem; }
+.focus-btn[aria-pressed='true'] { background: var(--pine-tint); border-color: var(--pine); color: var(--ink); font-weight: 600; }
+
+/* Focus mode: the header keeps only the sound control, the footer and notices go, and the page sits in a narrow reading column
+   on a slightly warmer paper. Warm values keep the same contrast as the normal ones (text 5.4:1 or better on --paper). */
+html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3; }
+.shell.focus-mode .site-header > :not(.ambience) { display: none; }
+.shell.focus-mode .site-header { border-bottom-color: transparent; justify-content: flex-end; }
+.shell.focus-mode .site-header.no-ambience, .shell.focus-mode .site-footer, .shell.focus-mode .notice, .shell.focus-mode > aside { display: none; }
+.shell.focus-mode main { margin-inline: auto; max-width: 38rem; padding-top: 1.5rem; }
+
+/* Level finished: the card eases in. */
+@media (prefers-reduced-motion: no-preference) {
+  .level-done { animation: reveal 600ms ease-out both; }
+  body { transition: background-color 600ms ease; }
+}
+
+/* Moving between pages: a short cross-fade, only where the browser supports it and the learner has not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; animation-timing-function: ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
