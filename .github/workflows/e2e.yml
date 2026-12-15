@@ -1,0 +1,21 @@
+name: e2e
+# Browser tests (npm run e2e). CLAUDE.md asks for them before a merge to the deploy branch; the cloud sessions that
+# build this site cannot download a browser, so they run here. Only on demand and on the branch under review, to keep
+# Actions minutes low.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/person-centred-prologue]
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
