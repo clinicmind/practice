@@ -1,0 +1,206 @@
+# 30 drills: 10 per level, 5 per skill per level.
+# Criteria get stricter as the level rises.
+
+- id: ethics-e01
+  level: easy
+  skill: explain-limits
+  context: "First session. You've just said you will discuss your work with a supervisor."
+  client: "Will your supervisor know my name?"
+  criteria: &el_easy
+    - "States the real limit: not vague, and no overstated promises."
+    - "Uses everyday words, not jargon, legal language or the passive voice."
+    - "Leaves room for the client to ask or to choose."
+- id: ethics-e02
+  level: easy
+  skill: explain-limits
+  context: "First session with a university student."
+  client: "Will you tell the university what we talk about?"
+  criteria: *el_easy
+- id: ethics-e03
+  level: easy
+  skill: explain-limits
+  context: "The client asks before filling in the intake form."
+  client: "Who gets to see this information?"
+  criteria: *el_easy
+- id: ethics-e04
+  level: easy
+  skill: explain-limits
+  context: "First session. The client is married."
+  client: "If my husband rings up and asks, will you tell him whether I came?"
+  criteria: *el_easy
+- id: ethics-e05
+  level: easy
+  skill: explain-limits
+  context: "You've suggested moving to video sessions."
+  client: "Are online sessions safe? Could someone overhear?"
+  criteria: *el_easy
+
+- id: ethics-e06
+  level: easy
+  skill: hold-boundaries
+  context: "End of a session."
+  client: "Could I add you on WhatsApp? It'd be easier to reach you if something comes up."
+  criteria: &hb_easy
+    - "First responds to the need or feeling behind the request."
+    - "States the boundary and a short reason clearly, without over-apologising or lecturing."
+    - "Returns to the work, or offers something within the boundary."
+- id: ethics-e07
+  level: easy
+  skill: hold-boundaries
+  context: "The session time has just ended."
+  client: "There's one more really important thing. Could we have five more minutes?"
+  criteria: *hb_easy
+- id: ethics-e08
+  level: easy
+  skill: hold-boundaries
+  context: "Third session."
+  client: "Are you married? Do you have kids?"
+  criteria: *hb_easy
+- id: ethics-e09
+  level: easy
+  skill: hold-boundaries
+  context: "The client has found your social media account."
+  client: "I found you on Instagram. Can I follow you?"
+  criteria: *hb_easy
+- id: ethics-e10
+  level: easy
+  skill: hold-boundaries
+  context: "End of a session."
+  client: "Could we meet at the café nearby next time? I get really nervous in here."
+  criteria: *hb_easy
+
+- id: ethics-m01
+  level: medium
+  skill: explain-limits
+  context: "You've just explained that confidentiality has exceptions."
+  client: "So it's not actually completely confidential? Then what can I even say?"
+  criteria: &el_medium
+    - "Responds to the client's feeling or worry first, then explains the limit."
+    - "States the limit accurately, without taking it back or softening it because the client is disappointed."
+    - "Says what you will do, for example tell the client first or consult your supervisor."
+- id: ethics-m02
+  level: medium
+  skill: explain-limits
+  context: "The client is sixteen and came with their parents. You are now seeing the client alone."
+  client: "Are you going to tell my parents what I say?"
+  criteria: *el_medium
+- id: ethics-m03
+  level: medium
+  skill: explain-limits
+  context: "The client stops halfway through a sentence."
+  client: "I want to tell you something, but you have to promise not to put it in your notes."
+  criteria: *el_medium
+- id: ethics-m04
+  level: medium
+  skill: explain-limits
+  context: "The client's insurer has asked for a treatment report."
+  client: "So the insurance company will see everything I've said here?"
+  criteria: *el_medium
+- id: ethics-m05
+  level: medium
+  skill: explain-limits
+  context: "You're a trainee and have just explained your supervisor's role."
+  client: "I don't want one more person knowing. Can we not tell your supervisor?"
+  criteria: *el_medium
+
+- id: ethics-m06
+  level: medium
+  skill: hold-boundaries
+  context: "Last week the client ran into you at a shopping centre. You only nodded and walked on."
+  client: "Why did you act like you didn't know me that day? It was really awkward."
+  criteria: &hb_medium
+    - "Takes in the client's disappointment or testing without rushing to fix it."
+    - "Keeps the boundary in place, not giving way because the client is upset."
+    - "Connects the moment to the work of therapy, not just to a rule."
+- id: ethics-m07
+  level: medium
+  skill: hold-boundaries
+  context: "You've just declined to exchange personal phone numbers."
+  client: "I get it. You're just doing your job anyway."
+  criteria: *hb_medium
+- id: ethics-m08
+  level: medium
+  skill: hold-boundaries
+  context: "The client gives you a designer wallet. It's clearly expensive."
+  client: "I chose it specially. I'll be really hurt if you don't take it."
+  criteria: *hb_medium
+- id: ethics-m09
+  level: medium
+  skill: hold-boundaries
+  context: "The client is a lawyer."
+  client: "Your fees are so low. Let me handle your family's legal matter for free, as a thank-you."
+  criteria: *hb_medium
+- id: ethics-m10
+  level: medium
+  skill: hold-boundaries
+  context: "Fifth session. The client has just told you something very hard to say, and is tearful."
+  client: "Could I have a hug?"
+  criteria: *hb_medium
+
+- id: ethics-h01
+  level: hard
+  skill: explain-limits
+  context: "The client had a bad experience at another service."
+  client: "You all say it's confidential. The last counsellor still told my employer."
+  criteria: &el_hard
+    - "Acknowledges the client's doubt, or your own uncertainty, without getting defensive."
+    - "Makes no instant promise when unsure; says you will consult and come back."
+    - "Leaves the decision with the client, offering at least one option the client can choose."
+- id: ethics-h02
+  level: hard
+  skill: explain-limits
+  context: "The client said something that worries you about safety. You said you need to involve someone else."
+  client: "You said this was confidential! You lied to me."
+  criteria: *el_hard
+- id: ethics-h03
+  level: hard
+  skill: explain-limits
+  context: "The client's friend is seeing another therapist at your agency."
+  client: "Will you and her therapist swap notes? Do you all discuss us together?"
+  criteria: *el_hard
+- id: ethics-h04
+  level: hard
+  skill: explain-limits
+  context: "The client asks a legal question you're not sure about."
+  client: "If a court asks for your notes, do you have to hand them over?"
+  criteria: *el_hard
+- id: ethics-h05
+  level: hard
+  skill: explain-limits
+  context: "The client is a parent. You've just explained the exception for child safety."
+  client: "Then how can I tell you that sometimes I lose control?"
+  criteria: *el_hard
+
+- id: ethics-h06
+  level: hard
+  skill: hold-boundaries
+  context: "Last week you cancelled the session at short notice because you were ill."
+  client: "The night you cancelled, I kept wondering what I'd done wrong. Could you give me your mobile number? Then at least I could ask you directly next time."
+  criteria: &hb_hard
+    - "Doesn't respond from guilt or a wish to please: no sudden giving way, and no sudden coldness."
+    - "Keeps the boundary clear and warm, and lets the client know the relationship is not damaged."
+    - "Says how you will handle it, for example noting it or consulting your supervisor, so it stays transparent."
+- id: ethics-h07
+  level: hard
+  skill: hold-boundaries
+  context: "At 11 p.m. the night before, the client sent a long email asking for help to the agency inbox. They bring it up in session."
+  client: "You didn't reply. I thought you cared about me."
+  criteria: *hb_hard
+- id: ethics-h08
+  level: hard
+  skill: hold-boundaries
+  context: "The client has just found out that you were at university with the client's younger sister."
+  client: "So will you tell her about me? Or should I change therapists?"
+  criteria: *hb_hard
+- id: ethics-h09
+  level: hard
+  skill: hold-boundaries
+  context: "Your placement is ending, and the client knows you are leaving the agency."
+  client: "After you leave, could we be friends? You're the only one who understands me."
+  criteria: *hb_hard
+- id: ethics-h10
+  level: hard
+  skill: hold-boundaries
+  context: "The client is angry."
+  client: "Every other therapist gives clients their number. Only you are this cold."
+  criteria: *hb_hard

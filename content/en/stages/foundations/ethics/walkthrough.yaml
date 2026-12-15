@@ -1,0 +1,131 @@
+sessions:
+  - id: ethics-s1
+    title: "Session 2: recording, and someone she knows"
+    turns:
+      - id: ethics-s1-t01
+        speaker: therapist
+        text: "M, before we start, I'd like to ask you something. My supervisor would like me to record our session, so we can listen together and see how I can do better."
+      - id: ethics-s1-t02
+        speaker: client
+        text: "Sure, no problem."
+      - id: ethics-s1-d1
+        type: choice
+        prompt: "M said yes in under a second. How do you respond?"
+        options:
+          - id: a
+            text: "Thank you. I'll start the recording now."
+            fit: weak
+            note: "You got a yes, but not necessarily consent. Saying yes quickly to other people is part of why M is here. If you take this yes, in your second meeting you repeat the lesson she knows best: other people's needs come first."
+          - id: b
+            text: "Thank you for saying yes so quickly. Let me be clear about one thing first: only my supervisor and I would listen, and it's deleted afterwards. You can say no, and that won't change anything about our sessions. You can also ask me to stop at any time. Take a moment to think. You don't have to answer now."
+            fit: strong
+            note: "You make no a real option: who listens, how long it's kept, and that refusing costs nothing. The last sentence slows things down. For M, having time to think says more than any reassurance that the decision is hers."
+          - id: c
+            text: "Here's the consent form for recording. It sets out what it's for, how it's stored and your rights. Have a look, and sign here if that's all fine."
+            fit: workable
+            note: "Written consent is needed, and the form may be complete. But for someone used to saying yes, a form to sign makes the yes come even faster. It can wait until she has really had a chance to consider."
+        actual: "Thank you for saying yes so quickly. Let me be clear about one thing first: only my supervisor and I would listen, and it's deleted afterwards. You can say no, and that won't change anything about our sessions. You can also ask me to stop at any time. Take a moment to think. You don't have to answer now."
+        rationale: "Informed consent rests on being informed and on being free. The signature is only the record. With a client who tends to comply, the therapist has to make room for no. Pope and Vasquez describe consent as a process, not a one-off form. You have also noticed something: she agreed too fast. Keep it in mind. You don't need to interpret it now."
+      - id: ethics-s1-t03
+        speaker: client
+        text: "(pauses) Actually… if I said no, would that be a problem for you? Would your supervisor think you're not doing well?"
+      - id: ethics-s1-d2
+        type: free
+        prompt: "M is worried that saying no will cause you trouble. Write one response that lets her know no is fine, and that looking after you is not her job."
+        actual: "You're worried about me. That sounds like you. But my supervisor and I have other ways to learn, and that's ours to sort out. All you need to think about is whether you want it recorded."
+        rationale: "M puts the therapist's needs before her own, which is her pattern. The response does two things: it gently names that she is looking after you, and it hands the decision back to her. This is an observation, not an interpretation. If she ends up saying no, that no may be the first thing she has said for herself in therapy. It is worth protecting."
+      - id: ethics-s1-t04
+        speaker: client
+        text: "Then… could we not record it? Maybe next time."
+      - id: ethics-s1-t05
+        speaker: therapist
+        text: "Of course. No recording today. Thank you for telling me."
+      - id: ethics-s1-t06
+        speaker: client
+        text: "Mm. (pause) One more thing. When I left last time, I saw my cousin in the lobby. I think she works in admin here. She saw me."
+      - id: ethics-s1-d3
+        type: choice
+        prompt: "M's cousin works at your agency and may be able to see the appointment list. How do you respond?"
+        options:
+          - id: a
+            text: "Don't worry, she can't see anything about you, and she won't say anything."
+            fit: weak
+            note: "You are promising something you can't guarantee. Admin staff may see appointment names and times, and you can't promise what her cousin will do. If the promise fails, M learns that what is said here can't be relied on."
+          - id: b
+            text: "Thank you for telling me. I want to be straight with you: admin staff can't see what we talk about or my notes. But the people who book appointments may see your name and time. I'll talk to my supervisor about what we could set up so you feel safer, and tell you the options next time. What worries you most right now?"
+            fit: strong
+            note: "You say clearly what is protected and what may not be, without overstating or frightening her. You promise what you can do: consult and come back to her. The last question lets her name the real worry, which may be her mother finding out."
+          - id: c
+            text: "This happens a lot. It's a small place, and everyone runs into people they know. We just have to be as careful as we can."
+            fit: workable
+            note: "It's true, and the tone is calm. But it doesn't tell M who can actually see what, and it offers no choices. She leaves still unsure."
+        actual: "Thank you for telling me. I want to be straight with you: admin staff can't see what we talk about or my notes. But the people who book appointments may see your name and time. I'll talk to my supervisor about what we could set up so you feel safer, and tell you the options next time. What worries you most right now?"
+        rationale: "In a small city, overlapping relationships and chance meetings are almost unavoidable. The ethical move is not to pretend nothing is happening but to be transparent: say what confidentiality actually covers, admit what you're unsure of, and consult. Pope and Vasquez put \"who will be affected\" near the very start of ethical decision-making. Here that is not only M, but also her cousin and your agency."
+      - id: ethics-s1-t07
+        speaker: client
+        text: "What I'm most afraid of is… she'll tell my mum. They're close."
+      - id: ethics-s1-t08
+        speaker: therapist
+        text: "So the real worry is your mum finding out. We can talk about that more today."
+    notes:
+      goals: "Make consent to recording a real choice. Say plainly what confidentiality covers now that her cousin works at the agency. Take the overlapping relationship to supervision."
+      alliance: "For the first time in a session, M said no: not to record. Before saying it, she worried whether it would cause the therapist trouble. The therapist accepted her no, and she seemed a little more at ease."
+      formulation_update: "Once again she put someone else's needs before her own, this time the therapist's. Her biggest fear is her mother learning that she is seeking help. This may connect to her belief that her feelings are a burden to others, which is worth watching during assessment."
+  - id: ethics-s2
+    title: "Session 3: a letter, and you when you're tired"
+    turns:
+      - id: ethics-s2-t01
+        speaker: client
+        text: "Could I ask… would you write a letter to my company for me? Just saying I need two weeks off. I really can't keep going, but I don't dare tell my manager myself."
+      - id: ethics-s2-d1
+        type: choice
+        prompt: "M wants a letter certifying that she needs two weeks off work. You are still assessing, and you are a trainee. How do you respond?"
+        options:
+          - id: a
+            text: "Of course. You've been having such a hard time, I'll write it. I can put however long you need."
+            fit: weak
+            note: "Your sympathy is real, but the letter would state something you are neither able nor qualified to certify. If the company checks, M is the one who pays. Writing an untrue document to make someone feel better looks kind but moves the risk onto the client."
+          - id: b
+            text: "Hearing that you can't keep going, I really want to help. I need to be honest: I'm a trainee, and I can't write a letter certifying time off. That needs a doctor's assessment. Here's what I can do. If you agree, I can write a letter saying you're attending regular sessions here. And we can think together about seeing a family doctor, and how you might raise it with your manager. Which of these feels most urgent?"
+            fit: strong
+            note: "You take in \"can't keep going\" first, then say clearly what your role allows, then offer what you can actually do. The letter says only what she agrees to and nothing more. The final question brings attention back to what she needs most."
+          - id: c
+            text: "Sorry, I'm not allowed to write that kind of letter. You could see a doctor."
+            fit: workable
+            note: "The boundary is right and the information is correct. But M has just said she can't keep going, and this response doesn't take that in. It sounds like a door closing. For someone who has learned not to ask, one refusal may be the last request she makes."
+        actual: "Hearing that you can't keep going, I really want to help. I need to be honest: I'm a trainee, and I can't write a letter certifying time off. That needs a doctor's assessment. Here's what I can do. If you agree, I can write a letter saying you're attending regular sessions here. And we can think together about seeing a family doctor, and how you might raise it with your manager. Which of these feels most urgent?"
+        rationale: "Two duties are present at once: honesty and care. A good response doesn't have to choose between them. Saying what your competence covers is itself an ethical requirement. \"I can't keep going\" is also a signal to follow up: ask about it in the session, and tell your supervisor."
+      - id: ethics-s2-t02
+        speaker: client
+        text: "…OK. Let's do the letter saying I come here. The doctor, I'll think about."
+      - id: ethics-s2-t03
+        speaker: therapist
+        text: "Good. We'll look at the wording together in a moment, and I'll only send it once you agree."
+      - id: ethics-s2-t04
+        speaker: therapist
+        text: "(After the session, 9 p.m. You've seen five clients today and you're exhausted. You think: \"M said she can't keep going, but she also said she isn't in danger. She's not going to complain anyway. I'll catch up on the notes next time, and I'm not seeing my supervisor until next week.\")"
+      - id: ethics-s2-d2
+        type: choice
+        prompt: "What kind of rationalisation is the voice in your head? What do you do next?"
+        options:
+          - id: a
+            text: "\"No one will complain, so it's fine\" and \"I'm too tired\". Tonight I write a short note, and tomorrow morning I tell my supervisor what M said about not being able to keep going, without waiting for next week."
+            fit: strong
+            note: "You catch two excuses: using the absence of complaints to judge what's right, and using tiredness to put off responsibility. Neither the notes nor telling your supervisor can wait, because M may be getting worse. The tiredness is real, so keep it brief, but do it."
+          - id: b
+            text: "That's not an excuse. I really am tired, and she said she isn't in danger. I'll bring it up with my supervisor next week."
+            fit: weak
+            note: "The tiredness is real, but it doesn't change M's situation. She said she can't keep going and that she isn't in danger, and both need to be taken seriously. Leaving the judgement for a week leaves M carrying the risk alone in the meantime."
+          - id: c
+            text: "That's \"I'm too tired\". I'll write the notes tonight and talk to my supervisor next week."
+            fit: workable
+            note: "Writing the notes is an important step. But what needs attention soon is that M may be getting worse. That is worth telling your supervisor now, not at the usual time."
+        actual: "\"No one will complain, so it's fine\" and \"I'm too tired\". Tonight I write a short note, and tomorrow morning I tell my supervisor what M said about not being able to keep going, without waiting for next week."
+        rationale: "Pope and Vasquez list many rationalisations therapists use, such as \"no one complained\", \"I didn't intend harm\", \"everyone does it\" and \"I was under stress\". What makes them dangerous is that they sound reasonable. At moments like this, a pause card helps. One: state the question clearly. Two: who will be affected? Three: are my competence and role enough? Four: what do the code, the law and my agency say? Five: think of at least two options and look at each from the client's side. Six: decide, document, and take responsibility for the decision."
+      - id: ethics-s2-t05
+        speaker: therapist
+        text: "(The next morning, you message your supervisor and set up fifteen minutes at lunchtime.)"
+    notes:
+      goals: "Be honest about the trainee's role and its limits while taking in M's need. Write only what is true and what she agrees to. Tell the supervisor promptly that M said she can't keep going."
+      alliance: "For the first time M asked directly for something. The therapist did not grant the original request, but she didn't withdraw: she chose another option. An early sign that the alliance can bear a no."
+      formulation_update: "Work stress and tiredness are rising. She says she can't keep going but denies being in danger. Risk needs reassessing next session and discussing with the supervisor. Not daring to raise it with her manager fits her pattern of not asking."

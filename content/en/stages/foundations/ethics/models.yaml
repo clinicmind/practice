@@ -1,0 +1,120 @@
+ethics-e01:
+  model_response: "Yes. My supervisor will know your name and what we talk about, because they share responsibility for your care. My supervisor is bound by confidentiality too and won't tell anyone else. Would you like to know more?"
+  why: "It answers the question directly, says why the supervisor needs to know, and that the supervisor keeps it private too."
+  avoid: "\"Don't worry, it's just standard procedure.\" It doesn't answer the question, and leaves the client nothing to decide."
+ethics-e02:
+  model_response: "No. The university won't hear from me what you say, or even that you come here. There's one exception: if I were very worried that you or someone else was in danger, I'd need to involve other people. Whenever I can, I'd tell you first."
+  why: "A clear no first, then the real exception in one sentence, and what you would do."
+  avoid: "\"We have a confidentiality policy with regard to the university.\" That describes a system. It doesn't answer the client."
+ethics-e03:
+  model_response: "It goes in your file, and only my supervisor and I will read it. You can leave out anything you'd rather not write, and we can decide about it when we talk."
+  why: "It says who can see it, and that the client can choose not to fill something in."
+  avoid: "\"Information is handled in accordance with the relevant regulations.\" Passive voice, and it doesn't say who reads it."
+ethics-e04:
+  model_response: "No. Even if your husband rang, I wouldn't say whether you'd come, unless you told me it was all right. Would you like us to agree now what I'll say if he does call?"
+  why: "A clear answer that hands the decision to the client, and an offer to plan ahead together."
+  avoid: "\"I doubt your husband will call.\" A guess, and it doesn't say what happens if he does."
+ethics-e05:
+  model_response: "On my side I'll be in a room with the door shut, using an encrypted video platform. Privacy on your side depends on you, for example finding somewhere no one can hear. If that isn't possible, we can keep meeting here."
+  why: "It separates what you can protect from what the client has to arrange, and keeps another option open."
+  avoid: "\"It's completely safe, don't worry.\" Online privacy isn't fully in your control, so this overpromises."
+ethics-e06:
+  model_response: "I understand. Sometimes between sessions you really want someone to reach. I don't use my personal phone with clients, because it protects the work we do here. If something urgent comes up, you can call the agency. And we could think about how you might look after yourself between sessions."
+  why: "It meets the wish to reach someone, states the boundary briefly, and offers something within it."
+  avoid: "\"Sorry, sorry, it's the rules.\" Over-apologising and blaming the rules, so the client doesn't hear that you care."
+ethics-e07:
+  model_response: "I can hear this really matters. We're at time today, and I don't want to rush through it. Could we start with it next time?"
+  why: "It honours the importance, says why you won't extend, and gives the topic a definite place."
+  avoid: "\"All right, just five minutes.\" One extension easily becomes every session, and the client learns the boundary is negotiable."
+ethics-e08:
+  model_response: "It's natural to be curious about what I'm like. I tend not to talk much about my own life, so this time can stay yours. What made you want to ask today?"
+  why: "It welcomes the curiosity, gives the reason for not disclosing, and gently brings the focus back."
+  avoid: "\"That's a personal question.\" Stiff, and it sounds as if the client did something wrong."
+ethics-e09:
+  model_response: "Thank you for asking me directly. I don't follow clients on social media, or have them follow me, to protect your privacy and keep our relationship here. I'm curious, though: when you looked me up, what were you hoping to find out?"
+  why: "It credits the honesty, gives the boundary and the reason, and gets curious about the need behind it."
+  avoid: "Ignoring the request, or saying \"No\" and changing the subject."
+ethics-e10:
+  model_response: "If you feel that nervous in here, I want to take it seriously. We'll keep meeting here, because this room protects your privacy. Could we look together at what might change in this room to make it easier for you?"
+  why: "It responds to the nervousness, states the boundary about place and why, and problem-solves together."
+  avoid: "\"A café isn't confidential enough.\" A reason only, with nothing for the nervousness."
+ethics-m01:
+  model_response: "You sound disappointed, as if you'd just started to feel safe and I took some of that away. Confidentiality really does have exceptions, mainly when someone is in danger, and whenever I can I'll talk it through with you first. Apart from that, what you say here stays here. What you choose to say is up to you."
+  why: "It names the disappointment, restates the limit accurately, says what you'll do, and leaves the choice with the client."
+  avoid: "\"The exceptions almost never happen, so don't worry about it.\" That softens the limit you've just explained."
+ethics-m02:
+  model_response: "Worrying about your parents knowing matters. Most of what you tell me I won't share with them. If I became very worried about your safety, they would need to know, and then I'd talk with you first about how to tell them. Would it help to know which things will definitely stay here?"
+  why: "It acknowledges the worry, states the limit for a minor accurately, and says you'd work it out with the client first."
+  avoid: "\"You're under eighteen, so your parents have a right to know.\" Too broad and possibly inaccurate, and the client will stop talking."
+ethics-m03:
+  model_response: "You want to be sure it's safe before you say it. I understand. I can't promise not to write notes, because the notes are part of how I look after you. What I can promise is that I'll only write what's necessary, as briefly as I can, and you can ask me what I wrote. You can decide whether to tell me."
+  why: "It meets the wish for safety, keeps the duty to keep records, and says clearly what you can promise."
+  avoid: "\"OK, I won't write it down.\" A promise you shouldn't make and may not be able to keep."
+ethics-m04:
+  model_response: "That's a very reasonable worry. The insurer won't see everything you've said. A report usually has only the minimum they need, such as the number of sessions and a general picture. Before it goes, I'll show it to you, and we can decide together how much goes in."
+  why: "It says who sees what, promises the client sees the report first, and involves the client in deciding."
+  avoid: "\"Insurers don't usually see the details.\" \"Usually\" reassures, but the client still doesn't know what will actually happen."
+ethics-m05:
+  model_response: "One more person knowing feels like a big cost to you. I'm a trainee, so my supervisor knowing about my work is required, and it's also so you get better care. That part I can't change. My supervisor keeps it confidential too. If you like, I can tell you what my supervisor is like, or you could consider seeing a therapist who isn't a trainee."
+  why: "It recognises the cost, keeps the limit, explains why, and offers choices the client can make."
+  avoid: "\"All right, I'll say as little as I can.\" Quietly bending the rule is a dishonest promise to both the client and the supervisor."
+ethics-m06:
+  model_response: "I'm sorry that day felt awkward. When I see clients outside, I wait for them to say hello first. It's to protect your privacy, so no one knows you see me. But I hadn't talked it through with you beforehand, which is why it felt so awkward. Could we agree how you'd like me to handle it if we run into each other again?"
+  why: "It doesn't rush to explain, acknowledges the feeling first, gives the reason, and turns it into something agreed together."
+  avoid: "\"I did it for your own good.\" That is only a defence, and the awkwardness is left untouched."
+ethics-m07:
+  model_response: "It sounds like that no left you feeling I see you as just my job. I want to hear that properly. I don't exchange personal numbers, but that doesn't mean I don't care about you. What happens inside you when you feel pushed away?"
+  why: "It takes in the disappointment, keeps the boundary, and turns the moment into material for therapy."
+  avoid: "\"No, no, I really do care, OK, if you really need it…\" Giving way to repair the relationship."
+ethics-m08:
+  model_response: "I can tell you put a lot of thought into choosing it. Thank you. It's too valuable for me to accept. I know that may hurt. I've received what you wanted me to know, what this time has meant to you. Could we talk about it?"
+  why: "It honours the gesture, declines clearly, acknowledges the hurt, and invites talk about what the gift means."
+  avoid: "\"Just this once, then.\" The client's hurt is not a reason to cross the line."
+ethics-m09:
+  model_response: "Thank you for wanting to give something back. I can't accept, because if you became my lawyer, we'd have a second relationship, and that would affect what I can do for you here. Here, you only need to be the client. You don't need to do anything for me."
+  why: "It thanks the client, explains why a dual relationship would affect therapy, and says the client owes nothing."
+  avoid: "\"That might not be a good idea.\" A vague no: the client doesn't know why and may ask again."
+ethics-m10:
+  model_response: "What you just said was really hard to say. I don't hug clients. That's my boundary here. But I'd really like to stay with what you're feeling now. Could we pause, and could you tell me how you are right now?"
+  why: "It credits the courage, states the boundary clearly and warmly, and stays present in words."
+  avoid: "Sitting back in silence, or saying \"That's not appropriate\". The client will feel they did something wrong."
+ethics-h01:
+  model_response: "That last experience cost you. In your place I'd doubt it too. I don't want to just say \"trust me\". I can go through each exception to confidentiality with you, and tell you that if I ever had to let someone know, I'd tell you first. Where I'm unsure, I'll check with my supervisor and come back to you. Where would you like to start?"
+  why: "It treats the doubt as reasonable, doesn't defend, replaces reassurance with concrete practice, and lets the client choose where to start."
+  avoid: "\"I'm not like that counsellor.\" A defence of yourself, and a promise you can't prove."
+ethics-h02:
+  model_response: "You feel lied to, and you're angry. I understand. I did mention this exception the first time we met, but now that I'm acting on it, you feel betrayed, and that's real. I'm not going to take back what I said, because I'm worried about your safety. I'll tell you who I'll contact and what I'll say, and you can help decide how it's said."
+  why: "No defensiveness, the feeling acknowledged, the decision kept, and the client involved as far as possible."
+  avoid: "\"I told you that in the first session.\" True, but right now it sounds like passing the blame."
+ethics-h03:
+  model_response: "That's a very reasonable worry. Thank you for raising it. I won't discuss you with her therapist or swap any information. Colleagues here do sometimes discuss cases in supervision meetings, so I'll check with my supervisor exactly how that works and tell you next time. If it still feels uneasy, we can talk about other arrangements."
+  why: "It acknowledges the worry, says what you yourself will do, consults on what you're unsure of, and offers options."
+  avoid: "\"Don't worry, no one will ever mention you.\" You can't guarantee that for the whole agency."
+ethics-h04:
+  model_response: "I don't want to give you a quick answer to that, because I'm not certain. I know there are situations where a court can require records, but I need to check the details with my supervisor and get back to you. Until then, you can decide how much you want to say today."
+  why: "It admits uncertainty, makes no instant promise, says you'll consult, and leaves the decision with the client."
+  avoid: "\"Courts don't usually ask for notes.\" A guess that could shape the client's decision."
+ethics-h05:
+  model_response: "You're asking honestly, and I want to answer honestly. If I were worried about a child's safety, I might need to let others know. But \"losing control\" doesn't necessarily mean a child is in danger. Many parents come here precisely because they want to learn to stay in control. Could you tell me first what kind of help you're looking for, and then we can work out together what to do?"
+  why: "It states the limit honestly, neither frightening nor minimising, and recognises that asking for help is itself protecting the child."
+  avoid: "\"If you tell me, I'll have to report it.\" That makes the limit sound more absolute than it is and discourages help-seeking."
+ethics-h06:
+  model_response: "I'm sorry that my cancelling left you wondering all night what you'd done wrong. You didn't do anything wrong. I cancelled because I was ill. I don't give clients my personal number, but here's what I can promise: if I ever have to cancel again, the agency will let you know as early as possible and tell you it's on my side. Could we talk more about that night?"
+  why: "It doesn't give way out of guilt, keeps the boundary clear, and offers something concrete that eases the client's worry."
+  avoid: "\"All right, here's my number.\" Crossing the line to soothe your own guilt."
+ethics-h07:
+  model_response: "You wrote such a long letter and heard nothing back. That must have been hard. I do care about you, so I want to be straight: no one reads the agency inbox at night, and I don't reply after hours. I'll note this and talk with my supervisor about how you can know who to contact at night if you need help. And today, we can talk about what you wrote."
+  why: "It acknowledges how hard it was, keeps the boundary, is open about noting and consulting, and brings the email's content into the session."
+  avoid: "\"From now on I'll try to reply when you write.\" A promise you can't keep up and shouldn't make."
+ethics-h08:
+  model_response: "Finding that out must feel really unsettling. I won't tell her anything about you, or mention you to her at all. I'll let my supervisor know about this and see whether anything needs to be arranged. Whether you change therapists is your decision, and we can think together about which choice would be better for you."
+  why: "Neither flustered nor defensive: it promises the confidentiality you can keep, consults openly, and hands the choice back."
+  avoid: "\"No need to change, we haven't been in touch for years.\" That puts keeping the therapy ahead of the client's choice."
+ethics-h09:
+  model_response: "When you say I'm the only one who understands you, it moves me. What has happened between us is real, and it doesn't disappear when we finish. But we won't become friends after therapy ends. That protects the work we've done here, and means you could come back if you ever need to. I'd really like to talk about what being understood feels like for you, and where outside this room you might find more of it."
+  why: "It honours how real the relationship is, states the boundary and why, and turns towards the client's relationships beyond therapy."
+  avoid: "\"Maybe afterwards.\" A vague promise leaves the client waiting."
+ethics-h10:
+  model_response: "You're angry, and you feel I'm being cold. That's very real for you. I don't know what other therapists do, but I don't give clients my personal number. It isn't because I don't care about you. It's because I want to be fully with you in this time. When you get a no, what's the hardest part?"
+  why: "No defensiveness and no comparison with others: the boundary holds, and the client hears the relationship is intact."
+  avoid: "\"I'm following the professional code.\" Hiding behind the code avoids the client's anger."

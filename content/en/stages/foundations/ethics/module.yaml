@@ -1,0 +1,16 @@
+slug: ethics
+version: 0.1.0
+title: "Care and Do No Harm"
+intro: "In the therapy room, one sentence can settle a person, or teach her once again to put herself away. Ethics is more than the rules in a code. It is respect for the life and the courage of the person in front of you: what she hands you, you hold with care. In this module you follow client M through a few ethical moments early in therapy: a yes to recording that comes too fast, an acquaintance in a small city, a letter she badly wants, and something you tell yourself when you are tired. Then you practise two skills: explaining limits in words the client can follow, and holding a boundary without pushing the person away."
+skills:
+  - explain-limits
+  - hold-boundaries
+reflection_prompts:
+  - id: ethics-r1
+    text: "Think of a time you said something not quite true so that someone would feel better. In the therapy room, how could a sentence like that harm a client?"
+  - id: ethics-r2
+    text: "Which of these are you most likely to tell yourself: \"No one complained, so it's fine\", \"I didn't mean any harm\", \"Everyone does it\", \"I'm too tired, I'll deal with it next time\"? When are you most likely to say it?"
+  - id: ethics-r3
+    text: "Has the theory you know best ever led you to fit a person into it? What might that person have lost?"
+  - id: ethics-r4
+    text: "Suppose a client one day said of you: \"With this therapist, I felt like a person, not a case.\" What kind of therapist would you need to be for that to be true?"

@@ -38,7 +38,7 @@ export const ASSUMPTIONS = {
   /** Report-draft system prompt + rubric. */
   reportSystemTokens: 2500,
   students: 30,
-  foundationsDrillsPerStudent: 240, // 8 modules x 30
+  foundationsDrillsPerStudent: 270, // 9 modules x 30 (incl. ethics)
   eftDrillsPerStudent: 180, // 6 modules x 30
   dbtDrillsPerStudent: 180, // 6 modules x 30
 } as const;

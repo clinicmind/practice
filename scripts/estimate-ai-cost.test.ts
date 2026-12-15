@@ -71,10 +71,10 @@ describe('loadDrillStats', () => {
     expect(s.avgCriteriaTokens).toBeLessThan(s.avgPromptTokens + 1);
   });
 
-  test('real content: 8 foundations + 6 EFT + 6 DBT modules x 30 drills in both languages', () => {
+  test('real content: 9 foundations (incl. ethics) + 6 EFT + 6 DBT modules x 30 drills in both languages', () => {
     for (const locale of ['en', 'zh-Hant'] as const) {
       const s = loadDrillStats(CONTENT, locale);
-      expect(s.drills).toBe(600);
+      expect(s.drills).toBe(630);
       expect(s.avgPromptTokens).toBeGreaterThan(50);
       expect(s.avgPromptTokens).toBeLessThan(1500);
     }
@@ -119,9 +119,9 @@ describe('practiceRequestCost', () => {
 describe('estimateProgram', () => {
   const stats = { drills: 240, avgPromptTokens: 400, avgCriteriaTokens: 100 };
 
-  test('counts 600 drills per student: 8 foundations + 6 EFT + 6 DBT modules of 30', () => {
+  test('counts 630 drills per student: 9 foundations + 6 EFT + 6 DBT modules of 30', () => {
     const r = estimateProgram(stats, SCENARIOS.mid);
-    expect(r.drillsPerStudent).toBe(600);
+    expect(r.drillsPerStudent).toBe(630);
     expect(r.students).toBe(30);
   });
 
