@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Illustration } from '../illustrations/Illustration';
 import { useLocale, useT } from '../i18n';
 import { usePageMeta } from '../seo/PageMeta';
 import { useDeliberate } from './DeliberateContext';
@@ -17,6 +18,7 @@ export function LogPage() {
   const date = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' });
   return (
     <div className="dp-log">
+      <Illustration name="practice-log" className="dp-art" sizes="(min-width: 40rem) 18rem, 70vw" />
       <h1>{l.heading}</h1>
       <p className="muted">{l.privacy}</p>
       {entries.length === 0 ? (

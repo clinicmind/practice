@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Illustration } from '../illustrations/Illustration';
 import { useT } from '../i18n';
 import { usePageMeta } from '../seo/PageMeta';
 
@@ -9,6 +10,7 @@ export function GuidePage() {
   usePageMeta(`${g.heading} · ${s.appName}`, undefined);
   return (
     <div className="dp-guide">
+      <Illustration name="practice-guide" className="dp-art" sizes="(min-width: 40rem) 18rem, 70vw" />
       <h1>{g.heading}</h1>
       <p className="lede">{g.lede}</p>
       <ol className="dp-ideas">

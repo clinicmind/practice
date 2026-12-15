@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Illustration } from '../illustrations/Illustration';
 import { useAmbience } from '../ambience/AmbienceContext';
 import { useT } from '../i18n';
 import { usePageMeta } from '../seo/PageMeta';
@@ -47,6 +48,7 @@ export function ProloguePage() {
 
       {screen === 0 && (
         <section className="prologue-screen">
+          <Illustration name="prologue-voice" className="prologue-art" sizes="(min-width: 40rem) 24rem, 80vw" />
           <h1 ref={heading} tabIndex={-1}>{p.pause.heading}</h1>
           <div className="breath" aria-hidden="true"><span /></div>
           {p.pause.body.map((t) => <p key={t} className="prologue-quiet">{t}</p>)}
@@ -100,6 +102,7 @@ export function ProloguePage() {
 
       {screen === 3 && (
         <section className="prologue-screen">
+          <Illustration name="prologue-hero" className="prologue-art" sizes="(min-width: 40rem) 24rem, 80vw" />
           <h1 ref={heading} tabIndex={-1}>{p.weight.heading}</h1>
           <figure className="prologue-words">
             <blockquote>{p.weight.words.map((t) => <p key={t}>{t}</p>)}</blockquote>
@@ -110,6 +113,7 @@ export function ProloguePage() {
 
       {screen === 4 && (
         <section className="prologue-screen">
+          <Illustration name="prologue-letter" className="prologue-art" sizes="(min-width: 40rem) 24rem, 80vw" />
           <h1 ref={heading} tabIndex={-1}>{p.letter.heading}</h1>
           <p className="prologue-quiet">{p.letter.intro}</p>
           <label className="field">

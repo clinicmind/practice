@@ -606,3 +606,14 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 .prologue-music { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.25rem; }
 .prologue-music p { margin: 0; }
 .ambience-own { margin: 0 0 0.75rem; }
+
+/* Pictures for the prologue and the practice pages (Muse task M-012). Calm, never the first thing that moves. */
+.prologue-art { width: 100%; max-width: 24rem; margin: 0 auto 1.25rem; border-radius: 12px; }
+.prologue-card { display: grid; grid-template-columns: 1fr; }
+.prologue-card-art { width: 9rem; border-radius: 10px; margin-bottom: 0.75rem; }
+@media (min-width: 40rem) {
+  .prologue-card { grid-template-columns: 9rem 1fr; column-gap: 1.25rem; align-items: start; }
+  .prologue-card-art { grid-row: span 3; margin-bottom: 0; }
+}
+.dp-art { width: 100%; max-width: 18rem; margin: 0 0 1rem; border-radius: 12px; }
+.prologue-card > .btn { justify-self: start; }

@@ -57,7 +57,7 @@ describe('module pictures', () => {
     expect(slugs.length).toBe(21);
     // Modules still waiting for an owner-approved picture. A module leaves this list
     // when its picture is approved, and before it is registered in content/REVIEW.md.
-    const PENDING_ART = ['ethics'];
+    const PENDING_ART: string[] = [];
     for (const slug of slugs) {
       if (PENDING_ART.includes(slug)) {
         expect(MODULE_ART[slug], slug).toBeUndefined();

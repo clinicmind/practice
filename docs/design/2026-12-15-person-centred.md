@@ -45,8 +45,15 @@
 
 ## 插圖
 
-- 交給 Muse 的任務 M-012（clinicmind/clinicmind 的 `inbox/tasks/`）：倫理模組小圖、序章三張（石頭與布、清晨的窗、信）、`/practice` 和 `/practice/log` 各一張，共 6 張，沿用 M-007 的畫風。
-- 收到後：`python3 scripts/make-illustrations.py <資料夾>`，加進 `MODULE_ART`，從 `PENDING_ART` 拿掉 `ethics`，把 `<Illustration>` 放到各畫面。擁有人批准圖片後才合併。
+- Muse 任務 M-012，2026-12-15 交了 6 張（sha256 和 README 對過），已轉成 `public/img/*.webp`（共約 278 KB）並接上畫面：
+  - `prologue-voice`（清晨的窗）：序章第 1 畫面「停一停」。
+  - `prologue-hero`（布上的石頭和茶）：首頁序章邀請卡、序章第 4 畫面「督導的話」。
+  - `prologue-letter`（夾著信的筆記本）：序章第 5 畫面「寫給自己」。
+  - M 的故事和三個回應兩個畫面刻意不放圖，讓學生專心讀她的話（有測試）。
+  - `practice-guide`（轆轤上的碗）：`/practice`；`practice-log`（合起的筆記本）：`/practice/log`。
+  - `module-ethics`（玻璃罩下的小苗）：倫理模組在階段頁和模組頁的小圖。`PENDING_ART` 已清空。
+- 全部 `alt=""`，因為旁邊的文字已說同一件事。
+- 擁有人批准圖片後才合併。`prologue-voice` 整張是淺赭黃底，跟其他幾張的紙色底不同，請擁有人看合不合適。
 
 ## 擁有人要審的文字
 

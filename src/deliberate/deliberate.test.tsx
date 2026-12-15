@@ -106,6 +106,16 @@ describe('the practice pages', () => {
     await mount('/practice/log', true);
     expect(await screen.findByText(d.log.empty)).toBeInTheDocument();
   });
+  test('the guide has its own picture', async () => {
+    await mount('/practice', true);
+    await screen.findByRole('heading', { level: 1, name: d.guide.heading });
+    expect(document.querySelector('img[src^="/img/practice-guide-"]')).not.toBeNull();
+  });
+  test('the log has its own picture', async () => {
+    await mount('/practice/log', true);
+    await screen.findByText(d.log.empty);
+    expect(document.querySelector('img[src^="/img/practice-log-"]')).not.toBeNull();
+  });
   test('home links to the guide', async () => {
     await mount('/', true);
     expect(await screen.findByRole('link', { name: d.homeLink })).toHaveAttribute('href', '/practice');

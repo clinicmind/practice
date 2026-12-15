@@ -128,6 +128,33 @@ describe('the prologue', () => {
   });
 });
 
+describe('the prologue’s pictures', () => {
+  const art = (name: string) => document.querySelector(`img[src^="/img/${name}-"]`);
+  test('the home card, the pause, the supervisor’s words and the letter each have their own picture', async () => {
+    const user = userEvent.setup();
+    mount('/', true);
+    await screen.findByRole('link', { name: p.card.start });
+    expect(art('prologue-hero')).not.toBeNull();
+    await user.click(screen.getByRole('link', { name: p.card.start }));
+    expect(await screen.findByRole('heading', { name: p.pause.heading })).toBeInTheDocument();
+    expect(art('prologue-voice')).not.toBeNull();
+    await user.click(screen.getByRole('button', { name: p.next }));
+    // M’s story and the three replies are read without a picture beside them.
+    expect(document.querySelector('.prologue-screen img')).toBeNull();
+    while (screen.queryByRole('button', { name: p.story.more })) await user.click(screen.getByRole('button', { name: p.story.more }));
+    await user.click(screen.getByRole('button', { name: p.next }));
+    expect(document.querySelector('.prologue-screen img')).toBeNull();
+    await user.click(screen.getByRole('button', { name: p.next }));
+    expect(screen.getByRole('heading', { name: p.weight.heading })).toBeInTheDocument();
+    expect(art('prologue-hero')).not.toBeNull();
+    await user.click(screen.getByRole('button', { name: p.next }));
+    expect(screen.getByRole('heading', { name: p.letter.heading })).toBeInTheDocument();
+    expect(art('prologue-letter')).not.toBeNull();
+    // They sit beside text that says the same, so a screen reader skips them.
+    for (const img of document.querySelectorAll('img.illustration')) expect(img.getAttribute('alt')).toBe('');
+  });
+});
+
 describe('storage', () => {
   test('a damaged record reads as no record', () => {
     storage.setItem(PROLOGUE_KEY, '{not json');

@@ -20,6 +20,7 @@ export const ILLUSTRATIONS = {
   'empty-cohort': { widths: [480, 960], width: 1792, height: 1344 },
   'login': { widths: [480, 960], width: 1792, height: 1344 },
   'not-found': { widths: [480, 960], width: 1792, height: 1344 },
+  'module-ethics': { widths: [96, 192], width: 990, height: 990 },
   'module-intake': { widths: [96, 192], width: 1107, height: 1107 },
   'module-alliance': { widths: [96, 192], width: 1257, height: 1257 },
   'module-assessment': { widths: [96, 192], width: 1208, height: 1208 },
@@ -44,6 +45,11 @@ export const ILLUSTRATIONS = {
   'join': { widths: [480, 960], width: 1600, height: 1200 },
   'self-study': { widths: [480, 960], width: 1256, height: 1256 },
   'compare-check': { widths: [480, 960], width: 1600, height: 1600 },
+  'prologue-hero': { widths: [480, 960, 1440], width: 1792, height: 1344 },
+  'prologue-voice': { widths: [480, 960, 1440], width: 1792, height: 1344 },
+  'prologue-letter': { widths: [480, 960, 1440], width: 1792, height: 1344 },
+  'practice-guide': { widths: [480, 960], width: 1792, height: 1344 },
+  'practice-log': { widths: [480, 960], width: 1792, height: 1344 },
 } as const;
 
 export type IllustrationName = keyof typeof ILLUSTRATIONS;

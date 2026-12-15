@@ -28,7 +28,7 @@ THUMB_WIDTHS = [192, 384]
 
 # Module slugs (content/<lang>/stages/*/<slug>), in course order. src/illustrations/Illustration.tsx maps slug -> picture.
 MODULES = [
-    'intake', 'alliance', 'assessment', 'formulation', 'planning', 'intervention', 'rupture', 'termination',
+    'ethics', 'intake', 'alliance', 'assessment', 'formulation', 'planning', 'intervention', 'rupture', 'termination',
     'eft-attunement', 'eft-emotion-types', 'eft-focusing', 'eft-two-chair', 'eft-empty-chair', 'eft-transformation',
     'dbt-validation', 'dbt-commitment', 'dbt-chain', 'dbt-solutions', 'dbt-dialectics', 'dbt-tib',
 ]
@@ -60,6 +60,12 @@ IMAGES = {
     'join': ([480, 960], 84),
     'self-study': ([480, 960], 84),
     'compare-check': ([480, 960], 84),
+    # Third batch (2026-12-15, Muse task M-012): the prologue and the practice pages. module-ethics is in MODULES.
+    'prologue-hero': ([480, 960, 1440], 84),
+    'prologue-voice': ([480, 960, 1440], 84),
+    'prologue-letter': ([480, 960, 1440], 84),
+    'practice-guide': ([480, 960], 84),
+    'practice-log': ([480, 960], 84),
 }
 ICONS = ['level-1', 'level-2', 'level-3']
 # Small 3:2 crops around the drawing, for the entry page's stage list (the full covers have wide margins).
