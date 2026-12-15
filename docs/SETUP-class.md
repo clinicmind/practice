@@ -141,7 +141,42 @@
 
 - **全部符合預期**：隔離檢查通過。把結果告訴顧問，由顧問更新 `docs/HANDOFF.md`。
 - **任何一步不符**：**不要對學生開放。** 把截圖和步驟編號給顧問。
-- 清理：測試班和兩個測試學生帳號在對學生開放前要刪除。**目前介面沒有刪除功能**，要在 Supabase 的 SQL Editor 刪，這要顧問給你確切指令。不要自己寫刪除指令。
+- 清理：測試班和兩個測試學生帳號在對學生開放前要刪除。**目前介面沒有刪除功能**，要在 Supabase 的 SQL Editor 刪，指令在下面（顧問 2026-12-15 寫，依 `supabase/migrations/` 的外鍵核對過）。不要自己改寫。
+
+#### 清理指令（Supabase → SQL Editor）
+
+先把兩個 `'…'` 換成學生甲、乙**實際用的電郵**。只換引號裡的字。
+
+第 1 步，先看會刪甚麼（只讀，不改資料）：
+
+```sql
+select u.email, p.display_name, p.role, c.name as cohort
+from auth.users u
+left join public.profiles p on p.id = u.id
+left join public.cohorts c on c.id = p.cohort_id
+where u.email in ('學生甲的電郵', '學生乙的電郵');
+
+select id, name, invite_code from public.cohorts where name in ('測試班', '測試班二');
+```
+
+預期：第一個結果剛好 2 列，role 都是 `student`。第二個結果是你建立的測試班。**如果多於 2 列、有 `supervisor`，或出現真學生的名字，停下，不要做第 2 步。**
+
+第 2 步，刪除（一次全部做，失敗就全部不做）：
+
+```sql
+begin;
+delete from public.join_attempts
+  where user_id in (select id from auth.users where email in ('學生甲的電郵', '學生乙的電郵'));
+delete from auth.users
+  where email in ('學生甲的電郵', '學生乙的電郵')
+    and id in (select id from public.profiles where role = 'student');
+delete from public.cohorts where name in ('測試班', '測試班二');
+commit;
+```
+
+刪除 `auth.users` 會連帶刪除這兩人的 profile、練習作答、走讀答案、反思、解鎖和報告（外鍵是 `on delete cascade`）。刪班級會連帶刪除班級的階段設定。`audit_log` 保留，因為它只記誰在何時做了甚麼，沒有作答內容。
+
+第 3 步，再跑一次第 1 步。預期兩個結果都是 0 列。
 
 ### 這張表檢查不到的
 
