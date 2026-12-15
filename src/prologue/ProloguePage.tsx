@@ -121,7 +121,6 @@ export function ProloguePage() {
             <textarea rows={3} maxLength={NOTE_MAX} value={note} onChange={(e) => setNote(e.target.value)} />
           </label>
           <p className="muted">{p.letter.privacy}</p>
-          <button type="button" className="btn primary" onClick={finish}>{p.letter.finish}</button>
         </section>
       )}
 
@@ -130,6 +129,8 @@ export function ProloguePage() {
         {screen < SCREENS - 1 && (screen !== 1 || storyDone) && (
           <button type="button" className="btn primary" onClick={() => setScreen((n) => n + 1)}>{p.next}</button>
         )}
+        {/* The last screen's way on sits where every other screen's "next" sits. */}
+        {screen === SCREENS - 1 && <button type="button" className="btn primary" onClick={finish}>{p.letter.finish}</button>}
       </div>
     </div>
   );

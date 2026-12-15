@@ -76,7 +76,12 @@ export function WarmupPage() {
       ) : (
         <section className="warmup-step" aria-labelledby={`${id}-h`}>
           <h2 id={`${id}-h`} ref={headingRef} tabIndex={-1}>{w.example.heading}</h2>
-          {notes[total - 1]?.trim() && <p className="warmup-yours">{notes[total - 1]}</p>}
+          {notes[total - 1]?.trim() && (
+            <>
+              <p className="warmup-yours-h">{w.example.yours}</p>
+              <p className="warmup-yours">{notes[total - 1]}</p>
+            </>
+          )}
           <blockquote className="warmup-reply"><p>{w.example.reply}</p></blockquote>
           <p>{w.example.why}</p>
           <p>{w.example.compare}</p>

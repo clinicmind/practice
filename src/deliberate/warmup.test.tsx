@@ -68,6 +68,8 @@ describe('the five-minute warm-up', () => {
     }
     expect(screen.getByRole('heading', { level: 2, name: w.example.heading })).toBeInTheDocument();
     expect(screen.getByText(w.example.reply)).toBeInTheDocument();
+    expect(screen.getByText(w.example.yours)).toBeInTheDocument();
+    expect(screen.getByText('a fictional note')).toBeInTheDocument();
     expect(screen.getByText(w.example.why)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: w.back })).toHaveAttribute('href', '/s/foundations/m/intake/drills/easy');
     expect(storage.length).toBe(0);

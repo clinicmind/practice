@@ -1187,6 +1187,7 @@ const enStrings = {
       finish: 'Show one possible reply',
       skip: 'Skip the warm-up',
       example: {
+        yours: 'What you wrote',
         heading: 'One possible reply',
         reply: '“You did try to tell her, and it was brushed aside. And then you put it away too, as if you were the one being too sensitive.”',
         why: 'It joins what she said (she spoke up and was waved off) to how she said it (the smile, the quieter voice). It neither defends her mother nor hurries to reassure her. It is one possibility, not the answer.',
