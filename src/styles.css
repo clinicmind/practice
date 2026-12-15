@@ -506,3 +506,14 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Supervisor scores and comments, and the student's Feedback page. */
+.feedback-form { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.feedback-form textarea { width: 100%; box-sizing: border-box; min-height: 5.5rem; }
+.fb-scores { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.fb-scores label.check { margin: 0; flex: 1 1 8.5rem; }
+.fb-actions .btn { margin-bottom: 0.25rem; }
+.fb-bulk, .export-panel { margin: 1rem 0; }
+.fb-comment { white-space: pre-wrap; overflow-wrap: anywhere; }
+.feedback-list { list-style: none; padding: 0; margin: 1rem 0; }
+.feedback-link a { display: inline-flex; align-items: center; min-height: 44px; }

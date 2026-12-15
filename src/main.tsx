@@ -8,6 +8,7 @@ import { createLocalStore } from './progress/localStore';
 import { aiFlag, type AiFeedbackClient } from './ai/AiContext';
 import { extrasFlag } from './extras/ExtrasContext';
 import { reportsFlag, type ReportsApi } from './reports/ReportsContext';
+import { feedbackFlag } from './feedback/flag';
 import '@fontsource-variable/newsreader/wght.css';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '@fontsource/instrument-sans/400.css';
@@ -23,6 +24,8 @@ const reportsEnabled = reportsFlag(import.meta.env);
 const aiEnabled = aiFlag(import.meta.env);
 // The optional student extras are off unless the build sets VITE_PRACTICE_EXTRAS=true. The production build does not.
 const extrasEnabled = extrasFlag(import.meta.env);
+// Supervisor scores and comments are off unless src/feedback/flag.ts or the build (VITE_FEEDBACK_ENABLED=true) turns them on.
+const feedbackEnabled = feedbackFlag(import.meta.env);
 
 async function start() {
   // End-to-end builds only: a stand-in backend, so the screens can be driven without Edge Functions.
@@ -45,6 +48,11 @@ async function start() {
     }
   }
   let backend: Backend | null = getSupabase();
+  if (import.meta.env.VITE_FEEDBACK_FAKE_API === 'true') {
+    // End-to-end builds only, like the stand-ins below: removed from a normal build at build time.
+    const user = sessionStorage.getItem('e2e-fake-user');
+    if (user === 'fb-sup' || user === 'fb-student') backend = (await import('./feedback/fakeBackend')).createFeedbackFakeBackend(user);
+  }
   let aiClient: AiFeedbackClient | undefined;
   if (import.meta.env.VITE_AI_FAKE_API === 'true') {
     // End-to-end builds only, like the reports stand-in above: removed from a normal build at build time.
@@ -77,7 +85,7 @@ async function start() {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <BrowserRouter>
-        <App store={store} wasReset={store.wasReset} backend={backend} reportsEnabled={reportsEnabled} reportsApi={reportsApi} aiEnabled={aiEnabled} aiClient={aiClient} extrasEnabled={extrasEnabled} />
+        <App store={store} wasReset={store.wasReset} backend={backend} reportsEnabled={reportsEnabled} reportsApi={reportsApi} aiEnabled={aiEnabled} aiClient={aiClient} extrasEnabled={extrasEnabled} feedbackEnabled={feedbackEnabled} />
       </BrowserRouter>
     </StrictMode>,
   );

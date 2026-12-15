@@ -9,6 +9,7 @@ import type { AiDisagreement, AiEvaluation } from './aiSummary';
 import type { AiBudget, UsageRow } from './aiUsage';
 import type { Attempt, Decision, Reflection } from '../progress/types';
 import type { CohortAttempt } from './triage';
+import { createSupervisorFeedbackApi } from '../feedback/api';
 
 export type ModuleProgress = { walkthroughDone: boolean; passed: Level[] };
 export type StudentSummary = {
@@ -105,6 +106,8 @@ export function createSupervisorApi(client: Backend, supervisorId: string) {
     fetchAll((from, to) => build(client.from(table).select(cols)).range(from, to) as PromiseLike<Result>);
 
   return {
+    ...createSupervisorFeedbackApi(client, supervisorId),
+
     async listCohorts(): Promise<CohortInfo[]> {
       const rows = await all('cohorts', '*', (q) => ordered(q, 'created_at', 'id'));
       return rows.map((r) => ({ id: r.id, name: r.name, inviteCode: r.invite_code, termEnd: r.term_end, aiEnabled: r.ai_enabled === true }));

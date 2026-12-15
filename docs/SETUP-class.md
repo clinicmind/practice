@@ -1,6 +1,6 @@
 # 全班使用前的準備（只有專案擁有人能做）
 
-給擁有人。全班開始用雲端模式之前，依序做三件事：
+給擁有人。全班開始用雲端模式之前，依序做三件事（D 部分是之後才做的選用功能：督導評分與回饋）：
 
 1. 設定自己的寄信服務（A）。
 2. 手動檢查學生隔離（B）。
@@ -274,3 +274,87 @@ commit;
 - 「通過前一級才能做下一級」的規則已對照 `src/progress/rules.ts` 的 `unlockedLevels`。
 - 頁首「督導」連結已對照 `src/components/Layout.tsx`。
 - 刪除班級或學生帳號的介面不存在。
+
+---
+
+## D. 啟用督導評分與回饋
+
+做完這一節，你就能在 `/supervisor/students/…` 給每則練習作答打分數、留言，學生會在「回饋」頁看到你發佈的內容。**要分兩步**：先在資料庫建表（D1），再請顧問打開網站開關（D3）。順序不能反。
+
+不先做 D1 就打開開關：督導頁會顯示「資料庫更新 0009 還沒套用」，學生頁看不到回饋；沒有資料外洩，也沒有壞掉的畫面。
+
+### 這個功能做什麼
+
+- 你可以給每則作答 1–4 分（尚未達到、部分達到、達到、超越）和一段留言。**這四個分數標籤是草稿，你可以改**。
+- 先存成「草稿」，學生看不到。按「發佈給學生」後，學生才看得到。發佈後你還能改，改了學生會看到新的。
+- 學生只看得到「自己的、已發佈的」回饋。別班的督導、別的學生都看不到。
+- 班級頁會多一欄「待評」，和一個「下載作答與分數（CSV）」按鈕。CSV 只在你的瀏覽器產生，存在你的裝置。
+
+### D1：套用資料庫更新（0009）
+
+1. 打開 Supabase，進入 ClinicMind 的專案。
+2. 在左邊選 **SQL Editor**。
+3. 按 **New query**（新查詢）。**一定要開新的查詢分頁**，不要貼在舊內容下面。
+4. 打開專案裡的檔案 `supabase/migrations/0009_attempt_feedback.sql`，全選、複製。
+5. 回到 Supabase，貼進空白的查詢框。**只貼這一份**，不要貼 `setup-all.sql`。
+6. 按右下角的 **Run**。
+7. 看到 `Success. No rows returned` 就成功了。出現紅字就停下，把整段紅字貼給顧問，不要重按。
+
+### D2：驗證表和權限都在
+
+1. SQL Editor 再按 **New query**。
+2. 貼上下面這段，按 **Run**：
+
+```sql
+select c.relname as table_name, c.relrowsecurity as rls_on
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public' and c.relname in ('attempt_feedback', 'decision_feedback')
+order by 1;
+```
+
+3. 應該看到兩列：`attempt_feedback` 和 `decision_feedback`，`rls_on` 都是 `true`。少一列，或有 `false`，不要打開開關，找顧問。
+4. 再貼這段，按 **Run**，確認規則都在：
+
+```sql
+select tablename, policyname, cmd
+from pg_policies
+where schemaname = 'public' and tablename in ('attempt_feedback', 'decision_feedback')
+order by 1, 3;
+```
+
+5. 每張表應該各有 3 列：`INSERT`、`SELECT`、`UPDATE`。**沒有** `DELETE`。
+
+### D3：打開網站開關
+
+這一步由顧問做：把 `src/feedback/flag.ts` 的 `FEEDBACK_ENABLED` 改成 `true`，跑完測試後推送。**不用改 Cloudflare 的任何設定。** 推送到部署分支就是上線，所以要你先同意。
+
+### D4：上線後自己檢查
+
+1. 用督導帳號登入，進入某位學生的頁面。每則作答下面應該有「分數」和「給學生的留言」。
+2. 給一則作答打分數、寫留言，按「存草稿」。再按「發佈給學生」。
+3. 用另一個瀏覽器（或無痕視窗），以那位學生登入。首頁應該有「回饋」連結，點進去看得到剛發佈的內容。
+4. 用另一位學生登入：不應該看得到上面那則回饋。**這一步不能省。**
+
+### 回滾（要全部拿掉時）
+
+先請顧問把 `FEEDBACK_ENABLED` 改回 `false` 並推送。再在 SQL Editor 開新查詢，貼上並按 **Run**。**這會刪掉所有已存的分數和留言，無法復原。**
+
+```sql
+drop table if exists attempt_feedback;
+drop table if exists decision_feedback;
+drop function if exists supervises_attempt(uuid);
+drop function if exists owns_attempt(uuid);
+drop function if exists supervises_decision(uuid);
+drop function if exists owns_decision(uuid);
+drop function if exists feedback_stamp();
+drop function if exists audit_feedback_release();
+```
+
+操作紀錄（`audit_log` 裡「誰、何時發佈了哪一筆」）會保留，裡面沒有分數和留言。
+
+### 未證實／限制（D 部分）
+
+- 資料庫規則只在行程內的 Postgres（pglite）測過，**沒有在真實的 Supabase 上跑過**。D4 的第 4 步就是補這個。
+- 走讀決策點的回饋，資料表和規則已建好，但**介面還沒做**。
+- 分數標籤和介面文字是草稿，你沒審過。

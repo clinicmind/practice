@@ -22,6 +22,7 @@ import { LevelGate, ModuleGate } from './routes/ModuleGate';
 import { ModulePage } from './routes/ModulePage';
 import { NotFound } from './routes/NotFound';
 import { ReportsProvider, useReportsEnabled, type ReportsApi } from './reports/ReportsContext';
+import { FeedbackProvider, useFeedbackEnabled } from './feedback/FeedbackContext';
 import { ReflectPage } from './routes/ReflectPage';
 import { StagePage } from './routes/StagePage';
 import { WalkthroughPage } from './routes/WalkthroughPage';
@@ -29,6 +30,7 @@ import { RouteRobots } from './seo/PageMeta';
 import { DEFAULT_STAGE } from './stages';
 
 // The supervisor and report screens are not part of a student's first visit: they load when opened.
+const FeedbackPage = lazy(() => import('./feedback/FeedbackPage').then((m) => ({ default: m.FeedbackPage })));
 const NewReportPage = lazy(() => import('./routes/reports/NewReportPage').then((m) => ({ default: m.NewReportPage })));
 const ReportPage = lazy(() => import('./routes/reports/ReportPage').then((m) => ({ default: m.ReportPage })));
 const ReportsPage = lazy(() => import('./routes/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })));
@@ -50,7 +52,7 @@ function LegacyModuleRedirect() {
  * null/undefined for local mode, where the app behaves exactly as in phase 1.
  * `storage` is the Storage `store` writes to; it is cleared after a successful import.
  */
-export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false, ambience }: {
+export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false, feedbackEnabled = false, ambience }: {
   store: ProgressStore; wasReset?: boolean; backend?: Backend | null; storage?: Storage;
   /** Reports are hidden unless this is true: no link, and the report routes do not exist. */
   reportsEnabled?: boolean; reportsApi?: Partial<ReportsApi>;
@@ -58,6 +60,8 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
   aiEnabled?: boolean; aiClient?: AiFeedbackClient;
   /** Optional student extras (revise once more, supervision prep sheet, mixed review). Hidden unless true: no UI, no routes, no code loaded. */
   extrasEnabled?: boolean;
+  /** Supervisor scores and comments, and the student's Feedback page. Hidden unless true: no UI, no route, no request to the new tables. */
+  feedbackEnabled?: boolean;
   /** The sound controller. Tests pass one with a stand-in engine; the app makes its own. */
   ambience?: AmbienceController;
 }) {
@@ -65,7 +69,9 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
     <ReportsProvider enabled={reportsEnabled} api={reportsApi}>
       <AiProvider enabled={aiEnabled} client={aiClient}>
         <ExtrasProvider enabled={extrasEnabled}>
-          <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} ambience={ambience} />
+          <FeedbackProvider enabled={feedbackEnabled}>
+            <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} ambience={ambience} />
+          </FeedbackProvider>
         </ExtrasProvider>
       </AiProvider>
     </ReportsProvider>
@@ -98,6 +104,8 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
   // A self-study guest has no account: the report routes do not exist for them (supervisor routes already refuse them).
   const reports = useReportsEnabled() && useAuth().status !== 'guest';
   const extras = useExtrasEnabled();
+  // Students only: a supervisor, a self-study guest and local mode have no Feedback page (the route does not exist).
+  const feedback = useFeedbackEnabled() && useAuth().status === 'student';
   return (
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -114,6 +122,7 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
             {extras && LazyPrepPage && <Route path="/supervision-prep" element={<Suspense fallback={null}><LazyPrepPage /></Suspense>} />}
             {extras && LazyReviewPage && <Route path="/review" element={<Suspense fallback={null}><LazyReviewPage /></Suspense>} />}
             {extras && LazyProgressPage && <Route path="/progress" element={<Suspense fallback={null}><LazyProgressPage /></Suspense>} />}
+            {feedback && <Route path="/feedback" element={<Suspense fallback={null}><FeedbackPage /></Suspense>} />}
             {reports && <Route path="/reports" element={<ReportsPage />} />}
             {reports && <Route path="/reports/new" element={<NewReportPage />} />}
             {reports && <Route path="/reports/:id" element={<ReportPage />} />}

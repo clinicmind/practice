@@ -6,6 +6,7 @@ import { zhHant } from '../src/i18n/zh-Hant';
 // Accessibility and phone checks on the production build (port 4173, fixture content) and, for the supervisor
 // screens, on the e2e build with a seeded stand-in backend (port 4177). All text is fictional.
 const SUP = 'http://127.0.0.1:4177';
+const FEEDBACK = 'http://127.0.0.1:4182'; // supervisor scoring and student feedback switched on, stand-in backend
 const GUEST = 'http://127.0.0.1:4180'; // cloud mode, nobody signed in: the public entry page and self-study (see playwright.config.ts)
 const RESPONSE = 'A response that is long enough to count. 這是一段足夠長的回應內容。';
 const LOCALES = ['en', 'zh-Hant'] as const;
@@ -143,6 +144,57 @@ for (const locale of LOCALES) {
             for (const s of await smallTargets(page)) found.push(`${path}: small target ${s}`);
           }
         }
+        expect(found).toEqual([]);
+      });
+
+      test('supervisor scoring and student feedback screens: no axe violations, nothing sideways, targets 44px', async ({ page }) => {
+        const T = locale === 'en' ? en : zhHant;
+        const found: string[] = [];
+        const check = async (name: string) => {
+          for (const v of await violations(page)) found.push(`${name}: ${v}`);
+          if (width === 320) {
+            await noOverflow(page);
+            for (const s of await smallTargets(page)) found.push(`${name}: small target ${s}`);
+          }
+        };
+        // Supervisor: move by links, the stand-in backend lives in the page.
+        await page.addInitScript(() => sessionStorage.setItem('e2e-fake-user', 'fb-sup'));
+        await page.goto(FEEDBACK + '/supervisor');
+        await page.getByRole('columnheader', { name: T.feedback.cohort.colPending }).waitFor();
+        await check('cohort with the to-score column');
+        await page.getByRole('button', { name: T.feedback.export.button }).click();
+        await check('export warning');
+        await page.getByRole('button', { name: T.feedback.export.cancel }).click();
+        await page.getByRole('table').getByRole('link', { name: 'Bea' }).click();
+        await page.locator('.attempt-list > li').first().waitFor();
+        await check('student page with scoring');
+        await page.getByRole('button', { name: T.feedback.supervisor.releaseAll(1) }).click();
+        await check('release-all confirmation');
+      });
+
+      test('student feedback page and card: no axe violations, nothing sideways, targets 44px', async ({ page }) => {
+        const T = locale === 'en' ? en : zhHant;
+        const found: string[] = [];
+        const check = async (name: string) => {
+          for (const v of await violations(page)) found.push(`${name}: ${v}`);
+          if (width === 320) {
+            await noOverflow(page);
+            for (const s of await smallTargets(page)) found.push(`${name}: small target ${s}`);
+          }
+        };
+        await page.addInitScript(() => sessionStorage.setItem('e2e-fake-user', 'fb-student'));
+        await page.goto(FEEDBACK + '/');
+        await page.getByRole('link', { name: T.feedback.navNew(1) }).waitFor();
+        await check('home with the Feedback link');
+        await page.getByRole('link', { name: T.feedback.navNew(1) }).click();
+        await page.getByText(T.feedback.student.newBadge, { exact: true }).waitFor();
+        await check('feedback page');
+        await page.getByRole('link', { name: T.feedback.student.openQuestion }).click();
+        const previous = page.getByRole('button', { name: T.drill.previous });
+        await previous.waitFor();
+        for (let i = 0; i < 3 && (await page.getByRole('heading', { name: T.feedback.student.cardHeading }).count()) === 0 && (await previous.count()) > 0; i++) await previous.click();
+        await page.getByRole('heading', { name: T.feedback.student.cardHeading }).waitFor();
+        await check('drill with the feedback card');
         expect(found).toEqual([]);
       });
     });

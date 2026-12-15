@@ -13,6 +13,9 @@ import { DEFAULT_STAGE } from '../../stages';
 import { loadCourse, type CohortInfo, type Course, type CourseStage, type StudentSummary } from '../../supervisor/api';
 import { useSupervisorApi } from '../../supervisor/SupervisorContext';
 import { GuideDrawer, TriagePanel, useTriageData, type TriageState } from './Triage';
+import { useFeedbackEnabled } from '../../feedback/FeedbackContext';
+import { ExportPanel } from '../../feedback/ExportPanel';
+import { usePending, type Pending } from '../../feedback/pending';
 
 /** Local calendar date as YYYY-MM-DD, comparable as a string with a date input's value. */
 function todayLocal(): string {
@@ -81,6 +84,19 @@ function InviteCode({ code }: { code: string }) {
       <button type="button" className="btn" onClick={() => void copy()}>{t.copyCode}</button>{' '}
       {copied && <span role="status">{t.copied}</span>}
     </p>
+  );
+}
+
+function PendingCell({ pending, id }: { pending: Pending; id: string }) {
+  const f = useT().feedback.cohort;
+  if (pending.status !== 'ready') return <>{f.unavailable}</>;
+  const c = pending.byStudent.get(id) ?? { pending: 0, drafts: 0 };
+  if (c.pending === 0 && c.drafts === 0) return <>{f.none}</>;
+  return (
+    <>
+      {c.pending > 0 && <div>{f.pending(c.pending)}</div>}
+      {c.drafts > 0 && <div className="muted">{f.drafts(c.drafts)}</div>}
+    </>
   );
 }
 
@@ -192,7 +208,7 @@ function StagesPanel({ cohort, stages }: { cohort: CohortInfo; stages: CourseSta
   );
 }
 
-function CohortSection({ cohort, students, course, triage }: { cohort: CohortInfo; students: StudentSummary[]; course: Course; triage: TriageState }) {
+function CohortSection({ cohort, students, course, triage, pending }: { cohort: CohortInfo; students: StudentSummary[]; course: Course; triage: TriageState; pending: Pending }) {
   const s = useT();
   const t = s.supervisor;
   const modules = course.stages.flatMap((st) => st.index.modules).filter((m) => m.reviewed);
@@ -211,6 +227,7 @@ function CohortSection({ cohort, students, course, triage }: { cohort: CohortInf
       {aiOn && LazyAiCohortPanel && <Suspense fallback={null}><LazyAiCohortPanel cohort={cohort} students={students} /></Suspense>}
       {extras && LazyEvidencePanel && students.length > 0 && <Suspense fallback={null}><LazyEvidencePanel cohort={cohort} students={students} course={course} state={triage} /></Suspense>}
       <StagesPanel cohort={cohort} stages={course.stages} />
+      {(pending.status === 'ready' || pending.status === 'loading' || pending.status === 'error') && students.length > 0 && <ExportPanel students={students} course={course} />}
       {students.length === 0 ? (
         <p>{t.noStudents}</p>
       ) : (
@@ -221,6 +238,7 @@ function CohortSection({ cohort, students, course, triage }: { cohort: CohortInf
               <tr>
                 <th scope="col">{t.colStudent}</th>
                 <th scope="col">{t.colLastActive}</th>
+                {pending.status !== 'off' && <th scope="col">{s.feedback.cohort.colPending}</th>}
                 {modules.map((m) => <th scope="col" key={m.slug}>{m.title}</th>)}
               </tr>
             </thead>
@@ -229,6 +247,7 @@ function CohortSection({ cohort, students, course, triage }: { cohort: CohortInf
                 <tr key={s.id}>
                   <th scope="row"><Link to={`/supervisor/students/${s.id}`}>{s.displayName}</Link></th>
                   <td>{s.lastActiveAt ? s.lastActiveAt.slice(0, 10) : t.neverActive}</td>
+                  {pending.status !== 'off' && <td><PendingCell pending={pending} id={s.id} /></td>}
                   {modules.map((m) => <td key={m.slug}><ProgressCell student={s} slug={m.slug} /></td>)}
                 </tr>
               ))}
@@ -257,6 +276,7 @@ export function CohortPage() {
 
   // The "look at this first" blocks load after the page itself and fail on their own.
   const triage = useTriageData(api, state.status === 'ready' ? state.course : null);
+  const pending = usePending(api, useFeedbackEnabled() && state.status === 'ready', tick);
 
   useEffect(() => {
     let live = true;
@@ -289,6 +309,8 @@ export function CohortPage() {
       )}
       {aiAvailable && LazyAiUsagePanel && cohorts.some((c) => c.aiEnabled) && <Suspense fallback={null}><LazyAiUsagePanel /></Suspense>}
       {aiAvailable && LazyAiManualPanel && <Suspense fallback={null}><LazyAiManualPanel /></Suspense>}
+      {pending.status === 'missing' && <p role="status" className="notice">{s.feedback.supervisor.needsMigration}</p>}
+      {pending.status === 'error' && <p role="alert" className="error">{s.feedback.supervisor.loadError}</p>}
       {cohorts.length === 0 ? (
         <section aria-labelledby="create-h">
           <Illustration name="empty-cohort" className="empty-art" sizes="15rem" />
@@ -298,7 +320,7 @@ export function CohortPage() {
       ) : (
         <>
           {cohorts.map((c) => (
-            <CohortSection key={c.id} cohort={c} course={course} triage={triage} students={students.filter((s) => s.cohortId === c.id)} />
+            <CohortSection key={c.id} cohort={c} course={course} triage={triage} pending={pending} students={students.filter((s) => s.cohortId === c.id)} />
           ))}
           <details>
             <summary>{t.createAnother}</summary>

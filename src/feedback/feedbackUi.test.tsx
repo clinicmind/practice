@@ -1,0 +1,280 @@
+import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+import { en } from '../i18n/en';
+import { zhHant } from '../i18n/zh-Hant';
+import { LOCALE_KEY } from '../i18n';
+import { buildFixture, renderCloud, serve } from '../test/appHarness';
+import { createFakeDb, type FakeDb } from '../test/fakeDb';
+import { createFakeBackend, type FakeBackend } from '../test/fakeSupabase';
+import { addAttempt, ALICE, BEA, SUP, seedCohort } from '../test/seedCohort';
+
+// Supervisor scores and comments, and the student's Feedback page. All names and text are fictional.
+const t = en.feedback;
+let built = '';
+beforeAll(async () => { built = await buildFixture('ok-reviewed'); });
+let db: FakeDb;
+beforeEach(() => {
+  sessionStorage.clear();
+  localStorage.clear();
+  serve(built);
+  db = createFakeDb();
+  seedCohort(db);
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const supervisor = () => createFakeBackend({ userId: SUP, db });
+const student = (id: string) => {
+  const p = db.tables.profiles.find((r) => r.id === id)!;
+  return createFakeBackend({ userId: id, profile: { id, role: 'student', display_name: String(p.display_name), cohort_id: 'c1' }, db });
+};
+const fb = (attemptId: string, o: Record<string, unknown> = {}) => {
+  db.tables.attempt_feedback!.push({
+    id: `fb-${attemptId}`, attempt_id: attemptId, author_id: SUP, score: 3, comment: '測試留言 AAA', status: 'released',
+    created_at: '2026-12-01T10:00:00.000Z', updated_at: '2026-12-01T10:00:00.000Z', released_at: '2026-12-01T10:00:00.000Z', ...o,
+  });
+};
+const bea = () => {
+  addAttempt(db, { user: BEA, item: 'intake-e01', response: '測試回應 AAA', met: [true, false, true], at: '2026-12-01T09:00:00.000Z' });
+  addAttempt(db, { user: BEA, item: 'intake-e02', response: '測試回應 BBB', met: [true, true, true], at: '2026-12-02T09:00:00.000Z' });
+  return db.tables.attempts!.filter((a) => a.user_id === BEA).map((a) => String(a.id));
+};
+const items = async () => Array.from((await screen.findByRole('list', { name: en.supervisor.attemptsHeading })).children) as HTMLElement[];
+
+describe('supervisor: scoring on the student page', () => {
+  test('with the switch off there is no scoring and the new table is never read', async () => {
+    bea();
+    renderCloud(`/supervisor/students/${BEA}`, supervisor());
+    await items();
+    expect(screen.queryByText(t.supervisor.heading)).not.toBeInTheDocument();
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+    expect(db.reads.map((r) => r.table)).not.toContain('attempt_feedback');
+  });
+
+  test('shows what the student ticked, a score choice, a comment box and the draft note under every response', async () => {
+    bea();
+    renderCloud(`/supervisor/students/${BEA}`, supervisor(), { feedbackEnabled: true });
+    const [newest, oldest] = await items();
+    expect(newest).toHaveTextContent(t.supervisor.heading);
+    expect(within(oldest!).getByText(t.supervisor.selfCheck)).toBeVisible();
+    expect(within(oldest!).getByText('intake-e01 criterion one')).toBeVisible();
+    const group = within(oldest!).getByRole('group', { name: t.supervisor.scoreLegend });
+    expect(within(group).getAllByRole('radio').map((r) => (r as HTMLInputElement).labels![0]!.textContent)).toEqual([
+      `1 ${t.score[1]}`, `2 ${t.score[2]}`, `3 ${t.score[3]}`, `4 ${t.score[4]}`, t.supervisor.noScore,
+    ]);
+    expect(within(oldest!).getByRole('textbox', { name: t.supervisor.commentLabel })).toBeVisible();
+    expect(within(oldest!).getByText(t.state.none)).toBeVisible();
+    expect(screen.getByText(t.supervisor.scoreWordsDraft)).toBeVisible();
+  });
+
+  test('save a draft, then release, then edit after release', async () => {
+    const user = userEvent.setup();
+    const [a1] = bea();
+    renderCloud(`/supervisor/students/${BEA}`, supervisor(), { feedbackEnabled: true });
+    const row = (await items())[1]!;
+    await user.click(within(row).getByRole('radio', { name: `3 ${t.score[3]}` }));
+    await user.type(within(row).getByRole('textbox', { name: t.supervisor.commentLabel }), '測試留言 AAA');
+    await user.click(within(row).getByRole('button', { name: t.supervisor.saveDraft }));
+    expect(await within(row).findByText(t.state.draft)).toBeVisible();
+    expect(db.tables.attempt_feedback).toMatchObject([{ attempt_id: a1, score: 3, comment: '測試留言 AAA', status: 'draft', author_id: SUP }]);
+
+    await user.click(within(row).getByRole('button', { name: t.supervisor.release }));
+    expect(await within(row).findByText(t.state.released)).toBeVisible();
+    expect(db.tables.attempt_feedback![0]).toMatchObject({ status: 'released' });
+    expect(db.tables.attempt_feedback).toHaveLength(1);
+
+    // After release the draft button is gone; saving changes what the student sees and is marked.
+    expect(within(row).queryByRole('button', { name: t.supervisor.saveDraft })).not.toBeInTheDocument();
+    await user.click(within(row).getByRole('radio', { name: `4 ${t.score[4]}` }));
+    await user.click(within(row).getByRole('button', { name: t.supervisor.saveChanges }));
+    expect(await within(row).findByText(t.state.edited)).toBeVisible();
+    expect(db.tables.attempt_feedback![0]).toMatchObject({ score: 4, status: 'released' });
+  });
+
+  test('releasing needs a score or a comment', async () => {
+    const user = userEvent.setup();
+    bea();
+    renderCloud(`/supervisor/students/${BEA}`, supervisor(), { feedbackEnabled: true });
+    const row = (await items())[0]!;
+    await user.click(within(row).getByRole('button', { name: t.supervisor.release }));
+    expect(await within(row).findByText(t.supervisor.nothingToRelease)).toBeVisible();
+    expect(db.tables.attempt_feedback).toHaveLength(0);
+  });
+
+  test('a failed save says so, keeps what was typed, and writes nothing', async () => {
+    const user = userEvent.setup();
+    bea();
+    renderCloud(`/supervisor/students/${BEA}`, supervisor(), { feedbackEnabled: true });
+    const row = (await items())[0]!;
+    const box = within(row).getByRole('textbox', { name: t.supervisor.commentLabel });
+    await user.type(box, '測試留言 AAA');
+    db.failWritesAfter(0);
+    await user.click(within(row).getByRole('button', { name: t.supervisor.saveDraft }));
+    expect(await within(row).findByRole('alert')).toHaveTextContent(t.supervisor.saveError);
+    expect(box).toHaveValue('測試留言 AAA');
+    expect(db.tables.attempt_feedback).toHaveLength(0);
+  });
+
+  test('release all drafts asks first; cancel changes nothing; empty drafts stay drafts', async () => {
+    const user = userEvent.setup();
+    const [a1, a2] = bea();
+    addAttempt(db, { user: BEA, item: 'intake-e03', response: '測試回應 CCC', at: '2026-12-03T09:00:00.000Z' });
+    const a3 = String(db.tables.attempts!.at(-1)!.id);
+    fb(a1!, { status: 'draft', released_at: null });
+    fb(a2!, { status: 'draft', released_at: null, score: null, comment: '' }); // an empty draft
+    fb(a3, { status: 'draft', released_at: null, score: 2, comment: '測試留言 CCC' });
+    renderCloud(`/supervisor/students/${BEA}`, supervisor(), { feedbackEnabled: true });
+    await items();
+    const button = await screen.findByRole('button', { name: t.supervisor.releaseAll(3) });
+    await user.click(button);
+    expect(screen.getByText(t.supervisor.releaseAllConfirm(2, 'Bea'))).toBeVisible();
+    await user.click(screen.getByRole('button', { name: t.supervisor.cancel }));
+    expect(db.tables.attempt_feedback!.every((r) => r.status === 'draft')).toBe(true);
+
+    await user.click(screen.getByRole('button', { name: t.supervisor.releaseAll(3) }));
+    await user.click(screen.getByRole('button', { name: t.supervisor.releaseAllYes }));
+    expect(await screen.findByText(t.supervisor.releasedAll(2))).toBeVisible();
+    expect(screen.getByText(t.supervisor.skippedEmpty(1))).toBeVisible();
+    expect(db.tables.attempt_feedback!.map((r) => r.status)).toEqual(['released', 'draft', 'released']);
+  });
+
+  test('before migration 0009 the page explains and still shows the responses', async () => {
+    bea();
+    db.missingTables.add('attempt_feedback');
+    renderCloud(`/supervisor/students/${BEA}`, supervisor(), { feedbackEnabled: true });
+    expect(await screen.findByText(t.supervisor.needsMigration)).toBeVisible();
+    expect(await items()).toHaveLength(2);
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+  });
+
+  test('the supervisor pages say it in Chinese too', async () => {
+    localStorage.setItem(LOCALE_KEY, 'zh-Hant');
+    bea();
+    renderCloud(`/supervisor/students/${BEA}`, supervisor(), { feedbackEnabled: true });
+    await screen.findByRole('list', { name: zhHant.supervisor.attemptsHeading });
+    expect(screen.getAllByText(zhHant.feedback.supervisor.heading).length).toBe(2);
+    expect(screen.getAllByRole('radio', { name: `3 ${zhHant.feedback.score[3]}` }).length).toBe(2);
+    expect(screen.getByText(zhHant.feedback.supervisor.scoreWordsDraft)).toBeVisible();
+  });
+});
+
+describe('supervisor: the cohort page', () => {
+  test('a "to score" column counts responses with no feedback, and drafts', async () => {
+    const [a1] = bea();
+    addAttempt(db, { user: ALICE, item: 'intake-e02', response: '測試回應 DDD', at: '2026-12-04T09:00:00.000Z' });
+    fb(a1!, { status: 'draft', released_at: null });
+    renderCloud('/supervisor', supervisor(), { feedbackEnabled: true });
+    const table = await screen.findByRole('table', { name: en.supervisor.progressCaption('Spring cohort') });
+    expect(within(table).getByRole('columnheader', { name: t.cohort.colPending })).toBeVisible();
+    const rowOf = (name: string) => within(table).getByRole('link', { name }).closest('tr') as HTMLElement;
+    // Alice: 8 seeded responses + 1 new, none scored. Bea: 2 responses, one with a draft.
+    await waitFor(() => expect(rowOf('Alice')).toHaveTextContent(t.cohort.pending(9)));
+    expect(rowOf('Bea')).toHaveTextContent(t.cohort.pending(1));
+    expect(rowOf('Bea')).toHaveTextContent(t.cohort.drafts(1));
+  });
+
+  test('with the switch off there is no column and no read of the new table', async () => {
+    bea();
+    renderCloud('/supervisor', supervisor());
+    await screen.findByRole('table', { name: en.supervisor.progressCaption('Spring cohort') });
+    expect(screen.queryByRole('columnheader', { name: t.cohort.colPending })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: t.export.button })).not.toBeInTheDocument();
+    expect(db.reads.map((r) => r.table)).not.toContain('attempt_feedback');
+  });
+
+  describe('CSV export', () => {
+    let saved: Blob[] = [];
+    beforeEach(() => {
+      saved = [];
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {}); // jsdom cannot follow a download link
+      vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: (b: Blob) => { saved.push(b); return 'blob:test'; }, revokeObjectURL: () => {} }));
+    });
+    const bytes = (b: Blob) => new Promise<Uint8Array>((res) => { const r = new FileReader(); r.onload = () => res(new Uint8Array(r.result as ArrayBuffer)); r.readAsArrayBuffer(b); });
+
+    test('warns first; cancel downloads nothing; confirm downloads one file with the responses and scores', async () => {
+      const user = userEvent.setup();
+      const [a1] = bea();
+      fb(a1!, { score: 4, comment: '測試留言 AAA' });
+      renderCloud('/supervisor', supervisor(), { feedbackEnabled: true });
+      await user.click(await screen.findByRole('button', { name: t.export.button }));
+      expect(screen.getByText(t.export.warning)).toBeVisible();
+      await user.click(screen.getByRole('button', { name: t.export.cancel }));
+      expect(saved).toHaveLength(0);
+      expect(screen.queryByText(t.export.warning)).not.toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: t.export.button }));
+      await user.click(screen.getByRole('button', { name: t.export.confirm }));
+      expect(await screen.findByText(t.export.done)).toBeVisible();
+      expect(saved).toHaveLength(1);
+      const raw = await bytes(saved[0]!);
+      expect([...raw.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]); // the byte order mark Excel needs to read Chinese
+      const csv = new TextDecoder('utf-8', { ignoreBOM: true }).decode(raw);
+      expect(csv.startsWith('\uFEFF' + t.export.headers.join(','))).toBe(true);
+      expect(csv).toContain('測試回應 AAA');
+      expect(csv).toContain(',4,測試留言 AAA,Released to the student');
+      expect(csv).toContain("Alice's thoughtful reply number 1");
+    });
+  });
+});
+
+describe('students', () => {
+  const home = async (id: string, path = '/') => { renderCloud(path, student(id), { feedbackEnabled: true }); };
+
+  test('the Feedback page lists only released feedback, marks new ones, and the mark is gone next time', async () => {
+    const [a1, a2] = bea();
+    fb(a1!, { score: 3, comment: '測試留言 AAA' });
+    fb(a2!, { status: 'draft', released_at: null, comment: 'DRAFT SHOULD NOT SHOW' });
+    const { unmount } = (renderCloud('/feedback', student(BEA), { feedbackEnabled: true }), { unmount: () => {} });
+    expect(await screen.findByRole('heading', { level: 1, name: t.student.pageHeading })).toBeVisible();
+    expect(await screen.findByText('測試留言 AAA')).toBeVisible();
+    expect(screen.getByText(t.scoreLine(3, t.score[3]))).toBeVisible();
+    expect(screen.getByText(t.student.newBadge)).toBeVisible();
+    expect(screen.queryByText('DRAFT SHOULD NOT SHOW')).not.toBeInTheDocument();
+    expect(screen.getByText('測試回應 AAA')).toBeVisible(); // the student's own response, for context
+    unmount();
+  });
+
+  test('the home page links to Feedback with the number of new ones', async () => {
+    const [a1, a2] = bea();
+    fb(a1!); fb(a2!);
+    await home(BEA);
+    expect(await screen.findByRole('link', { name: t.navNew(2) })).toHaveAttribute('href', '/feedback');
+  });
+
+  test('a question that has released feedback shows the feedback card; a draft shows nothing', async () => {
+    const [a1, a2] = bea();
+    fb(a1!, { score: 2, comment: '測試留言 AAA' });
+    fb(a2!, { status: 'draft', released_at: null, comment: 'DRAFT SHOULD NOT SHOW' });
+    const user = userEvent.setup();
+    await home(BEA, '/s/foundations/m/intake/drills/easy');
+    // The page opens on the first question with no answer yet (the third); go back to the ones that have feedback.
+    await user.click(await screen.findByRole('button', { name: en.drill.previous }));
+    expect(screen.queryByRole('heading', { name: t.student.cardHeading })).not.toBeInTheDocument(); // intake-e02: only a draft
+    await user.click(screen.getByRole('button', { name: en.drill.previous }));
+    expect(await screen.findByRole('heading', { name: t.student.cardHeading })).toBeVisible();
+    expect(screen.getByText('測試留言 AAA')).toBeVisible();
+    expect(screen.getByText(t.scoreLine(2, t.score[2]))).toBeVisible();
+    expect(screen.queryByText('DRAFT SHOULD NOT SHOW')).not.toBeInTheDocument();
+  });
+
+  test('the page asks only for released rows (who may read which row is decided by the database, tested in supabase/tests)', async () => {
+    await home(ALICE, '/feedback');
+    expect(await screen.findByText(t.student.empty)).toBeVisible();
+    expect(db.reads.filter((r) => r.table === 'attempt_feedback').every((r) => r.filters.some(([c, v]) => c === 'status' && v === 'released'))).toBe(true);
+    expect(db.reads.some((r) => r.table === 'attempt_feedback')).toBe(true);
+  });
+
+  test('with the switch off there is no link, no route and no read of the new table', async () => {
+    const [a1] = bea();
+    fb(a1!);
+    renderCloud('/', student(BEA));
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('link', { name: /Feedback/ })).not.toBeInTheDocument();
+    expect(db.reads.map((r) => r.table)).not.toContain('attempt_feedback');
+  });
+
+  test('a supervisor has no Feedback page', async () => {
+    renderCloud('/feedback', supervisor(), { feedbackEnabled: true });
+    expect(await screen.findByRole('heading', { level: 1 })).not.toHaveTextContent(t.student.pageHeading);
+  });
+});

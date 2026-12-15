@@ -15,6 +15,8 @@ import type { Attempt, NewAttempt } from '../progress/types';
 import { modulePath, useStageParam } from '../stages';
 import { useStore } from '../StoreContext';
 import { FallbackNotice, useGateOptional } from './ModuleGate';
+import { FeedbackCard } from '../feedback/FeedbackCard';
+import { useReleasedFeedback, useStudentFeedbackApi } from '../feedback/FeedbackContext';
 
 /** The card shown when a level is finished. It also rings the soft completion bell, if a soundscape is playing. */
 function LevelDone() {
@@ -45,6 +47,8 @@ export function DrillsPage() {
   const [index, setIndex] = useState(0);
   const [error, setError] = useState(false);
   const [reload, setReload] = useState(0);
+  // Supervisor feedback: only for a signed-in student with the switch on (otherwise the api is null and nothing is requested).
+  const released = useReleasedFeedback(useStudentFeedbackApi(), 0);
 
   const questionRef = useRef<HTMLParagraphElement>(null);
   // Focus follows the learner's own Next/Previous; reopening on the right question after a reload does not take it.
@@ -151,6 +155,11 @@ export function DrillsPage() {
             onNext={() => goTo(1)}
             onReauth={() => void reauth()}
           />
+          {released.status === 'ready' && (() => {
+            const mine = new Set(attempts.filter((a) => a.itemId === drill.id).map((a) => a.id));
+            const row = released.rows.filter((r) => mine.has(r.attemptId)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+            return row ? <FeedbackCard row={row} /> : null;
+          })()}
         </>
       ) : (
         <LevelDone />

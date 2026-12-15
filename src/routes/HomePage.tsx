@@ -8,6 +8,7 @@ import { useT } from '../i18n';
 import { stagePath } from '../stages';
 import { useStageList } from '../useStageList';
 import { ErrorBlock } from './ModuleGate';
+import { FeedbackLink } from '../feedback/FeedbackLink';
 import { StagePage } from './StagePage';
 
 /**
@@ -22,7 +23,7 @@ export function HomePage() {
   const guest = useAuth().status === 'guest';
   const cards = extras && LazyHomeCards ? <Suspense fallback={null}><LazyHomeCards /></Suspense> : null;
   // Self-study home: a small quiet picture, no text of its own (the notice above already says what self-study is).
-  const withArt = guest ? <>{<Illustration name="self-study" className="self-study-art" sizes="5rem" />}{cards}</> : cards;
+  const withArt = guest ? <>{<Illustration name="self-study" className="self-study-art" sizes="5rem" />}{cards}</> : <><FeedbackLink />{cards}</>;
   if (state.status === 'loading') return <p>{s.common.loading}</p>;
   if (state.status === 'error') return <ErrorBlock message={s.stage.loadError} onRetry={state.reload} />;
   if (state.entries.length <= 1) return <StagePage extra={withArt} />;

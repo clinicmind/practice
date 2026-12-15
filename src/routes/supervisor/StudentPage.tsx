@@ -9,6 +9,10 @@ import { loadCourse, type Course, type StudentDetail } from '../../supervisor/ap
 import { directionOf, type AiDisagreement, type AiEvaluation } from '../../supervisor/aiSummary';
 import { flagAttempts, type Flag } from '../../supervisor/flags';
 import { useSupervisorApi } from '../../supervisor/SupervisorContext';
+import { FeedbackForm } from '../../feedback/FeedbackForm';
+import { useFeedbackEnabled } from '../../feedback/FeedbackContext';
+import { canRelease, type FeedbackRow } from '../../feedback/model';
+import { isMissingTable } from '../../progress/storeError';
 
 const Heading = ({ level, children }: { level: 3 | 4; children: ReactNode }) => (level === 3 ? <h3>{children}</h3> : <h4>{children}</h4>);
 const day = (iso: string) => iso.slice(0, 10);
@@ -16,6 +20,8 @@ const day = (iso: string) => iso.slice(0, 10);
 /** What the AI said about this student's responses. 'error': the read failed, which must not break the page. */
 type StudentAi = { evals: AiEvaluation[]; diffs: AiDisagreement[] } | 'error' | null;
 type Loaded = { detail: StudentDetail; course: Course; models: Record<string, Model>[]; modelsMissing: boolean; ai: StudentAi };
+/** This student's scores and comments, keyed by response id. 'missing': migration 0009 is not applied. */
+type FbState = { status: 'off' } | { status: 'ready'; rows: Map<string, FeedbackRow> } | { status: 'missing' } | { status: 'error' };
 type State = { status: 'loading' } | { status: 'error' } | { status: 'missing' } | ({ status: 'ready' } & Loaded);
 
 export function StudentPage() {
@@ -28,6 +34,10 @@ export function StudentPage() {
   const [tick, setTick] = useState(0);
   const [busy, setBusy] = useState(false);
   const [grantError, setGrantError] = useState(false);
+  const feedbackOn = useFeedbackEnabled();
+  const [fb, setFb] = useState<FbState>({ status: 'off' });
+  const [confirmAll, setConfirmAll] = useState(false);
+  const [bulk, setBulk] = useState<null | { released: number; skipped: number } | 'error'>(null);
   const reload = useCallback(() => setTick((n) => n + 1), []);
 
   useEffect(() => {
@@ -64,10 +74,20 @@ export function StudentPage() {
           ai = 'error';
         }
       }
-      if (live) setState({ status: 'ready', detail, course, models, modelsMissing, ai });
+      // Scores and comments: only when the switch is on. A failure here is shown as a note; the responses still show.
+      let fbNext: FbState = { status: 'off' };
+      if (feedbackOn) {
+        try {
+          const mine = new Set(detail.attempts.map((a) => a.id));
+          fbNext = { status: 'ready', rows: new Map((await api.listFeedback()).filter((r) => mine.has(r.attemptId)).map((r) => [r.attemptId, r])) };
+        } catch (e) {
+          fbNext = { status: isMissingTable(e) ? 'missing' : 'error' };
+        }
+      }
+      if (live) { setFb(fbNext); setState({ status: 'ready', detail, course, models, modelsMissing, ai }); }
     })().catch(() => live && setState({ status: 'error' }));
     return () => { live = false; };
-  }, [api, id, tick, aiAvailable]);
+  }, [api, id, tick, aiAvailable, feedbackOn]);
 
   const loaded = state.status === 'ready' ? state : null;
   const flagsByAttempt = useMemo(() => {
@@ -103,6 +123,31 @@ export function StudentPage() {
       reload();
     } catch {
       setGrantError(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const tf = s.feedback.supervisor;
+  const fbRows = fb.status === 'ready' ? fb.rows : null;
+  async function saveFeedback(attemptId: string, input: { score: FeedbackRow['score']; comment: string }, release: boolean) {
+    const saved = await api.saveFeedback(attemptId, input, release, fbRows?.get(attemptId) ?? null);
+    setFb((cur) => (cur.status === 'ready' ? { status: 'ready', rows: new Map(cur.rows).set(attemptId, saved) } : cur));
+  }
+  const drafts = fbRows ? [...fbRows.values()].filter((r) => r.status === 'draft') : [];
+  async function releaseAll() {
+    if (!fbRows) return;
+    setConfirmAll(false);
+    setBusy(true);
+    setBulk(null);
+    try {
+      const result = await api.releaseDrafts(drafts);
+      setBulk(result);
+      const next = await api.listFeedback();
+      const mine = new Set(detail.attempts.map((a) => a.id));
+      setFb({ status: 'ready', rows: new Map(next.filter((r) => mine.has(r.attemptId)).map((r) => [r.attemptId, r])) });
+    } catch {
+      setBulk('error');
     } finally {
       setBusy(false);
     }
@@ -170,6 +215,26 @@ export function StudentPage() {
         <p className="muted">{t.flagsNote}</p>
         {modelsMissing && <p role="status" className="notice">{t.modelsMissing}</p>}
         {ai === 'error' && <p role="alert" className="error">{ta.loadError}</p>}
+        {fb.status === 'missing' && <p role="status" className="notice">{tf.needsMigration}</p>}
+        {fb.status === 'error' && <p role="alert" className="error">{tf.loadError}</p>}
+        {fbRows && newest.length > 0 && (
+          <div className="fb-bulk">
+            <p className="muted">{tf.scoreWordsDraft}</p>
+            {confirmAll ? (
+              <div role="group" aria-label={tf.releaseAll(drafts.length)}>
+                <p>{tf.releaseAllConfirm(drafts.filter((r) => canRelease(r.score, r.comment)).length, detail.displayName)}</p>
+                <button type="button" className="btn primary" disabled={busy} onClick={() => void releaseAll()}>{tf.releaseAllYes}</button>{' '}
+                <button type="button" className="btn" onClick={() => setConfirmAll(false)}>{tf.cancel}</button>
+              </div>
+            ) : (
+              <button type="button" className="btn" disabled={busy || drafts.length === 0} onClick={() => { setBulk(null); setConfirmAll(true); }}>
+                {drafts.length === 0 ? tf.releaseAllNone : tf.releaseAll(drafts.length)}
+              </button>
+            )}
+            {bulk === 'error' && <p role="alert" className="error">{tf.saveError}</p>}
+            {bulk && bulk !== 'error' && <p role="status"><span>{tf.releasedAll(bulk.released)}</span>{bulk.skipped > 0 && <>{' '}<span>{tf.skippedEmpty(bulk.skipped)}</span></>}</p>}
+          </div>
+        )}
         {newest.length === 0 ? (
           <p>{t.noAttempts}</p>
         ) : (
@@ -184,6 +249,7 @@ export function StudentPage() {
                     {!drill && <> · {t.unknownItem}</>}
                   </p>
                   <blockquote>{a.response}</blockquote>
+                  {fbRows && <p className="muted">{tf.selfCheck}</p>}
                   <ul>
                     {a.criteriaMet.map((met, i) => (
                       <li key={i}>
@@ -196,6 +262,7 @@ export function StudentPage() {
                     <p key={f.reason}><span className="badge flag">{t.flagPrefix} {t.flags[f.reason]}</span></p>
                   ))}
                   {ai && ai !== 'error' && <AiMarks attemptId={a.id} ai={ai} criteria={drill?.criteria} />}
+                  {fbRows && <FeedbackForm key={a.id} attemptId={a.id} row={fbRows.get(a.id) ?? null} onSave={(input, release) => saveFeedback(a.id, input, release)} />}
                 </li>
               );
             })}
