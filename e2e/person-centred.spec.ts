@@ -112,6 +112,21 @@ for (const [loc, s] of Object.entries(LOCALES)) {
         await expect(page.getByRole('heading', { level: 1, name: d.log.heading })).toBeVisible();
         await shot(page, `${loc}-${vp}-11-log`);
       });
+
+      test('the five-minute warm-up, from a level and back', async ({ page }) => {
+        const w = s.deliberate.warmup;
+        await page.goto('/s/foundations/m/ethics/drills/easy');
+        await page.getByRole('link', { name: w.levelLink }).click();
+        await expect(page.getByRole('heading', { level: 1, name: w.heading })).toBeVisible();
+        await shot(page, `${loc}-${vp}-12-warmup-step1`);
+        for (let i = 0; i < 3; i++) await page.getByRole('button', { name: w.next }).click();
+        await page.getByRole('textbox', { name: w.steps[3].title }).fill(loc === 'en' ? 'It sounds like it hurt to be brushed off.' : '聽起來，被這樣帶過讓你有點難受。');
+        await page.getByRole('button', { name: w.finish }).click();
+        await expect(page.getByText(w.example.reply)).toBeVisible();
+        await shot(page, `${loc}-${vp}-13-warmup-reply`);
+        await page.getByRole('link', { name: w.back }).click();
+        await expect(page).toHaveURL(/\/s\/foundations\/m\/ethics\/drills\/easy$/);
+      });
     });
   }
 }

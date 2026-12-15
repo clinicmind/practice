@@ -132,6 +132,9 @@ export function DrillsPage() {
       </h1>
       <FallbackNotice />
       <p className="progress-line"><Meter met={met} total={drills.length} /> <span aria-live="polite">{s.drillsPage.progress(met, drills.length)}</span></p>
+      {deliberate && drill && index === 0 && !aim && (
+        <p className="warmup-link"><Link to={`/practice/warmup?from=${encodeURIComponent(here.pathname)}`}>{s.deliberate.warmup.levelLink}</Link></p>
+      )}
       {deliberate && drill && <AimBox aim={aim} onSet={setAim} open={index === 0} />}
       {drill ? (
         <>

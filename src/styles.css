@@ -617,3 +617,27 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 }
 .dp-art { width: 100%; max-width: 18rem; margin: 0 0 1rem; border-radius: 12px; }
 .prologue-card > .btn { justify-self: start; }
+
+/* The five-minute warm-up: the moment stays in view above each step; the minute is a slow line, never a lock. */
+.warmup-link { margin: 0 0 0.75rem; font-size: 0.95rem; }
+.dp-warmup { margin: -0.75rem 0 1.5rem; }
+.warmup-scene { margin: 0 0 1.5rem; padding: 1rem 1.15rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.warmup-scene-h { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+.warmup-speech { font-family: var(--serif); font-size: 1.15rem; line-height: 1.55; margin: 0 0 0.5rem; }
+.warmup-cue { font-style: italic; color: var(--muted); margin: 0 0 0.5rem; padding-left: 0.75rem; }
+.warmup-scene > :last-child { margin-bottom: 0; }
+.warmup-step h2 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin: 0.1rem 0 0.4rem; }
+.warmup-step h2:focus { outline: none; }
+.warmup-count { margin: 0; font-size: 0.88rem; }
+.warmup-minute { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; margin: 0.9rem 0 0.3rem; }
+.warmup-minute span { display: block; height: 100%; width: 100%; background: var(--pine); transform-origin: left; transform: scaleX(1); }
+.warmup-minute-note { font-size: 0.85rem; margin: 0 0 0.75rem; }
+.warmup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 1rem 0 0; }
+.warmup-yours { border-left: 3px solid var(--line); padding: 0.1rem 0 0.1rem 0.8rem; font-family: var(--serif); font-size: 1.05rem; color: var(--muted); white-space: pre-wrap; }
+.warmup-reply { margin: 0.75rem 0; border-left: 3px solid var(--pine); padding: 0.2rem 0 0.2rem 0.9rem; }
+.warmup-reply p { font-family: var(--serif); font-size: 1.15rem; line-height: 1.55; margin: 0; }
+.warmup-source { font-size: 0.82rem; margin-top: 2rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .warmup-minute span { transform: scaleX(0); animation: warmup-minute 60s linear forwards; }
+}
+@keyframes warmup-minute { to { transform: scaleX(1); } }
