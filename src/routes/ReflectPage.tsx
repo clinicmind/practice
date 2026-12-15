@@ -7,6 +7,7 @@ import type { Reflection } from '../progress/types';
 import { modulePath } from '../stages';
 import { useStore } from '../StoreContext';
 import { FallbackNotice, useGate } from './ModuleGate';
+import { PrologueLetter } from '../prologue/PrologueLetter';
 
 function PromptForm({ moduleSlug, promptId, text, entries, onSave }: {
   moduleSlug: string; promptId: string; text: string; entries: Reflection[]; onSave: (promptId: string, value: string) => Promise<void>;
@@ -90,6 +91,7 @@ export function ReflectPage() {
       </div>
       <FallbackNotice />
       <p className="muted">{t.prepRelation}</p>
+      <PrologueLetter slug={slug} />
       {bundle.meta.reflection_prompts.map((p) => (
         <PromptForm key={p.id} moduleSlug={slug} promptId={p.id} text={p.text} entries={entries.filter((e) => e.promptId === p.id)} onSave={save} />
       ))}

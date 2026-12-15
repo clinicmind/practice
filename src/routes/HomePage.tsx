@@ -10,6 +10,8 @@ import { useStageList } from '../useStageList';
 import { ErrorBlock } from './ModuleGate';
 import { FeedbackLink } from '../feedback/FeedbackLink';
 import { StagePage } from './StagePage';
+import { PrologueCard } from '../prologue/PrologueCard';
+import { DeliberateHomeLink } from '../deliberate/HomeLink';
 
 /**
  * With one stage the home page is that stage's page, exactly as before stages existed.
@@ -23,7 +25,9 @@ export function HomePage() {
   const guest = useAuth().status === 'guest';
   const cards = extras && LazyHomeCards ? <Suspense fallback={null}><LazyHomeCards /></Suspense> : null;
   // Self-study home: a small quiet picture, no text of its own (the notice above already says what self-study is).
-  const withArt = guest ? <>{<Illustration name="self-study" className="self-study-art" sizes="5rem" />}{cards}</> : <><FeedbackLink />{cards}</>;
+  const withArt = guest
+    ? <>{<Illustration name="self-study" className="self-study-art" sizes="5rem" />}<PrologueCard /><DeliberateHomeLink />{cards}</>
+    : <><FeedbackLink /><PrologueCard /><DeliberateHomeLink />{cards}</>;
   if (state.status === 'loading') return <p>{s.common.loading}</p>;
   if (state.status === 'error') return <ErrorBlock message={s.stage.loadError} onRetry={state.reload} />;
   if (state.entries.length <= 1) return <StagePage extra={withArt} />;

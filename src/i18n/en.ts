@@ -1084,6 +1084,151 @@ const enStrings = {
     hintDismiss: 'Got it',
     unsupported: 'Sound is not available in this browser.',
   },
+  // The prologue "The weight of a life" (docs/design/2026-12-15-person-centred.md). Behind VITE_PRACTICE_PROLOGUE.
+  // Not reviewed by the owner: the supervisor's words below are a draft of the owner's own message.
+  // Deliberate practice (docs/design/2026-12-15-person-centred.md). Behind VITE_PRACTICE_DELIBERATE.
+  // Not reviewed by the owner. The guide summarises the literature in our own words; citations checked 2026-12-15.
+  deliberate: {
+    homeLink: 'How to practise: six ideas, and your practice log',
+    aim: {
+      label: 'Your aim for this round (optional)',
+      hint: 'One small thing you will try to do, for example "reflect the feeling before I ask a question".',
+      set: 'Set aim',
+      yours: 'Your aim this round: ',
+    },
+    effort: {
+      legend: 'How hard did that round feel?',
+      options: {
+        easy: { label: 'Too easy', hint: 'I barely had to think.', advice: 'This level is in hand. Next round, try the next level, or answer without looking back at what M said.' },
+        stretch: { label: 'A stretch', hint: 'I had to work, and mostly managed.', advice: 'This is where practice changes skill. Stay at this level and repeat the items you missed until they come more easily.' },
+        tooMuch: { label: 'Too much', hint: 'I felt lost, flooded or upset.', advice: 'That is useful to know, not a failure. Take a short break, go back a level, or bring one item to supervision.' },
+      },
+      save: 'Save to my log',
+      toLog: 'See your practice log',
+    },
+    guide: {
+      heading: 'How to practise',
+      lede: 'Doing many items is not the same as getting better. These six ideas come from research on deliberate practice, in psychotherapy and elsewhere. Each one says how strong its evidence is.',
+      tryLabel: 'Try this: ',
+      ideas: [
+        {
+          title: 'Practise at your edge',
+          body: 'Repeating what you can already do adds little. Spend your time on the responses that do not come easily yet.',
+          tryIt: 'Before each round, look at which items you missed last time and start there.',
+          evidence: 'Evidence: early. In one study of 17 therapists, those who spent more time on solitary practice aimed at their weak spots had better client outcomes (Chow et al., 2015).',
+        },
+        {
+          title: 'One small aim at a time',
+          body: '"Be more empathic" is too big to practise. "Name the feeling before I ask a question" is small enough to try ten times in a row.',
+          tryIt: 'Set one aim before the round, and judge each answer against it.',
+          evidence: 'Evidence: indirect. This comes from studies of skill learning in other fields; it has not been tested on its own in therapy training.',
+        },
+        {
+          title: 'A stretch, not a strain',
+          body: 'Practice works best when it is hard enough to need effort, and not so hard that you shut down. Both too easy and too much are signals to change level.',
+          tryIt: 'After each round, say how hard it felt, and follow the advice that comes with your answer.',
+          evidence: 'Evidence: indirect. Rating how a round felt follows the approach of the deliberate practice training books (Rousmaniere and colleagues).',
+        },
+        {
+          title: 'Feedback soon after you try',
+          body: 'A response you never compare with anything does not teach you much. Compare your answer with the criteria and the example straight away, while it is fresh.',
+          tryIt: 'Tick the criteria honestly, then read the example and the "why", not just the response.',
+          evidence: 'Evidence: stronger. In 18 controlled trials, training that combined practice with feedback improved empathy skills moderately (Teding van Berkhout & Malouff, 2016).',
+        },
+        {
+          title: 'Your own sense of progress can mislead',
+          body: 'Most of us think we do better than we do. In one survey, therapists placed themselves on average at the 80th percentile, and a quarter at the 90th or above.',
+          tryIt: 'Let the criteria, your supervisor and later your clients tell you how it went, as well as your own sense.',
+          evidence: 'Evidence: stronger, from several studies (Walfish et al., 2012; in a 2025 trial, trainees\' ratings of themselves were unrelated to their scores, Chow et al., 2025).',
+        },
+        {
+          title: 'Practice is for the room',
+          body: 'Experience alone does not make therapists better: on average, their clients’ outcomes did not improve over years of practice (Goldberg et al., 2016). Deliberate practice is one way to change that, but the evidence is still young.',
+          tryIt: 'After a placement session, write down one moment you would like to practise here.',
+          evidence: 'Evidence: early. A 2025 trial found that deliberate practice improved trainees\' skills with simulated clients (Chow et al., 2025). Systematic reviews in 2024 and 2025 say it is still too early for firm conclusions.',
+        },
+      ] as { title: string; body: string; tryIt: string; evidence: string }[],
+      note: 'These summaries are in our own words. They are not a substitute for supervision.',
+      toLog: 'Your practice log',
+      home: 'Back to the course',
+    },
+    log: {
+      heading: 'Your practice log',
+      privacy: 'This log is kept on this device only. It is not sent to anyone, your supervisor included.',
+      empty: 'No rounds yet. When you finish a level, say how hard it felt and it will appear here.',
+      week: (rounds: number, easy: number, stretch: number, tooMuch: number) =>
+        rounds === 0 ? 'No rounds in the last 7 days.' : `Last 7 days: ${rounds} ${rounds === 1 ? 'round' : 'rounds'} (${stretch} a stretch, ${easy} too easy, ${tooMuch} too much).`,
+      clear: 'Clear the log',
+      clearConfirm: 'Clear your practice log on this device? This cannot be undone.',
+      toGuide: 'How to practise: six ideas',
+    },
+  },
+  prologue: {
+    title: 'The weight of a life',
+    progress: (n: number, total: number) => `${n} of ${total}`,
+    leave: 'Leave the prologue',
+    next: 'Continue',
+    back: 'Back',
+    card: {
+      heading: 'Before you meet M',
+      body: 'A short, quiet prologue: five screens, about five minutes. Nothing is marked.',
+      start: 'Begin the prologue',
+      again: 'Read the prologue again',
+    },
+    pause: {
+      heading: 'Pause',
+      body: [
+        'Before the skills, there is a person.',
+        'Take three slow breaths. In as the circle grows, out as it settles.',
+      ] as string[],
+    },
+    story: {
+      heading: 'Who is coming in',
+      lines: [
+        'Tuesday, eleven at night. For the third time, M opens the booking form.',
+        'The last two times, she stopped at "Reason for seeking help" and closed the page.',
+        'At fourteen, her classmates stopped speaking to her for a whole term. Her mother said she should look at herself.',
+        'At seventeen, she stopped going to her follow-up appointments. Nobody asked why.',
+        'Seven months ago, her boyfriend left. "I never know what you are thinking," he said.',
+        'This time, she presses "Submit".',
+        'It took her eleven years to reach this chair.',
+      ] as string[],
+      more: 'Next line',
+      mLabel: 'M says: ',
+      mSays: '"It\'s fine, really. I\'m probably overthinking it."',
+    },
+    replies: {
+      heading: 'One sentence',
+      intro: 'Three trainees each answer her. None of them means any harm. If you were M, what might you feel? Tick any that fit, or none.',
+      feelPrompt: 'If I were M, I might feel:',
+      feelings: ['relieved', 'brushed off', 'seen', 'I should not say more'] as string[],
+      items: [
+        { who: 'A', text: '"Okay. Shall we look at how your week has been?"', takeaway: 'What I said does not matter much. We follow the form.' },
+        { who: 'B', text: '"You\'re not overthinking. Lots of people feel this way."', takeaway: 'So I should not feel this bad.' },
+        { who: 'C', text: '"You say it\'s fine, and you still came. I\'d like to hear, slowly, what brought you."', takeaway: 'Someone caught what I said.' },
+      ] as { who: string; text: string; takeaway: string }[],
+      reveal: 'What M may take away',
+      takeawayLabel: 'M may take away: ',
+      closing: 'Harm does not need bad intent. More often it comes from hurry. In this room, a sentence weighs more than it does outside.',
+    },
+    weight: {
+      heading: 'The weight of a life',
+      words: [
+        'Every life has its weight. In the therapy room, words carry even more of it.',
+        'When we truly notice how great and how precious that weight is, a kind of reverence grows: for what the client has lived through, and for the courage it took to come in.',
+        'So we choose to treat it with care. That is how I understand beneficence and non-maleficence: to handle this precious experience with care.',
+      ] as string[],
+      attribution: '— your supervisor',
+    },
+    letter: {
+      heading: 'A sentence for later',
+      intro: 'Write one sentence to yourself, for the day you finish your work with M. You can leave it empty.',
+      label: 'One sentence to yourself',
+      privacy: 'It stays on this device only. It is not sent to anyone, your supervisor included. You will see it again at the last module.',
+      finish: 'Go and meet M',
+      returnHeading: 'Before you first met M, you wrote:',
+    },
+  },
   focusMode: {
     label: 'Focus',
     exit: 'Exit focus',

@@ -1,5 +1,5 @@
 import { Meter } from '../components/Meter';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { rememberReturnTo } from '../auth/returnTo';
@@ -17,9 +17,12 @@ import { useStore } from '../StoreContext';
 import { FallbackNotice, useGateOptional } from './ModuleGate';
 import { FeedbackCard } from '../feedback/FeedbackCard';
 import { useReleasedFeedback, useStudentFeedbackApi } from '../feedback/FeedbackContext';
+import { useDeliberate } from '../deliberate/DeliberateContext';
+import { AimBox } from '../deliberate/AimBox';
+import { EffortCheck } from '../deliberate/EffortCheck';
 
 /** The card shown when a level is finished. It also rings the soft completion bell, if a soundscape is playing. */
-function LevelDone() {
+function LevelDone({ after = null }: { after?: ReactNode }) {
   const s = useT();
   const { controller } = useAmbience();
   useEffect(() => { controller.chime(); }, [controller]);
@@ -27,6 +30,7 @@ function LevelDone() {
     <div className="card level-done">
       <Illustration name="level-complete" sizes="10rem" />
       <p>{s.drillsPage.levelDone}</p>
+      {after}
     </div>
   );
 }
@@ -49,6 +53,9 @@ export function DrillsPage() {
   const [reload, setReload] = useState(0);
   // Supervisor feedback: only for a signed-in student with the switch on (otherwise the api is null and nothing is requested).
   const released = useReleasedFeedback(useStudentFeedbackApi(), 0);
+  // Deliberate practice: one small aim for this round (null until set; the box closes after the first question).
+  const deliberate = useDeliberate().enabled;
+  const [aim, setAim] = useState<string | null>(null);
 
   const questionRef = useRef<HTMLParagraphElement>(null);
   // Focus follows the learner's own Next/Previous; reopening on the right question after a reload does not take it.
@@ -125,6 +132,7 @@ export function DrillsPage() {
       </h1>
       <FallbackNotice />
       <p className="progress-line"><Meter met={met} total={drills.length} /> <span aria-live="polite">{s.drillsPage.progress(met, drills.length)}</span></p>
+      {deliberate && drill && <AimBox aim={aim} onSet={setAim} open={index === 0} />}
       {drill ? (
         <>
           <div className="question-nav">
@@ -162,7 +170,7 @@ export function DrillsPage() {
           })()}
         </>
       ) : (
-        <LevelDone />
+        <LevelDone after={deliberate ? <EffortCheck stage={stage} module={slug} title={bundle.meta.title} level={level} aim={aim ?? ''} /> : null} />
       )}
       <p><Link to={modulePath(stage, slug)}>{s.drillsPage.backToModule}</Link></p>
     </div>

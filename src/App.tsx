@@ -23,6 +23,11 @@ import { ModulePage } from './routes/ModulePage';
 import { NotFound } from './routes/NotFound';
 import { ReportsProvider, useReportsEnabled, type ReportsApi } from './reports/ReportsContext';
 import { FeedbackProvider, useFeedbackEnabled } from './feedback/FeedbackContext';
+import { PrologueProvider, usePrologue } from './prologue/PrologueContext';
+import { ProloguePage } from './prologue/ProloguePage';
+import { DeliberateProvider, useDeliberate } from './deliberate/DeliberateContext';
+import { GuidePage } from './deliberate/GuidePage';
+import { LogPage } from './deliberate/LogPage';
 import { ReflectPage } from './routes/ReflectPage';
 import { StagePage } from './routes/StagePage';
 import { WalkthroughPage } from './routes/WalkthroughPage';
@@ -52,7 +57,7 @@ function LegacyModuleRedirect() {
  * null/undefined for local mode, where the app behaves exactly as in phase 1.
  * `storage` is the Storage `store` writes to; it is cleared after a successful import.
  */
-export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false, feedbackEnabled = false, ambience }: {
+export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false, feedbackEnabled = false, prologueEnabled = false, deliberateEnabled = false, ambience }: {
   store: ProgressStore; wasReset?: boolean; backend?: Backend | null; storage?: Storage;
   /** Reports are hidden unless this is true: no link, and the report routes do not exist. */
   reportsEnabled?: boolean; reportsApi?: Partial<ReportsApi>;
@@ -62,6 +67,10 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
   extrasEnabled?: boolean;
   /** Supervisor scores and comments, and the student's Feedback page. Hidden unless true: no UI, no route, no request to the new tables. */
   feedbackEnabled?: boolean;
+  /** The prologue "The weight of a life" before the foundations stage. Hidden unless true: no card, no route, nothing stored. */
+  prologueEnabled?: boolean;
+  /** Deliberate practice: an aim before a level, an effort check after it, the guide and the log. Hidden unless true. */
+  deliberateEnabled?: boolean;
   /** The sound controller. Tests pass one with a stand-in engine; the app makes its own. */
   ambience?: AmbienceController;
 }) {
@@ -70,7 +79,11 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
       <AiProvider enabled={aiEnabled} client={aiClient}>
         <ExtrasProvider enabled={extrasEnabled}>
           <FeedbackProvider enabled={feedbackEnabled}>
-            <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} ambience={ambience} />
+            <PrologueProvider enabled={prologueEnabled} storage={storage}>
+              <DeliberateProvider enabled={deliberateEnabled} storage={storage}>
+                <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} ambience={ambience} />
+              </DeliberateProvider>
+            </PrologueProvider>
           </FeedbackProvider>
         </ExtrasProvider>
       </AiProvider>
@@ -106,6 +119,8 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
   const extras = useExtrasEnabled();
   // Students only: a supervisor, a self-study guest and local mode have no Feedback page (the route does not exist).
   const feedback = useFeedbackEnabled() && useAuth().status === 'student';
+  const prologue = usePrologue().enabled;
+  const deliberate = useDeliberate().enabled;
   return (
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -114,6 +129,9 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
           <Route element={<RequireAuth store={store} backend={backend} storage={storage} />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/s/:stage" element={<StagePage />} />
+            {prologue && <Route path="/prologue" element={<ProloguePage />} />}
+            {deliberate && <Route path="/practice" element={<GuidePage />} />}
+            {deliberate && <Route path="/practice/log" element={<LogPage />} />}
             <Route path="/s/:stage/m/:slug" element={<ModuleGate><ModulePage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/walkthrough/:sessionId" element={<ModuleGate><WalkthroughPage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/drills/:level" element={<ModuleGate><LevelGate><DrillsPage /></LevelGate></ModuleGate>} />
