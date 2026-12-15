@@ -1,6 +1,6 @@
 # 以人為本序章、刻意練習、臨床倫理模組（2026-12-15）
 
-分支 `claude/person-centred-prologue`，**未合併**。擁有人的要求和完整計劃（證據表、評估方案）在 Claude Doc「ClinicMind Practice：以人為本、刻意練習、臨床倫理」，這裡只記程式怎樣做。
+分支 `claude/person-centred-prologue`，2026-12-15 已合併上線，**開關全關、倫理未登記**。擁有人的要求和完整計劃（證據表、評估方案）在 Claude Doc「ClinicMind Practice：以人為本、刻意練習、臨床倫理」，這裡只記程式怎樣做。
 
 ## 三件事和開關
 
