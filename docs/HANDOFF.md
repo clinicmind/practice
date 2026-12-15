@@ -42,7 +42,7 @@
 
 分支 `claude/zh-hans` 的測試（2026-12-10，基線同為 1164＋142＋106、e2e 103＋4 跳過）：`npm run check` 1201＋142＋106 個通過（新增 37 個：轉換 14、建置 11、樣本 3、介面和切換 9）；`npm run e2e` 108 個通過（新增 5）、4 個跳過（同一批需要服務金鑰的測試）。
 
-最後一次完整測試（2026-12-15，背景聲景＋專注模式整合後，已上線）：`npm run check` 1492＋142＋106 個通過；`npm run e2e` 192 個通過、4 個跳過（需要服務金鑰）；`npm run build` 成功。沒測：Safari／iPhone（iOS 靜音開關可能令 Web Audio 無聲）、用耳朵試聽、`/join` 插圖。功能分支 `claude/immersive-ambience` 第一個提交含 WAV，已用 squash 合併，正式分支不含 WAV；該功能分支可刪。
+最後一次完整測試（2026-12-15，督導評分與回饋整合後，已上線但 `FEEDBACK_ENABLED = false`）：`npm run check` 1546＋142＋106 個通過；`npm run e2e` 211 個通過、4 個跳過（需要服務金鑰）；`npm run build` 成功。0009 未套用到正式 Supabase；擁有人照 `docs/SETUP-class.md` D 部分套用並驗證後，顧問才把 `src/feedback/flag.ts` 改成 true。沒測：真實 Supabase 上的 RLS、Safari／真機、背景聲景在 iPhone。
 
 **選項長度第二輪（2026-12-13，分支 `claude/length-bias-2`，未合併，等顧問審閱後合併）**：再改 65 個決策點的 workable／weak 選項（strong、`actual`、`note`、`rationale` 沒改），19 個模組升版並原地改 `content/REVIEW.md` 57 列（擁有人 2026-12-13 批准）；比值 ≥1.4 英 52→0、繁 48→0，貼切選項最長 77%→30%／74%→27%，比值平均 1.04；`npm run check` 1401＋142＋106、端到端 152＋4 跳過。細節：`docs/reviews/2026-12-13-option-length-audit-round2.md`。
 
