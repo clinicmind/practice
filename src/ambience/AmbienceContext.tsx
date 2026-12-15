@@ -41,7 +41,7 @@ const SoundIcon = ({ playing }: { playing: boolean }) => (
 const ChevronIcon = ({ open }: { open: boolean }) => <svg {...ICON}><path d={open ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} /></svg>;
 
 /** The sound button in the page header, its settings panel, and the one-time hint. Renders nothing on pages without sound. */
-export function AmbienceControl() {
+export function AmbienceControl({ hintBlocked = false }: { hintBlocked?: boolean }) {
   const { state, controller } = useAmbience();
   const t = useT().ambience;
   const [open, setOpen] = useState(false);
@@ -51,12 +51,13 @@ export function AmbienceControl() {
   if (!state.visible) return null;
 
   const on = state.playing || state.loading;
+  const hint = state.showHint && !hintBlocked;
   const pct = Math.round((state.prefs.volume / MAX_VOLUME) * 100);
   const closePanel = () => { setOpen(false); optionsRef.current?.focus(); };
 
   return (
     <div
-      className={open || state.showHint ? 'ambience expanded' : 'ambience'}
+      className={open || hint ? 'ambience expanded' : 'ambience'}
       // Esc closes the panel from anywhere in the control, and is marked handled so it does not also end focus mode.
       onKeyDown={(e) => { if (open && e.key === 'Escape') { e.preventDefault(); closePanel(); } }}
     >
@@ -98,7 +99,7 @@ export function AmbienceControl() {
           <p className="muted ambience-note">{t.note}</p>
         </div>
       )}
-      {state.showHint && !open && (
+      {hint && !open && (
         <div className="ambience-hint">
           <span>{t.hint}</span>
           <button type="button" className="btn" onClick={() => controller.dismissHint()}>{t.hintDismiss}</button>

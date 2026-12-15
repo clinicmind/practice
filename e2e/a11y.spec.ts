@@ -117,7 +117,7 @@ for (const locale of LOCALES) {
         await page.goto('/m/intake/drills/easy');
         await page.locator('textarea').waitFor();
         await check('drill with the practice tools row');
-        await page.getByRole('button', { name: s.focusMode.label }).click();
+        await page.locator('.focus-btn').click();
         await check('focus mode');
         await page.getByRole('button', { name: s.ambience.options }).click();
         await check('focus mode with sound panel');
@@ -125,7 +125,7 @@ for (const locale of LOCALES) {
         await page.keyboard.press('Escape');
         await page.goto('/m/intake/walkthrough/intake-s1');
         await page.getByRole('radio').first().waitFor();
-        await page.getByRole('button', { name: s.focusMode.label }).click();
+        await page.locator('.focus-btn').click();
         await check('walkthrough in focus mode');
         expect(found).toEqual([]);
       });

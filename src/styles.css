@@ -479,14 +479,16 @@ h1.with-icon .module-icon { width: 3.5rem; height: 3.5rem; }
 .ambience-volume input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--pine); }
 .ambience-note { margin: 0.35rem 0 0; font-size: 0.875rem; }
 
-.practice-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.25rem 0.85rem; margin: -1rem 0 1rem; }
-.practice-tools-note { margin: 0; font-size: 0.85rem; }
+.focus-toggle { display: inline-flex; align-items: center; gap: 0.5rem; }
 .focus-btn[aria-pressed='true'] { background: var(--pine-tint); border-color: var(--pine); color: var(--ink); font-weight: 600; }
+/* "Esc to leave": only where there is a keyboard and a pointer to match (not on phones). Small and quiet. */
+.esc-hint { display: none; font-size: 0.75rem; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .esc-hint { display: inline; } }
 
-/* Focus mode: the header keeps only the sound control, the footer and notices go, and the page sits in a narrow reading column
+/* Focus mode: the header keeps only the sound control and the exit button, the footer and notices go, and the page sits in a narrow reading column
    on a slightly warmer paper. Warm values keep the same contrast as the normal ones (text 5.4:1 or better on --paper). */
 html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3; }
-.shell.focus-mode .site-header > :not(.ambience) { display: none; }
+.shell.focus-mode .site-header > :not(.ambience):not(.focus-toggle) { display: none; }
 .shell.focus-mode .site-header { border-bottom-color: transparent; justify-content: flex-end; }
 .shell.focus-mode .site-header.no-ambience, .shell.focus-mode .site-footer, .shell.focus-mode .notice, .shell.focus-mode > aside { display: none; }
 .shell.focus-mode main { margin-inline: auto; max-width: 38rem; padding-top: 1.5rem; }

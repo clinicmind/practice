@@ -55,7 +55,7 @@ test.describe('background sound', () => {
     await page.getByRole('link', { name: /easy/i }).click();
     await page.locator('textarea').focus();
     await page.waitForTimeout(500);
-    await page.getByRole('button', { name: en.focusMode.label }).focus();
+    await page.locator('.focus-btn').focus();
     expect(await ctxState(page)).toBe('running');
     expect(await contexts(page)).toBe(1);
     await soundButton(page).click();
@@ -147,7 +147,7 @@ test.describe('focus mode', () => {
       const footer = page.locator('.site-footer');
       await expect(brand).toBeVisible();
       await expect(footer).toBeVisible();
-      const button = page.getByRole('button', { name: en.focusMode.label });
+      const button = page.locator('.focus-btn');
       await button.click();
       await expect(button).toHaveAttribute('aria-pressed', 'true');
       await expect(brand).toBeHidden();
@@ -171,22 +171,43 @@ test.describe('focus mode', () => {
   test('the button is not on the module page, and focus mode ends when the learner leaves the questions', async ({ page }) => {
     await page.goto('/m/intake');
     await page.getByRole('heading', { level: 1 }).waitFor();
-    await expect(page.getByRole('button', { name: en.focusMode.label })).toHaveCount(0);
+    await expect(page.locator('.focus-btn')).toHaveCount(0);
     await page.goto('/m/intake/drills/easy');
-    await page.getByRole('button', { name: en.focusMode.label }).click();
+    await page.locator('.focus-btn').click();
     await page.getByRole('link', { name: /back to module/i }).click();
     await page.getByRole('heading', { level: 1 }).waitFor();
     await expect(page.locator('.site-header .brand')).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-focus', 'off');
   });
 
-  test('the sound control stays reachable in focus mode, and the note about writing shows while sound plays', async ({ page }) => {
+  test('the header keeps one row: sound control and the exit button; the button changes its name; no soundscape note beside it', async ({ page }) => {
     await page.addInitScript(spyOnAudio);
     await page.goto('/m/intake/drills/easy');
-    await page.getByRole('button', { name: en.focusMode.label }).click();
+    const toggle = page.locator('.focus-btn');
+    await expect(toggle).toHaveText(en.focusMode.label);
+    await expect(page.locator('.practice-tools')).toHaveCount(0);
+    await expect(page.locator('main').getByText(en.ambience.note)).toHaveCount(0);
+    await toggle.click();
+    await expect(toggle).toHaveText(en.focusMode.exit);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await soundButton(page).click();
     await expect(soundButton(page)).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.practice-tools').getByText(en.ambience.note)).toBeVisible();
+    await expect(page.getByText(en.ambience.note)).toHaveCount(0); // only inside the panel, which is closed
+    const [a, b] = await Promise.all([soundButton(page).boundingBox(), toggle.boundingBox()]);
+    expect(Math.abs(a!.y - b!.y)).toBeLessThan(10); // same row
+    await expect(page.locator('.esc-hint')).toBeVisible(); // mouse and keyboard: the Esc hint shows
+  });
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    test('no Esc hint, and the client\'s words are on the first screen', async ({ page }) => {
+      await page.goto('/m/intake/drills/easy');
+      await page.locator('textarea').waitFor();
+      const line = (await page.locator('.client-line').boundingBox())!;
+      expect(line.y + line.height).toBeLessThan(844); // the client's words are on the first screen
+      await page.locator('.focus-btn').click();
+      await expect(page.locator('.esc-hint')).toBeHidden();
+    });
   });
 });
 
@@ -250,7 +271,7 @@ for (const width of [320, 390]) {
         await page.getByRole('button', { name: s.ambience.label, exact: true }).click();
         await page.goto('/m/intake/drills/easy');
         await page.locator('textarea').waitFor();
-        await page.getByRole('button', { name: s.focusMode.label }).click();
+        await page.locator('.focus-btn').click();
         await page.getByRole('button', { name: s.ambience.label, exact: true }).click();
         await page.getByRole('button', { name: s.ambience.options }).click();
         await noOverflow(page, 'focus mode with panel');

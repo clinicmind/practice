@@ -1,17 +1,20 @@
-// Renders each soundscape offline, in the headless Chromium that Playwright ships, into docs/audio-previews/<scene>.wav.
+// Renders each soundscape offline, in the headless Chromium that Playwright ships, into docs/audio-previews/<scene>.ogg
+// (10 s, mono, 64 kbps, encoded with ffmpeg). Without ffmpeg it stops with a message and writes nothing.
 // Same engine code as the live site (src/ambience/engine.ts, bundled with esbuild), same default volume, a fixed random seed
 // so every render is identical. For listening and level checks only: the files are not part of the site.
 //
-//   npx tsx scripts/render-ambience-previews.ts [seconds=20] [sampleRate=32000]
+//   npx tsx scripts/render-ambience-previews.ts [seconds=10] [sampleRate=32000]
 
 import { build } from 'esbuild';
 import { chromium } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const seconds = Number(process.argv[2] ?? 20);
+const seconds = Number(process.argv[2] ?? 10);
 const sampleRate = Number(process.argv[3] ?? 32000);
 const SCENES = ['room', 'garden', 'rain'] as const;
 
@@ -43,7 +46,9 @@ function report(name: string, l: Int16Array, r: Int16Array, rate: number) {
 async function main() {
   const out = await build({ entryPoints: [join(root, 'src/ambience/engine.ts')], bundle: true, format: 'iife', globalName: 'AmbienceEngine', write: false, minify: true, target: 'es2020' });
   const code = out.outputFiles[0]!.text;
+  try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); } catch { console.error('ffmpeg not found: install it to write the .ogg previews.'); process.exit(1); }
   mkdirSync(join(root, 'docs/audio-previews'), { recursive: true });
+  const tmp = mkdtempSync(join(tmpdir(), 'amb-'));
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
@@ -67,11 +72,14 @@ async function main() {
       }, { scene, seconds, sampleRate, seed: 20261215 + i });
       const dec = (b: string) => { const u = Buffer.from(b, 'base64'); return new Int16Array(u.buffer, u.byteOffset, u.length / 2); };
       const l = dec(data.l), r = dec(data.r);
-      writeFileSync(join(root, 'docs/audio-previews', `${scene}.wav`), wav(l, r, sampleRate));
+      const wavPath = join(tmp, `${scene}.wav`);
+      writeFileSync(wavPath, wav(l, r, sampleRate));
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wavPath, '-ac', '1', '-c:a', 'libvorbis', '-b:a', '64k', join(root, 'docs/audio-previews', `${scene}.ogg`)]);
       report(scene, l, r, sampleRate);
     }
   } finally {
     await browser.close();
+    rmSync(tmp, { recursive: true, force: true });
   }
 }
 void main();

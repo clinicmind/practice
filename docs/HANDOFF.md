@@ -6,7 +6,7 @@
 
 **2026-12-15 插圖第二批（分支 `claude/illustrations-batch-2`，未合併，等顧問覆核）**：擁有人批准、Claude 覆核的 25 張（sha256 全部吻合 `clinicmind/clinicmind` 的 `inbox/files/M-007/batch-2/README.md`）。放在：20 個模組各一張小圖（階段頁模組列右側 3rem、模組頁標題旁；slug 對應 `MODULE_ART`，單元測試確認 content/ 的 20 個 slug 都有圖）；`reflect-header`（反思頁標題旁，只在桌面）；`join`（加入班級頁，只在桌面）；`self-study`（自學者的首頁，一小張、無文字）；`compare-check`（「比較兩個回應」卡片的說明處，開始作答後就不顯示）。`og-art` 不上網站，用 `node scripts/make-og-image.mjs <og-art.png>` 產生新的 `public/og-image.png`（標題文字沿用原圖，左 55% 純松綠）。走讀頁、練習題內、督導看作答頁仍沒有圖（`e2e/illustrations.spec.ts`）。`make-illustrations.py` 現在可只給新批次的 PNG：找不到 PNG 的舊圖保留原檔和 manifest 那行。第二批 webp 共約 329 KB（單檔最大 26 KB）。`/join` 沒有端到端測試（需要登入但還沒有 profile 的帳號），只經建置和型別檢查，沒在瀏覽器看過。截圖：`docs/screenshots/illustrations-batch-2/`。
 
-**2026-12-15 沉浸（分支 `claude/immersive-ambience`，未合併，等顧問覆核）**：背景聲景（診室／庭園／細雨，瀏覽器用 Web Audio 即時生成，沒有音檔、沒有新依賴）、專注模式、頁面轉場、完成級別的鐘聲。**預設關閉，重新整理不自動播放。** 程式在 `src/ambience/`（聲音）和 `src/immersive/`（專注、轉場）。設計、理由、調參數表：`docs/design/2026-12-15-immersive.md`。試聽檔：`docs/audio-previews/`（`npx tsx scripts/render-ambience-previews.ts` 重新產生）。截圖：`docs/screenshots/immersive/`。測試：`npm run check` 1491＋142＋106；`npm run e2e` 191 通過、4 跳過；主 JS ＋11.4 kB（gzip ＋4.3 kB），延遲載入的聲音程式 6.6 kB（gzip 2.9 kB）。**沒有用耳朵聽過**（環境沒有喇叭），只量了數字；只在無頭 Chromium 測過，沒測 Safari／iPhone。新介面文字 `ambience`、`focusMode` 擁有人沒審過。坑和規則見第 5 節「沉浸」。
+**2026-12-15 沉浸（分支 `claude/immersive-ambience`，未合併，等顧問覆核）**：背景聲景（診室／庭園／細雨，瀏覽器用 Web Audio 即時生成，沒有音檔、沒有新依賴）、專注模式、頁面轉場、完成級別的鐘聲。**預設關閉，重新整理不自動播放。** 程式在 `src/ambience/`（聲音）和 `src/immersive/`（專注、轉場）。設計、理由、調參數表：`docs/design/2026-12-15-immersive.md`。試聽檔：`docs/audio-previews/*.ogg`（各 10 秒單聲道，`npx tsx scripts/render-ambience-previews.ts` 重新產生，要有 ffmpeg）。截圖：`docs/screenshots/immersive/`。測試：`npm run check` 1492＋142＋106；`npm run e2e` 192 通過、4 跳過；主 JS ＋11.4 kB（gzip ＋4.3 kB），延遲載入的聲音程式 6.6 kB（gzip 2.9 kB）。**沒有用耳朵聽過**（環境沒有喇叭），只量了數字；只在無頭 Chromium 測過，沒測 Safari／iPhone。新介面文字 `ambience`、`focusMode` 擁有人沒審過。坑和規則見第 5 節「沉浸」。
 
 **先讀這段（2026-12-13 現況摘要）**：下面第 1 節表格裡寫「未合併」「等顧問覆核」的分支，**全部已合併並上線**：無障礙與效能、比較兩個回應、學生功能（再改一次等）、自學模式＋離線、學習證據、簡體中文（20 個模組已登記）、公開入口頁、12 項使用問題、選項長度偏誤兩輪、「下一題」捲回頁頂。內容方面，基礎 8 個、EFT 1–6、DBT 1–6 共 20 個模組三種語言都已登記（DBT 4–6 在 2026-12-06 登記；選項長度修正後的版本在 2026-12-13 登記）。報告功能仍然關閉，`0005`、`0006` 仍未套用。第 1 節的狀態欄保留當時的寫法，只作歷史紀錄；現在真正要做的事見第 6 節開頭。最後一次完整測試：`npm run check` 1401＋142＋106、`npm run e2e` 165 通過、4 跳過（2026-12-13 無障礙掃描擴大到新畫面後，見第 5 節「無障礙與效能」末段）。
 
@@ -215,7 +215,7 @@
 - 曾經的坑：按下後引擎還沒載完就隱藏分頁，context 會空轉；已在 `reconcile()` 補暫停，有測試。
 - 提示條不能用 `role="note"`：自學者說明條已用，既有 e2e 用 `getByRole('note')`。
 - 帶 `state` 或 `replace` 的 `<Link>` 要加 `data-no-vt`（轉場接手點擊，不傳遞它們）。
-- Esc 先關聲景面板，再離開專注模式。專注模式不持久化，離開走讀／練習頁就結束。
+- 專注按鈕在頁首和聲音按鈕同一行，開啟後名稱變「離開專注」；同一時間最多一條新提示（聲景提示讓位給離線／更新／自學者條）。Esc 先關聲景面板，再離開專注模式。專注模式不持久化，離開走讀／練習頁就結束。
 - 新增聲景：改 `SCENE_IDS`、`SCENE_BUILDERS`、i18n 的 `ambience.scene`、`defaultSceneFor`，並補測試。
 - 偏好在 `localStorage` 的 `cm-ambience`，是裝置偏好，不上雲端。Service worker 沒改，引擎 chunk 由現有規則預快取。
 - 判斷題：`/review` 算練習頁，`/supervision-prep`、`/reports*` 不算（`src/ambience/routes.ts`）。
@@ -314,5 +314,5 @@
 | `content/CLIENT_DBT.md` | Client J（DBT 階段）的設定、六個模組的弧線，以及擁有人 2026-11-24 的決定 |
 | `docs/research/evaluation-protocol.md` | 學習證據評估方案草稿（可交倫理委員會；目前沒有收集研究資料） |
 | `docs/design/2026-12-15-immersive.md` | 沉浸：聲景、專注模式、轉場的設計、理由和調參數表 |
-| `docs/audio-previews/` | 三種聲景的 20 秒試聽檔和量到的音量數字 |
+| `docs/audio-previews/` | 三種聲景的 10 秒試聽檔和量到的音量數字 |
 | `docs/reviews/` | EFT 和 DBT 內容的預審報告（預審不等於審核） |

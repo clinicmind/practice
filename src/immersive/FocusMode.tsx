@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useAmbience } from '../ambience/AmbienceContext';
 import { useT } from '../i18n';
 
 /**
@@ -37,10 +36,12 @@ export function FocusModeProvider({ children }: { children: ReactNode }) {
   return <FocusContext.Provider value={value}>{children}</FocusContext.Provider>;
 }
 
-/** The row above a walkthrough or a question set: the focus button, and the line about the soundscape while one is playing. */
-export function PracticeTools() {
+/**
+ * The focus button, in the page header beside the sound control (so a phone's first screen is not spent on a toolbar).
+ * Its name changes with the state ("Focus" / "Exit focus"). The Esc hint is for devices with a mouse or trackpad only (CSS).
+ */
+export function FocusToggle() {
   const { on, set, escapes } = useFocusMode();
-  const { state } = useAmbience();
   const s = useT();
   const btn = useRef<HTMLButtonElement>(null);
   const seen = useRef(escapes);
@@ -48,10 +49,11 @@ export function PracticeTools() {
     if (escapes !== seen.current) { seen.current = escapes; btn.current?.focus(); }
   }, [escapes]);
   return (
-    <div className="practice-tools no-print">
-      {state.playing && <p className="muted practice-tools-note">{s.ambience.note}</p>}
-      {on && <span className="muted practice-tools-note">{s.focusMode.exitHint}</span>}
-      <button ref={btn} type="button" className="btn focus-btn" aria-pressed={on} onClick={() => set(!on)}>{s.focusMode.label}</button>
-    </div>
+    <span className="focus-toggle no-print">
+      <button ref={btn} type="button" className="btn focus-btn" aria-pressed={on} title={on ? s.focusMode.exitHint : undefined} onClick={() => set(!on)}>
+        {on ? s.focusMode.exit : s.focusMode.label}
+      </button>
+      {on && <span className="esc-hint" aria-hidden="true">{s.focusMode.exitHint}</span>}
+    </span>
   );
 }

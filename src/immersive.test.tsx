@@ -122,6 +122,14 @@ describe('the sound button', () => {
     await waitFor(() => expect(calls).toContain('start:rain'));
   });
 
+  test('the first-time hint waits while another notice (self-study) is showing', async () => {
+    mount('/', makeController(), { guest: true });
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.getByRole('button', { name: en.ambience.label })).toBeVisible();
+    expect(screen.queryByText(en.ambience.hint)).toBeNull();
+    expect(screen.getByRole('note')).toBeVisible(); // the self-study notice is the one note
+  });
+
   test('is not on the sign-in page', async () => {
     mount('/login', makeController(), { guest: true });
     await screen.findByRole('heading', { level: 1 });
@@ -158,6 +166,7 @@ describe('focus mode', () => {
     const btn = screen.getByRole('button', { name: en.focusMode.label });
     await user.click(btn);
     expect(btn).toHaveAttribute('aria-pressed', 'true');
+    expect(btn).toHaveTextContent(en.focusMode.exit);
     expect(shell()).toHaveClass('focus-mode');
     expect(document.documentElement.dataset.focus).toBe('on');
     expect(screen.getByText(en.focusMode.exitHint)).toBeVisible();
@@ -168,6 +177,7 @@ describe('focus mode', () => {
     expect(shell()).not.toHaveClass('focus-mode');
     expect(btn).toHaveAttribute('aria-pressed', 'false');
     expect(btn).toHaveFocus();
+    expect(btn).toHaveTextContent(en.focusMode.label);
   });
 
   test('Escape closes the sound panel first and only the next one leaves focus mode', async () => {

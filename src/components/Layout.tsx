@@ -1,10 +1,11 @@
-import { useState, type ReactNode } from 'react';
+import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { AmbienceControl, useAmbience } from '../ambience/AmbienceContext';
-import { PracticeTools, isFocusPath, useFocusMode } from '../immersive/FocusMode';
+import { FocusToggle, isFocusPath, useFocusMode } from '../immersive/FocusMode';
 import { useReportsEnabled } from '../reports/ReportsContext';
 import { PwaBanner } from '../pwa/PwaBanner';
+import { pwaStatus } from '../pwa/pwaStatus';
 import { LOCALE_NAME, useLocale, useT } from '../i18n';
 
 export function Layout({ children, wasReset }: { children: ReactNode; wasReset?: boolean }) {
@@ -16,6 +17,9 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
   const { on: focus } = useFocusMode();
   const { state: sound } = useAmbience();
   const { pathname } = useLocation();
+  const pwa = useSyncExternalStore(pwaStatus.subscribe, pwaStatus.get, pwaStatus.get);
+  // One new notice at a time: the sound hint waits while the offline, update, reset or self-study notice is showing.
+  const otherNotice = pwa.kind !== 'none' || showReset || status === 'guest';
   return (
     <div className={focus ? 'shell focus-mode' : 'shell'}>
       <a className="skip" href="#main">{s.common.skipToContent}</a>
@@ -39,7 +43,8 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
             );
           })}
         </span>
-        <AmbienceControl />
+        <AmbienceControl hintBlocked={otherNotice} />
+        {isFocusPath(pathname) && <FocusToggle />}
         {reportsOn && <Link to="/reports" className="reports-link">{s.reports.nav}</Link>}
         {status === 'guest' && <Link to="/login" className="reports-link">{s.guest.classLogin}</Link>}
         {profile && (status === 'student' || status === 'supervisor') && (
@@ -59,10 +64,7 @@ export function Layout({ children, wasReset }: { children: ReactNode; wasReset?:
       )}
       {/* In an <aside> so the note sits in a landmark like the rest of the page (axe "region"); it looks the same. */}
       {status === 'guest' && <aside><p role="note" className="notice">{s.guest.notice}</p></aside>}
-      <main id="main" tabIndex={-1}>
-        {isFocusPath(pathname) && <PracticeTools />}
-        {children}
-      </main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <p>{s.footer}</p>
       </footer>

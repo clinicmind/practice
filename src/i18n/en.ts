@@ -1017,6 +1017,7 @@ const enStrings = {
   },
   focusMode: {
     label: 'Focus',
+    exit: 'Exit focus',
     exitHint: 'Press Esc to leave.',
   },
 } as const;

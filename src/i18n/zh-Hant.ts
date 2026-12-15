@@ -1002,6 +1002,7 @@ export const zhHant: Strings = {
   },
   focusMode: {
     label: '專注',
+    exit: '離開專注',
     exitHint: '按 Esc 離開。',
   },
 };
