@@ -27,6 +27,15 @@ const isoDay = (offset: number) => {
 describe('cohort page', () => {
   beforeEach(() => seedCohort(db));
 
+  test('with deliberate practice on, it links to the worksheets for supervision; off, it does not', async () => {
+    const { unmount } = renderCloud('/supervisor', fake, { deliberateEnabled: true });
+    expect(await screen.findByRole('link', { name: en.deliberate.worksheets.supervisorLink })).toHaveAttribute('href', '/practice/worksheets');
+    unmount();
+    renderCloud('/supervisor', fake);
+    await screen.findByRole('heading', { level: 1, name: en.supervisor.heading });
+    expect(screen.queryByRole('link', { name: en.deliberate.worksheets.supervisorLink })).not.toBeInTheDocument();
+  });
+
   test('shows one row per student with per-module progress and last active date', async () => {
     renderCloud('/supervisor', fake);
     const table = await screen.findByRole('table', { name: en.supervisor.progressCaption('Spring cohort') });

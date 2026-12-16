@@ -1201,6 +1201,7 @@ export const zhHant: Strings = {
       source: '根據 Rousmaniere《Deliberate Practice for Psychotherapists》第 9 章表 9.1。這是建議，不是指標。',
     },
     worksheets: {
+      supervisorLink: '練習單：督導時段裡的練習時間',
       guideLink: '練習單：在網站以外練',
       heading: '在網站以外練習',
       lede: '三張練習單，用在實習和督導時。可以列印，也可以開著這一頁。這裡不會儲存任何東西。',

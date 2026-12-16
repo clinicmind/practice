@@ -1,3 +1,4 @@
+import { useDeliberate } from '../../deliberate/DeliberateContext';
 import { Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useAiAvailable } from '../../ai/AiContext';
@@ -265,6 +266,7 @@ type State =
   | { status: 'ready'; cohorts: CohortInfo[]; students: StudentSummary[]; course: Course };
 
 export function CohortPage() {
+  const deliberate = useDeliberate().enabled;
   const s = useT();
   const t = s.supervisor;
   const api = useSupervisorApi();
@@ -301,6 +303,7 @@ export function CohortPage() {
     <div>
       <h1>{t.heading}</h1>
       <GuideDrawer />
+      {deliberate && <p><Link to="/practice/worksheets">{s.deliberate.worksheets.supervisorLink}</Link></p>}
       {reportsOn && (
         <>
           <p><Link to="/supervisor/reports">{s.reportsReview.link}</Link></p>

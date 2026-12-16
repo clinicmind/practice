@@ -1216,6 +1216,7 @@ const enStrings = {
       source: 'Based on Rousmaniere, Deliberate Practice for Psychotherapists, chapter 9, table 9.1. A suggestion, not a target.',
     },
     worksheets: {
+      supervisorLink: 'Worksheets for practice time in supervision',
       guideLink: 'Worksheets for practice away from the site',
       heading: 'Practice away from the site',
       lede: 'Three worksheets for your placement and supervision. Print them or keep this page open. Nothing here is saved.',
