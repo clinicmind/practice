@@ -528,7 +528,7 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 .prologue-again a { color: var(--plum); }
 .prologue { max-width: 36rem; }
 .prologue-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
-.prologue-leave { color: var(--muted); }
+.prologue-leave { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 .prologue-screen h1 { font-family: var(--serif); font-weight: 500; font-size: 1.9rem; letter-spacing: -0.01em; margin: 0 0 1.25rem; }
 .prologue-screen h1:focus { outline: none; }
 .prologue-quiet { font-family: var(--serif); font-size: 1.15rem; line-height: 1.65; color: var(--ink); }
@@ -634,6 +634,7 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 .warmup-minute span { display: block; height: 100%; width: 100%; background: var(--pine); transform-origin: left; transform: scaleX(1); }
 .warmup-minute-note { font-size: 0.85rem; margin: 0 0 0.75rem; }
 .warmup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 1rem 0 0; }
+.warmup-actions a { display: inline-flex; align-items: center; min-height: 44px; }
 .warmup-yours { border-left: 3px solid var(--line); padding: 0.1rem 0 0.1rem 0.8rem; font-family: var(--serif); font-size: 1.05rem; color: var(--muted); white-space: pre-wrap; }
 .warmup-reply { margin: 0.75rem 0; border-left: 3px solid var(--pine); padding: 0.2rem 0 0.2rem 0.9rem; }
 .warmup-reply p { font-family: var(--serif); font-size: 1.15rem; line-height: 1.55; margin: 0; }
@@ -651,8 +652,8 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 .say-aloud { font-size: 0.9rem; color: var(--muted); margin: -0.2rem 0 0.5rem; padding-left: 0.7rem; border-left: 2px solid var(--line); }
 .pause-open { margin: 0 0 0.75rem; }
 .pause-panel { margin: 0 0 1rem; padding: 0.9rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-.pause-panel h3 { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; margin: 0 0 0.4rem; }
-.pause-panel h3:focus { outline: none; }
+.pause-panel h2 { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; margin: 0 0 0.4rem; }
+.pause-panel h2:focus { outline: none; }
 .pause-panel ul { margin: 0.6rem 0 0.8rem; padding-left: 1.2rem; }
 .pause-panel li { margin: 0.3rem 0; }
 .pause-panel input { display: block; width: 100%; max-width: 20rem; margin-top: 0.3rem; }

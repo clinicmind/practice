@@ -15,7 +15,7 @@ export function PausePanel({ onDone }: { onDone: () => void }) {
   if (!open) return <p className="pause-open"><button type="button" className="btn" onClick={() => setOpen(true)}>{s.open}</button></p>;
   return (
     <section className="pause-panel" aria-labelledby={`${id}-h`}>
-      <h3 id={`${id}-h`} ref={headRef} tabIndex={-1}>{s.heading}</h3>
+      <h2 id={`${id}-h`} ref={headRef} tabIndex={-1}>{s.heading}</h2>
       <span className="pause-line" aria-hidden="true"><span /></span>
       <ul>{s.prompts.map((p) => <li key={p}>{p}</li>)}</ul>
       <label htmlFor={`${id}-w`}>{s.wordLabel}</label>

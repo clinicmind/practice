@@ -50,6 +50,8 @@ describe('a ten-second pause before a hard item', () => {
     card('hard', true);
     await user.click(screen.getByRole('button', { name: d.pause.open }));
     const region = screen.getByRole('region', { name: d.pause.heading });
+    // The pause comes before any other heading in the writing phase, so it sits one level under the page title.
+    expect(within(region).getByRole('heading', { level: 2, name: d.pause.heading })).toHaveFocus();
     for (const p of d.pause.prompts) expect(within(region).getByText(p)).toBeInTheDocument();
     await user.type(within(region).getByRole('textbox', { name: d.pause.wordLabel }), 'tight');
     await user.click(within(region).getByRole('button', { name: d.pause.done }));
