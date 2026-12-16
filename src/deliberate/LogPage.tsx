@@ -4,12 +4,13 @@ import { Illustration } from '../illustrations/Illustration';
 import { useLocale, useT } from '../i18n';
 import { usePageMeta } from '../seo/PageMeta';
 import { useDeliberate } from './DeliberateContext';
-import { clearLog, loadLog, weekSummary } from './log';
+import { clearLog, loadLog, practiceDays, weekSummary } from './log';
 
 /** The student's own record of rounds: when, what, the aim, how hard. This browser only. */
 export function LogPage() {
   const s = useT();
   const l = s.deliberate.log;
+  const r = s.deliberate.rhythm;
   const { locale } = useLocale();
   const { storage } = useDeliberate();
   const [entries, setEntries] = useState(() => loadLog(storage));
@@ -41,7 +42,13 @@ export function LogPage() {
           <button type="button" className="btn" onClick={() => { if (window.confirm(l.clearConfirm)) { clearLog(storage); setEntries([]); } }}>{l.clear}</button>
         </>
       )}
-      <p><Link to="/practice">{l.toGuide}</Link></p>
+      <section className="dp-rhythm" aria-labelledby="dp-rhythm-h">
+        <h2 id="dp-rhythm-h">{r.heading}</h2>
+        <p>{r.body}</p>
+        {entries.length > 0 && <p className="dp-rhythm-days">{r.days(practiceDays(entries))}</p>}
+        <p className="muted dp-rhythm-source">{r.source}</p>
+      </section>
+      <p><Link to="/practice">{l.toGuide}</Link> · <Link to="/practice/worksheets">{s.deliberate.worksheets.guideLink}</Link></p>
     </div>
   );
 }

@@ -646,3 +646,33 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 @keyframes warmup-minute { to { transform: scaleX(1); } }
 .warmup-cue:lang(zh) { font-style: normal; } /* no slanted Chinese: the fonts have no italic, so browsers fake one */
 .warmup-yours-h { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0.2rem; }
+
+/* Deliberate practice, second round: say it aloud, a ten-second pause on hard items, the weekly rhythm, worksheets. */
+.say-aloud { font-size: 0.9rem; color: var(--muted); margin: -0.2rem 0 0.5rem; padding-left: 0.7rem; border-left: 2px solid var(--line); }
+.pause-open { margin: 0 0 0.75rem; }
+.pause-panel { margin: 0 0 1rem; padding: 0.9rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.pause-panel h3 { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; margin: 0 0 0.4rem; }
+.pause-panel h3:focus { outline: none; }
+.pause-panel ul { margin: 0.6rem 0 0.8rem; padding-left: 1.2rem; }
+.pause-panel li { margin: 0.3rem 0; }
+.pause-panel input { display: block; width: 100%; max-width: 20rem; margin-top: 0.3rem; }
+.pause-line { display: none; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.pause-line span { display: block; height: 100%; width: 100%; background: var(--pine); transform-origin: left; transform: scaleX(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .pause-line { display: block; }
+  .pause-line span { animation: warmup-minute 10s linear forwards; }
+}
+.dp-rhythm { margin: 2rem 0 1.25rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 12px; }
+.dp-rhythm h2 { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; margin: 0 0 0.4rem; }
+.dp-rhythm-days { font-weight: 500; }
+.dp-rhythm-source { font-size: 0.82rem; margin-bottom: 0; }
+.dp-sheet { margin: 1.75rem 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.dp-sheet h2 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin: 0 0 0.5rem; }
+.dp-sheet-before { color: var(--muted); font-size: 0.95rem; }
+.dp-sheet ol { padding-left: 1.4rem; }
+.dp-sheet li { margin: 0.45rem 0; line-height: 1.55; }
+.dp-sheet-source { font-size: 0.82rem; }
+@media print {
+  .dp-sheet { break-inside: avoid; border-top-color: #000; }
+  .dp-sheets .lede { margin-bottom: 0.5rem; }
+}

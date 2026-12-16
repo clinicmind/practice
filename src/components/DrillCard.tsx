@@ -8,6 +8,8 @@ import { useT } from '../i18n';
 import { clearDraft, loadDraft, saveDraft } from '../progress/drafts';
 import { MIN_CRITERIA, responseLongEnough } from '../progress/rules';
 import type { Attempt, NewAttempt } from '../progress/types';
+import { useDeliberate } from '../deliberate/DeliberateContext';
+import { PausePanel } from '../deliberate/PausePanel';
 
 type Phase = 'writing' | 'rating' | 'review';
 interface Props {
@@ -31,6 +33,7 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, get
   const t = s.drill;
   const x = s.practiceExtras;
   const extras = useExtrasEnabled();
+  const deliberate = useDeliberate().enabled;
   const uid = useId();
   const [folded, setFolded] = useState(false);
   const [phase, setPhase] = useState<Phase>('writing');
@@ -138,12 +141,14 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, get
 
       {phase !== 'review' && (
         <div className="field">
+          {deliberate && drill.level === 'hard' && phase === 'writing' && <PausePanel onDone={() => textRef.current?.focus()} />}
           <label htmlFor={`${uid}-resp`}>{t.responseLabel}</label>
           <p id={`${uid}-help`} className="muted">{t.responseHelp}</p>
+          {deliberate && phase === 'writing' && <p id={`${uid}-aloud`} className="say-aloud">{s.deliberate.sayAloud}</p>}
           <textarea
             id={`${uid}-resp`}
             ref={textRef}
-            aria-describedby={`${uid}-help`}
+            aria-describedby={deliberate && phase === 'writing' ? `${uid}-help ${uid}-aloud` : `${uid}-help`}
             rows={4}
             value={text}
             readOnly={phase === 'rating'}

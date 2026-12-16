@@ -28,6 +28,7 @@ import { ProloguePage } from './prologue/ProloguePage';
 import { DeliberateProvider, useDeliberate } from './deliberate/DeliberateContext';
 import { GuidePage } from './deliberate/GuidePage';
 import { WarmupPage } from './deliberate/WarmupPage';
+import { WorksheetsPage } from './deliberate/WorksheetsPage';
 import { LogPage } from './deliberate/LogPage';
 import { ReflectPage } from './routes/ReflectPage';
 import { StagePage } from './routes/StagePage';
@@ -134,6 +135,7 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
             {deliberate && <Route path="/practice" element={<GuidePage />} />}
             {deliberate && <Route path="/practice/log" element={<LogPage />} />}
             {deliberate && <Route path="/practice/warmup" element={<WarmupPage />} />}
+            {deliberate && <Route path="/practice/worksheets" element={<WorksheetsPage />} />}
             <Route path="/s/:stage/m/:slug" element={<ModuleGate><ModulePage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/walkthrough/:sessionId" element={<ModuleGate><WalkthroughPage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/drills/:level" element={<ModuleGate><LevelGate><DrillsPage /></LevelGate></ModuleGate>} />

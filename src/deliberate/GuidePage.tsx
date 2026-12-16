@@ -13,7 +13,7 @@ export function GuidePage() {
       <Illustration name="practice-guide" className="dp-art" sizes="(min-width: 40rem) 18rem, 70vw" />
       <h1>{g.heading}</h1>
       <p className="lede">{g.lede}</p>
-      <p className="dp-warmup"><Link to="/practice/warmup">{s.deliberate.warmup.guideLink}</Link></p>
+      <p className="dp-warmup"><Link to="/practice/warmup">{s.deliberate.warmup.guideLink}</Link> · <Link to="/practice/worksheets">{s.deliberate.worksheets.guideLink}</Link></p>
       <ol className="dp-ideas">
         {g.ideas.map((idea, i) => (
           <li key={idea.title} className="dp-idea">

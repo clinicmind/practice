@@ -42,3 +42,17 @@ export function weekSummary(entries: readonly LogEntry[], now = new Date()): { r
   for (const e of recent) out[e.effort] += 1;
   return out;
 }
+
+/** Days in the last seven with at least one round. The rhythm suggestion is about days, not rounds. */
+export function practiceDays(entries: readonly LogEntry[], now = new Date()): number {
+  const since = now.getTime() - 7 * 86_400_000;
+  const days = new Set<string>();
+  for (const e of entries) {
+    const t = Date.parse(e.at);
+    if (t >= since && t <= now.getTime()) {
+      const d = new Date(t);
+      days.add(`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`);
+    }
+  }
+  return days.size;
+}

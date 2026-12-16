@@ -127,6 +127,35 @@ for (const [loc, s] of Object.entries(LOCALES)) {
         await page.getByRole('link', { name: w.back }).click();
         await expect(page).toHaveURL(/\/s\/foundations\/m\/ethics\/drills\/easy$/);
       });
+
+      test('second round: say it aloud, a pause before a hard item, the weekly rhythm and the worksheets', async ({ page }) => {
+        const d = s.deliberate;
+        // Fictional attempts that pass the easy and medium levels, so the hard level opens.
+        const attempts = ['e', 'm'].flatMap((lv) => Array.from({ length: 10 }, (_, i) => ({
+          id: `seed-${lv}${i}`, itemId: `ethics-${lv}${String(i + 1).padStart(2, '0')}`,
+          response: 'A made-up practice reply that is long enough to count.', criteriaMet: [true, true, true],
+          createdAt: new Date(Date.UTC(2026, 11, 1, 9, i)).toISOString(),
+        })));
+        await page.addInitScript((state) => { if (!localStorage.getItem('cm.practice.v1')) localStorage.setItem('cm.practice.v1', state); },
+          JSON.stringify({ version: 1, attempts, decisions: [], reflections: [] }));
+        await page.goto('/s/foundations/m/ethics/drills/hard');
+        await expect(page.getByText(d.sayAloud)).toBeVisible();
+        await page.getByRole('button', { name: d.pause.open }).click();
+        await expect(page.getByRole('region', { name: d.pause.heading })).toBeVisible();
+        await shot(page, `${loc}-${vp}-14-hard-pause`);
+        await page.getByRole('button', { name: d.pause.done }).click();
+        await expect(page.getByRole('region', { name: d.pause.heading })).toHaveCount(0);
+        await page.goto('/practice/log');
+        await expect(page.getByRole('heading', { level: 2, name: d.rhythm.heading })).toBeVisible();
+        await shot(page, `${loc}-${vp}-15-log-rhythm`);
+        await page.getByRole('link', { name: d.worksheets.guideLink }).click();
+        await expect(page.getByRole('heading', { level: 1, name: d.worksheets.heading })).toBeVisible();
+        await shot(page, `${loc}-${vp}-16-worksheets`);
+        await page.emulateMedia({ media: 'print' });
+        await expect(page.getByRole('button', { name: d.worksheets.print })).toBeHidden();
+        await page.pdf({ path: `${SHOTS}/${loc}-${vp}-17-worksheets.pdf` }).catch(() => undefined);
+        await page.emulateMedia({ media: 'screen' });
+      });
     });
   }
 }
