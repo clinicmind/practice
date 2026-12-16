@@ -72,3 +72,9 @@
 - 本機下載不到瀏覽器，所以 `.github/workflows/e2e.yml` 只在這個分支推送時（或手動）於 GitHub Actions 跑 `npm run e2e`，並把截圖上傳成 artifact `person-centred-screens`（保留 14 天）。
 - `e2e/build-variants.sh` 多建一個 `dist-person`（埠 4183）：真實課程內容複製到 `.e2e-person`，只在測試用的副本為倫理模組加審核行，兩個開關都打開。正式內容的 `content/REVIEW.md` 沒有改。
 - `e2e/person-centred.spec.ts`：英文和繁中 × 桌面 1280×800 和手機 360×740，走完序章、階段頁（倫理第一、開放；接案開放；同盟仍鎖）、倫理模組頁、小目標、`/practice`、`/practice/log`、暖身來回。每頁檢查沒有橫向捲動、圖片載入成功，並截圖到 `test-results/person-centred/`。
+- 2026-12-16 起，每張截圖前都跑 axe（WCAG 2.2 AA 加 best-practice），手機寬度另查每個獨立的可按目標至少 44px；任何一項不合格，該測試就失敗。第一次跑找到三個問題，已修：序章的「離開序章」和暖身的「跳過暖身」連結在手機上只有 22px、26px 高；困難級「停十秒」面板的標題由 h3 改 h2（寫作時它前面沒有 h2，跳級）。
+- 倫理模組的走讀頁（`/s/foundations/m/ethics/walkthrough/ethics-s1`）也有截圖和檢查。
+
+## 轉移評估（草稿，不在網站上）
+
+看學生能否把練習用到沒練過的情境。A、B 兩個平行版本各 8 個虛構情境（開放式提問、反映感受、反映矛盾、同盟、兩種破裂、保密限度、界線），每則有評分者備註；受 FIS（Anderson 等，2009）啟發的 5 向度 1–5 分量表、倫理標記、學生 0–10 自評校準、盲評和 ICC 程序、分析和同意。放在擁有人的 Claude Doc「Practice 轉移評估：情境片段測驗（草稿）」，故意不放進網站或 repo，免得學生先看到題目。未經擁有人審核；保密和界線的備註要對照澳門法規。
