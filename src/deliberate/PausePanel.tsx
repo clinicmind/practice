@@ -19,7 +19,7 @@ export function PausePanel({ onDone }: { onDone: () => void }) {
       <span className="pause-line" aria-hidden="true"><span /></span>
       <ul>{s.prompts.map((p) => <li key={p}>{p}</li>)}</ul>
       <label htmlFor={`${id}-w`}>{s.wordLabel}</label>
-      <input id={`${id}-w`} maxLength={40} autoComplete="off" value={word} onChange={(e) => setWord(e.target.value)} />
+      <input id={`${id}-w`} type="text" maxLength={40} autoComplete="off" value={word} onChange={(e) => setWord(e.target.value)} />
       <p><button type="button" className="btn" onClick={() => { setOpen(false); setWord(''); onDone(); }}>{s.done}</button></p>
     </section>
   );

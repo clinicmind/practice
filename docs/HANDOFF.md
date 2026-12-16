@@ -1,6 +1,6 @@
 # 交接文件
 
-最後更新：2026-12-15（以人為本序章、刻意練習、臨床倫理模組）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-16（刻意練習第二輪，在功能分支）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 **2026-12-14 插圖第一批上線**：擁有人批准的 16 張插圖放在入口頁（主圖、三步驟、階段小圖、虛構個案）、階段頁標題下、模組頁和練習頁標題的級別石頭、完成一個級別的訊息卡、`/progress` 資料少於 5 筆時、督導還沒有班級時、登入頁（只在桌面）、找不到頁面。走讀頁、練習題內、督導看作答的頁面不放圖（`e2e/illustrations.spec.ts` 檢查）。只有入口頁主圖有 alt（i18n `landing.heroAlt`），其他旁邊已有同義文字，alt 留空。檔案在 `public/img/`（WebP，每張 2–3 個寬度），由 `python3 scripts/make-illustrations.py <PNG 資料夾>` 產生，同時寫 `src/illustrations/manifest.ts`；顯示用 `<Illustration>`（`src/illustrations/Illustration.tsx`）。Service worker 不預先快取圖片，第一次顯示時才存（`cm-img-v1`）。**加第二批**：把 PNG 放進同一資料夾，在腳本的 `IMAGES` 加名稱和寬度，重跑腳本，再在頁面放 `<Illustration name=… sizes=…>`；純裝飾的圖 alt 留空。
 
@@ -11,6 +11,8 @@
 **2026-12-15 沉浸（分支 `claude/immersive-ambience`，未合併，等顧問覆核）**：背景聲景（診室／庭園／細雨，瀏覽器用 Web Audio 即時生成，沒有音檔、沒有新依賴）、專注模式、頁面轉場、完成級別的鐘聲。**預設關閉，重新整理不自動播放。** 程式在 `src/ambience/`（聲音）和 `src/immersive/`（專注、轉場）。設計、理由、調參數表：`docs/design/2026-12-15-immersive.md`。試聽檔：`docs/audio-previews/*.ogg`（各 10 秒單聲道，`npx tsx scripts/render-ambience-previews.ts` 重新產生，要有 ffmpeg）。截圖：`docs/screenshots/immersive/`。測試：`npm run check` 1492＋142＋106；`npm run e2e` 192 通過、4 跳過；主 JS ＋11.4 kB（gzip ＋4.3 kB），延遲載入的聲音程式 6.6 kB（gzip 2.9 kB）。**沒有用耳朵聽過**（環境沒有喇叭），只量了數字；只在無頭 Chromium 測過，沒測 Safari／iPhone。新介面文字 `ambience`、`focusMode` 擁有人沒審過。坑和規則見第 5 節「沉浸」。
 
 **2026-12-15 以人為本序章、刻意練習、臨床倫理模組（2026-12-15 擁有人選「先上線，開關保持關」，已快轉合併到 `claude/modest-meitner-ttiru5`，commit 3f35c94；兩個開關仍關、`ethics` 未登記，學生看不到任何新東西。督導帳號會看到倫理模組標「未審核」，和其他未審核模組一樣。對學生開放要再問擁有人）**：序章 `/prologue`（`VITE_PRACTICE_PROLOGUE`，預設關，有音樂「晨光」和 3 張插圖）、刻意練習的小目標／難度自評／`/practice`／`/practice/log`／`/practice/warmup` 五分鐘暖身（`VITE_PRACTICE_DELIBERATE`，預設關）、基礎階段第一個、獨立不鎖後面的模組 `ethics`（未登記 `content/REVIEW.md`，學生看不到）。擁有人已批准音樂和 M-012 的 6 張插圖。只存 localStorage，不碰 Supabase。設計和沒做的事：`docs/design/2026-12-15-person-centred.md`。測試：`npm run check` 1609＋142＋106 通過。瀏覽器測試在 GitHub Actions 跑（`.github/workflows/e2e.yml`，`dist-person` 建置，截圖 artifact `person-centred-screens`），本機沒有 Chromium，**不要在本機安裝或啟動瀏覽器**。
+
+**2026-12-16 刻意練習第二輪（只在功能分支 `claude/person-centred-prologue`，未合併；擁有人要求上線前先問）**：說出聲再打字的提示、困難級作答前「停十秒」（那個詞不儲存）、練習紀錄頁的每週節奏卡、可列印的練習單 `/practice/worksheets`（看聽感覺、小步角色扮演、督導時段練習），督導班別頁有連結。全部在 `VITE_PRACTICE_DELIBERATE` 後面。另外：2026-12-15 那次只改文件的 a282edc，Cloudflare 第一次建置失敗、第二次成功（15:54Z），正式網站是 a282edc。
 
 **同日追加**：倫理模組改放基礎階段第一個、不鎖後面（`standalone`）；序章專用音樂「晨光」（程式合成，無版權問題）；6 張插圖（Muse M-012）已收到並接上序章、首頁序章卡、`/practice`、`/practice/log` 和倫理模組小圖，等擁有人批准圖片。
 
