@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { en } from '../src/i18n/en';
@@ -28,9 +29,30 @@ async function picturesLoaded(page: Page) {
   }
 }
 
+// Every screen that gets a screenshot is also checked for accessibility: axe (WCAG 2.2 AA and best practice)
+// and, on the phone, buttons and links that stand alone at least 44px tall. Problems are gathered and reported per test.
+let found: string[] = [];
+async function accessible(page: Page, name: string) {
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+  for (const v of r.violations) found.push(`${name}: ${v.impact} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
+  if ((page.viewportSize()?.width ?? 1280) > 400) return;
+  const small = await page.evaluate(() => {
+    const bad: string[] = [];
+    document.querySelectorAll<HTMLElement>('button, a[href], summary').forEach((e) => {
+      const b = e.getBoundingClientRect();
+      if (!b.width || !b.height) return;
+      const inSentence = e.tagName === 'A' && getComputedStyle(e).display === 'inline' && !!e.closest('p, li, blockquote, td, span, label');
+      if (!inSentence && b.height < 43.5) bad.push(`${e.tagName}.${e.className} "${(e.textContent ?? '').trim().slice(0, 24)}" ${Math.round(b.height)}px`);
+    });
+    return bad;
+  });
+  for (const t of small) found.push(`${name}: small target ${t}`);
+}
+
 async function shot(page: Page, name: string) {
   await picturesLoaded(page);
   await noSideScroll(page);
+  await accessible(page, name);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
 }
@@ -40,8 +62,10 @@ for (const [loc, s] of Object.entries(LOCALES)) {
     test.describe(`${loc}, ${vp}`, () => {
       test.use({ viewport: size });
       test.beforeEach(async ({ page }) => {
+        found = [];
         await page.addInitScript((l) => localStorage.setItem('cm.practice.locale', l), loc);
       });
+      test.afterEach(() => { expect(found, found.join('\n')).toEqual([]); });
 
       test('the prologue, start to finish, with its pictures and its music', async ({ page }) => {
         const errors: string[] = [];
@@ -98,6 +122,9 @@ for (const [loc, s] of Object.entries(LOCALES)) {
         await page.goto('/s/foundations/m/ethics');
         await expect(page.getByRole('heading', { level: 1 })).toContainText(loc === 'en' ? 'Care and Do No Harm' : '善待與不傷害');
         await shot(page, `${loc}-${vp}-08-ethics-module`);
+        await page.goto('/s/foundations/m/ethics/walkthrough/ethics-s1');
+        await page.getByRole('radio').first().waitFor();
+        await shot(page, `${loc}-${vp}-08b-ethics-walkthrough`);
       });
 
       test('deliberate practice: the aim box on a level, the guide and the log', async ({ page }) => {
