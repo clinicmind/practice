@@ -29,6 +29,8 @@ import { DeliberateProvider, useDeliberate } from './deliberate/DeliberateContex
 import { GuidePage } from './deliberate/GuidePage';
 import { WarmupPage } from './deliberate/WarmupPage';
 import { WorksheetsPage } from './deliberate/WorksheetsPage';
+import { InnerGamePage } from './deliberate/InnerGamePage';
+import { SupervisionPage } from './deliberate/SupervisionPage';
 import { LogPage } from './deliberate/LogPage';
 import { StudioProvider, useStudio } from './studio/StudioContext';
 import { ReflectPage } from './routes/ReflectPage';
@@ -149,6 +151,8 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
             {deliberate && <Route path="/practice/worksheets" element={<WorksheetsPage />} />}
             {studio && StudioIndexPage && <Route path="/practice/studio" element={<StudioIndexPage />} />}
             {studio && StudioCasePage && <Route path="/practice/studio/:caseId" element={<StudioCasePage />} />}
+            {deliberate && <Route path="/practice/inner-game" element={<InnerGamePage />} />}
+            {deliberate && <Route path="/practice/supervision" element={<SupervisionPage />} />}
             <Route path="/s/:stage/m/:slug" element={<ModuleGate><ModulePage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/walkthrough/:sessionId" element={<ModuleGate><WalkthroughPage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/drills/:level" element={<ModuleGate><LevelGate><DrillsPage /></LevelGate></ModuleGate>} />

@@ -303,7 +303,12 @@ export function CohortPage() {
     <div>
       <h1>{t.heading}</h1>
       <GuideDrawer />
-      {deliberate && <p><Link to="/practice/worksheets">{s.deliberate.worksheets.supervisorLink}</Link></p>}
+      {deliberate && (
+        <ul className="dp-links">
+          <li><Link to="/practice/supervision">{s.deliberate.supervision.supervisorLink}</Link></li>
+          <li><Link to="/practice/worksheets">{s.deliberate.worksheets.supervisorLink}</Link></li>
+        </ul>
+      )}
       {reportsOn && (
         <>
           <p><Link to="/supervisor/reports">{s.reportsReview.link}</Link></p>

@@ -99,13 +99,14 @@ describe('pages', () => {
     expect(screen.getByText(d.rhythm.source)).toBeInTheDocument();
   });
 
-  test('worksheets: three sheets, a print button, a link from the guide', async () => {
+  test('worksheets: every sheet and step, a print button, a link from the guide', async () => {
     const user = userEvent.setup();
     mount('/practice', true);
     await user.click(await screen.findByRole('link', { name: d.worksheets.guideLink }));
     expect(await screen.findByRole('heading', { level: 1, name: d.worksheets.heading })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(d.worksheets.sheets.length);
-    for (const sheet of d.worksheets.sheets) for (const step of sheet.steps) expect(screen.getByText(step)).toBeInTheDocument();
+    const sheets = d.worksheets.groups.flatMap((g) => g.sheets);
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(sheets.length);
+    for (const sheet of sheets) for (const step of sheet.steps) expect(screen.getByText(step)).toBeInTheDocument();
     const print = vi.spyOn(window, 'print').mockImplementation(() => {});
     await user.click(screen.getByRole('button', { name: d.worksheets.print }));
     expect(print).toHaveBeenCalled();
@@ -120,6 +121,7 @@ describe('pages', () => {
 test('both languages have the same shape', () => {
   const z = zhHant.deliberate;
   expect(z.pause.prompts).toHaveLength(d.pause.prompts.length);
-  expect(z.worksheets.sheets.map((s) => s.steps.length)).toEqual(d.worksheets.sheets.map((s) => s.steps.length));
-  expect(d.worksheets.sheets).toHaveLength(3);
+  expect(z.worksheets.groups.flatMap((g) => g.sheets).map((s) => s.steps.length)).toEqual(d.worksheets.groups.flatMap((g) => g.sheets).map((s) => s.steps.length));
+  // Third round: chapter 10 exercises 2, 3, 4 and 6, the role-play, and chapter 11 exercises 7, 8 and 9.
+  expect(d.worksheets.groups.flatMap((g) => g.sheets)).toHaveLength(8);
 });
