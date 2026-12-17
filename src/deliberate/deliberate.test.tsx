@@ -37,8 +37,8 @@ const nextAll = async (user: ReturnType<typeof userEvent.setup>) => {
   await screen.findByText(en.drillsPage.levelDone);
 };
 
-describe('deliberateFlag: off unless the build says "true"', () => {
-  test.each([[{}, false], [{ VITE_PRACTICE_DELIBERATE: 'false' }, false], [{ VITE_PRACTICE_DELIBERATE: 'true' }, true]])('%j', (env, want) => expect(deliberateFlag(env)).toBe(want));
+describe('deliberateFlag: on unless the build says "false" (owner opened it to students 2026-12-17)', () => {
+  test.each([[{}, true], [{ VITE_PRACTICE_DELIBERATE: 'false' }, false], [{ VITE_PRACTICE_DELIBERATE: 'true' }, true]])('%j', (env, want) => expect(deliberateFlag(env)).toBe(want));
 });
 
 describe('with the switch off (what students get today)', () => {

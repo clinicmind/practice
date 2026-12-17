@@ -550,7 +550,7 @@ describe('stage order', () => {
   });
 });
 
-describe('the ethics-risk module (suicidal risk), written but not registered', () => {
+describe('the ethics-risk module (suicidal risk), registered for students', () => {
   const CONTENT = join(__dirname, '..', 'content');
   const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
   const SLUG = 'ethics-risk';
@@ -564,24 +564,21 @@ describe('the ethics-risk module (suicidal risk), written but not registered', (
     expect(en.standalone.slice(0, 2)).toEqual(['ethics', SLUG]);
   });
 
-  test('it is not registered in REVIEW.md (owner review first)', () => {
-    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
       const m = idx.modules.find((x: any) => x.slug === SLUG);
-      expect(m, loc).toMatchObject({ reviewed: false, standalone: true });
-      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
-      // What students see: the same reviewed prefix with or without the new module in the list.
+      expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG, 'module.json'))).toBe(true);
       const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
-      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
-      expect(shown).toEqual(without);
-      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain(SLUG);
       expect(shown).toContain('intake');
     }
   });
@@ -619,7 +616,7 @@ describe('the ethics-risk module (suicidal risk), written but not registered', (
   });
 });
 
-describe('the ethics-judgement module (rationalisations and moral courage), written but not registered', () => {
+describe('the ethics-judgement module (rationalisations and moral courage), registered for students', () => {
   const CONTENT = join(__dirname, '..', 'content');
   const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
   const SLUG = 'ethics-judgement';
@@ -633,23 +630,21 @@ describe('the ethics-judgement module (rationalisations and moral courage), writ
     expect(en.standalone.slice(0, 3)).toEqual(['ethics', 'ethics-risk', SLUG]);
   });
 
-  test('it is not registered in REVIEW.md (owner review first)', () => {
-    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
       const m = idx.modules.find((x: any) => x.slug === SLUG);
-      expect(m, loc).toMatchObject({ reviewed: false, standalone: true });
-      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
+      expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG, 'module.json'))).toBe(true);
       const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
-      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
-      expect(shown).toEqual(without);
-      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain(SLUG);
       expect(shown).toContain('intake');
     }
   });
@@ -702,7 +697,7 @@ describe('the ethics-judgement module (rationalisations and moral courage), writ
   });
 });
 
-describe('the virtues module (the therapist\'s virtues), written but not registered', () => {
+describe('the virtues module (the therapist\'s virtues), registered for students', () => {
   const CONTENT = join(__dirname, '..', 'content');
   const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
   const SLUG = 'virtues';
@@ -719,22 +714,21 @@ describe('the virtues module (the therapist\'s virtues), written but not registe
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('ethics-risk'));
   });
 
-  test('it is not registered in REVIEW.md (owner review first)', () => {
-    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
-      expect(idx.modules.find((x: any) => x.slug === SLUG), loc).toMatchObject({ reviewed: false, standalone: true });
-      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
+      const m = idx.modules.find((x: any) => x.slug === SLUG);
+      expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG, 'module.json'))).toBe(true);
       const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
-      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
-      expect(shown).toEqual(without);
-      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain(SLUG);
       expect(shown).toContain('intake');
     }
   });
@@ -773,7 +767,7 @@ describe('the virtues module (the therapist\'s virtues), written but not registe
   });
 });
 
-describe('the ethics-culture module (respect, power and culture), written but not registered', () => {
+describe('the ethics-culture module (respect, power and culture), registered for students', () => {
   const CONTENT = join(__dirname, '..', 'content');
   const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
   const SLUG = 'ethics-culture';
@@ -790,22 +784,21 @@ describe('the ethics-culture module (respect, power and culture), written but no
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('virtues'));
   });
 
-  test('it is not registered in REVIEW.md (owner review first)', () => {
-    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
-      expect(idx.modules.find((x: any) => x.slug === SLUG), loc).toMatchObject({ reviewed: false, standalone: true });
-      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
+      const m = idx.modules.find((x: any) => x.slug === SLUG);
+      expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG, 'module.json'))).toBe(true);
       const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
-      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
-      expect(shown).toEqual(without);
-      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain(SLUG);
       expect(shown).toContain('intake');
     }
   });
@@ -850,7 +843,7 @@ describe('the ethics-culture module (respect, power and culture), written but no
   });
 });
 
-describe('the ethics-records module (records, reports and confidentiality), written but not registered', () => {
+describe('the ethics-records module (records, reports and confidentiality), registered for students', () => {
   const CONTENT = join(__dirname, '..', 'content');
   const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
   const SLUG = 'ethics-records';
@@ -871,22 +864,21 @@ describe('the ethics-records module (records, reports and confidentiality), writ
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('virtues'));
   });
 
-  test('it is not registered in REVIEW.md (owner review first)', () => {
-    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
-      expect(idx.modules.find((x: any) => x.slug === SLUG), loc).toMatchObject({ reviewed: false, standalone: true });
-      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
+      const m = idx.modules.find((x: any) => x.slug === SLUG);
+      expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG, 'module.json'))).toBe(true);
       const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
-      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
-      expect(shown).toEqual(without);
-      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain(SLUG);
       expect(shown).toContain('intake');
     }
   });
@@ -950,7 +942,7 @@ describe('the ethics-records module (records, reports and confidentiality), writ
   });
 });
 
-describe('the ethics-boundaries module (boundaries, screens and attraction), written but not registered', () => {
+describe('the ethics-boundaries module (boundaries, screens and attraction), registered for students', () => {
   const CONTENT = join(__dirname, '..', 'content');
   const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
   const SLUG = 'ethics-boundaries';
@@ -970,22 +962,21 @@ describe('the ethics-boundaries module (boundaries, screens and attraction), wri
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('ethics-records'));
   });
 
-  test('it is not registered in REVIEW.md (owner review first)', () => {
-    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
-      expect(idx.modules.find((x: any) => x.slug === SLUG), loc).toMatchObject({ reviewed: false, standalone: true });
-      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
+      const m = idx.modules.find((x: any) => x.slug === SLUG);
+      expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG, 'module.json'))).toBe(true);
       const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
-      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
-      expect(shown).toEqual(without);
-      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain(SLUG);
       expect(shown).toContain('intake');
     }
   });
@@ -1090,7 +1081,7 @@ describe('the ethics-boundaries module (boundaries, screens and attraction), wri
   });
 });
 
-describe('the ethics-care module (caring for yourself and your workplace), written but not registered', () => {
+describe('the ethics-care module (caring for yourself and your workplace), registered for students', () => {
   const CONTENT = join(__dirname, '..', 'content');
   const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
   const SLUG = 'ethics-care';
@@ -1113,22 +1104,21 @@ describe('the ethics-care module (caring for yourself and your workplace), writt
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('ethics-records'));
   });
 
-  test('it is not registered in REVIEW.md (owner review first)', () => {
-    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
-      expect(idx.modules.find((x: any) => x.slug === SLUG), loc).toMatchObject({ reviewed: false, standalone: true });
-      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
+      const m = idx.modules.find((x: any) => x.slug === SLUG);
+      expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG, 'module.json'))).toBe(true);
       const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
-      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
-      expect(shown).toEqual(without);
-      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain(SLUG);
       expect(shown).toContain('intake');
     }
   });

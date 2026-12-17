@@ -47,9 +47,9 @@ const ReportsPage = lazy(() => import('./routes/reports/ReportsPage').then((m) =
 const CohortPage = lazy(() => import('./routes/supervisor/CohortPage').then((m) => ({ default: m.CohortPage })));
 const ReportReviewPage = lazy(() => import('./routes/supervisor/ReportReviewPage').then((m) => ({ default: m.ReportReviewPage })));
 const ReportsListPage = lazy(() => import('./routes/supervisor/ReportsListPage').then((m) => ({ default: m.ReportsListPage })));
-// The case formulation studio loads when opened (its case texts load with it, in one language). In a build without
-// VITE_PRACTICE_STUDIO=true this is a build-time `false`, so none of the studio's code or case texts is shipped.
-const STUDIO_IN_BUILD: boolean = import.meta.env.VITE_PRACTICE_STUDIO === 'true' || import.meta.env.MODE === 'test';
+// The case formulation studio loads when opened (its case texts load with it, in one language). In a build with
+// VITE_PRACTICE_STUDIO=false this is a build-time `false`, so none of the studio's code or case texts is shipped.
+const STUDIO_IN_BUILD: boolean = import.meta.env.VITE_PRACTICE_STUDIO !== 'false' || import.meta.env.MODE === 'test';
 const StudioIndexPage = STUDIO_IN_BUILD ? lazy(() => import('./studio/StudioIndexPage').then((m) => ({ default: m.StudioIndexPage }))) : null;
 const StudioCasePage = STUDIO_IN_BUILD ? lazy(() => import('./studio/StudioCasePage').then((m) => ({ default: m.StudioCasePage }))) : null;
 const StudentPage = lazy(() => import('./routes/supervisor/StudentPage').then((m) => ({ default: m.StudentPage })));

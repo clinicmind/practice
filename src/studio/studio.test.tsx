@@ -34,8 +34,8 @@ function mount(url: string, { studio = true, deliberate = true }: { studio?: boo
 }
 const studioKeys = () => [...storage.m.keys(), ...Object.keys(localStorage)].filter((k) => k.startsWith('cm.practice.studio'));
 
-describe('studioFlag: off unless the build says "true"', () => {
-  test.each([[{}, false], [{ VITE_PRACTICE_STUDIO: 'false' }, false], [{ VITE_PRACTICE_STUDIO: '1' }, false], [{ VITE_PRACTICE_STUDIO: 'true' }, true]])('%j', (env, want) => expect(studioFlag(env)).toBe(want));
+describe('studioFlag: on unless the build says "false" (owner opened it to students 2026-12-17)', () => {
+  test.each([[{}, true], [{ VITE_PRACTICE_STUDIO: 'false' }, false], [{ VITE_PRACTICE_STUDIO: '1' }, true], [{ VITE_PRACTICE_STUDIO: 'true' }, true]])('%j', (env, want) => expect(studioFlag(env)).toBe(want));
 });
 
 describe('with the switch off (what students get today)', () => {

@@ -29,11 +29,11 @@ const aiEnabled = aiFlag(import.meta.env);
 const extrasEnabled = extrasFlag(import.meta.env);
 // Supervisor scores and comments are off unless src/feedback/flag.ts or the build (VITE_FEEDBACK_ENABLED=true) turns them on.
 const feedbackEnabled = feedbackFlag(import.meta.env);
-// The prologue before the foundations stage is off unless the build sets VITE_PRACTICE_PROLOGUE=true. The production build does not.
+// The prologue before the foundations stage is on unless the build sets VITE_PRACTICE_PROLOGUE=false (owner, 2026-12-17).
 const prologueEnabled = prologueFlag(import.meta.env);
-// Deliberate practice (aim, effort check, guide, log) is off unless the build sets VITE_PRACTICE_DELIBERATE=true. The production build does not.
+// Deliberate practice (aim, effort check, guide, log) is on unless the build sets VITE_PRACTICE_DELIBERATE=false (owner, 2026-12-17).
 const deliberateEnabled = deliberateFlag(import.meta.env);
-// The case formulation and treatment planning studio is off unless the build sets VITE_PRACTICE_STUDIO=true. The production build does not.
+// The case formulation and treatment planning studio is on unless the build sets VITE_PRACTICE_STUDIO=false (owner, 2026-12-17).
 const studioEnabled = studioFlag(import.meta.env);
 
 async function start() {

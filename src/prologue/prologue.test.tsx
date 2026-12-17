@@ -33,10 +33,10 @@ function mount(url: string, prologue: boolean) {
   );
 }
 
-describe('prologueFlag: off unless the build says "true"', () => {
+describe('prologueFlag: on unless the build says "false" (owner opened it to students 2026-12-17)', () => {
   test.each([
-    [{}, false],
-    [{ VITE_PRACTICE_PROLOGUE: '' }, false],
+    [{}, true],
+    [{ VITE_PRACTICE_PROLOGUE: '' }, true],
     [{ VITE_PRACTICE_PROLOGUE: 'false' }, false],
     [{ VITE_PRACTICE_PROLOGUE: 'true' }, true],
   ])('%j', (env, expected) => expect(prologueFlag(env)).toBe(expected));
