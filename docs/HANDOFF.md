@@ -2,6 +2,7 @@
 
 最後更新：2026-12-17（第五個倫理模組 `ethics-culture`「尊重、權力與文化」，功能分支 `claude/pcp-ethics-culture`，未合併、未登記）。
 最後更新：2026-12-17（倫理模組 `ethics-records`「紀錄、報告與保密」，功能分支 `claude/pcp-ethics-records`，未合併、未登記）。
+最後更新：2026-12-17（倫理模組 `ethics-boundaries`「界線、網絡與吸引」，功能分支 `claude/pcp-ethics-boundaries`，未合併、未登記）。
 最後更新：2026-12-17（第三個倫理模組 `ethics-judgement`，功能分支 `claude/pcp-ethics-judgement`，未合併；之前：個案概念化工作坊 `claude/pcp-studio`、第二個倫理模組 `ethics-risk` `claude/pcp-ethics-risk`、刻意練習書其餘章節 `claude/pcp-dp-book`，三者已合併到 `claude/person-centred-prologue`）。
 最後更新：2026-12-17（治療師的德行 `virtues` `claude/pcp-virtues`；個案概念化工作坊 `claude/pcp-studio`、第二個倫理模組 `ethics-risk` `claude/pcp-ethics-risk`、刻意練習書其餘章節 `claude/pcp-dp-book`，三者已合併到 `claude/person-centred-prologue`）。
 
@@ -27,6 +28,8 @@
 **2026-12-17 刻意練習第四輪：Rousmaniere 全書的實作內容（分支 `claude/pcp-dp-book`，從 `claude/person-centred-prologue` 開出，未合併；同一個開關 `VITE_PRACTICE_DELIBERATE`，正式網站不變）**：練習單 `/practice/worksheets` 改為四組八張（看／聽／感覺拆開、耐力階梯用虛構個案 M、R、J 的句子、檢視自己的每一步、看專家錄影要有准許、練某個取向並連到 EFT／DBT 階段）；新頁 `/practice/inner-game`「練習很難的時候」（三步，什麼都不存）；新頁 `/practice/supervision`「帶去督導」（可列印的單＋給督導的八點，督導班別頁有連結）；`/practice` 加「更長的路」五點，證據強弱照舊標示。細節、要審的文字和未核對的引用：`docs/design/2026-12-15-person-centred.md`「刻意練習」第四輪。e2e 新測試只在 GitHub Actions 跑，本機沒跑；`.github/workflows/e2e.yml` 只在推送到 `claude/person-centred-prologue` 時自動跑，這個分支要手動觸發（`gh workflow run e2e.yml --ref claude/pcp-dp-book`，會用 Actions 分鐘），或合併回 `claude/person-centred-prologue` 後自動跑。
 
 **同日追加**：倫理模組改放基礎階段第一個、不鎖後面（`standalone`）；序章專用音樂「晨光」（程式合成，無版權問題）；6 張插圖（Muse M-012）已收到並接上序章、首頁序章卡、`/practice`、`/practice/log` 和倫理模組小圖，等擁有人批准圖片。
+
+**2026-12-17 倫理模組 `ethics-boundaries`「界線、網絡與吸引」（分支 `claude/pcp-ethics-boundaries`；未合併、未登記 `content/REVIEW.md`，學生看不到）**：英文和繁中，放在 `ethics-records` 之後（`standalone`）。新的虛構個案 T，第 17、18 次會談（休假和中斷、WhatsApp 和 Instagram、颱風改視像、行山隊的雙重關係、實習生自己的感受帶去督導），6 個決策點；30 題練習（`boundary-with-warmth`、`bring-it-to-supervision` 各 15 題）、30 個示範、4 條反思。依據 Pope & Vasquez 第 15、24、25、26 章。和 `ethics-care` 分支合併時 `stage.yaml` 和三個計數會衝突，兩邊都加。擁有人要審的地方見設計文件。
 
 **2026-12-17 倫理模組 `ethics-records`「紀錄、報告與保密」（分支 `claude/pcp-ethics-records`，由 `03d4a4a` 開出；未合併、未登記 `content/REVIEW.md`，學生看不到）**：英文和繁中，1.0.0。走讀 2 節（第 10 次：酒店人力資源部來電要報告，M 先說「寫什麼都可以」，最後知情地拒絕；第 13 次：M 要求看檔案，治療師用平白的話解釋字眼，M 要求刪掉一句關於母親的話，改為加入她的說法），6 個決策點（4 選擇、2 自由作答）；練習 30 題，技能 `honour-refusal`、`share-results`；4 條反思。放在 `virtues` 之後、`intake` 之前，兩個 `stage.yaml` 和英文 `standalone` 都加了。M 沒有分數也沒有診斷名稱；分數題用其他虛構個案。依據 Pope & Vasquez 第 16、20、21 章和紀錄相關段落（改寫，7 字詞串比對 0 重疊）和 `07-澳門法規條文整理.md`（第 18/2020 號法律第三十四條、第 8/2005 號法律第七、十一條）。新測試：`build-content.test.ts` 的 `the ethics-records module` 一段（順序、未登記、正式課程不變、結構、誰在說、禁用字詞和分數、只引法規檔的法律）；計數 插圖 24→25（`PENDING_ART` 加 `ethics-records`）、AI 成本 720→750 題、選項長度 24→25 個模組。另一分支同時加 `ethics-culture`，合併時 `stage.yaml` 和這三個計數會衝突。擁有人要審的 5 點見設計文件「倫理模組 `ethics-records`」和「擁有人要審的文字」。測試：`npm run check` 的 vitest 1728 通過、2 失敗（`scripts/build-functions.test.ts`，符號連結，已知）；tsc 兩次都過；`packages/deid` 142、`packages/ai-feedback` 106 另外手動跑，通過。沒跑 e2e（本機沒有瀏覽器）。
 
