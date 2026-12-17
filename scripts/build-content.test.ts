@@ -772,3 +772,80 @@ describe('the virtues module (the therapist\'s virtues), written but not registe
     }
   });
 });
+
+describe('the ethics-culture module (respect, power and culture), written but not registered', () => {
+  const CONTENT = join(__dirname, '..', 'content');
+  const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
+  const SLUG = 'ethics-culture';
+
+  test('both stage.yaml files list it right after virtues and before intake; English marks it standalone, right after virtues', () => {
+    for (const loc of ['en', 'zh-Hant']) {
+      const st = parse(readFileSync(join(CONTENT, loc, 'stages', 'foundations', 'stage.yaml'), 'utf8'));
+      const i = st.modules.indexOf(SLUG);
+      expect(i, loc).toBe(st.modules.indexOf('virtues') + 1);
+      expect(i, loc).toBeLessThan(st.modules.indexOf('intake'));
+    }
+    const en = parse(readFileSync(join(CONTENT, 'en', 'stages', 'foundations', 'stage.yaml'), 'utf8'));
+    expect(en.standalone).toContain(SLUG);
+    expect(en.standalone.indexOf(SLUG)).toBe(en.standalone.indexOf('virtues') + 1);
+  });
+
+  test('it is not registered in REVIEW.md (owner review first)', () => {
+    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  });
+
+  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+    const { reviewedPrefix } = await import('../src/progress/rules');
+    const out = mkdtempSync(join(tmpdir(), 'real-'));
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+      const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
+      expect(idx.modules.find((x: any) => x.slug === SLUG), loc).toMatchObject({ reviewed: false, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
+      const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
+      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
+      expect(shown).toEqual(without);
+      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain('intake');
+    }
+  });
+
+  test('authoring preview: valid in both languages, 2 sessions, 4-6 decision points, 30 drills (5 per skill per level), 3-4 reflections', async () => {
+    const out = mkdtempSync(join(tmpdir(), 'real-'));
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale, includeUnreviewed: true });
+    for (const loc of ['en', 'zh-Hant']) {
+      const mod = JSON.parse(readFileSync(join(out, loc, 'foundations', SLUG, 'module.json'), 'utf8'));
+      expect(mod.meta.version).toBe('1.0.0');
+      expect(mod.meta.skills).toEqual(['name-the-power', 'cultural-humility']);
+      expect(mod.meta.reflection_prompts.length).toBeGreaterThanOrEqual(3);
+      expect(mod.meta.reflection_prompts.length).toBeLessThanOrEqual(4);
+      expect(mod.sessions).toHaveLength(2);
+      const decisions = mod.sessions.flatMap((s: any) => s.turns.filter((t: any) => 'type' in t));
+      expect(decisions.length).toBeGreaterThanOrEqual(4);
+      expect(decisions.length).toBeLessThanOrEqual(6);
+      expect(decisions.some((d: any) => d.type === 'free')).toBe(true);
+      expect(decisions.some((d: any) => d.type === 'choice')).toBe(true);
+      expect(mod.drills).toHaveLength(30);
+      for (const level of ['easy', 'medium', 'hard']) {
+        for (const skill of mod.meta.skills) expect(mod.drills.filter((d: any) => d.level === level && d.skill === skill)).toHaveLength(5);
+      }
+      expect(Object.keys(JSON.parse(readFileSync(join(out, loc, 'foundations', SLUG, 'models.json'), 'utf8')))).toHaveLength(30);
+    }
+  });
+
+  test('model responses never speak of a whole people as if they were one person, in either language', () => {
+    // Cultural humility: ask this client, don't explain their group to them.
+    const EN = /\b(all|most|typical(?:ly)?)\s+(chinese|filipinos?|indonesians?|mainlanders?|macanese|portuguese|asians?|muslims?|christians?|catholics?|gay (?:men|people))\b|\b(chinese|filipino|indonesian|mainland|macanese|asian|muslim|christian|catholic) (people|families|women|men|parents|mothers) (are|always|never|tend|usually)\b|\bin your culture\b/i;
+    const ZH = /(中國人|華人|內地人|大陸人|菲律賓人|印尼人|土生葡人|葡萄牙人|穆斯林|基督徒|天主教徒|同性戀者)(都|總是|一般都|通常都)|你們的文化/;
+    for (const [loc, re] of [['en', EN], ['zh-Hant', ZH]] as const) {
+      const models = parse(readFileSync(join(CONTENT, loc, 'stages', 'foundations', SLUG, 'models.yaml'), 'utf8'));
+      for (const [id, m] of Object.entries<any>(models)) expect(m.model_response.match(re)?.[0], `${loc} ${id}`).toBeUndefined();
+    }
+  });
+
+  test('never names the news outlet the owner asked us not to cite', () => {
+    const dirs = ['en', 'zh-Hant'].map((loc) => join(CONTENT, loc, 'stages', 'foundations', SLUG));
+    const text = dirs.flatMap((d) => readdirSync(d).map((f) => readFileSync(join(d, f), 'utf8'))).join('\n');
+    expect(text).not.toMatch(/論盡|All About Macau/i);
+  });
+});
