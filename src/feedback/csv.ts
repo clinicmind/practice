@@ -15,7 +15,7 @@ export function csvCell(v: string | number | null): string {
 }
 
 export type ExportLabels = {
-  /** The 13 column names, in order. */
+  /** The 14 column names, in order. */
   headers: string[];
   /** The "Type" column: practice response or walkthrough answer. */
   typeName: (kind: 'attempt' | 'decision') => string;
@@ -65,7 +65,7 @@ export function buildExportCsv(a: {
     const ticked = x.criteriaMet.flatMap((met, i) => (met ? [d?.criteria[i] ?? a.labels.criterionN(i + 1)] : []));
     out.push({ userId: x.userId, kind: 0, createdAt: x.createdAt, id: x.id, cells: [
       names.get(x.userId)!, a.labels.typeName('attempt'), ...(d ? where(d.slug) : ['', '']), d ? a.labels.level(d.level) : '',
-      x.itemId, '', x.response, ticked.join(' / '), x.createdAt, f?.score ?? null, f?.comment ?? '', a.labels.state(feedbackState(f)),
+      x.itemId, '', '', x.response, ticked.join(' / '), x.createdAt, f?.score ?? null, f?.comment ?? '', a.labels.state(feedbackState(f)),
     ] });
   }
   for (const x of a.decisions) {
@@ -75,7 +75,7 @@ export function buildExportCsv(a: {
     const chosen = x.optionId ? se?.options.get(x.decisionId)?.get(x.optionId) ?? x.optionId : '';
     out.push({ userId: x.userId, kind: 1, createdAt: x.createdAt, id: x.id, cells: [
       names.get(x.userId)!, a.labels.typeName('decision'), ...where(se?.slug), '',
-      x.decisionId, x.sessionId, x.response ?? chosen, '', x.createdAt, f?.score ?? null, f?.comment ?? '', a.labels.state(feedbackState(f)),
+      x.decisionId, x.sessionId, chosen, x.response ?? '', '', x.createdAt, f?.score ?? null, f?.comment ?? '', a.labels.state(feedbackState(f)),
     ] });
   }
   out.sort((x, y) => names.get(x.userId)!.localeCompare(names.get(y.userId)!) || x.userId.localeCompare(y.userId) || x.kind - y.kind || x.createdAt.localeCompare(y.createdAt) || x.id.localeCompare(y.id));

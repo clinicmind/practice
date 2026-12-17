@@ -280,6 +280,14 @@ const enStrings = {
     } as Record<string, string>,
     supervisor: {
       selfCheck: 'Student self-check:',
+      decisionClientSaid: 'Client said',
+      decisionQuestion: 'Question',
+      decisionChose: 'Student chose',
+      decisionWrote: 'Student wrote',
+      fitStrong: 'Best-fit option',
+      fitOther: 'Student chose another option',
+      decisionNotFound: 'Could not find this decision point in the content (it may have been revised).',
+      decisionNotFoundChose: (id: string) => `Student chose option ${id}`,
       decisionsNote: 'You can score and comment on each walkthrough answer too. The student sees it only after you release it.',
       heading: 'Your feedback on this response',
       scoreLegend: 'Score',
@@ -325,7 +333,7 @@ const enStrings = {
       working: 'Preparing…',
       done: 'The file was saved to your device.',
       error: 'Could not prepare the file. Check your connection and try again.',
-      headers: ['Student', 'Type', 'Stage', 'Module', 'Level', 'Item', 'Walkthrough session', 'Response', 'Student self-check', 'Submitted', 'Supervisor score', 'Supervisor comment', 'Feedback status'] as string[],
+      headers: ['Student', 'Type', 'Stage', 'Module', 'Level', 'Item', 'Walkthrough session', 'Option text', 'Response', 'Student self-check', 'Submitted', 'Supervisor score', 'Supervisor comment', 'Feedback status'] as string[],
       /** The "Type" column. For a walkthrough row, Item is the decision point's code and Response is the option the student chose or what they wrote. */
       typeNames: { attempt: 'Practice', decision: 'Walkthrough' } as Record<string, string>,
     },

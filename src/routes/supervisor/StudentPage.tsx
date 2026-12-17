@@ -1,9 +1,10 @@
 import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAiAvailable } from '../../ai/AiContext';
-import { loadModels } from '../../content/client';
-import { LEVELS, type Drill, type Level, type Model, type StageIndex } from '../../content/schema';
-import { useT } from '../../i18n';
+import { loadModels, loadModule } from '../../content/client';
+import { LEVELS, type Drill, type Level, type Model, type ModuleBundle, type StageIndex } from '../../content/schema';
+import { useLocale, useT } from '../../i18n';
+import { decisionContent } from '../../feedback/decisionContent';
 import { itemMet, levelPassed, unlockedLevels, walkthroughDone } from '../../progress/rules';
 import { loadCourse, type Course, type StudentDetail } from '../../supervisor/api';
 import { directionOf, type AiDisagreement, type AiEvaluation } from '../../supervisor/aiSummary';
@@ -29,9 +30,47 @@ async function readFeedback(api: ReturnType<typeof useSupervisorApi>, detail: St
   };
 }
 
+/**
+ * One walkthrough answer in words a supervisor can score: what the client said, the question, what the student chose or wrote,
+ * and (for a choice) whether it was the best-fit option. The code stays as small text, for matching with the CSV.
+ */
+function WalkthroughAnswer({ d, bundle }: { d: StudentDetail['decisions'][number]; bundle: ModuleBundle | undefined }) {
+  const s = useT();
+  const t = s.feedback.supervisor;
+  const c = decisionContent(bundle, d.sessionId, d.decisionId, d.optionId);
+  const code = <small className="muted">{d.sessionId} · {d.decisionId}{d.optionId ? ` · ${s.supervisor.optionLabel(d.optionId)}` : ''}</small>;
+  if (!c.found) {
+    return (
+      <>
+        <p className="muted">{code}</p>
+        <p className="muted">{t.decisionNotFound}</p>
+        {d.optionId && <p>{t.decisionNotFoundChose(d.optionId)}</p>}
+        {d.response && <blockquote>{d.response}</blockquote>}
+      </>
+    );
+  }
+  return (
+    <>
+      <p className="muted">{code}</p>
+      {c.clientSaid && <p><strong>{t.decisionClientSaid}:</strong> {c.clientSaid}</p>}
+      <p><strong>{t.decisionQuestion}:</strong> {c.prompt}</p>
+      {c.type === 'choice' && (
+        c.chosen ? (
+          <p>
+            <strong>{t.decisionChose}:</strong> {c.chosen.text}{' '}
+            <small className="muted">({c.chosen.fit === 'strong' ? t.fitStrong : t.fitOther})</small>
+          </p>
+        ) : d.optionId ? <p>{t.decisionNotFoundChose(d.optionId)}</p> : null
+      )}
+      {d.response && <><p><strong>{t.decisionWrote}:</strong></p><blockquote>{d.response}</blockquote></>}
+    </>
+  );
+}
+
 /** What the AI said about this student's responses. 'error': the read failed, which must not break the page. */
 type StudentAi = { evals: AiEvaluation[]; diffs: AiDisagreement[] } | 'error' | null;
-type Loaded = { detail: StudentDetail; course: Course; models: Record<string, Model>[]; modelsMissing: boolean; ai: StudentAi };
+/** The walkthrough content (in the language on screen, else English) of the modules this student has answered, by session id. */
+type Loaded = { detail: StudentDetail; course: Course; models: Record<string, Model>[]; modelsMissing: boolean; ai: StudentAi; sessions: Map<string, ModuleBundle> };
 /** This student's scores and comments, keyed by response id. 'missing': migration 0009 is not applied. */
 type FbState = { status: 'off' } | { status: 'ready'; rows: Map<string, FeedbackRow>; decisionRows: Map<string, DecisionFeedbackRow> } | { status: 'missing' } | { status: 'error' };
 type State = { status: 'loading' } | { status: 'error' } | { status: 'missing' } | ({ status: 'ready' } & Loaded);
@@ -42,6 +81,7 @@ export function StudentPage() {
   const { id = '' } = useParams();
   const api = useSupervisorApi();
   const aiAvailable = useAiAvailable();
+  const { locale } = useLocale();
   const [state, setState] = useState<State>({ status: 'loading' });
   const [tick, setTick] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -72,6 +112,17 @@ export function StudentPage() {
         loadModels(slug, 'zh-Hans', course.stageOf[slug]).then((m) => { Object.assign(modelsHans, m); }, () => {}),
       ]));
       const models = [modelsEn, modelsZh, modelsHans];
+      // The questions behind the walkthrough answers, so the supervisor can read what was asked. A module that will not load
+      // leaves its answers showing the code and a note.
+      const sessions = new Map<string, ModuleBundle>();
+      const answered = new Set(detail.decisions.map((d) => d.sessionId));
+      await Promise.all([...answered].map(async (sessionId) => {
+        const slug = Object.keys(course.bundles).find((k) => course.bundles[k]!.sessions.some((x) => x.id === sessionId));
+        if (!slug) return;
+        const stage = course.stageOf[slug];
+        const bundle = await loadModule(slug, locale, stage).catch(() => loadModule(slug, 'en', stage)).catch(() => null);
+        if (bundle) sessions.set(sessionId, bundle);
+      }));
       // AI marks: only when the build has the feature and this student's cohort has its switch on.
       // A failure here is shown as a note; it does not stop the rest of the page.
       let ai: StudentAi = null;
@@ -95,10 +146,10 @@ export function StudentPage() {
           fbNext = { status: isMissingTable(e) ? 'missing' : 'error' };
         }
       }
-      if (live) { setFb(fbNext); setState({ status: 'ready', detail, course, models, modelsMissing, ai }); }
+      if (live) { setFb(fbNext); setState({ status: 'ready', detail, course, models, modelsMissing, ai, sessions }); }
     })().catch(() => live && setState({ status: 'error' }));
     return () => { live = false; };
-  }, [api, id, tick, aiAvailable, feedbackOn]);
+  }, [api, id, tick, aiAvailable, feedbackOn, locale]);
 
   const loaded = state.status === 'ready' ? state : null;
   const flagsByAttempt = useMemo(() => {
@@ -121,7 +172,7 @@ export function StudentPage() {
     );
   }
 
-  const { detail, course, modelsMissing, ai } = state;
+  const { detail, course, modelsMissing, ai, sessions } = state;
   const ta = s.aiFeedback.supervisor;
   const drillOf = new Map<string, Drill>();
   for (const b of Object.values(course.bundles)) for (const d of b.drills) drillOf.set(d.id, d);
@@ -295,8 +346,7 @@ export function StudentPage() {
         <ul aria-labelledby="decisions-h" className="decision-list">
           {detail.decisions.map((d) => (
             <li key={d.id}>
-              <span className="muted">{d.sessionId} · {d.decisionId}{d.optionId ? ` · ${t.optionLabel(d.optionId)}` : ''}</span>
-              {d.response && <blockquote>{d.response}</blockquote>}
+              <WalkthroughAnswer d={d} bundle={sessions.get(d.sessionId)} />
               {fbDecisionRows && <FeedbackForm key={d.id} targetId={d.id} row={fbDecisionRows.get(d.id) ?? null} onSave={(input, release) => saveDecisionFeedback(d.id, input, release)} />}
             </li>
           ))}

@@ -45,6 +45,12 @@ test.describe('walkthrough feedback: supervisor', () => {
     const choice = answers.nth(0); // d1, released
     const free = answers.nth(1); // d2, a draft
     await expect(choice).toContainText('intake-s1 · d1');
+    // The supervisor reads the question and the option in full, and sees it was not the best-fit one.
+    await expect(choice).toContainText('I am not sure where to start.');
+    await expect(choice).toContainText('What would you say next?');
+    await expect(choice).toContainText('Option B text');
+    await expect(choice).toContainText(`(${t.supervisor.fitOther})`);
+    await expect(free).toContainText('Write your own response.');
     await expect(choice.getByText(t.state.released, { exact: true })).toBeVisible();
     await expect(free.getByText('測試走讀作答 FFF')).toBeVisible();
     await expect(free.getByText(t.state.draft)).toBeVisible();
@@ -84,9 +90,9 @@ test.describe('walkthrough feedback: supervisor', () => {
     expect(lines.filter((l) => l.startsWith(`Bea,${t.typeNames.attempt},`))).toHaveLength(3);
     const walk = lines.filter((l) => l.startsWith(`Bea,${t.typeNames.decision},`));
     expect(walk).toHaveLength(2);
-    expect(walk[0]).toContain(',d1,intake-s1,Option B text,');
+    expect(walk[0]).toContain(',d1,intake-s1,Option B text,,');
     expect(walk[0]).toContain(`,3,測試走讀留言 DDD。這個選擇有看見她的不安。,${en.feedback.state.released}`);
-    expect(walk[1]).toContain(',d2,intake-s1,測試走讀作答 FFF。我想先聽她說完。,');
+    expect(walk[1]).toContain(',d2,intake-s1,,測試走讀作答 FFF。我想先聽她說完。,');
     expect(walk[1]).toContain(`Draft walkthrough comment EEE (the student must not see this).,${en.feedback.state.draft}`);
   });
 });

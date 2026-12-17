@@ -394,8 +394,8 @@ describe('supervisor: the cohort page', () => {
       expect(lines.filter((l) => l.startsWith(`Bea,${t.export.typeNames.attempt},`))).toHaveLength(2);
       expect(lines.filter((l) => l.startsWith(`Bea,${t.export.typeNames.decision},`))).toEqual([
         // The module, the walkthrough session, the decision point's code, what the student chose, score, comment, status.
-        `Bea,${t.export.typeNames.decision},Foundations (fixture),Intake (fixture),,d1,intake-s1,Option B text,,2026-12-05T09:00:00.000Z,2,測試走讀留言 GGG,${t.state.released}`,
-        `Bea,${t.export.typeNames.decision},Foundations (fixture),Intake (fixture),,d2,intake-s1,測試走讀作答 FFF,,2026-12-05T09:05:00.000Z,4,Draft walkthrough comment HHH,${t.state.draft}`,
+        `Bea,${t.export.typeNames.decision},Foundations (fixture),Intake (fixture),,d1,intake-s1,Option B text,,,2026-12-05T09:00:00.000Z,2,測試走讀留言 GGG,${t.state.released}`,
+        `Bea,${t.export.typeNames.decision},Foundations (fixture),Intake (fixture),,d2,intake-s1,,測試走讀作答 FFF,,2026-12-05T09:05:00.000Z,4,Draft walkthrough comment HHH,${t.state.draft}`,
       ]);
     });
   });
@@ -549,5 +549,66 @@ describe('students', () => {
   test('a supervisor has no Feedback page', async () => {
     renderCloud('/feedback', supervisor(), { feedbackEnabled: true });
     expect(await screen.findByRole('heading', { level: 1 })).not.toHaveTextContent(t.student.pageHeading);
+  });
+});
+
+describe('supervisor: reading a walkthrough answer', () => {
+  const tf = en.feedback.supervisor;
+  const page = () => renderCloud(`/supervisor/students/${BEA}`, supervisor(), { feedbackEnabled: true });
+
+  test('a choice shows what the client said, the question, the option in full, and that it was not the best-fit one; the code stays small', async () => {
+    db.tables.decisions!.push({ id: 'dec-bea-1', user_id: BEA, client_id: 'dc1', session_id: 'intake-s1', decision_id: 'd1', option_id: 'b', response: null, created_at: '2026-12-05T09:00:00.000Z' });
+    page();
+    const li = (await decisionItems())[0]!;
+    expect(within(li).getByText('I am not sure where to start.')).toBeVisible(); // the client's line before the question
+    expect(within(li).getByText('What would you say next?')).toBeVisible();
+    expect(within(li).getByText('Option B text')).toBeVisible();
+    expect(within(li).getByText(`(${tf.fitOther})`)).toBeVisible();
+    expect(within(li).getByText(/intake-s1 · d1 · option b/).tagName).toBe('SMALL');
+  });
+
+  test('the best-fit option is marked as such', async () => {
+    db.tables.decisions!.push({ id: 'dec-bea-1', user_id: BEA, client_id: 'dc1', session_id: 'intake-s1', decision_id: 'd1', option_id: 'a', response: null, created_at: '2026-12-05T09:00:00.000Z' });
+    page();
+    const li = (await decisionItems())[0]!;
+    expect(within(li).getByText('Option A text')).toBeVisible();
+    expect(within(li).getByText(`(${tf.fitStrong})`)).toBeVisible();
+  });
+
+  test('a free answer shows the question and what the student wrote, with no fit note', async () => {
+    db.tables.decisions!.push({ id: 'dec-bea-2', user_id: BEA, client_id: 'dc2', session_id: 'intake-s1', decision_id: 'd2', option_id: null, response: '測試走讀作答 FFF', created_at: '2026-12-05T09:05:00.000Z' });
+    page();
+    const li = (await decisionItems())[0]!;
+    expect(within(li).getByText('Write your own response.')).toBeVisible();
+    expect(within(li).getByText('測試走讀作答 FFF')).toBeVisible();
+    expect(within(li).getByText(`${tf.decisionWrote}:`)).toBeVisible();
+    expect(li.textContent).not.toContain(tf.fitStrong);
+    expect(li.textContent).not.toContain(tf.fitOther);
+  });
+
+  test('a decision point or session that is not in the content shows the code and a note, and the page still works', async () => {
+    db.tables.decisions!.push(
+      { id: 'dec-old-1', user_id: BEA, client_id: 'x1', session_id: 'intake-s1', decision_id: 'd99', option_id: 'a', response: null, created_at: '2026-12-05T09:00:00.000Z' },
+      { id: 'dec-old-2', user_id: BEA, client_id: 'x2', session_id: 'gone-s9', decision_id: 'd1', option_id: null, response: '測試舊答案 GGG', created_at: '2026-12-05T09:05:00.000Z' },
+    );
+    page();
+    const [first, second] = await decisionItems();
+    for (const li of [first!, second!]) {
+      expect(within(li).getByText(tf.decisionNotFound)).toBeVisible();
+      expect(within(li).getByRole('radio', { name: `3 ${t.score[3]}` })).toBeVisible(); // it can still be scored
+    }
+    expect(first).toHaveTextContent('intake-s1 · d99');
+    expect(first).toHaveTextContent(tf.decisionNotFoundChose('a'));
+    expect(second).toHaveTextContent('測試舊答案 GGG');
+  });
+
+  test('in Chinese the question and options come from the Chinese content', async () => {
+    localStorage.setItem(LOCALE_KEY, 'zh-Hant');
+    db.tables.decisions!.push({ id: 'dec-bea-1', user_id: BEA, client_id: 'dc1', session_id: 'intake-s1', decision_id: 'd1', option_id: 'a', response: null, created_at: '2026-12-05T09:00:00.000Z' });
+    page();
+    const li = (await screen.findByRole('list', { name: zhHant.supervisor.decisionsHeading })).children[0] as HTMLElement;
+    expect(within(li).getByText('你接下來會說什麼？')).toBeVisible();
+    expect(within(li).getByText('選項 A 的內容')).toBeVisible();
+    expect(within(li).getByText(`(${zhHant.feedback.supervisor.fitStrong})`)).toBeVisible();
   });
 });

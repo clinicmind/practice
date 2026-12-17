@@ -72,7 +72,7 @@ const attempt = (o: Partial<CohortAttempt> = {}): CohortAttempt => ({
   id: 'a1', userId: 'u1', itemId: 'intake-e01', response: '測試回應 AAA, "引號"\n第二行', criteriaMet: [true, false, true], createdAt: '2026-12-01T09:00:00.000Z', ...o,
 });
 const labels = {
-  headers: ['Student', 'Type', 'Stage', 'Module', 'Level', 'Item', 'Session', 'Response', 'Self-check', 'Submitted', 'Score', 'Comment', 'Status'],
+  headers: ['Student', 'Type', 'Stage', 'Module', 'Level', 'Item', 'Session', 'Option text', 'Response', 'Self-check', 'Submitted', 'Score', 'Comment', 'Status'],
   typeName: (k: string) => (k === 'attempt' ? 'Practice' : 'Walkthrough'),
   level: (l: string) => (l === 'easy' ? 'Easy' : l),
   state: (s: string) => ({ none: 'Not scored', draft: 'Draft', released: 'Released', edited: 'Edited after release' })[s] ?? s,
@@ -128,15 +128,15 @@ describe('buildExportCsv: walkthrough answers', () => {
 
   test('one row per decision point answer: type, module, session, decision code, the chosen option, score, comment, status', () => {
     const lines = run([dec()], [decRow()]).slice(1).split('\r\n');
-    expect(lines).toContain('S1,Walkthrough,Foundations,Intake,,d1,intake-s1,"Option B, with a comma",,2026-12-02T10:00:00.000Z,2,測試走讀留言 DDD,Released');
+    expect(lines).toContain('S1,Walkthrough,Foundations,Intake,,d1,intake-s1,"Option B, with a comma",,,2026-12-02T10:00:00.000Z,2,測試走讀留言 DDD,Released');
   });
   test('a free answer exports what the student wrote; an unscored one is "Not scored" with no score or comment', () => {
     const csv = run([dec({ id: 'd-row-2', decisionId: 'd2', optionId: undefined, response: '測試作答 EEE' })], []);
-    expect(csv).toContain('S1,Walkthrough,Foundations,Intake,,d2,intake-s1,測試作答 EEE,,2026-12-02T10:00:00.000Z,,,Not scored');
+    expect(csv).toContain('S1,Walkthrough,Foundations,Intake,,d2,intake-s1,,測試作答 EEE,,2026-12-02T10:00:00.000Z,,,Not scored');
   });
   test('an option or session this build does not know still exports, with the ids', () => {
     const csv = run([dec({ sessionId: 'gone-s9', optionId: 'z' })], []);
-    expect(csv).toContain('S1,Walkthrough,,,,d1,gone-s9,z,');
+    expect(csv).toContain('S1,Walkthrough,,,,d1,gone-s9,z,,');
   });
   test("walkthrough rows follow the student's practice rows; another cohort's answers are left out", () => {
     const csv = run([dec(), dec({ id: 'x', userId: 'other', response: 'Not in this cohort ZZZ' })], [], [attempt({ createdAt: '2026-12-09T09:00:00.000Z' })]);

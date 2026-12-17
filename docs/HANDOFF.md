@@ -54,12 +54,13 @@
 **2026-12-17 走讀決策點的督導評分與回饋（分支 `claude/decision-feedback`，未合併，等顧問覆核）**：督導在 `/supervisor/students/:id` 的「療程走讀的答案」每個答案下面有同一個 `FeedbackForm`（分數 1–4、留言、存草稿、發佈；發佈後可改）。重用既有元件，只把 `FeedbackForm` 的 `attemptId` 屬性改名 `targetId`，`FeedbackRow` 拆成 `FeedbackCore`＋`attemptId`（練習）或＋`decisionRowId`（走讀，是 `decisions` 表那一列的 id，不是決策點代號 d1）。**沒有新增或修改 migration**，只用 0009 的 `decision_feedback`。重點：
 - 「發佈所有草稿」同時發佈練習和走讀草稿；確認訊息和結果都分開寫兩個數字（`releaseAllConfirm(練習, 走讀, 名)`、`releasedAll(練習, 走讀)`）。空白草稿一律不發佈。
 - 班級頁「待評」欄：**同一欄、數字相加**，括號寫其中走讀幾個（「待評 11 則（3 在走讀）」）。理由：督導一眼要知道總共還剩多少；分兩欄會要加起來。草稿同樣處理。學生重走一遍走讀會產生新的 `decisions` 列，**每一列各算一個待評**（和練習作答「每次作答一列」一致）。選擇題決策點的答案（只有選項、沒有文字）也算待評。
-- CSV：加「類型」（練習／走讀）和「走讀場次」兩欄（共 13 欄）；走讀列的「題目或決策點代號」是 d1 之類，「作答」是學生選的選項文字（讀不到就用選項代號）或自由作答。先排學生，再練習列在前、走讀列在後，再依時間。
+- CSV：加「類型」（練習／走讀）和「走讀場次」兩欄；走讀列的「題目或決策點代號」是 d1 之類。先排學生，再練習列在前、走讀列在後，再依時間。
 - 學生端：`/feedback` 頁把練習和走讀的已發佈回饋放同一串（新的在前，「新」標記、未讀數都合計），走讀項顯示模組、場次、學生當時的選擇或作答，連到走讀頁；走讀頁在對應決策點答案下面顯示「督導回饋」卡（只限已發佈；重走一遍後顯示的是最新答案，舊答案的回饋仍在 `/feedback`）。
 - 順手修的既有問題：走讀頁完成後，多個已回答的決策點 `aria-label` 都是「已回答」，axe 報 `landmark-unique`。改成「已回答：<決策點題目>」（`DecisionPointView.tsx`）。
 - 假後端 `src/feedback/fakeBackend.ts` 加了 Bea 的兩個走讀答案（一個已發佈、一個草稿）；既有 e2e 的數字因此改了：學生首頁「回饋，2 則新的」、「發佈所有草稿（2 則）」。
-- 驗證（2026-12-17）：`npm run check` 1649＋142＋106 通過（基線 1620＋142＋106）；`npm run e2e -- --trace off` 244 通過、4 跳過（同樣需要服務金鑰的那四個）；`npm run build` 成功。pglite 的 RLS 測試補了「學生看不到同學／別班的走讀回饋」「學生不能寫」「一答案一列」「刪答案連帶刪回饋」。axe 中英、390／1440 都 0 問題；390px 無橫向捲動；觸控目標 ≥44px。截圖在 `docs/screenshots/decision-feedback/`。
-- **沒測**：真實 Supabase 上的 `decision_feedback` RLS（和練習回饋同一個缺口，要用 B 部分兩個測試學生確認）、Safari／真機。督導頁的走讀答案只顯示 `intake-s1 · d1 · 選項 b` 這種代號和學生自由作答，**沒有顯示選項文字或決策點題目**（既有行為，沒改；是下一步的小改進）。
+- 驗證（2026-12-17）：`npm run check` 1654＋142＋106 通過（基線 1620＋142＋106）；`npm run e2e -- --trace off` 244 通過、4 跳過（同樣需要服務金鑰的那四個）；`npm run build` 成功。pglite 的 RLS 測試補了「學生看不到同學／別班的走讀回饋」「學生不能寫」「一答案一列」「刪答案連帶刪回饋」。axe 中英、390／1440 都 0 問題；390px 無橫向捲動；觸控目標 ≥44px。截圖在 `docs/screenshots/decision-feedback/`。
+- 督導頁的走讀答案（顧問覆核後補）：每個答案顯示個案前一句話、題目、學生選的選項全文（選擇題）或學生寫的作答，選擇題旁小字標「貼切選項」或「學生選了另一個」，代號（`intake-s1 · d1 · 選項 b`）保留成小字。內容用畫面語言讀（讀不到退回英文）；找不到決策點或場次（內容改版後的舊答案）顯示代號和「找不到這個決策點的內容（可能已改版）」，仍可評分。邏輯在 `src/feedback/decisionContent.ts`。CSV 多一欄「選項文字」（共 14 欄），「作答」只放自由作答。
+- **沒測**：真實 Supabase 上的 `decision_feedback` RLS（和練習回饋同一個缺口，要用 B 部分兩個測試學生確認）、Safari／真機。
 - 開關沒動：`FEEDBACK_ENABLED` 仍是 `true`（12-17 已打開）；沒改 `content/`；沒推到 `claude/modest-meitner-ttiru5`。
 
 最後一次完整測試（2026-12-15，督導評分與回饋整合後，已上線但 `FEEDBACK_ENABLED = false`）：`npm run check` 1546＋142＋106 個通過；`npm run e2e` 211 個通過、4 個跳過（需要服務金鑰）；`npm run build` 成功。0009 未套用到正式 Supabase；擁有人照 `docs/SETUP-class.md` D 部分套用並驗證後，顧問才把 `src/feedback/flag.ts` 改成 true。沒測：真實 Supabase 上的 RLS、Safari／真機、背景聲景在 iPhone。

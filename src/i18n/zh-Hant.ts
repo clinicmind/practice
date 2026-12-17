@@ -267,6 +267,14 @@ export const zhHant: Strings = {
     } as Record<string, string>,
     supervisor: {
       selfCheck: '學生自評：',
+      decisionClientSaid: '個案說',
+      decisionQuestion: '題目',
+      decisionChose: '學生選了',
+      decisionWrote: '學生寫的',
+      fitStrong: '貼切選項',
+      fitOther: '學生選了另一個',
+      decisionNotFound: '找不到這個決策點的內容（可能已改版）。',
+      decisionNotFoundChose: (id: string) => `學生選了選項 ${id}`,
       decisionsNote: '走讀的每個答案也可以評分和留言。你發佈之後，學生才看得到。',
       heading: '你對這則作答的回饋',
       scoreLegend: '分數',
@@ -309,7 +317,7 @@ export const zhHant: Strings = {
       working: '準備中…',
       done: '檔案已存到你的裝置。',
       error: '無法產生檔案。請檢查網路再試一次。',
-      headers: ['學生', '類型', '階段', '模組', '級別', '題目或決策點代號', '走讀場次', '作答', '學生自評標準', '提交時間', '督導分數', '督導留言', '回饋狀態'] as string[],
+      headers: ['學生', '類型', '階段', '模組', '級別', '題目或決策點代號', '走讀場次', '選項文字', '作答', '學生自評標準', '提交時間', '督導分數', '督導留言', '回饋狀態'] as string[],
       typeNames: { attempt: '練習', decision: '走讀' } as Record<string, string>,
     },
     student: {
