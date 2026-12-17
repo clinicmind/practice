@@ -128,9 +128,9 @@ describe('loadDecisionPoints', () => {
 
 describe('real content', () => {
   for (const locale of ['en', 'zh-Hant'] as const) {
-    test(`${locale}: 23 modules (incl. ethics, ethics-risk and ethics-judgement), every choice point has one strong option`, () => {
+    test(`${locale}: 24 modules (incl. ethics, ethics-risk, ethics-judgement and virtues), every choice point has one strong option`, () => {
       const pts = loadDecisionPoints(CONTENT, locale);
-      expect(new Set(pts.map((p) => p.module)).size).toBe(23);
+      expect(new Set(pts.map((p) => p.module)).size).toBe(24);
       expect(pts.length).toBeGreaterThan(50);
       for (const p of pts) expect(p.options.filter((o) => o.fit === 'strong').length).toBeGreaterThanOrEqual(1);
     });

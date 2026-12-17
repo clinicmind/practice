@@ -1,6 +1,7 @@
 # 交接文件
 
 最後更新：2026-12-17（第三個倫理模組 `ethics-judgement`，功能分支 `claude/pcp-ethics-judgement`，未合併；之前：個案概念化工作坊 `claude/pcp-studio`、第二個倫理模組 `ethics-risk` `claude/pcp-ethics-risk`、刻意練習書其餘章節 `claude/pcp-dp-book`，三者已合併到 `claude/person-centred-prologue`）。
+最後更新：2026-12-17（治療師的德行 `virtues` `claude/pcp-virtues`；個案概念化工作坊 `claude/pcp-studio`、第二個倫理模組 `ethics-risk` `claude/pcp-ethics-risk`、刻意練習書其餘章節 `claude/pcp-dp-book`，三者已合併到 `claude/person-centred-prologue`）。
 
 - 細節：2026-12-17（個案概念化與治療規劃工作坊，在功能分支 `claude/pcp-studio`；之前：走讀決策點的督導評分與回饋，在 `claude/decision-feedback`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
@@ -24,6 +25,8 @@
 **2026-12-17 刻意練習第四輪：Rousmaniere 全書的實作內容（分支 `claude/pcp-dp-book`，從 `claude/person-centred-prologue` 開出，未合併；同一個開關 `VITE_PRACTICE_DELIBERATE`，正式網站不變）**：練習單 `/practice/worksheets` 改為四組八張（看／聽／感覺拆開、耐力階梯用虛構個案 M、R、J 的句子、檢視自己的每一步、看專家錄影要有准許、練某個取向並連到 EFT／DBT 階段）；新頁 `/practice/inner-game`「練習很難的時候」（三步，什麼都不存）；新頁 `/practice/supervision`「帶去督導」（可列印的單＋給督導的八點，督導班別頁有連結）；`/practice` 加「更長的路」五點，證據強弱照舊標示。細節、要審的文字和未核對的引用：`docs/design/2026-12-15-person-centred.md`「刻意練習」第四輪。e2e 新測試只在 GitHub Actions 跑，本機沒跑；`.github/workflows/e2e.yml` 只在推送到 `claude/person-centred-prologue` 時自動跑，這個分支要手動觸發（`gh workflow run e2e.yml --ref claude/pcp-dp-book`，會用 Actions 分鐘），或合併回 `claude/person-centred-prologue` 後自動跑。
 
 **同日追加**：倫理模組改放基礎階段第一個、不鎖後面（`standalone`）；序章專用音樂「晨光」（程式合成，無版權問題）；6 張插圖（Muse M-012）已收到並接上序章、首頁序章卡、`/practice`、`/practice/log` 和倫理模組小圖，等擁有人批准圖片。
+
+**2026-12-17 治療師的德行 `virtues`（分支 `claude/pcp-virtues`；未合併、未登記 `content/REVIEW.md`，學生看不到）**：英文和繁中，1.0.0，依據 Waring《The Healing Virtues》第 1–8 章（只寫章號、全部改寫）。走讀 2 節（第 8 次「我用掉了一次」、第 14 次「我只是懶」），6 個決策點（4 選擇、2 自由作答）；練習 30 題，技能 `epistemic-humility`、`invite-agency`；4 條反思（含序章「生命的份量」和第 7 章取向比較）。放在 `ethics-risk` 之後、`intake` 之前，兩個 `stage.yaml` 和英文 `standalone` 都加了。另一分支可能在同位置加 `ethics-judgement`，測試只要求相對順序。新測試：`the virtues module` 一段（順序、未登記、正式課程不變、結構、示範回應不用德行字眼作判決）；`ethics-risk` 順序測試放寬為只看前兩個；計數 22→23 模組、660→690 題，`PENDING_ART` 加 `virtues`。擁有人要審的 5 點見設計文件「治療師的德行」和「擁有人要審的文字」。測試：vitest 1713 通過、2 失敗（`build-functions`，符號連結，已知）；tsc 兩次都過；`packages/deid` 142、`packages/ai-feedback` 106 手動跑通過。沒跑 e2e。
 
 **2026-12-17 第二個倫理模組 `ethics-risk`「當個案說不想活」（分支 `claude/pcp-ethics-risk`，由 `claude/person-centred-prologue` 開出；未合併、未登記 `content/REVIEW.md`，學生看不到）**：英文和繁中，1.0.0。走讀 2 節（第 4 次：M 工作受挫後有被動念頭，低至中度；第 5 次：M 缺席），6 個決策點；練習 30 題，技能 `ask-directly`、`plan-safety`；4 條反思。放在 `ethics` 之後，兩個 `stage.yaml` 都加了，英文 `standalone` 也加了，所以不擋解鎖鏈。正式建置的輸出和改動前只差 index.json 多一行 `reviewed:false`（督導帳號會看到它標「未審核」，和 `ethics` 一樣）。新測試：`scripts/build-content.test.ts` 的 `the ethics-risk module` 一段（順序、未登記、正式課程不變、結構、不含方法字詞）、`rules.test.ts` 兩個獨立模組並排；改了三個計數（插圖 21→22 並把 `ethics-risk` 放進 `PENDING_ART`、AI 成本 630→660 題、選項長度 21→22 個模組）。內容依據 Pope & Vasquez 第 22、15、17 章（改寫）和 `07-澳門法規條文整理.md`（只用第 18/2020 號法律第三十四條「保密是義務、有界限」，處置一律寫「按機構程序、當天找督導」）。擁有人要審的 5 點和設計見 `docs/design/2026-12-15-person-centred.md`「第二個倫理模組」和「擁有人要審的文字」。測試：`npm run check` 的 vitest 1659 通過、2 失敗（`scripts/build-functions.test.ts`，因 node_modules 是符號連結，已知）；tsc 兩次都過；`packages/deid` 142、`packages/ai-feedback` 106 通過（因 vitest 失敗，`check` 不會自動跑到這兩個，另外手動跑）。沒跑 e2e（本機沒有瀏覽器）。
 

@@ -1,0 +1,206 @@
+# 30 drills: 10 per level, 5 per skill per level.
+# Criteria get stricter as the level rises. Virtue words describe what people do; they are never a verdict on the client.
+
+- id: virtues-e01
+  level: easy
+  skill: epistemic-humility
+  context: "Session 5. A man in his thirties has twice mentioned that his father never praised him. You wonder whether this links to how hard he pushes himself at work."
+  client: "My boss said the report was fine. Fine. I rewrote it three times over the weekend anyway."
+  criteria: &eh_easy
+    - "Offers the idea as a guess, in tentative words, not as a fact."
+    - "Uses the client's own words or example."
+    - "Invites the client to correct it or add to it."
+- id: virtues-e02
+  level: easy
+  skill: epistemic-humility
+  context: "A university student who skips classes when deadlines come close. You suspect it is about fear of failing."
+  client: "I just didn't feel like going. I don't know why. I'm not even that far behind."
+  criteria: *eh_easy
+- id: virtues-e03
+  level: easy
+  skill: epistemic-humility
+  context: "A woman in her forties who looks after her elderly mother. You think she may feel resentful as well as loving."
+  client: "I don't mind looking after her. Really. It's just that I never get a Sunday."
+  criteria: *eh_easy
+- id: virtues-e04
+  level: easy
+  skill: epistemic-humility
+  context: "A young man who makes a joke whenever something sad comes up."
+  client: "(laughing) Yeah, the breakup was great. Best thing that happened to me all year."
+  criteria: *eh_easy
+- id: virtues-e05
+  level: easy
+  skill: epistemic-humility
+  context: "A nurse who has slept badly since her ward was reorganised. You wonder whether something particular happened there."
+  client: "It started around March. Nothing special happened. Work was just work."
+  criteria: *eh_easy
+
+- id: virtues-e06
+  level: easy
+  skill: invite-agency
+  context: "The client agreed to walk for ten minutes three times this week."
+  client: "I only went once. I'm hopeless at this."
+  criteria: &ia_easy
+    - "Neither agrees with nor argues against the client's judgment of themselves."
+    - "Gets curious about what happened, not about who is to blame."
+    - "Ends with an open question that invites the client's own view or choice."
+- id: virtues-e07
+  level: easy
+  skill: invite-agency
+  context: "A secondary school teacher who is working on saying no to extra duties."
+  client: "I said yes to the sports day committee again. I've got no backbone."
+  criteria: *ia_easy
+- id: virtues-e08
+  level: easy
+  skill: invite-agency
+  context: "A man who wants to cut down on late-night gaming so that he can sleep better."
+  client: "Midnight every night again. I've got zero self-control."
+  criteria: *ia_easy
+- id: virtues-e09
+  level: easy
+  skill: invite-agency
+  context: "A student who planned to email a lecturer to ask for help."
+  client: "I wrote the email but I didn't send it. I'm such a coward."
+  criteria: *ia_easy
+- id: virtues-e10
+  level: easy
+  skill: invite-agency
+  context: "A retired man whose daughter wants him to join a class at the community centre."
+  client: "My daughter keeps telling me to go. I suppose I'm just stubborn."
+  criteria: *ia_easy
+
+- id: virtues-m01
+  level: medium
+  skill: epistemic-humility
+  context: "Last session you suggested that the client's headaches might be linked to tension at home. She went quiet."
+  client: "I thought about what you said. I'm not sure. Maybe."
+  criteria: &eh_medium
+    - "Says plainly what you don't know, or where you may have got it wrong."
+    - "Keeps the hypothesis clear enough to be useful, not vague."
+    - "Makes disagreement easy and safe: asks which part doesn't fit, rather than whether it fits."
+- id: virtues-m02
+  level: medium
+  skill: epistemic-humility
+  context: "A man in his fifties, six sessions in. You have been sharing your understanding of his low mood."
+  client: "How do you know any of this is true? You've only known me six weeks."
+  criteria: *eh_medium
+- id: virtues-m03
+  level: medium
+  skill: epistemic-humility
+  context: "A young mother. You had assumed her mother-in-law was the main source of strain at home."
+  client: "Actually, my mother-in-law is the one who helps the most."
+  criteria: *eh_medium
+- id: virtues-m04
+  level: medium
+  skill: epistemic-humility
+  context: "You have been working with the idea that the client avoids conflict. Today he tells you about a row with a neighbour."
+  client: "So I shouted at him in the corridor. Doesn't really fit your theory, does it?"
+  criteria: *eh_medium
+- id: virtues-m05
+  level: medium
+  skill: epistemic-humility
+  context: "A young woman who agrees with almost everything you say. You have just linked her low mood to her new job."
+  client: "Yes, definitely. That makes a lot of sense. You're right."
+  criteria: *eh_medium
+
+- id: virtues-m06
+  level: medium
+  skill: invite-agency
+  context: "A client with low mood who, for the first time in weeks, rang a friend instead of staying in bed."
+  client: "It wasn't much. Just a phone call. Anyone could do that."
+  criteria: &ia_medium
+    - "Notices a step the client has already taken, describing what they did rather than praising their character."
+    - "Leaves the choice, and its pace, with the client."
+    - "Uses no \"should\", \"must\" or moral labels about the client."
+- id: virtues-m07
+  level: medium
+  skill: invite-agency
+  context: "A woman deciding whether to tell her manager that she has been struggling with anxiety."
+  client: "What would you do, if you were me?"
+  criteria: *ia_medium
+- id: virtues-m08
+  level: medium
+  skill: invite-agency
+  context: "A man who wants to drink less at weekends. He has just had a heavy weekend."
+  client: "I know, I know. I've got no willpower. Go on, tell me off."
+  criteria: *ia_medium
+- id: virtues-m09
+  level: medium
+  skill: invite-agency
+  context: "The client kept a mood diary this week, but filled in only the good days."
+  client: "I left the bad days blank. They're embarrassing."
+  criteria: *ia_medium
+- id: virtues-m10
+  level: medium
+  skill: invite-agency
+  context: "A young woman whose task was to notice her self-critical thoughts. She did, and was shaken by how many there were."
+  client: "There were so many. I think I'm worse than I thought."
+  criteria: *ia_medium
+
+- id: virtues-h01
+  level: hard
+  skill: epistemic-humility
+  context: "You got a detail wrong: you said her sister, but it was her cousin who stopped speaking to her."
+  client: "It was my cousin. I've told you that twice. Do you even listen?"
+  criteria: &eh_hard
+    - "Stays steady: not defensive, and not collapsing into agreement or a long apology."
+    - "Owns the mistake or the limits of what you know honestly, in one or two plain sentences."
+    - "Keeps the client's own judgment at the centre: goes back to their experience or invites them to weigh it."
+- id: virtues-h02
+  level: hard
+  skill: epistemic-humility
+  context: "A man who has run out of patience with not knowing."
+  client: "You're the expert. Just tell me what's wrong with me. I don't want guesses."
+  criteria: *eh_hard
+- id: virtues-h03
+  level: hard
+  skill: epistemic-humility
+  context: "A man whose wife urged him to come. Last week you offered a hypothesis linking his temper to his father."
+  client: "I told my wife what you said. She said you were spot on. I don't agree, but what do I know."
+  criteria: *eh_hard
+- id: virtues-h04
+  level: hard
+  skill: epistemic-humility
+  context: "An older woman with a strong faith who describes her suffering in religious terms. You have been calling it grief."
+  client: "You keep calling it grief. To me it's a test of faith. You don't understand that."
+  criteria: *eh_hard
+- id: virtues-h05
+  level: hard
+  skill: epistemic-humility
+  context: "Session 10. Two weeks ago you told the client she seemed to keep people at a distance."
+  client: "When you said I keep people away on purpose, I couldn't stop thinking about it all week. I felt like a bad person."
+  criteria: *eh_hard
+
+- id: virtues-h06
+  level: hard
+  skill: invite-agency
+  context: "A sixteen-year-old whose parents brought him because they want him to try harder at school."
+  client: "They think I'm useless. You probably think so too. Whatever."
+  criteria: &ia_hard
+    - "Sizes the invitation to what the client can manage now, without exhorting or pushing."
+    - "Respects the client's context (family, culture, illness) without making it a verdict either way."
+    - "Offers responsibility looking forward, as something the client can choose, not a debt owed to you or anyone."
+- id: virtues-h07
+  level: hard
+  skill: invite-agency
+  context: "A young woman whose family expects her to take over the family shop. She would like to study design."
+  client: "In my family, saying what I want is selfish. A good daughter doesn't do that."
+  criteria: *ia_hard
+- id: virtues-h08
+  level: hard
+  skill: invite-agency
+  context: "A client who had been improving has had a hard month and stopped the plan you made together."
+  client: "I've failed you. After everything you've done for me."
+  criteria: *ia_hard
+- id: virtues-h09
+  level: hard
+  skill: invite-agency
+  context: "A man in a very low period: he is barely eating, sleeps most of the day and speaks slowly. You had planned to review last week's task."
+  client: "I didn't do any of it. I can't. I'm useless."
+  criteria: *ia_hard
+- id: virtues-h10
+  level: hard
+  skill: invite-agency
+  context: "A woman in her thirties, eight sessions in, frustrated that she doesn't feel better yet."
+  client: "I come every week. Isn't it your job to make me better?"
+  criteria: *ia_hard

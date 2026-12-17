@@ -1,0 +1,163 @@
+sessions:
+  - id: virtues-s1
+    title: "Session 8: \"I've used one up\""
+    turns:
+      - id: virtues-s1-t01
+        speaker: therapist
+        text: "Last week we set three small goals together. Where would you like to start today?"
+      - id: virtues-s1-t02
+        speaker: client
+        text: "(sitting forward a little) I sent it. To K. \"Today was rubbish.\" That's all I wrote. She answered in four minutes and asked me to ring her. We talked for an hour."
+      - id: virtues-s1-t03
+        speaker: therapist
+        text: "Four minutes, and then an hour on the phone. What was that like?"
+      - id: virtues-s1-t04
+        speaker: client
+        text: "That night was the best in weeks. (pause) And the next morning I woke up thinking: now she'll worry about me. I've used one up. I can't do that again for a while."
+      - id: virtues-s1-d1
+        type: choice
+        prompt: "M says she has \"used one up\". You have a hunch about how this fits the loop you drew together in session 6. How do you offer it?"
+        options:
+          - id: a
+            text: "That's the burden belief again, exactly the loop we drew. You reached out, it went well, and the old rule came straight back. It's the same pattern every time, so that morning thought isn't really worth listening to."
+            fit: weak
+            note: "You may be right about the pattern, but you say it as a fact and then tell her what her own thought is worth. M learns that her experience is evidence for your theory. She is unlikely to disagree, which is exactly the problem."
+          - id: b
+            text: "Can I offer a guess, and you tell me where it's wrong? It sounds as if needing someone costs them something, as if there's a supply that runs down. I'm really not sure that's it. How does it sound to you?"
+            fit: strong
+            note: "You say it is a guess, put it in her words, say you aren't sure, and ask for correction before you even offer it. The hypothesis stays useful without becoming a verdict, and she has room to change it."
+          - id: c
+            text: "It sounds like \"used one up\" belongs to the loop we drew: you need someone, and then you worry that you've been too much for them. Does that fit?"
+            fit: workable
+            note: "The link is tentative and you check it. But \"Does that fit?\" is a yes-or-no question, and M says yes easily. It also fits her new words into the old map, instead of letting them change the map."
+        actual: "Can I offer a guess, and you tell me where it's wrong? It sounds as if needing someone costs them something, as if there's a supply that runs down. I'm really not sure that's it. How does it sound to you?"
+        rationale: "A formulation is a hypothesis, not a finding. Waring (ch. 2, ch. 3) points out how little either person in the room can check directly: memory shifts, and most of what we know about a client comes from what she tells us. That is why he treats certain habits of mind as virtues of the therapist: open-mindedness, care with evidence, and what he calls sobriety, not being carried away by an appealing theory, least of all your own. Holding a guess tentatively is not vagueness. You can be clear about what you think and honest about what you don't know, in the same sentence."
+      - id: virtues-s1-t05
+        speaker: client
+        text: "(quickly) Yes. That's exactly it. You're right."
+      - id: virtues-s1-d2
+        type: choice
+        prompt: "M agrees at once. You know she tends to say \"I understand\" quickly so as not to disappoint. What do you say?"
+        options:
+          - id: a
+            text: "Good, I'm glad that fits. Then a next step could be to notice when the \"used one up\" thought arrives this week and jot it down, so we can look at it together."
+            fit: workable
+            note: "A sensible next step, offered warmly. But you have taken a fast yes as confirmation, and the hypothesis is now set on your word rather than hers."
+          - id: b
+            text: "Are you sure? You often agree with me very quickly, and I don't think you always mean it. Try to be more honest with me about what you really think, otherwise we can't get anywhere."
+            fit: weak
+            note: "You notice something real, then turn it into a fault and a demand. \"Be more honest\" is a virtue word used as a verdict. For M it becomes one more thing she is getting wrong, and she will likely agree with that too."
+          - id: c
+            text: "You said yes very fast, and I may have put it too neatly. If one part of my guess is off, even a little, which part would it be?"
+            fit: strong
+            note: "You treat the quick yes as something about the two of you, not as proof. You take the blame for neatness yourself, and you make disagreement small and easy: one part, even a little."
+        actual: "You said yes very fast, and I may have put it too neatly. If one part of my guess is off, even a little, which part would it be?"
+        rationale: "Waring (ch. 3) notes that very compliant clients often need help to weigh and question what their therapist offers. Insight is not taken on the therapist's word, like a pill. Being able to judge for herself, rather than accepting what an authority says, is one of the goods therapy aims for, and he counts it as a strength the client can grow. With M you protect it by making correction welcome and cheap. Notice what you don't do: you don't name her agreeableness as a flaw. That would put a moral label on the very pattern that brought her here."
+      - id: virtues-s1-t06
+        speaker: client
+        text: "(pause) Not that it runs down, exactly. More like… I don't know how much there is. Nobody tells you. So I'd rather not find out. (pause) I don't know if that makes sense."
+      - id: virtues-s1-t07
+        speaker: therapist
+        text: "It makes sense. You don't know how much there is, so you ration it. That's different from what I said, and I think it's closer. Thank you for correcting me. (pause) It reminds me of what you said about your mother, how you learned to read her mood before you asked for anything. Maybe that's where you learned to ration."
+      - id: virtues-s1-t08
+        speaker: client
+        text: "(polite smile, looks at her hands) Maybe. I don't know. (quiet) Probably."
+      - id: virtues-s1-d3
+        type: free
+        prompt: "You linked her worry about K to her mother, and M went polite and quiet: \"Probably.\" You realise you got ahead of her. Write what you would say now."
+        actual: "I just jumped from K to your mother, and I think I got ahead of you. That was my idea, not something you said. Can we go back to K, and to not knowing how much there is? What happened in you that morning after the call?"
+        rationale: "Name the slip plainly, take it as yours, and go back to her words. Keep it short: a long apology would leave M looking after you. \"Maybe. I don't know. Probably\" is how M withdraws, politely, when something doesn't fit, and it is easy to hear as agreement. Waring (ch. 5) counts humility and emotional honesty among the therapist's virtues, and his wider point is that therapy develops both people's character. This is a small place where yours is tested. It also matters later: in session 12 M will tell you, much more sharply, that you keep bringing it back to her mother. Each early repair, even a small one, is practice for that."
+      - id: virtues-s1-t09
+        speaker: client
+        text: "(breathes out) That morning… I felt light. And then scared of feeling light."
+      - id: virtues-s1-t10
+        speaker: therapist
+        text: "Light, and then scared of feeling light. Let's go slowly with that."
+    notes:
+      goals: "Hear how the first text to K went. Offer a hypothesis about \"used one up\" as a guess, and invite correction. Treat a quick yes as a question, not an answer. Repair the therapist's own jump to the past."
+      alliance: "M corrected the therapist's guess and was thanked for it. When the therapist got ahead of her, she went polite and quiet; the therapist named the slip briefly and went back to her words."
+      formulation_update: "Revised in her words: each time she needs someone she uses something up, and she can't see how much is left, so she rations. Hold this lightly and check it against what happens with K. Note for the therapist: a pull towards linking things to her mother before she does."
+  - id: virtues-s2
+    title: "Session 14: \"I'm just lazy\""
+    turns:
+      - id: virtues-s2-t01
+        speaker: therapist
+        text: "Where would you like to start today?"
+      - id: virtues-s2-t02
+        speaker: client
+        text: "(small laugh) The drawing. I didn't do it. Two weeks now. I had time on Sunday, I just sat there with my phone. (pause) I'm just lazy. Weak, really. Sorry."
+      - id: virtues-s2-d1
+        type: choice
+        prompt: "M calls herself lazy and weak, and apologises for two weeks without drawing. What do you say?"
+        options:
+          - id: a
+            text: "You're not lazy at all. You've worked so hard in here, and you're one of the most conscientious people I've met. Don't be so hard on yourself. You'll get back to it next week, I'm sure."
+            fit: weak
+            note: "Kind, and it argues with her verdict instead of setting it aside. It also swaps one character label for another: now she has to be conscientious. And \"you'll get back to it\" tells her what next week must look like."
+          - id: b
+            text: "Let's not call it lazy. Maybe the goal was too big for these weeks. Shall we make it ten minutes, once a week, so it's easier to manage?"
+            fit: workable
+            note: "You drop the label and make the task smaller, which can help. But you decide the change before you know what got in the way, and the goal becomes something you adjust for her."
+          - id: c
+            text: "Two Sundays with the phone instead of the sketchbook. I'm less interested in \"lazy\" than in what Sunday was like. What was happening, just before you picked up the phone?"
+            fit: strong
+            note: "You don't agree with \"lazy\" or argue with it. You set it aside and get curious about the moment itself. That makes her someone who can look at what happened, not someone on trial for it."
+        actual: "Two Sundays with the phone instead of the sketchbook. I'm less interested in \"lazy\" than in what Sunday was like. What was happening, just before you picked up the phone?"
+        rationale: "Waring (ch. 4) is clear that depression is not a moral failing. A client is not to blame for having become low, and yet the work of moving out of it is hers to do, with help. Responsibility in therapy looks forward, not back (ch. 6), and it is sized to what the person can manage just now: in a hard week, smaller steps are the right steps. \"Lazy\" and \"weak\" are M judging herself. Your task is neither to confirm the judgment nor to win an argument against it, but to invite her back into being the one who looks, understands and chooses. Waring (ch. 5) does discuss cases where a therapist might hold a client to account more firmly. With a client like M, who already blames herself far too much, the work is to soften that sting, not add to it."
+      - id: virtues-s2-t03
+        speaker: client
+        text: "(pause) I did open the sketchbook. The last page is the one I did for my brother's birthday. (quiet) And I thought, he doesn't even know. About any of it. About being seventeen."
+      - id: virtues-s2-t04
+        speaker: therapist
+        text: "He doesn't know."
+      - id: virtues-s2-t05
+        speaker: client
+        text: "He's home from university for Christmas next week. I keep thinking I should tell him. (looks up) Do you think I should? You'd know better than me."
+      - id: virtues-s2-d2
+        type: choice
+        prompt: "M asks you to decide whether she should tell her brother about being seventeen. How do you answer?"
+        options:
+          - id: a
+            text: "I don't think I'd know better. You know him, and you know what it might cost. What's pulling you towards telling him, and what's holding you back?"
+            fit: strong
+            note: "Honest about the limits of what you know, and it hands the decision back with interest rather than distance. Asking about both sides respects her reasons for waiting as much as her reasons to speak."
+          - id: b
+            text: "I think it could really help. You've said he's kind, and it went well with K when you told her one true thing. But in the end it's your decision, of course."
+            fit: workable
+            note: "Warm and partly true, and you do give the choice back. But your opinion comes first, and M is quick to do what she thinks you hope for. \"It's your decision\" is hard to hear after you have already decided."
+          - id: c
+            text: "Yes, I think you should. It would be a brave step, and you've kept things from people for a long time. This is the kind of courage the work needs from you now."
+            fit: weak
+            note: "You decide for her, and then turn courage into a duty she owes the therapy. That is virtue language as a demand. If she doesn't tell him, she now fails twice: with him, and with you."
+        actual: "I don't think I'd know better. You know him, and you know what it might cost. What's pulling you towards telling him, and what's holding you back?"
+        rationale: "\"You'd know better\" invites you to be the expert on her life. Humility here isn't false modesty: you know something about patterns, and she knows her brother, her family and what she can bear this month. Waring (ch. 6) describes the therapy relationship slowly becoming the client's working relationship with herself; each decision you hand back is part of that. He also warns (ch. 8) that knowing more about yourself, or telling more, isn't always worth its cost right now, and that therapists should not assume one culture's idea of a good life. In a family like M's, what she tells her brother is weighed against relationships, not only against her own need to be known. Her pace is part of her agency."
+      - id: virtues-s2-t06
+        speaker: client
+        text: "(long pause) Pulling… I'm tired of him thinking I'm the sorted one. Holding back… (quiet) that he'd tell Mum. And that he'd look at me differently."
+      - id: virtues-s2-t07
+        speaker: therapist
+        text: "Both of those make sense. You don't have to decide today. And if you do decide to tell him, you don't have to tell him everything at once."
+      - id: virtues-s2-t08
+        speaker: client
+        text: "Maybe just a bit. Like with K. One true thing."
+      - id: virtues-s2-t09
+        speaker: therapist
+        text: "That's really brave of you. It takes a lot of courage."
+      - id: virtues-s2-t10
+        speaker: client
+        text: "(her face closes a little) I haven't done it yet. (pause) What if I don't? Then I'm not brave either."
+      - id: virtues-s2-d3
+        type: free
+        prompt: "You praised her courage, and M heard it as a new bar to clear: \"What if I don't? Then I'm not brave either.\" Write what you would say now."
+        actual: "I just put a word on you that you didn't ask for. I'm sorry. \"Brave\" isn't a test you pass or fail with your brother. Whether you tell him, and how much, is yours to decide. What matters to me is that you're the one deciding."
+        rationale: "Waring (ch. 5) takes up a warning from other writers that moral words need to pass through a therapeutic lens before they are said, because a client can hear even admiring words as a standard to meet. For M, who does things so as not to disappoint people, \"brave\" becomes one more person not to let down. If you use virtue words at all, describe something she has already done, specifically, rather than naming who she must be. And remember his point in ch. 4: you cannot hand a client her self-respect. If she tells her brother, it should be because she owes herself that honesty, not because she owes you courage."
+      - id: virtues-s2-t11
+        speaker: client
+        text: "(slowly) Mine to decide. (small nod) Okay. Can I draw something about it this week? Instead of deciding?"
+      - id: virtues-s2-t12
+        speaker: therapist
+        text: "That sounds like yours. Bring it if you want to, or keep it to yourself."
+    notes:
+      goals: "Respond to \"I'm lazy\" without agreeing or arguing, and get curious about what got in the way. Hand back the decision about her brother, with her own reasons and pace. Repair praise that M heard as a new standard."
+      alliance: "M asked the therapist to decide for her and was given the decision back with interest, not distance. When praise landed as pressure, the therapist named it and took the word back. She ended by choosing her own next step."
+      formulation_update: "\"Lazy\" and \"weak\" are the burden belief turned on herself as a moral verdict. The missed drawing was tied to what the sketchbook brought back: her brother, and being seventeen. Telling him is now her own question, weighed against fear that he would tell her mother. She questioned praise that felt like a test, a small sign of the judging-for-herself the work aims for."

@@ -4,6 +4,7 @@ modules:
   - ethics
   - ethics-risk
   - ethics-judgement
+  - virtues
   - intake
   - alliance
   - assessment
@@ -17,3 +18,4 @@ standalone:
   - ethics
   - ethics-risk
   - ethics-judgement
+  - virtues
