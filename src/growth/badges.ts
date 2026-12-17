@@ -1,5 +1,6 @@
 import { responseLongEnough } from '../progress/rules';
 import type { Attempt, Decision, Reflection } from '../progress/types';
+import type { Revision } from './afterFeedback';
 import { improvedItems, latestByItem, levelHeld, metNow, walkthroughComplete, type ModuleFacts } from './facts';
 
 export type { ModuleFacts } from './facts';
@@ -10,11 +11,11 @@ export type { ModuleFacts } from './facts';
  */
 export const BADGES = [
   'listening-first', 'reflect-feeling', 'summary', 'formulation-plan', 'repaired-rupture', 'good-ending',
-  'explain-limits', 'risk-foundations', 'revised-stronger', 'eft-attunement', 'dbt-validation', 'looked-back',
+  'explain-limits', 'risk-foundations', 'revised-stronger', 'eft-attunement', 'dbt-validation', 'looked-back', 'used-feedback',
 ] as const;
 export type BadgeId = (typeof BADGES)[number];
 
-interface Ctx { latest: Map<string, Attempt>; decisions: readonly Decision[]; reflections: readonly Reflection[]; attempts: readonly Attempt[]; mod: (slug: string) => ModuleFacts | undefined }
+interface Ctx { latest: Map<string, Attempt>; decisions: readonly Decision[]; reflections: readonly Reflection[]; attempts: readonly Attempt[]; revisions: readonly Revision[]; mod: (slug: string) => ModuleFacts | undefined }
 
 const held = (slug: string, level: 'easy' | 'medium' | 'hard') => (c: Ctx) => { const m = c.mod(slug); return !!m && levelHeld(c.latest, m, level); };
 const skillMet = (slug: string, skill: string, n: number) => (c: Ctx) => {
@@ -35,10 +36,11 @@ const RULES: Record<BadgeId, (c: Ctx) => boolean> = {
   'revised-stronger': (c) => improvedItems(c.attempts).size >= 3,
   'eft-attunement': held('eft-attunement', 'easy'),
   'dbt-validation': held('dbt-validation', 'easy'),
+  'used-feedback': (c) => c.revisions.length >= 1,
   'looked-back': (c) => new Set(c.reflections.filter((r) => responseLongEnough(r.text)).map((r) => r.moduleSlug)).size >= 3,
 };
 
-export function earnedBadges(opts: { attempts: readonly Attempt[]; decisions: readonly Decision[]; reflections: readonly Reflection[]; modules: readonly ModuleFacts[] }): BadgeId[] {
-  const ctx: Ctx = { ...opts, latest: latestByItem(opts.attempts), mod: (slug) => opts.modules.find((m) => m.slug === slug) };
+export function earnedBadges(opts: { attempts: readonly Attempt[]; decisions: readonly Decision[]; reflections: readonly Reflection[]; modules: readonly ModuleFacts[]; revisions?: readonly Revision[] }): BadgeId[] {
+  const ctx: Ctx = { ...opts, revisions: opts.revisions ?? [], latest: latestByItem(opts.attempts), mod: (slug) => opts.modules.find((m) => m.slug === slug) };
   return BADGES.filter((b) => RULES[b](ctx));
 }

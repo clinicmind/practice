@@ -2,13 +2,14 @@ import { responseLongEnough } from '../progress/rules';
 import type { Attempt, Reflection } from '../progress/types';
 import { isCalmModule, slugOfItem } from './calm';
 import { dayOf } from './time';
+import type { Revision } from './afterFeedback';
 
 /**
  * Growth points count quality, never volume or speed (plan 3.4, evidence 7.2). Only three things earn them:
  * a criterion met for the first time on an item, doing better than one's own previous attempt on that item,
- * and writing a reflection. Calm modules (ethics, virtues) earn nothing.
+ * writing a reflection, and answering again after a supervisor's feedback (afterFeedback.ts). Calm modules (ethics, virtues) earn nothing.
  */
-export const POINTS = { criterion: 1, improved: 2, reflection: 2 } as const;
+export const POINTS = { criterion: 1, improved: 2, reflection: 2, feedback: 3 } as const;
 /**
  * A day stops adding points here. A practice item takes about 2–3 minutes and earns about 2 points the first time,
  * so 30 points is roughly 30–40 minutes of practice: more still helps, it just adds no points (no binge, no burnout).
@@ -25,6 +26,7 @@ export interface DayPoints {
   firstCriteria: number;
   improved: number;
   reflections: number;
+  afterFeedback: number;
 }
 export interface Points { total: number; days: DayPoints[] }
 
@@ -34,8 +36,8 @@ export const effectiveCount = (a: Attempt): number => effectiveCriteria(a).filte
 
 const byTime = <T extends { createdAt: string }>(xs: readonly T[]) => [...xs].sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
 
-export function growthPoints({ attempts, reflections, isCalm = isCalmModule }: { attempts: readonly Attempt[]; reflections: readonly Reflection[]; isCalm?: (slug: string) => boolean }): Points {
-  type Event = { at: string; day: string; points: number; kind: 'firstCriteria' | 'improved' | 'reflections'; n: number };
+export function growthPoints({ attempts, reflections, revisions = [], isCalm = isCalmModule }: { attempts: readonly Attempt[]; reflections: readonly Reflection[]; revisions?: readonly Revision[]; isCalm?: (slug: string) => boolean }): Points {
+  type Event = { at: string; day: string; points: number; kind: 'firstCriteria' | 'improved' | 'reflections' | 'afterFeedback'; n: number };
   const events: Event[] = [];
   const everMet = new Map<string, boolean[]>();
   const previous = new Map<string, number>();
@@ -61,9 +63,13 @@ export function growthPoints({ attempts, reflections, isCalm = isCalmModule }: {
     written.add(key);
     events.push({ at: r.createdAt, day, points: POINTS.reflection, kind: 'reflections', n: 1 });
   }
+  for (const r of revisions) {
+    const day = dayOf(r.at);
+    if (day && !isCalm(slugOfItem(r.itemId))) events.push({ at: r.at, day, points: POINTS.feedback, kind: 'afterFeedback', n: 1 });
+  }
   const days = new Map<string, DayPoints>();
   for (const e of byTime(events.map((e) => ({ ...e, createdAt: e.at })))) {
-    const d = days.get(e.day) ?? { day: e.day, points: 0, raw: 0, capped: false, firstCriteria: 0, improved: 0, reflections: 0 };
+    const d = days.get(e.day) ?? { day: e.day, points: 0, raw: 0, capped: false, firstCriteria: 0, improved: 0, reflections: 0, afterFeedback: 0 };
     d.raw += e.points;
     d.points = Math.min(d.raw, DAILY_CAP);
     d.capped = d.raw > DAILY_CAP;

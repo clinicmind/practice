@@ -10,6 +10,9 @@ import type { Attempt } from '../progress/types';
 import { Mem, buildFixture, serve } from '../test/appHarness';
 import { GrowthProvider, growthFlag } from './GrowthContext';
 import { GrowthMoment } from './Moment';
+import { StudentFeedbackContext } from '../feedback/FeedbackContext';
+import type { StudentFeedbackApi } from '../feedback/api';
+import type { FeedbackRow } from '../feedback/model';
 import { CHECKINS_KEY, GROWTH_PREFIX, MOMENTS_KEY, SETTINGS_KEY } from './storage';
 
 const g = en.growth;
@@ -256,6 +259,32 @@ describe('the growth page', () => {
     expect(ics).toContain('RRULE:FREQ=WEEKLY;BYDAY=TH');
     expect(ics).toMatch(/DTSTART:\d{8}T191500\r\n/);
     expect(JSON.parse(storage.getItem(SETTINGS_KEY)!).reminder).toEqual({ weekday: 3, time: '19:15' });
+  });
+
+  test('signed in with supervisor feedback: answering again after it earns its own points and a badge', async () => {
+    const base = a('intake-e01', [true, true, false], daysAgo(5));
+    const rev = a('intake-e01', [true, true, false], daysAgo(0), 'It sounds as if part of you is tired and part of you is still hoping.');
+    seed([base, rev]);
+    const row: FeedbackRow = { id: 'f1', attemptId: base.id, score: 2, comment: 'Name the feeling first.', status: 'released', createdAt: daysAgo(4), updatedAt: daysAgo(4), releasedAt: daysAgo(4) };
+    const api = { listReleased: async () => [row], listReleasedDecisions: async () => [] } as unknown as StudentFeedbackApi;
+    render(
+      <StudentFeedbackContext.Provider value={api}>
+        <MemoryRouter initialEntries={['/practice/growth']}><App store={createLocalStore(storage)} storage={storage} growthEnabled /></MemoryRouter>
+      </StudentFeedbackContext.Provider>,
+    );
+    const badges = await screen.findByRole('region', { name: g.badges.heading });
+    expect(await within(badges).findByText(g.badges.names['used-feedback'])).toBeInTheDocument();
+    const points = screen.getByRole('region', { name: g.points.heading });
+    expect(within(points).getByText(g.points.feedbackRule)).toBeInTheDocument();
+    expect(within(points).getByText(/Today: one answer revised after your supervisor/)).toBeInTheDocument();
+  });
+
+  test('a guest or local practice sees no feedback rule and no feedback badge to chase', async () => {
+    seed([a('intake-e01', T, daysAgo(3))]);
+    mount('/practice/growth');
+    const points = await screen.findByRole('region', { name: g.points.heading });
+    expect(within(points).queryByText(g.points.feedbackRule)).not.toBeInTheDocument();
+    expect(screen.queryByText(g.badges.names['used-feedback'])).not.toBeInTheDocument();
   });
 
   test('badges are "new" only the first time they are seen', async () => {
