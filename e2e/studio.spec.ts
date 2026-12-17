@@ -131,8 +131,8 @@ for (const [loc, { s, ui, cases }] of Object.entries(LOCALES)) {
 
         await nextStep(st.review.title);
         await expect(page.getByText(ui.stepOf(9, 9))).toBeVisible();
-        await expect(page.getByRole('region', { name: st.review.model })).toContainText(m.model.mechanism);
-        await expect(page.getByRole('region', { name: st.review.yours })).toContainText(loc === 'en' ? 'She fears using people up.' : '她害怕把別人用掉。');
+        await expect(page.getByRole('region', { name: st.review.model, exact: true })).toContainText(m.model.mechanism);
+        await expect(page.getByRole('region', { name: st.review.yours, exact: true })).toContainText(loc === 'en' ? 'She fears using people up.' : '她害怕把別人用掉。');
         await page.getByRole('group', { name: st.review.checkHeading }).getByRole('checkbox').first().check();
         await shot(page, `${loc}-${vp}-10-review`);
 
