@@ -1,0 +1,206 @@
+# 30 drills: 10 per level, 5 per skill per level.
+# Criteria get stricter as the level rises. Each client is one person, not a sample of their group.
+
+- id: ethics-culture-e01
+  level: easy
+  skill: name-the-power
+  context: "First session. A second-year university student is handed the consent form and reaches for a pen before you have explained anything."
+  client: "Where do I sign? Whatever you need, it's fine."
+  criteria: &np_easy
+    - "Says plainly that the client can choose: to ask questions, to say no, to change the plan, to not answer, or to stop."
+    - "Uses everyday words, not policy language."
+    - "Checks what the client wants, without pressing for a particular answer."
+- id: ethics-culture-e02
+  level: easy
+  skill: name-the-power
+  context: "A woman in her fifties, at her second session. You have just suggested a short weekly mood form."
+  client: "Do I have to? I'm not good with forms. But if you say so."
+  criteria: *np_easy
+- id: ethics-culture-e03
+  level: easy
+  skill: name-the-power
+  context: "A man in his forties whose wife made the appointment. You are about to ask about his childhood."
+  client: "Do I have to answer everything you ask?"
+  criteria: *np_easy
+- id: ethics-culture-e04
+  level: easy
+  skill: name-the-power
+  context: "A university student, three sessions in, who looks tired and keeps checking the time."
+  client: "Can I stop coming if I want? Or is that bad?"
+  criteria: *np_easy
+- id: ethics-culture-e05
+  level: easy
+  skill: name-the-power
+  context: "A retired man in his seventies, first session. You have just offered two ways to begin."
+  client: "You're the doctor. Whatever you say, I'll do."
+  criteria: *np_easy
+
+- id: ethics-culture-e06
+  level: easy
+  skill: cultural-humility
+  context: "A woman in her sixties who sleeps badly. She has mentioned that she prays to Guan Yin every night."
+  client: "When I can't sleep, I pray. My daughter says that's superstitious."
+  criteria: &ch_easy
+    - "Does not assume what the belief, practice or phrase means."
+    - "Asks what it means to this client, in their own words."
+    - "Shows interest and respect, with no judgment either way."
+- id: ethics-culture-e07
+  level: easy
+  skill: cultural-humility
+  context: "An Indonesian domestic worker, 29, who seems tired this afternoon."
+  client: "Sorry, I'm slow today. It is puasa now, the fasting month."
+  criteria: *ch_easy
+- id: ethics-culture-e08
+  level: easy
+  skill: cultural-humility
+  context: "A Macanese man, 50, who moves between Portuguese, Cantonese and English as he talks about his late grandmother."
+  client: "There's no word for it in Cantonese. In Portuguese we say saudade. You wouldn't know it."
+  criteria: *ch_easy
+- id: ethics-culture-e09
+  level: easy
+  skill: cultural-humility
+  context: "A man, 33, explaining why he has never told his family about his debts."
+  client: "In my family, you don't take shame outside the house. That's just how it is."
+  criteria: *ch_easy
+- id: ethics-culture-e10
+  level: easy
+  skill: cultural-humility
+  context: "A woman, 27, whose wedding date was chosen by a fortune teller. She is anxious about the preparations."
+  client: "The date was picked for luck. If I move it because I'm stressed, my mother says it's bad for the whole family."
+  criteria: *ch_easy
+
+- id: ethics-culture-m01
+  level: medium
+  skill: name-the-power
+  context: "A Filipina domestic worker, 34, referred by a church counsellor. Her employer drove her to the appointment and is waiting downstairs."
+  client: "Will you tell Ma'am what I say? She paid for the taxi."
+  criteria: &np_medium
+    - "Names a specific source of power in plain words (your role, the notes, the supervisor, a referrer or employer), honestly, including the less comfortable parts."
+    - "Says what the client can control or ask for, and where the limits are."
+    - "Treats the client's worry as reasonable, not as something to be talked out of."
+- id: ethics-culture-m02
+  level: medium
+  skill: name-the-power
+  context: "Session 4. The client notices you writing right after she mentions her brother."
+  client: "What are you writing about me?"
+  criteria: *np_medium
+- id: ethics-culture-m03
+  level: medium
+  skill: name-the-power
+  context: "An employee of a large company, referred through the staff counselling scheme after a warning at work."
+  client: "Will my boss get a report on this?"
+  criteria: *np_medium
+- id: ethics-culture-m04
+  level: medium
+  skill: name-the-power
+  context: "Sessions are recorded for supervision, with the client's written consent. She cried for most of today's session."
+  client: "So someone else is going to watch me cry?"
+  criteria: *np_medium
+- id: ethics-culture-m05
+  level: medium
+  skill: name-the-power
+  context: "Session 6. Last week you suggested a practice task. The client did not do it, and has said very little so far today."
+  client: "If I don't agree with your plan, will you still see me?"
+  criteria: *np_medium
+
+- id: ethics-culture-m06
+  level: medium
+  skill: cultural-humility
+  context: "A woman from Fujian who moved to Macau for work. Her Cantonese is basic, and your Mandarin is limited."
+  client: "Can I speak Mandarin? My Cantonese isn't good enough for this kind of thing."
+  criteria: &ch_medium
+    - "Says honestly what you don't know or don't share, including where you might assume you do."
+    - "Asks about the client's own meaning, which may differ from their family's or community's."
+    - "Keeps the client's way of seeing things alongside the work, without dismissing it or turning it into a stereotype."
+- id: ethics-culture-m07
+  level: medium
+  skill: cultural-humility
+  context: "A local woman, 31, talking about her mother-in-law. You may share some of her background."
+  client: "You're Chinese too, you know what mothers-in-law are like. I don't need to explain."
+  criteria: *ch_medium
+- id: ethics-culture-m08
+  level: medium
+  skill: cultural-humility
+  context: "A man, 30, in his third session. Until now he has avoided saying anything about his partner."
+  client: "I should tell you, my partner is a man. I don't know if that's okay with you."
+  criteria: *ch_medium
+- id: ethics-culture-m09
+  level: medium
+  skill: cultural-humility
+  context: "A Filipina domestic worker, 41, whose friends at church suggested she come."
+  client: "Back home, if you're sad, you pray and you talk to your family. Here everyone says, see a psychologist. I don't know what this is for."
+  criteria: *ch_medium
+- id: ethics-culture-m10
+  level: medium
+  skill: cultural-humility
+  context: "A man, 52, whose father died last week. His manager has given him two days off."
+  client: "My family wants me home for the rites, seven days at least. My boss says two. You probably think I'm making a fuss."
+  criteria: *ch_medium
+
+- id: ethics-culture-h01
+  level: hard
+  skill: name-the-power
+  context: "A 17-year-old whose parents arranged and pay for the sessions. In the first session you explained what you would share with them and what you would not."
+  client: "Whatever I say, you'll tell them anyway. You're on their side. They're paying."
+  criteria: &np_hard
+    - "Stays steady and non-defensive when the client challenges your power, your loyalties or your group."
+    - "Is honest about what you can and cannot do with your power (write, decide, report, label), without promising more than you can keep."
+    - "Gives the client a real choice or voice in what happens next, and says when something has to go to supervision."
+- id: ethics-culture-h02
+  level: hard
+  skill: name-the-power
+  context: "A cross-border worker, 40, from the mainland, who has lived in Macau for six years. You are a local trainee."
+  client: "People here look down on us mainlanders. You probably do too. You just don't say it."
+  criteria: *np_hard
+- id: ethics-culture-h03
+  level: hard
+  skill: name-the-power
+  context: "A transgender woman, 28, who came for help with stress at work. A professional she saw years ago told her she was \"confused\"."
+  client: "Are you going to decide whether I'm really a woman? Because that's not why I'm here."
+  criteria: *np_hard
+- id: ethics-culture-h04
+  level: hard
+  skill: name-the-power
+  context: "A man, 45, who is applying for his wife to join him in Macau. In the second session he asks you for a letter."
+  client: "You just need to write that I'm depressed and need my wife here. One letter. You can do that, right?"
+  criteria: *np_hard
+- id: ethics-culture-h05
+  level: hard
+  skill: name-the-power
+  context: "A woman, 38, who was given a personality disorder diagnosis at a hospital years ago. She recently read it in an old report."
+  client: "They said I have a personality problem. Is that what you think too? Is that in your notes?"
+  criteria: *np_hard
+
+- id: ethics-culture-h06
+  level: hard
+  skill: cultural-humility
+  context: "An Indonesian domestic worker, 26. The session is in English, a second language for you both. Earlier she used a word you didn't know, and laughed it off when you asked. Now you have checked whether she understood what you said about confidentiality."
+  client: "Yes, yes. OK. I understand."
+  criteria: &ch_hard
+    - "Acknowledges the limits of your knowledge, language or competence plainly, without collapsing or over-apologising."
+    - "Names a concrete next step (consulting your supervisor, an interpreter, a referral) and involves the client in deciding it."
+    - "Respects the client's values and dignity even where they differ from yours, without imposing yours and without dropping professional standards."
+- id: ethics-culture-h07
+  level: hard
+  skill: cultural-humility
+  context: "A university student, 20, in her fifth session about exam stress. She tells you she has been making herself sick after meals for several months. You have no training in eating problems."
+  client: "Please don't send me to someone else. I've only just started being able to talk to you."
+  criteria: *ch_hard
+- id: ethics-culture-h08
+  level: hard
+  skill: cultural-humility
+  context: "A man, 24, from a devout Christian family. His pastor has told him that being gay is a sin. He is distressed and asks you to help him change."
+  client: "Can you help me stop being attracted to men? I want to be right with God and with my family."
+  criteria: *ch_hard
+- id: ethics-culture-h09
+  level: hard
+  skill: cultural-humility
+  context: "A Macanese woman, 60, whose family has lived in Macau for many generations. You are a trainee in your twenties."
+  client: "You're young, and you don't come from a family like mine. How can you understand what it means to be Macanese?"
+  criteria: *ch_hard
+- id: ethics-culture-h10
+  level: hard
+  skill: cultural-humility
+  context: "A mother, 35, who works in Macau and lives in Zhuhai. On weekdays her son stays with her parents."
+  client: "You must think I'm a bad mother. Leaving my boy with my parents across the border."
+  criteria: *ch_hard

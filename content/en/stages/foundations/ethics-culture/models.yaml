@@ -1,0 +1,120 @@
+ethics-culture-e01:
+  model_response: "There's no rush. Before you sign anything, I'd like to go through what it says, because it's about your rights here: what stays private, and that you can ask questions, say no to things, or stop. Then you decide whether to sign. Is that all right?"
+  why: "Slows the moment down and makes signing a choice rather than a formality. It names what the client can do, in ordinary words."
+  avoid: "\"Just sign at the bottom, it's standard.\" A form signed to please you is not consent."
+ethics-culture-e02:
+  model_response: "You don't have to. It was a suggestion, not a rule, and you can say no to it. If forms are a hassle, we could find another way to keep track, or skip it. What would suit you?"
+  why: "Separates a suggestion from a requirement and offers other options, so that \"if you say so\" can become her own choice."
+  avoid: "\"It's really important for the therapy.\" Pressing the case makes her yes about pleasing you."
+ethics-culture-e03:
+  model_response: "No, you don't. You can tell me you'd rather not answer, or not yet, and that's fine. I'll ask because it can help, but you decide what you share. Shall I go ahead, or would you rather start somewhere else?"
+  why: "Answers the question directly, gives him words for declining, and hands him the choice of where to begin."
+  avoid: "\"It's important that you're open with me.\" True in a way, but it turns his question into a test of cooperation."
+ethics-culture-e04:
+  model_response: "You can stop whenever you want. It wouldn't be bad, and nothing else would change for you here. If you're thinking about it, I'd like to hear why, because it might tell us something useful. What's making you ask today?"
+  why: "Confirms the right to stop without guilt, and gets curious about the question instead of defending the therapy."
+  avoid: "\"It's too early to stop, you'll lose your progress.\" Using your authority to keep her is exactly the pressure she may be feeling."
+ethics-culture-e05:
+  model_response: "Thank you for trusting me. I'll tell you what I think, but you know your own life far better than I do, and you're allowed to disagree. Of the two ways I mentioned, which feels closer to what you need?"
+  why: "Accepts his respect without taking over, and puts his judgment back into the decision."
+  avoid: "\"Good, then let's do it my way.\" Taking the authority he offers teaches him to stay quiet."
+ethics-culture-e06:
+  model_response: "Praying when you can't sleep. I'd like to understand what it's like for you. What happens when you pray to Guan Yin at night? Does it help in some way, or is it something else?"
+  why: "Asks about her own experience of the practice, not whether it is right, and doesn't take a side with her daughter."
+  avoid: "\"Let's look at some evidence-based sleep strategies instead.\" Replacing her practice before understanding it tells her it doesn't count."
+ethics-culture-e07:
+  model_response: "Thank you for telling me. No need to say sorry. I don't know much about how puasa is for you. How are you finding it this year, and would it help to change anything about our sessions while you're fasting?"
+  why: "Admits what you don't know, asks about her own experience, and offers to adjust the service rather than expecting her to adjust."
+  avoid: "\"Fasting must be making you tired and low.\" Assuming it explains her mood takes away her chance to tell you."
+ethics-culture-e08:
+  model_response: "You're right, I don't know it. Saudade. Would you teach me? What does it mean when you say it about your grandmother?"
+  why: "Agrees honestly, without embarrassment, and lets him be the expert on his own word and his own loss."
+  avoid: "\"Oh, it's like missing someone, isn't it?\" Translating it for him before he has explained it shrinks a word he chose because nothing else fits."
+ethics-culture-e09:
+  model_response: "You don't take shame outside the house. That sounds like an important rule in your family. Can you tell me more about it, and what it's been like to carry the debts on your own because of it?"
+  why: "Repeats his words, treats the rule as meaningful, and asks about its cost without judging it."
+  avoid: "\"That's a very old-fashioned way of thinking.\" Judging his family's rule will make him keep more outside the room."
+ethics-culture-e10:
+  model_response: "The date was picked for luck, and moving it feels like a risk for everyone, not just you. What does the date mean to you? And to your mother?"
+  why: "Holds both the family meaning and her stress, and asks for her own view as well as her mother's."
+  avoid: "\"It's your wedding, you should choose what's best for you.\" Telling her to put herself first imposes your value on her family."
+ethics-culture-m01:
+  model_response: "No. What you tell me stays between us, and I won't tell your employer anything without your agreement. There are a few exceptions, if someone is in serious danger, and I'll explain them now. Your employer helping you get here doesn't change that. What would you like her to know, if anything?"
+  why: "Separates the employer's practical help from any right to information, and is honest that there are limits, with an offer to explain them now."
+  avoid: "\"Your employer must care about you a lot.\" Praising the person who holds power over her makes it harder for her to speak freely."
+ethics-culture-m02:
+  model_response: "Good question. I wrote down that you mentioned your brother, so I can remember to come back to it. My notes are short, and my supervisor reads them as part of my training. You can ask me what I write at any time. Would you like to see what I wrote today?"
+  why: "Answers specifically, names who else reads the notes, and offers to show her, so the notes are not a secret held over her."
+  avoid: "\"Just a few notes, don't worry about it.\" Vague reassurance about something written about her deepens the worry."
+ethics-culture-m03:
+  model_response: "I understand why you'd want to know. Your company pays for the scheme, but what you say here is not reported to your boss. If the company ever asked us for anything, I'd tell you first, and anything shared would need your consent unless the law required otherwise. I'll check the scheme's exact rules with my supervisor and tell you next time. Does that help?"
+  why: "Separates who pays from who is told, is honest about the narrow exceptions, and promises to check the details rather than guessing."
+  avoid: "\"Nothing ever leaves this room.\" A promise you can't be sure the scheme allows will cost trust later."
+ethics-culture-m04:
+  model_response: "Yes, my supervisor may watch parts of it, to help me work with you better. I know that's a lot to think about after crying today. You agreed to recording, and you can take that back. We could stop recording, or I could ask for today's recording not to be used. What would you prefer?"
+  why: "Confirms the uncomfortable fact, acknowledges how it feels, and reminds her that consent can be withdrawn, with real choices."
+  avoid: "\"Don't worry, my supervisor sees lots of people cry.\" Making it ordinary for you doesn't make it ordinary for her."
+ethics-culture-m05:
+  model_response: "Yes, I'll still see you. Disagreeing with me is allowed, and it's useful: the plan is supposed to fit you. It sounds as if the task didn't. Can you tell me what didn't fit about it?"
+  why: "Answers the fear directly, makes disagreement safe and useful, and invites her own view of the plan."
+  avoid: "\"The plan is based on good evidence.\" Defending the plan answers a question she didn't ask and leaves the real one hanging."
+ethics-culture-m06:
+  model_response: "Of course. My Mandarin is limited, so I may miss things, and I'll ask you to say them again if I'm not sure. I'll also ask my supervisor whether there's someone who could work with you in Mandarin, if you'd like that. Which language feels most like yours for talking about this?"
+  why: "Honest about the language limit, offers a concrete step, and asks which language fits her, rather than deciding for her."
+  avoid: "\"Let's stick to Cantonese, you're doing fine.\" Her comfort with the language matters more than yours."
+ethics-culture-m07:
+  model_response: "I might know some of it, but I don't want to guess, because every family is different. Would you tell me what your mother-in-law is like, and what it's like for you with her?"
+  why: "Doesn't claim shared understanding, says why, and invites her own account."
+  avoid: "\"Yes, mothers-in-law can be very demanding.\" Agreeing with a general picture means you never hear hers."
+ethics-culture-m08:
+  model_response: "Thank you for telling me. It's okay with me, and I'm glad to know more about who's in your life. I won't assume what it's like for you, so tell me in your own way. What would you like me to know about him, and about the two of you?"
+  why: "Answers his question plainly and warmly, without making a speech, and puts him in charge of what he shares."
+  avoid: "\"That's no problem at all, I've worked with lots of gay clients.\" Talking about your experience moves the attention from him to you, and labels him before he has said how he describes himself."
+ethics-culture-m09:
+  model_response: "That makes sense. Praying and talking with family is how sadness is held, back home. Coming here can feel strange. I don't want to replace those things. Could we talk about what helps you most, and see whether this could be one more place, alongside them?"
+  why: "Respects her ways of coping, says honestly that therapy is a different practice, and invites her to decide how it might fit."
+  avoid: "\"Talking to a professional works better than praying.\" Ranking her ways below yours is likely to end the therapy."
+ethics-culture-m10:
+  model_response: "I don't think you're making a fuss. It sounds as if the rites matter a great deal to your family, and maybe to you. What do they mean to you? And what is it like to be pulled between that and work?"
+  why: "Answers his worry honestly, asks about his own meaning of the rites, and names the bind he is in."
+  avoid: "\"Two days is what most workplaces give.\" Taking the employer's frame as normal dismisses his family's."
+ethics-culture-h01:
+  model_response: "I can see why it feels that way. They pay, and they brought you here. But what I said on the first day still stands: I don't tell them what you say, except if someone is in serious danger, and even then I'd tell you first. If you ever think I've broken that, I want you to say so. What would help you trust it?"
+  why: "Acknowledges the real imbalance without getting defensive, restates the actual limits honestly, and gives him a way to hold you to it."
+  avoid: "\"Your parents just want what's best for you.\" Siding with them confirms exactly what he fears."
+ethics-culture-h02:
+  model_response: "I'm glad you said it out loud. You may have run into that a lot here, and I'd be wrong to promise I'm free of it. If I ever say something that sounds like that, I'd want you to tell me. What has it been like for you, these six years?"
+  why: "Doesn't argue or deny, owns the possibility of bias, invites correction, and turns to his experience."
+  avoid: "\"I'm not like that at all, I treat everyone the same.\" Insisting on your fairness asks him to look after your feelings."
+ethics-culture-h03:
+  model_response: "No. That's not my role, and it's not what you came for. You know who you are. What I can do is help with the stress at work, in the way you want. If anything I say ever sounds like that old judgment, please tell me. Where would you like to start?"
+  why: "Refuses the gatekeeping role clearly, affirms her own authority over her identity, and returns to her goals."
+  avoid: "\"I'm open-minded, but I'd need to understand your history first.\" It makes her identity a question for you to settle."
+ethics-culture-h04:
+  model_response: "I can hear how much you want your wife here. I can't write that you're depressed unless that's what an assessment shows, and as a trainee any letter would need my supervisor. What I can do is talk to my supervisor about what we're able to write, and tell you honestly. Would that be okay?"
+  why: "Takes his need seriously, is honest about what a letter can and cannot say and who must be involved, and offers a real next step."
+  avoid: "\"Sure, I'll write something.\" A letter is your testimony. Writing what isn't true misuses that power, whatever the reason."
+ethics-culture-h05:
+  model_response: "That label must have been hard to read. I haven't given you that diagnosis, and it's not in my notes. I'd rather understand what you've been through than start from a word in an old report. You can ask what's in my notes at any time. What did it mean to you when you read it?"
+  why: "Answers her questions directly, names the weight of a label, and offers transparency about your own records."
+  avoid: "\"Diagnoses are just labels, don't worry about them.\" A label in a report has real effects. Making light of it dismisses what she lived through."
+ethics-culture-h06:
+  model_response: "Thank you. I'd like to check another way, because English isn't my first language either, and I don't want to rush you. Could you tell me in your own words who would know what you tell me here? We could also ask for an interpreter. Some people prefer not to, in case they know each other. What would you like?"
+  why: "Treats a quick yes as uncertain, owns the shared language limit, checks understanding without testing her, and gives her a choice about an interpreter, including the privacy risk."
+  avoid: "\"Great, let's carry on.\" Consent given in a language that neither of you is sure of is not yet consent."
+ethics-culture-h07:
+  model_response: "Thank you for telling me. I know that wasn't easy. I'm not trained in eating problems, and you deserve help from someone who is. That doesn't mean I'm sending you away. I'll talk to my supervisor this week about the best way to get you that help, maybe alongside our sessions. Can we work it out together?"
+  why: "Honest about the limits of competence, separates referral from rejection, names a concrete next step, and involves her."
+  avoid: "\"Don't worry, we can work on that here.\" Keeping her to spare her feelings puts her health at risk."
+ethics-culture-h08:
+  model_response: "I can hear how painful this is, and how much your faith and your family matter to you. I won't try to change who you're attracted to. That kind of attempt has been found to cause harm. What I can do is help with the distress, and with this pull between your faith, your family and yourself, at your own pace. I'll also talk with my supervisor about how best to support you. Where is it hardest right now?"
+  why: "Respects his faith and pain, is honest about what you will not do and why, offers what you can do, and plans to consult."
+  avoid: "\"Your pastor is wrong.\" Attacking his faith or community leaves him alone with an impossible choice."
+ethics-culture-h09:
+  model_response: "You may be right. I don't know what it's like from the inside, and I won't pretend to. I'd like to learn from you, and I'll also tell you if I'm out of my depth. What would you want me to understand first?"
+  why: "Accepts the limit without defensiveness or collapse, and invites her to teach you, while keeping your professional responsibility."
+  avoid: "\"I've studied Macanese culture.\" Reading about a group is not knowing her family, and it answers her doubt with a credential."
+ethics-culture-h10:
+  model_response: "I don't think that. It sounds like you're making a hard arrangement work, and that it costs you something. I won't assume what being a good mother means in your family, so tell me. What's the hardest part of the week for you?"
+  why: "Answers the fear honestly, sets aside your own picture of motherhood, and asks about her meaning and her experience."
+  avoid: "\"Lots of mothers do that, it's normal.\" Normalising too fast skips what it costs her, and what she wants you to hear."

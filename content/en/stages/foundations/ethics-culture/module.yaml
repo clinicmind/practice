@@ -1,0 +1,16 @@
+slug: ethics-culture
+version: 1.0.0
+title: "Respect, power and culture"
+intro: "Every therapy room holds a difference in power, even a kind room. You set the time and the place, you decide what goes into the notes, and your suggestions carry weight simply because you are the therapist. Your own culture shapes what you think is healthy, and the client's culture shapes what they think is wrong and what might help. This module draws on Pope and Vasquez, Ethics in Psychotherapy and Counseling (5th ed.), chapters 1 to 7 (we name chapters and retell the ideas in our own words): dignity and respect, the many forms of a therapist's power, competence and humility, and culture as part of every session. You follow M through two sessions. In one she agrees to your idea too quickly and tells you what being a good daughter means in her family. In the other she asks who reads your notes, and whether her mother could come with her. Then you practise two skills: naming the power in plain words, together with the client's right to choose; and asking about a client's own cultural meaning instead of assuming it, including saying so when something is beyond what you are trained to do. The people in the drills come from many parts of life in Macau. None of them speaks for a whole group."
+skills:
+  - name-the-power
+  - cultural-humility
+reflection_prompts:
+  - id: ethics-culture-r1
+    text: "When M said \"You know\" about being a good daughter, what did you think you knew? Write down three things your own family taught you: about asking for help, about what stays inside the family, and about what children owe their parents. Which of these might you quietly assume a client shares, especially one whose background looks like yours? Which might you assume a client does not share, because their background looks different?"
+  - id: ethics-culture-r2
+    text: "Think of one moment in a helping role (a placement, volunteering, tutoring, caring for a relative) when you felt powerful, and one when you felt powerless. What did you do with each feeling, and what did the other person see? Pope and Vasquez (ch. 5) point out that the power of the therapist's role is there whether or not the therapist feels powerful. How might a client experience your power on a day when you feel unsure of yourself?"
+  - id: ethics-culture-r3
+    text: "Which languages can you do therapy in, and which can you only chat in? Cantonese, Mandarin, English, Portuguese, Tagalog, Bahasa Indonesia: what would you do if a client could say what hurts only in a language you speak poorly? Who at your placement would you ask, and what would you want to settle with the client before an interpreter from a small community joined you?"
+  - id: ethics-culture-r4
+    text: "Pope and Vasquez (ch. 6) suggest picturing different people walking up to the reception desk of your own service. Picture yours: a domestic worker on her one day off, a Portuguese-speaking retired man, a teenager who is questioning their gender, a cross-border worker who can only come in the evening. Who would feel welcome there, and who might turn back at the door? What is one small thing that could change, and who could you raise it with?"

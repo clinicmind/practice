@@ -1,0 +1,160 @@
+sessions:
+  - id: ethics-culture-s1
+    title: "Session 10: \"If you think it's good\""
+    turns:
+      - id: ethics-culture-s1-t01
+        speaker: therapist
+        text: "Last time you wrote the second message to K here in the room. How has the week been?"
+      - id: ethics-culture-s1-t02
+        speaker: client
+        text: "(nods) I sent it. She replied. (small smile) A photo of her dog. That was all. It was… fine. Normal."
+      - id: ethics-culture-s1-t03
+        speaker: therapist
+        text: "Normal. Something you thought would be hard turned out normal."
+      - id: ethics-culture-s1-t04
+        speaker: client
+        text: "A bit. (pause) So what should I do next? (pause) Sunday is family yum cha again. I'm tired just thinking about it."
+      - id: ethics-culture-s1-t05
+        speaker: therapist
+        text: "One idea, then: the same kind of step, closer to home. You could tell your mother, just once, that you're too tired to go this Sunday."
+      - id: ethics-culture-s1-t06
+        speaker: client
+        text: "(quickly) Okay. If you think it's good, I'll do it."
+      - id: ethics-culture-s1-d1
+        type: choice
+        prompt: "M agrees at once: \"If you think it's good, I'll do it.\" You notice that the idea was yours, not hers. What do you say?"
+        options:
+          - id: a
+            text: "I do think it's good. It's exactly what we've been working towards, and you managed it with K. Let's plan together what you'll say on Sunday, so that it feels a bit easier when the moment comes."
+            fit: weak
+            note: "Encouraging, and it treats her yes as a decision. But the yes was given to you, the person whose opinion she has learned to follow. Planning her words now makes it even harder for her to say no later."
+          - id: b
+            text: "That was my idea, and a suggestion from your therapist can be hard to turn down. You can say no or change it, and I won't think less of you. What do you make of it?"
+            fit: strong
+            note: "You name the weight your suggestion carries, in plain words, and give her the right to decline or change it, with what it will and won't cost her. Then you ask for her view, so the decision moves back to her."
+          - id: c
+            text: "It's completely up to you. You don't have to do anything you don't want to, just because I suggested it. Do you want to give it a try this Sunday, or not?"
+            fit: workable
+            note: "True, and kindly meant. But it skips over why she said yes so fast, and \"Do you want to give it a try?\" is easy to answer with another quick yes. The choice is offered without making it safe to refuse."
+        actual: "That was my idea, and a suggestion from your therapist can be hard to turn down. You can say no or change it, and I won't think less of you. What do you make of it?"
+        rationale: "Pope and Vasquez (ch. 5) describe several kinds of power that come with being a therapist. Some are formal, granted by licensing and law. Others are quieter: the client's expectation that whatever the therapist suggests will help, and the power built into the role itself, since the therapist sets the frame and steers what gets talked about. However equal you try to be, some of that difference remains, and handling it carefully is part of what makes you a professional. For M, whose rule is to keep people pleased, a suggestion from you can sound like an instruction. Saying that out loud is not putting yourself down. It hands back a choice she may not know she has. Chapter 4 adds that respect for a person's dignity includes their right to decide things for themselves."
+      - id: ethics-culture-s1-t07
+        speaker: client
+        text: "(pause) I don't know. (looks at her hands) It's not… In our family you don't say that to your mother. She'd say I'm not being a good daughter. Not filial. (glances up) You know."
+      - id: ethics-culture-s1-d2
+        type: choice
+        prompt: "M says that in her family you don't say that to your mother, and adds \"You know.\" You may well share some of her background. How do you respond?"
+        options:
+          - id: a
+            text: "I do know. Being filial runs deep in Chinese families, and parents expect a lot. But you're an adult now, and your needs matter too. You're allowed to put yourself first sometimes, even with her."
+            fit: weak
+            note: "Two assumptions in a row. First you explain her culture to her, as if you already knew what it means in her family. Then you offer a different value, putting yourself first, as the answer. Either way, her own meaning goes unheard."
+          - id: b
+            text: "I think I know a little of what you mean. Families can be like that sometimes. Let's not push it, then. Maybe there's an easier step with someone else for this week."
+            fit: workable
+            note: "You respect her hesitation and don't argue, which helps. But \"I know what you mean\" closes the question, and moving on so quickly means you never learn what being a good daughter asks of her, or what it gives her."
+          - id: c
+            text: "Maybe some of it, but I don't want to assume. What does being a good daughter mean in your family? What would it cost, you or her, if you said you were too tired?"
+            fit: strong
+            note: "You allow for shared ground without claiming it, then ask about her family's meaning and the cost on both sides. Her hesitation becomes information about her world, not resistance to your plan."
+        actual: "Maybe some of it, but I don't want to assume. What does being a good daughter mean in your family? What would it cost, you or her, if you said you were too tired?"
+        rationale: "Pope and Vasquez (ch. 7) treat both people in the room as cultural beings. Culture shapes how a client makes sense of her troubles, what she believes will help, and what she expects from a helper. It also shapes what the therapist takes to be healthy. They separate the layer of culture you can see, such as food, festivals and language, from deeper layers: values, what counts as true, how people ought to treat one another. Sharing the visible layer with M (the same city, the same language, perhaps the same Sunday meals) does not mean you share the deeper one. Assuming sameness is as risky as assuming difference; that point is our extension of theirs. Option a also swaps her family's value for another one. Chapter 5 counts it as part of caring to understand a world that may differ from your own, so that you don't treat what is ordinary there as a problem."
+      - id: ethics-culture-s1-t08
+        speaker: client
+        text: "(long pause) Being good means not making her worry. She had a hard time when we were small. Dad on night shifts, her on her own with two kids. (pause) If I say I'm tired, she'll worry. And then she'll be tired."
+      - id: ethics-culture-s1-t09
+        speaker: therapist
+        text: "So not worrying her is also a way of looking after her."
+      - id: ethics-culture-s1-t10
+        speaker: client
+        text: "(nods) She's already worried. (small laugh, embarrassed) She went to the temple last month and got me a charm. She says this is my bad year, that I'm clashing with the year. (pause) You probably think that's silly."
+      - id: ethics-culture-s1-d3
+        type: free
+        prompt: "M tells you her mother got her a charm from the temple because this is her \"bad year\", and says you probably think it's silly. Write what you would say."
+        actual: "I don't think it's silly. It sounds like it might be one of your mother's ways of showing she's worried about you, without having to say it. What do you make of it yourself?"
+        rationale: "M expects her family's way of understanding her trouble to be laughed at in a psychologist's room. Pope and Vasquez (ch. 7) remind us that people have used many forms of healing across cultures, and that talking once a week with a stranger in an office is itself a cultural practice, not a universal one. You don't need to believe in the charm, or to set therapy up against it. You need to be curious about what it means to M, and to her mother. Here it may also be a sign of care in a family that rarely puts care into words, which fits what you already know of them. Avoid two traps: dismissing it, or praising it in a way that decides its meaning for her. If a client's beliefs ever led to a choice that worried you about her safety, that would go to supervision. This one doesn't."
+      - id: ethics-culture-s1-t11
+        speaker: client
+        text: "(quiet) I keep it in my bag. (pause) I think she doesn't know what else to do."
+      - id: ethics-culture-s1-t12
+        speaker: therapist
+        text: "Maybe neither of you quite knows what to do with the worry. (pause) There's no need to decide about Sunday today. What would you like to take from this session?"
+      - id: ethics-culture-s1-t13
+        speaker: client
+        text: "Maybe… not yum cha. Not yet. I'll tell K I can't make it on Saturday. That one's mine."
+    notes:
+      goals: "Hear how the second message to K went. Notice when a quick yes is given to the therapist's idea rather than chosen, and name the right to decline. Ask what being a good daughter means in M's family instead of assuming it. Meet the temple charm with curiosity."
+      alliance: "M said \"I don't know\" to a suggestion and was not pushed. She expected her mother's charm to be laughed at and met interest instead. She chose her own next step, a smaller one than the therapist's."
+      formulation_update: "In M's family, being a good daughter means not adding to her mother's worry. Hiding her tiredness is part of the loop (my feelings are a burden), and it is also a real way of caring for a mother who had a hard time; it is a value, not only a symptom. The charm suggests her mother shows care through actions more than words. Note for the therapist: the step with her mother was the therapist's idea, and again it went to the mother first (see session 8)."
+  - id: ethics-culture-s2
+    title: "Session 13: \"Does your supervisor read that?\""
+    turns:
+      - id: ethics-culture-s2-t01
+        speaker: therapist
+        text: "Last week you told me I keep bringing things back to your mother, and we agreed I'd ask before I link anything to the past. How has it been since then, having said that to me?"
+      - id: ethics-culture-s2-t02
+        speaker: client
+        text: "(pause) I thought about it a lot. I was a bit scared afterwards. That you'd be angry. Or that you'd write it down."
+      - id: ethics-culture-s2-t03
+        speaker: therapist
+        text: "Write it down?"
+      - id: ethics-culture-s2-t04
+        speaker: client
+        text: "In your notes. (looks at the folder) Your supervisor reads them, right? Does your supervisor read that I was rude to you?"
+      - id: ethics-culture-s2-d1
+        type: choice
+        prompt: "M worries that your supervisor will read that she was \"rude\". What do you say?"
+        options:
+          - id: a
+            text: "Please don't worry about that at all. Everything we talk about in here is confidential, and you weren't rude to me in any way. You said something important last week, and I was really glad you did."
+            fit: workable
+            note: "Warm, and it rightly tells her she wasn't rude. But \"confidential\" is not the whole truth here: at the start she was told that you discuss your work with your supervisor. Reassurance that isn't accurate costs trust later."
+          - id: b
+            text: "You weren't rude; you told me something true about how I work. Yes, my supervisor reads my notes, as we said at the start. I wrote that you named a habit of mine. Want to know what else is in them?"
+            fit: strong
+            note: "You correct the label, say plainly who reads what and what you actually wrote, and offer to tell her more. Her worry is treated as reasonable, because the notes and the supervision are real power that you hold."
+          - id: c
+            text: "My supervisor reads everything I write, but that's just how training works, for everyone. It isn't personal, and it won't change anything about your sessions here. Shall we get on with today, then?"
+            fit: weak
+            note: "Accurate about the facts, but you hurry past her worry as if it didn't matter. She learns that what is written about her is not hers to ask about."
+        actual: "You weren't rude; you told me something true about how I work. Yes, my supervisor reads my notes, as we said at the start. I wrote that you named a habit of mine. Want to know what else is in them?"
+        rationale: "Pope and Vasquez (ch. 5) count the power to name and define among the therapist's powers. Diagnoses, reports and notes describe a person in words she may never read, and those words can travel to people she has never met. Training adds one more reader: your supervisor. Trust, they argue, rests less on reassurance than on what you actually do. So tell M the facts in plain words, including the less comfortable ones, and let her hear the description you chose. Whether and how she can see her records follows your agency's procedures; you can offer to find out. For registered health professionals in Macau, keeping what you learn at work confidential is a professional duty (Law 18/2020, art. 34(1)(13)). Telling clients honestly who else takes part, such as a supervisor, belongs to informed consent, which M was given at the start."
+      - id: ethics-culture-s2-t05
+        speaker: client
+        text: "(breathes out) A habit of yours. (small smile) Okay. (pause) Actually, I wanted to ask something. Could my mother come here? Once. With me. If you were in the room, maybe she'd hear it."
+      - id: ethics-culture-s2-d2
+        type: choice
+        prompt: "M asks whether her mother could come to a session with her, so that you could be in the room. You have not been trained in family or joint sessions. What do you say?"
+        options:
+          - id: a
+            text: "Yes, let's do that. Bring her along next week, and I can help explain to her what you've been going through. Sometimes parents hear things better when a professional says them."
+            fit: weak
+            note: "Generous, and outside what you are trained to do. A joint session with a parent needs its own skills and its own agreements about confidentiality. You also offer to speak for M, which puts your authority between her and her mother instead of supporting her own voice."
+          - id: b
+            text: "I'm afraid that's not something I can offer you. We only see clients on their own here; that's just how it works. Maybe we could think together about what you'd want to say to her yourself."
+            fit: workable
+            note: "You stay within your limits, which matters. But it lands as a rule closing a door, without saying why or what else might be possible, and without hearing what she hopes for."
+          - id: c
+            text: "I'm glad you asked. I'm not trained in sessions with family, so I can't promise it. I'll take it to my supervisor this week and come back to you. What do you hope she'd hear?"
+            fit: strong
+            note: "You welcome the request, say honestly where your competence ends, name a concrete next step, and keep her at the centre by asking what she hopes for. The decision stays open, and it stays shared."
+        actual: "I'm glad you asked. I'm not trained in sessions with family, so I can't promise it. I'll take it to my supervisor this week and come back to you. What do you hope she'd hear?"
+        rationale: "Pope and Vasquez (ch. 6) are clear that competence is specific: training for one kind of work does not qualify you for another, and individual work with an adult is not the same as working with a family. They also name the pull that makes this hard: a client's hope that you can do more, and your own wish to help. Saying where your competence ends is not a failure of care. It is part of care, and it opens the way to consultation or referral. Deciding the format of therapy is also part of your power (ch. 5). You can use it to protect her, by being honest and taking it to supervision, rather than by rescuing her or refusing her. And remember what you learned in session 10: for M's family, being invited to a joint session may carry worry, and face, for her mother. Ask; don't assume."
+      - id: ethics-culture-s2-t06
+        speaker: client
+        text: "(long pause) That she doesn't have to fix me. (pause, quieter) It's fine. I knew it was a silly idea. Too much to ask."
+      - id: ethics-culture-s2-d3
+        type: free
+        prompt: "M calls it \"a silly idea\" and \"too much to ask\". You hear the old belief that her needs are a burden, now said to you. Write what you would say."
+        actual: "It wasn't too much to ask. You asked for something you need, which is what we've been working on all along. The limit is on my side, in what I'm trained to do. That's mine to sort out with my supervisor, not yours to apologise for. And whatever we find, whether she comes stays your decision."
+        rationale: "Part of the power difference is that the therapist sets the terms: the time, the place, what is offered and what isn't (ch. 5). When the answer is \"not yet\" or \"not with me\", a client like M can hear \"you asked for too much.\" Put the limit where it belongs, with you, and say plainly that asking was right. Keep it short, and don't over-apologise, or she will start looking after you. Notice also what she said she hopes her mother would hear: that she doesn't have to fix her. That is new, and worth coming back to. Take two questions to supervision: whether a joint session is possible and who could offer it (for example, a colleague trained in family work); and how her mother might experience being invited."
+      - id: ethics-culture-s2-t07
+        speaker: client
+        text: "(pause) Okay. (small nod) She doesn't have to fix me. I didn't know I wanted to say that."
+      - id: ethics-culture-s2-t08
+        speaker: therapist
+        text: "Neither did I, until you said it. Shall we stay with it for a bit?"
+    notes:
+      goals: "Check in after the confrontation in session 12. Answer M's worry about notes and supervision with facts rather than reassurance. Respond to her request for a joint session with her mother by naming the limits of competence and taking it to supervision. Place the limit with the therapist, not with M."
+      alliance: "M asked two direct questions: what is written about her, and whether her mother could come. Both were treated as reasonable. When she called her own request silly, the therapist put the limit on the therapist's side, and she found something new to say."
+      formulation_update: "A new wish, in M's words: that her mother wouldn't have to fix her. Asking for a joint session is a step towards being known in her family, and perhaps also a way of borrowing the therapist's authority with her mother. For supervision: whether a joint session is possible and who could run it, and what it might mean for her mother. Hold the outcome lightly; M may decide not to."
