@@ -459,7 +459,7 @@ if (isMain) {
     : '[mode] LOCAL: no Supabase build variables. The site will run without sign-in.');
   // The Simplified interface text is generated from zh-Hant.ts every time (src/i18n/zh-Hans.ts, not committed).
   writeHansStrings();
-  writeHansCases(); // the studio cases, likewise (src/studio/cases/zh-Hans.ts)
+  writeHansCases(); // the studio's texts and cases, likewise (src/studio/content/zh-Hans.ts)
   (async () => {
     const base = {
       contentDir: resolve(process.env.CONTENT_DIR ?? 'content'),

@@ -1,18 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useLocale } from '../i18n';
-import { loadCases } from './cases';
-import type { StudioCase } from './types';
+import { loadStudioContent, type StudioContent } from './content';
 
-/** The cases in the reader's language; undefined while they load. */
-export function useCases(): StudioCase[] | undefined {
+/** The studio's texts and cases in the reader's language; undefined only while the first language loads. */
+export function useStudioContent(): StudioContent | undefined {
   const { locale } = useLocale();
-  const [cases, setCases] = useState<{ locale: string; list: StudioCase[] }>();
+  const [content, setContent] = useState<StudioContent>();
   useEffect(() => {
     let live = true;
-    void loadCases(locale).then((list) => { if (live) setCases({ locale, list }); });
+    void loadStudioContent(locale).then((c) => { if (live) setContent(c); });
     return () => { live = false; };
   }, [locale]);
-  return cases?.locale === locale ? cases.list : cases?.list;
+  return content;
 }
 
 /** A saved date as the reader would write it. */

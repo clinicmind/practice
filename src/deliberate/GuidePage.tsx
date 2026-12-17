@@ -16,7 +16,7 @@ export function GuidePage() {
       <h1>{g.heading}</h1>
       <p className="lede">{g.lede}</p>
       <p className="dp-warmup"><Link to="/practice/warmup">{s.deliberate.warmup.guideLink}</Link> · <Link to="/practice/worksheets">{s.deliberate.worksheets.guideLink}</Link>
-        {studio && <> · <Link to="/practice/studio">{s.studio.guideLink}</Link></>}</p>
+        {studio && <> · <Link to="/practice/studio">{s.deliberate.studioLink}</Link></>}</p>
       <ol className="dp-ideas">
         {g.ideas.map((idea, i) => (
           <li key={idea.title} className="dp-idea">

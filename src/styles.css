@@ -677,3 +677,107 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
   .dp-sheet { break-inside: avoid; border-top-color: #000; }
   .dp-sheets .lede { margin-bottom: 0.5rem; }
 }
+
+/* ---------- case formulation and treatment planning studio (/practice/studio) ----------
+   The same voices as the rest of the site: serif for what the client says and what the student writes, sans for the tool. */
+.studio-art { width: 6rem; border-radius: 10px; margin: 0 0 0.75rem; mix-blend-mode: multiply; }
+.studio-fiction { border-left: 3px solid var(--plum); padding-left: 0.8rem; color: var(--ink); }
+.studio-cases { list-style: none; padding: 0; margin: 1.5rem 0; }
+.studio-case h2 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+.studio-case .btn, .studio-tools .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.studio-case-saved { font-size: 0.9rem; }
+.studio-why { margin-top: 2.5rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 12px; }
+.studio-why h2 { margin-top: 0; font-size: 1.25rem; }
+.studio-why li { margin: 0.35rem 0; }
+.studio-evidence { font-weight: 500; }
+.studio-refs { font-size: 0.88rem; padding-left: 1.4rem; }
+.studio-crumb { margin: -1rem 0 0.5rem; }
+.studio-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.studio-copy p { margin: 0; }
+.studio-progress { margin: 0 0 1rem; }
+.studio-count { margin: 0 0 0.3rem; font-size: 0.9rem; }
+.studio-bar { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.studio-bar span { display: block; height: 100%; background: var(--pine); }
+.studio-step { margin: 0 0 1.5rem; }
+.studio-step > h2 { margin: 0.5rem 0 0.75rem; }
+.studio-step > h2:focus { outline: none; }
+.studio-hint { font-size: 0.9rem; margin: 0.15rem 0 0.35rem; }
+.studio-measure { padding: 0.8rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.studio-measure-name { font-weight: 600; margin-bottom: 0.25rem; }
+.studio-measure-score { font-family: var(--serif); font-size: 1.15rem; }
+.studio-measure > :last-child { margin-bottom: 0; }
+.studio-therapist { color: var(--pine); }
+.studio-nav, .studio-tools { display: flex; flex-wrap: wrap; gap: 0.6rem 0.75rem; margin: 1.25rem 0 0; }
+.studio-tools { padding-top: 1rem; border-top: 1px solid var(--line); }
+.studio-privacy { font-size: 0.88rem; margin-top: 0.75rem; }
+.studio-status:empty { display: none; }
+.studio-status { font-weight: 500; color: var(--pine); }
+.studio select { font: inherit; width: 100%; min-height: 44px; padding: 0.55rem 0.75rem; border: 1px solid #8b9794; border-radius: 10px; background: #fff; color: var(--ink); }
+.studio .field textarea { min-height: 4.5rem; }
+.studio-supervisor { font-weight: 500; }
+
+/* 5P: one fact per row, its five Ps as tappable chips (no dragging); the grid below follows. */
+.studio-p-key { display: grid; grid-template-columns: 1fr; gap: 0.15rem 1rem; font-size: 0.9rem; margin: 0 0 1rem; }
+.studio-p-key div { display: flex; flex-wrap: wrap; gap: 0 0.4rem; }
+.studio-p-key dt { font-weight: 600; }
+.studio-p-key dd { margin: 0; color: var(--muted); }
+@media (min-width: 36rem) { .studio-p-key { grid-template-columns: 1fr 1fr; } }
+.studio-facts { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.studio-fact { padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.studio-fact-text { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 0.5rem; }
+.studio-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.studio-chip { font-weight: 400; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); cursor: pointer; font-size: 0.92rem; }
+.studio-chip:hover { border-color: #9fb0ab; }
+.studio-chip:has(input:checked) { border-color: var(--pine); background: var(--pine-tint); box-shadow: inset 0 0 0 1px var(--pine); font-weight: 600; }
+.studio-chip input { accent-color: var(--pine); margin: 0; }
+.studio-chip:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.studio-add { display: grid; grid-template-columns: 1fr; gap: 0 0.75rem; align-items: end; }
+.studio-add .field { margin: 0.5rem 0; }
+.studio-add .btn { justify-self: start; margin: 0.5rem 0; }
+@media (min-width: 36rem) { .studio-add { grid-template-columns: 1fr 11rem auto; } }
+.studio-grid { margin-top: 1.5rem; }
+.studio-grid-cols { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+@media (min-width: 36rem) { .studio-grid-cols { grid-template-columns: 1fr 1fr; } }
+.studio-col { padding: 0.6rem 0.85rem; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--pine); border-radius: 10px; }
+.studio-col-protective { border-top-color: var(--ochre); }
+.studio-col h4 { margin: 0 0 0.3rem; color: var(--ink); }
+.studio-col ul { margin: 0; padding-left: 1.1rem; }
+.studio-col li { margin: 0.25rem 0; }
+.studio-col > p { margin: 0; font-size: 0.9rem; }
+.studio-own { display: list-item; }
+.studio-own > span { margin-right: 0.35rem; }
+.studio-remove { min-width: 44px; padding: 0 0.6rem; font-size: 1.2rem; line-height: 1; vertical-align: middle; }
+
+.studio-goal { margin: 1rem 0; padding: 0.75rem 1rem 0.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.studio-goal legend { padding: 0 0.3rem; }
+
+/* Your work beside one good version: stacked on a phone, side by side when there is room. */
+.studio-compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 1rem 0 1.5rem; }
+@media (min-width: 48rem) { .studio-compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.studio-yours, .studio-model { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); min-width: 0; }
+.studio-model { border-color: var(--pine); }
+.studio-col-h { margin: 0 0 0.5rem; font-family: var(--serif); font-size: 1.2rem; font-weight: 560; }
+.studio-yours h4, .studio-model h4 { color: var(--ink); margin: 1rem 0 0.25rem; }
+.studio-yours h5, .studio-model h5, .studio-print h5 { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin: 0.6rem 0 0.15rem; }
+.studio-yours ul, .studio-model ul, .studio-goals { padding-left: 1.2rem; margin: 0.25rem 0 0.5rem; }
+.studio-goals p { margin: 0 0 0.2rem; }
+.studio-goals li { margin-bottom: 0.6rem; }
+.studio-answer { font-family: var(--serif); white-space: pre-wrap; }
+.studio-model-note { font-size: 0.9rem; color: var(--muted); border-left: 3px solid var(--pine); padding-left: 0.7rem; }
+.studio-dl { margin: 0.25rem 0 0.5rem; }
+.studio-dl dt { font-weight: 600; font-size: 0.88rem; margin-top: 0.4rem; }
+.studio-dl dd { margin: 0; }
+.studio-diff { color: var(--plum); font-weight: 500; }
+.studio-fact-note { display: block; font-size: 0.88rem; }
+.studio-checks { margin-top: 1.5rem; }
+.studio-checks legend { font-family: var(--serif); font-size: 1.2rem; font-weight: 560; }
+
+/* Paper: only the student's own work, to bring to supervision. */
+.studio-print { display: none; }
+@media print {
+  .studio-print { display: block; }
+  .studio-print h1 { font-size: 1.5rem; }
+  .studio-print h2 { font-size: 1.15rem; margin: 0.5rem 0; }
+  .studio-print h4 { break-after: avoid; }
+  .studio-print .studio-dl > div, .studio-print .studio-goals li { break-inside: avoid; }
+}

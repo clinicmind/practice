@@ -45,9 +45,11 @@ const ReportsPage = lazy(() => import('./routes/reports/ReportsPage').then((m) =
 const CohortPage = lazy(() => import('./routes/supervisor/CohortPage').then((m) => ({ default: m.CohortPage })));
 const ReportReviewPage = lazy(() => import('./routes/supervisor/ReportReviewPage').then((m) => ({ default: m.ReportReviewPage })));
 const ReportsListPage = lazy(() => import('./routes/supervisor/ReportsListPage').then((m) => ({ default: m.ReportsListPage })));
-// The case formulation studio loads when opened (its case texts load with it, in one language).
-const StudioIndexPage = lazy(() => import('./studio/StudioIndexPage').then((m) => ({ default: m.StudioIndexPage })));
-const StudioCasePage = lazy(() => import('./studio/StudioCasePage').then((m) => ({ default: m.StudioCasePage })));
+// The case formulation studio loads when opened (its case texts load with it, in one language). In a build without
+// VITE_PRACTICE_STUDIO=true this is a build-time `false`, so none of the studio's code or case texts is shipped.
+const STUDIO_IN_BUILD: boolean = import.meta.env.VITE_PRACTICE_STUDIO === 'true' || import.meta.env.MODE === 'test';
+const StudioIndexPage = STUDIO_IN_BUILD ? lazy(() => import('./studio/StudioIndexPage').then((m) => ({ default: m.StudioIndexPage }))) : null;
+const StudioCasePage = STUDIO_IN_BUILD ? lazy(() => import('./studio/StudioCasePage').then((m) => ({ default: m.StudioCasePage }))) : null;
 const StudentPage = lazy(() => import('./routes/supervisor/StudentPage').then((m) => ({ default: m.StudentPage })));
 
 /** Old bookmarks: /m/:slug/... lived before stages existed, and all of it was foundations. */
@@ -145,8 +147,8 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
             {deliberate && <Route path="/practice/log" element={<LogPage />} />}
             {deliberate && <Route path="/practice/warmup" element={<WarmupPage />} />}
             {deliberate && <Route path="/practice/worksheets" element={<WorksheetsPage />} />}
-            {studio && <Route path="/practice/studio" element={<StudioIndexPage />} />}
-            {studio && <Route path="/practice/studio/:caseId" element={<StudioCasePage />} />}
+            {studio && StudioIndexPage && <Route path="/practice/studio" element={<StudioIndexPage />} />}
+            {studio && StudioCasePage && <Route path="/practice/studio/:caseId" element={<StudioCasePage />} />}
             <Route path="/s/:stage/m/:slug" element={<ModuleGate><ModulePage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/walkthrough/:sessionId" element={<ModuleGate><WalkthroughPage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/drills/:level" element={<ModuleGate><LevelGate><DrillsPage /></LevelGate></ModuleGate>} />

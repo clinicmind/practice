@@ -75,12 +75,12 @@ export function writeHansStrings(termsFile: string = TERMS_FILE, source = I18N_S
   if (!existsSync(output) || readFileSync(output, 'utf8') !== text) writeFileSync(output, text);
 }
 
-/** The studio cases (src/studio/cases/zh-Hant.ts) get the same treatment: generated, never committed. */
-export const STUDIO_SOURCE = join(ROOT, 'src', 'studio', 'cases', 'zh-Hant.ts');
-export const STUDIO_OUTPUT = join(ROOT, 'src', 'studio', 'cases', 'zh-Hans.ts');
+/** The studio's texts and cases (src/studio/content/zh-Hant.ts) get the same treatment: generated, never committed. */
+export const STUDIO_SOURCE = join(ROOT, 'src', 'studio', 'content', 'zh-Hant.ts');
+export const STUDIO_OUTPUT = join(ROOT, 'src', 'studio', 'content', 'zh-Hans.ts');
 export function generateHansCases(zhHantSource: string, conv: Convert): string {
-  if (!/export const casesZhHant\b/.test(zhHantSource)) throw new Error('studio cases: no "export const casesZhHant" found');
-  return HEADER.replace('src/i18n/zh-Hant.ts', 'src/studio/cases/zh-Hant.ts') + conv(zhHantSource).replace(/export const casesZhHant\b/, 'export const casesZhHans');
+  if (!/export const casesZhHant\b/.test(zhHantSource)) throw new Error('studio content: no "export const casesZhHant" found');
+  return HEADER.replace('src/i18n/zh-Hant.ts', 'src/studio/content/zh-Hant.ts') + conv(zhHantSource).replace(/export const (\w+)ZhHant\b/g, 'export const $1ZhHans');
 }
 export function writeHansCases(termsFile: string = TERMS_FILE, source = STUDIO_SOURCE, output = STUDIO_OUTPUT): void {
   const text = generateHansCases(readFileSync(source, 'utf8'), createHansConverter(loadTerms(termsFile)));

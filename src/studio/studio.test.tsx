@@ -4,16 +4,15 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../App';
 import { en } from '../i18n/en';
-import { zhHant } from '../i18n/zh-Hant';
 import { createLocalStore } from '../progress/localStore';
 import { Mem, buildFixture, serve } from '../test/appHarness';
-import { casesEn } from './cases/en';
-import { casesZhHant } from './cases/zh-Hant';
+import { casesEn, uiEn } from './content/en';
+import { casesZhHant, uiZhHant } from './content/zh-Hant';
 import { studioFlag } from './StudioContext';
 import { MAX_COPY_CHARS, STUDIO_KEY, deleteCopy, emptyWork, loadCopy, saveCopy } from './storage';
 import { FIVE_P, stepsFor } from './types';
 
-const t = en.studio;
+const t = uiEn;
 let built: string;
 beforeAll(async () => { built = await buildFixture('ok-reviewed'); });
 let storage: Mem;
@@ -48,7 +47,7 @@ describe('with the switch off (what students get today)', () => {
   test('the practice guide has no link to the studio, and nothing is written', async () => {
     mount('/practice', { studio: false });
     await screen.findByRole('heading', { level: 1, name: en.deliberate.guide.heading });
-    expect(screen.queryByRole('link', { name: t.guideLink })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: en.deliberate.studioLink })).not.toBeInTheDocument();
     expect(studioKeys()).toEqual([]);
   });
 });
@@ -57,7 +56,7 @@ describe('the studio index', () => {
   test('the practice guide links to it when the switch is on', async () => {
     const user = userEvent.setup();
     mount('/practice');
-    await user.click(await screen.findByRole('link', { name: t.guideLink }));
+    await user.click(await screen.findByRole('link', { name: en.deliberate.studioLink }));
     expect(await screen.findByRole('heading', { level: 1, name: t.heading })).toBeInTheDocument();
   });
   test('lists three made-up cases and explains why the structure is what it is', async () => {
@@ -257,7 +256,7 @@ describe('Traditional Chinese', () => {
     mount('/practice/studio/l');
     const c = casesZhHant.find((x) => x.id === 'l')!;
     expect(await screen.findByRole('heading', { level: 1, name: c.title })).toBeInTheDocument();
-    expect(await screen.findByRole('heading', { level: 2, name: zhHant.studio.steps.file.title })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: uiZhHant.steps.file.title })).toBeInTheDocument();
   });
 });
 
@@ -328,8 +327,8 @@ describe('content', () => {
   test('the self-check has 6 to 8 items in both languages', () => {
     expect(t.steps.review.checks.length).toBeGreaterThanOrEqual(6);
     expect(t.steps.review.checks.length).toBeLessThanOrEqual(8);
-    expect(zhHant.studio.steps.review.checks).toHaveLength(t.steps.review.checks.length);
-    expect(zhHant.studio.why.refs).toHaveLength(t.why.refs.length);
+    expect(uiZhHant.steps.review.checks).toHaveLength(t.steps.review.checks.length);
+    expect(uiZhHant.why.refs).toHaveLength(t.why.refs.length);
   });
   test('the evidence panel says honestly that the evidence on outcome is weak or mixed', () => {
     expect(t.why.evidence).toMatch(/weak|mixed/i);

@@ -6,21 +6,22 @@ import { usePageMeta } from '../seo/PageMeta';
 import { useStudio } from './StudioContext';
 import { deleteCopy, emptyWork, loadCopy, OWN_FACTS_MAX, saveCopy, type Work } from './storage';
 import { CYCLE_PARTS, FIVE_P, isCyclePart, isP, stepsFor, type Excerpt, type P, type StepKey, type StudioCase } from './types';
-import { shortDate, useCases } from './useCases';
+import type { StudioUi } from './content/en';
+import { shortDate, useStudioContent } from './useCases';
 
 /** /practice/studio/:caseId */
 export function StudioCasePage() {
   const s = useT();
   const { caseId = '' } = useParams();
-  const cases = useCases();
-  if (cases === undefined) return <p role="status" className="muted">{s.common.loading}</p>;
-  const c = cases.find((x) => x.id === caseId);
+  const content = useStudioContent();
+  if (content === undefined) return <p role="status" className="muted">{s.common.loading}</p>;
+  const c = content.cases.find((x) => x.id === caseId);
   if (!c) return <NotFound />;
   // Keyed by case: a language switch reloads the texts but keeps what the student wrote.
-  return <Workshop key={c.id} c={c} />;
+  return <Workshop key={c.id} c={c} t={content.ui} />;
 }
 
-type T = ReturnType<typeof useT>['studio'];
+type T = StudioUi;
 
 function ExcerptView({ ex }: { ex: Excerpt }) {
   return (
@@ -47,9 +48,8 @@ function Box({ label, value, onChange, hint, rows = 3, inputRef }: {
   );
 }
 
-function Workshop({ c }: { c: StudioCase }) {
+function Workshop({ c, t }: { c: StudioCase; t: T }) {
   const s = useT();
-  const t = s.studio;
   const { locale } = useLocale();
   const { storage } = useStudio();
   usePageMeta(`${c.title} · ${t.heading} · ${s.appName}`, undefined);
@@ -328,8 +328,10 @@ function FivePStep({ c, t, work, setWork, setStatus }: StepProps) {
                     {own.map((o) => (
                       <li key={`own-${o.n}`} className="studio-own">
                         <span>{o.text} <span className="muted">({f.yours})</span></span>
-                        <button type="button" className="btn studio-remove" aria-label={f.remove(o.text)}
-                          onClick={() => setWork((w) => ({ ...w, own: w.own.filter((_, j) => j !== o.n) }))}>×</button>
+                        <button type="button" className="btn studio-remove"
+                          onClick={() => setWork((w) => ({ ...w, own: w.own.filter((_, j) => j !== o.n) }))}>
+                          <span aria-hidden="true">×</span><span className="visually-hidden">{f.remove(o.text)}</span>
+                        </button>
                       </li>
                     ))}
                   </ul>
