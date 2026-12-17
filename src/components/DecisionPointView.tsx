@@ -46,7 +46,7 @@ export function DecisionPointView({ sessionId, decision, answer, onAnswer }: Pro
   if (answer) {
     const chosen = decision.options?.find((o) => o.id === answer.optionId);
     return (
-      <section ref={answeredRef} tabIndex={-1} className="decision answered" aria-label={t.answered}>
+      <section ref={answeredRef} tabIndex={-1} className="decision answered" aria-label={`${t.answered}: ${decision.prompt}`}>
         <p className="prompt">{decision.prompt}</p>
         {decision.type === 'choice' && chosen && (
           <div>

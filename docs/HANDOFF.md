@@ -1,6 +1,6 @@
 # 交接文件
 
-最後更新：2026-12-16（刻意練習第二輪，在功能分支）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-17（走讀決策點的督導評分與回饋，在功能分支 `claude/decision-feedback`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 **2026-12-14 插圖第一批上線**：擁有人批准的 16 張插圖放在入口頁（主圖、三步驟、階段小圖、虛構個案）、階段頁標題下、模組頁和練習頁標題的級別石頭、完成一個級別的訊息卡、`/progress` 資料少於 5 筆時、督導還沒有班級時、登入頁（只在桌面）、找不到頁面。走讀頁、練習題內、督導看作答的頁面不放圖（`e2e/illustrations.spec.ts` 檢查）。只有入口頁主圖有 alt（i18n `landing.heroAlt`），其他旁邊已有同義文字，alt 留空。檔案在 `public/img/`（WebP，每張 2–3 個寬度），由 `python3 scripts/make-illustrations.py <PNG 資料夾>` 產生，同時寫 `src/illustrations/manifest.ts`；顯示用 `<Illustration>`（`src/illustrations/Illustration.tsx`）。Service worker 不預先快取圖片，第一次顯示時才存（`cm-img-v1`）。**加第二批**：把 PNG 放進同一資料夾，在腳本的 `IMAGES` 加名稱和寬度，重跑腳本，再在頁面放 `<Illustration name=… sizes=…>`；純裝飾的圖 alt 留空。
 
@@ -51,6 +51,17 @@
 分支 `claude/zh-hans` 的測試（2026-12-10，基線同為 1164＋142＋106、e2e 103＋4 跳過）：`npm run check` 1201＋142＋106 個通過（新增 37 個：轉換 14、建置 11、樣本 3、介面和切換 9）；`npm run e2e` 108 個通過（新增 5）、4 個跳過（同一批需要服務金鑰的測試）。
 
 **2026-12-17 督導評分與回饋已打開**：擁有人 12-17 說「I approve every decision, follow your recommendations」。0009 已在 12-16 套用並驗證。`FEEDBACK_ENABLED = true`、`SCORE_LABELS_REVIEWED = true`（尚未達到／部分達到／達到／超越）。驗證：check 1620＋142＋106、e2e 230 過 4 跳（之後改一行 feedback.spec，該檔 11 個重跑全過）。下一步：Muse M-013 用兩個測試學生確認回饋隔離。
+**2026-12-17 走讀決策點的督導評分與回饋（分支 `claude/decision-feedback`，未合併，等顧問覆核）**：督導在 `/supervisor/students/:id` 的「療程走讀的答案」每個答案下面有同一個 `FeedbackForm`（分數 1–4、留言、存草稿、發佈；發佈後可改）。重用既有元件，只把 `FeedbackForm` 的 `attemptId` 屬性改名 `targetId`，`FeedbackRow` 拆成 `FeedbackCore`＋`attemptId`（練習）或＋`decisionRowId`（走讀，是 `decisions` 表那一列的 id，不是決策點代號 d1）。**沒有新增或修改 migration**，只用 0009 的 `decision_feedback`。重點：
+- 「發佈所有草稿」同時發佈練習和走讀草稿；確認訊息和結果都分開寫兩個數字（`releaseAllConfirm(練習, 走讀, 名)`、`releasedAll(練習, 走讀)`）。空白草稿一律不發佈。
+- 班級頁「待評」欄：**同一欄、數字相加**，括號寫其中走讀幾個（「待評 11 則（3 在走讀）」）。理由：督導一眼要知道總共還剩多少；分兩欄會要加起來。草稿同樣處理。學生重走一遍走讀會產生新的 `decisions` 列，**每一列各算一個待評**（和練習作答「每次作答一列」一致）。選擇題決策點的答案（只有選項、沒有文字）也算待評。
+- CSV：加「類型」（練習／走讀）和「走讀場次」兩欄（共 13 欄）；走讀列的「題目或決策點代號」是 d1 之類，「作答」是學生選的選項文字（讀不到就用選項代號）或自由作答。先排學生，再練習列在前、走讀列在後，再依時間。
+- 學生端：`/feedback` 頁把練習和走讀的已發佈回饋放同一串（新的在前，「新」標記、未讀數都合計），走讀項顯示模組、場次、學生當時的選擇或作答，連到走讀頁；走讀頁在對應決策點答案下面顯示「督導回饋」卡（只限已發佈；重走一遍後顯示的是最新答案，舊答案的回饋仍在 `/feedback`）。
+- 順手修的既有問題：走讀頁完成後，多個已回答的決策點 `aria-label` 都是「已回答」，axe 報 `landmark-unique`。改成「已回答：<決策點題目>」（`DecisionPointView.tsx`）。
+- 假後端 `src/feedback/fakeBackend.ts` 加了 Bea 的兩個走讀答案（一個已發佈、一個草稿）；既有 e2e 的數字因此改了：學生首頁「回饋，2 則新的」、「發佈所有草稿（2 則）」。
+- 驗證（2026-12-17）：`npm run check` 1649＋142＋106 通過（基線 1620＋142＋106）；`npm run e2e -- --trace off` 244 通過、4 跳過（同樣需要服務金鑰的那四個）；`npm run build` 成功。pglite 的 RLS 測試補了「學生看不到同學／別班的走讀回饋」「學生不能寫」「一答案一列」「刪答案連帶刪回饋」。axe 中英、390／1440 都 0 問題；390px 無橫向捲動；觸控目標 ≥44px。截圖在 `docs/screenshots/decision-feedback/`。
+- **沒測**：真實 Supabase 上的 `decision_feedback` RLS（和練習回饋同一個缺口，要用 B 部分兩個測試學生確認）、Safari／真機。督導頁的走讀答案只顯示 `intake-s1 · d1 · 選項 b` 這種代號和學生自由作答，**沒有顯示選項文字或決策點題目**（既有行為，沒改；是下一步的小改進）。
+- 開關沒動：`FEEDBACK_ENABLED` 仍是 `true`（12-17 已打開）；沒改 `content/`；沒推到 `claude/modest-meitner-ttiru5`。
+
 最後一次完整測試（2026-12-15，督導評分與回饋整合後，已上線但 `FEEDBACK_ENABLED = false`）：`npm run check` 1546＋142＋106 個通過；`npm run e2e` 211 個通過、4 個跳過（需要服務金鑰）；`npm run build` 成功。0009 未套用到正式 Supabase；擁有人照 `docs/SETUP-class.md` D 部分套用並驗證後，顧問才把 `src/feedback/flag.ts` 改成 true。沒測：真實 Supabase 上的 RLS、Safari／真機、背景聲景在 iPhone。
 
 **選項長度第二輪（2026-12-13，分支 `claude/length-bias-2`，未合併，等顧問審閱後合併）**：再改 65 個決策點的 workable／weak 選項（strong、`actual`、`note`、`rationale` 沒改），19 個模組升版並原地改 `content/REVIEW.md` 57 列（擁有人 2026-12-13 批准）；比值 ≥1.4 英 52→0、繁 48→0，貼切選項最長 77%→30%／74%→27%，比值平均 1.04；`npm run check` 1401＋142＋106、端到端 152＋4 跳過。細節：`docs/reviews/2026-12-13-option-length-audit-round2.md`。

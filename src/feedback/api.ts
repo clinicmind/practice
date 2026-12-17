@@ -1,6 +1,6 @@
 import type { Backend } from '../auth/supabase';
 import { fetchAll, run, type Result, type Row } from '../progress/cloud';
-import { canRelease, toFeedback, type FeedbackRow, type Score } from './model';
+import { canRelease, toDecisionFeedback, toFeedback, type DecisionFeedbackRow, type FeedbackCore, type FeedbackRow, type Score } from './model';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ordered = (q: any, ...cols: string[]) => cols.reduce((acc, c) => acc.order(c, { ascending: true }), q);
@@ -14,6 +14,16 @@ export type FeedbackInput = { score: Score | null; comment: string };
 export function createSupervisorFeedbackApi(client: Backend, supervisorId: string) {
   const all = <T,>(map: (r: Row) => T, build: (q: any) => any = (q) => q) => // eslint-disable-line @typescript-eslint/no-explicit-any
     fetchAll((from, to) => build(client.from('attempt_feedback').select('*')).range(from, to) as PromiseLike<Result>).then((rows) => rows.map(map));
+
+  async function releaseIn(table: 'attempt_feedback' | 'decision_feedback', rows: FeedbackCore[]): Promise<{ released: number; skipped: number }> {
+    const drafts = rows.filter((r) => r.status === 'draft');
+    const ready = drafts.filter((r) => canRelease(r.score, r.comment));
+    for (let i = 0; i < ready.length; i += 100) {
+      const ids = ready.slice(i, i + 100).map((r) => r.id);
+      await run(() => client.from(table).update({ status: 'released' }).in('id', ids).eq('status', 'draft') as unknown as PromiseLike<Result>);
+    }
+    return { released: ready.length, skipped: drafts.length - ready.length };
+  }
 
   return {
     /** Every score and comment of every student this supervisor can see (drafts included). */
@@ -41,18 +51,40 @@ export function createSupervisorFeedbackApi(client: Backend, supervisorId: strin
       return toFeedback(row as Row);
     },
 
+    /** Every score and comment on every walkthrough answer this supervisor can see (drafts included). */
+    async listDecisionFeedback(): Promise<DecisionFeedbackRow[]> {
+      const rows = await fetchAll((from, to) => ordered(client.from('decision_feedback').select('*'), 'created_at', 'id').range(from, to) as PromiseLike<Result>);
+      return rows.map(toDecisionFeedback);
+    },
+
+    /** Ids only: which saved walkthrough answer belongs to which student, for the "waiting to be scored" counts. */
+    async listDecisionRefs(): Promise<{ id: string; userId: string }[]> {
+      const rows = await fetchAll((from, to) => ordered(client.from('decisions').select('id, user_id'), 'created_at', 'id').range(from, to) as PromiseLike<Result>);
+      return rows.map((r) => ({ id: String(r.id), userId: String(r.user_id) }));
+    },
+
+    /** Same as saveFeedback, for one walkthrough answer (`decisionRowId` is the id of the saved answer). */
+    async saveDecisionFeedback(decisionRowId: string, input: FeedbackInput, release: boolean, existing: DecisionFeedbackRow | null): Promise<DecisionFeedbackRow> {
+      const comment = input.comment.trim();
+      if (release && !canRelease(input.score, comment)) throw new Error('nothing to release');
+      const status = release || existing?.status === 'released' ? 'released' : 'draft';
+      const row = existing
+        ? await run(() => client.from('decision_feedback').update({ score: input.score, comment, status }).eq('id', existing.id).select().single() as unknown as PromiseLike<Result>)
+        : await run(() => client.from('decision_feedback').insert({ decision_id: decisionRowId, author_id: supervisorId, score: input.score, comment, status }).select().single() as unknown as PromiseLike<Result>);
+      return toDecisionFeedback(row as Row);
+    },
+
+    /** Same as releaseDrafts, for walkthrough answers. */
+    releaseDecisionDrafts(rows: DecisionFeedbackRow[]): Promise<{ released: number; skipped: number }> {
+      return releaseIn('decision_feedback', rows);
+    },
+
     /**
      * Release every draft of these rows that says something. Empty drafts stay drafts (the database would refuse them).
      * Returns how many were released and how many were left alone.
      */
-    async releaseDrafts(rows: FeedbackRow[]): Promise<{ released: number; skipped: number }> {
-      const drafts = rows.filter((r) => r.status === 'draft');
-      const ready = drafts.filter((r) => canRelease(r.score, r.comment));
-      for (let i = 0; i < ready.length; i += 100) {
-        const ids = ready.slice(i, i + 100).map((r) => r.id);
-        await run(() => client.from('attempt_feedback').update({ status: 'released' }).in('id', ids).eq('status', 'draft') as unknown as PromiseLike<Result>);
-      }
-      return { released: ready.length, skipped: drafts.length - ready.length };
+    releaseDrafts(rows: FeedbackRow[]): Promise<{ released: number; skipped: number }> {
+      return releaseIn('attempt_feedback', rows);
     },
   };
 }
@@ -66,6 +98,13 @@ export function createStudentFeedbackApi(client: Backend) {
         ordered(client.from('attempt_feedback').select('*').eq('status', 'released'), 'created_at', 'id').range(from, to) as PromiseLike<Result>,
       );
       return rows.map(toFeedback);
+    },
+    /** The same for walkthrough answers. */
+    async listReleasedDecisions(): Promise<DecisionFeedbackRow[]> {
+      const rows = await fetchAll((from, to) =>
+        ordered(client.from('decision_feedback').select('*').eq('status', 'released'), 'created_at', 'id').range(from, to) as PromiseLike<Result>,
+      );
+      return rows.map(toDecisionFeedback);
     },
   };
 }

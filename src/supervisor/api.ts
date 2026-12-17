@@ -11,6 +11,8 @@ import type { Attempt, Decision, Reflection } from '../progress/types';
 import type { CohortAttempt } from './triage';
 import { createSupervisorFeedbackApi } from '../feedback/api';
 
+/** A saved walkthrough answer with the student it belongs to. */
+export type CohortDecision = Decision & { userId: string };
 export type ModuleProgress = { walkthroughDone: boolean; passed: Level[] };
 export type StudentSummary = {
   id: string;
@@ -144,6 +146,12 @@ export function createSupervisorApi(client: Backend, supervisorId: string) {
     async listCohortAttempts(): Promise<CohortAttempt[]> {
       const rows = await all('attempts', '*', (q) => ordered(q, 'created_at', 'id'));
       return rows.map((r: Row): CohortAttempt => ({ ...toAttempt(r), userId: String(r.user_id) }));
+    },
+
+    /** Every saved walkthrough answer of every student this supervisor can see, for the export. Row level security limits it to their cohorts. */
+    async listCohortDecisions(): Promise<CohortDecision[]> {
+      const rows = await all('decisions', '*', (q) => ordered(q, 'created_at', 'id'));
+      return rows.map((r: Row): CohortDecision => ({ ...toDecision(r), userId: String(r.user_id) }));
     },
 
     /** null when the student does not exist or is not in a cohort this supervisor runs. */

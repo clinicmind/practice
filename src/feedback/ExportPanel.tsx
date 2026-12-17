@@ -19,10 +19,10 @@ export function ExportPanel({ students, course }: { students: StudentSummary[]; 
   async function download() {
     setPhase('working');
     try {
-      const [attempts, feedback] = await Promise.all([api.listCohortAttempts(), api.listFeedback()]);
+      const [attempts, feedback, decisions, decisionFeedback] = await Promise.all([api.listCohortAttempts(), api.listFeedback(), api.listCohortDecisions(), api.listDecisionFeedback()]);
       const csv = buildExportCsv({
-        students, attempts, feedback, course,
-        labels: { headers: t.headers, level: (l) => s.levels[l] ?? l, state: (st) => s.feedback.state[st] ?? st, criterionN: s.supervisor.criterionN },
+        students, attempts, feedback, decisions, decisionFeedback, course,
+        labels: { headers: t.headers, typeName: (k) => t.typeNames[k] ?? k, level: (l) => s.levels[l] ?? l, state: (st) => s.feedback.state[st] ?? st, criterionN: s.supervisor.criterionN },
       });
       downloadTextFile(`practice-responses-${today()}.csv`, csv);
       setPhase('done');

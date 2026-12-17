@@ -168,7 +168,7 @@ for (const locale of LOCALES) {
         await page.getByRole('table').getByRole('link', { name: 'Bea' }).click();
         await page.locator('.attempt-list > li').first().waitFor();
         await check('student page with scoring');
-        await page.getByRole('button', { name: T.feedback.supervisor.releaseAll(1) }).click();
+        await page.getByRole('button', { name: T.feedback.supervisor.releaseAll(2) }).click();
         await check('release-all confirmation');
       });
 
@@ -184,10 +184,10 @@ for (const locale of LOCALES) {
         };
         await page.addInitScript(() => sessionStorage.setItem('e2e-fake-user', 'fb-student'));
         await page.goto(FEEDBACK + '/');
-        await page.getByRole('link', { name: T.feedback.navNew(1) }).waitFor();
+        await page.getByRole('link', { name: T.feedback.navNew(2) }).waitFor();
         await check('home with the Feedback link');
-        await page.getByRole('link', { name: T.feedback.navNew(1) }).click();
-        await page.getByText(T.feedback.student.newBadge, { exact: true }).waitFor();
+        await page.getByRole('link', { name: T.feedback.navNew(2) }).click();
+        await page.getByText(T.feedback.student.newBadge, { exact: true }).first().waitFor();
         await check('feedback page');
         await page.getByRole('link', { name: T.feedback.student.openQuestion }).click();
         const previous = page.getByRole('button', { name: T.drill.previous });

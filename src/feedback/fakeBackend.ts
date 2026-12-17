@@ -27,6 +27,17 @@ export function createFeedbackFakeBackend(kind: 'fb-sup' | 'fb-student'): Backen
   row(a1!, { score: 3, comment: '測試留言 AAA。你問得很開放。' });
   row(a2!, { status: 'draft', released_at: null, score: 2, comment: 'Draft comment BBB (the student must not see this).' });
   if (kind === 'fb-sup') row(a3!, { status: 'released', score: 4, comment: 'Test comment CCC.', updated_at: day(6) }); // released, then edited
+  // Bea's two answers in the intake walkthrough (the first is a choice, the second her own words). The first has released
+  // feedback; the second only a draft, which the student must not see.
+  const answer = (id: string, o: Record<string, unknown>) => db.tables.decisions!.push({ id, user_id: BEA, client_id: id, session_id: 'intake-s1', created_at: day(5), ...o });
+  answer('dec-bea-1', { decision_id: 'd1', option_id: 'b', response: null });
+  answer('dec-bea-2', { decision_id: 'd2', option_id: null, response: '測試走讀作答 FFF。我想先聽她說完。' });
+  const decisionRow = (decision: string, o: Record<string, unknown>) => db.tables.decision_feedback!.push({
+    id: `dfb-${decision}`, decision_id: decision, author_id: SUP, score: 3, comment: '', status: 'released',
+    created_at: day(6), updated_at: day(6), released_at: day(6), ...o,
+  });
+  decisionRow('dec-bea-1', { score: 3, comment: '測試走讀留言 DDD。這個選擇有看見她的不安。' });
+  decisionRow('dec-bea-2', { status: 'draft', released_at: null, score: 2, comment: 'Draft walkthrough comment EEE (the student must not see this).' });
   void ALICE;
   return createFakeBackend({
     userId: kind === 'fb-sup' ? SUP : BEA,

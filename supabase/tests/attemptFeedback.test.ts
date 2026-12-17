@@ -7,7 +7,7 @@ const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')
 const S1 = id(1), S2 = id(2), A = id(11), B = id(12), X = id(21);
 const C1 = id(101), C2 = id(102);
 const ATT_A = id(201), ATT_B = id(202), ATT_X = id(203);
-const DEC_A = id(301), DEC_X = id(302);
+const DEC_A = id(301), DEC_X = id(302), DEC_B = id(303);
 
 let db: TestDb;
 let admin: Client;
@@ -37,7 +37,7 @@ beforeAll(async () => {
       [aid, uid, aid],
     );
   }
-  for (const [did, uid] of [[DEC_A, A], [DEC_X, X]] as const) {
+  for (const [did, uid] of [[DEC_A, A], [DEC_X, X], [DEC_B, B]] as const) {
     await admin.query(
       `insert into decisions (id, user_id, client_id, session_id, decision_id, response) values ($1,$2,$3,'intake-s1','d1','測試回應 BBB')`,
       [did, uid, did],
@@ -224,6 +224,43 @@ describe('decision_feedback: the same rules for walkthrough decision points', ()
     expect((await rows(as(A), `select score from decision_feedback`))).toEqual([{ score: 3 }]);
     expect(await rows(as(B), `select * from decision_feedback`)).toEqual([]);
     expect(await rows(as(S2), `select * from decision_feedback`)).toEqual([]);
+    await reset();
+  });
+  test('a student never sees a classmate\'s or another cohort\'s released walkthrough feedback, only their own', async () => {
+    await putD(S1, DEC_A, 'released', 3);
+    await putD(S1, DEC_B, 'released', 4);
+    expect(await rows(as(A), `select decision_id, score from decision_feedback`)).toEqual([{ decision_id: DEC_A, score: 3 }]);
+    expect(await rows(as(B), `select decision_id, score from decision_feedback`)).toEqual([{ decision_id: DEC_B, score: 4 }]);
+    expect(await rows(as(X), `select * from decision_feedback`)).toEqual([]);
+    // Asking for a classmate's row by its id still returns nothing.
+    expect(await rows(as(A), `select * from decision_feedback where decision_id = $1`, [DEC_B])).toEqual([]);
+    await reset();
+  });
+  test('a student cannot write, edit or delete walkthrough feedback, even on their own answer', async () => {
+    await putD(S1, DEC_A, 'released', 3);
+    await denied(as(A).query(`insert into decision_feedback (decision_id, author_id, status, score) values ($1,$2,'released',4)`, [DEC_B, A]));
+    await denied(as(A).query(`insert into decision_feedback (decision_id, author_id, status, score) values ($1,$2,'released',4)`, [DEC_A, A]));
+    const up = await as(A).query(`update decision_feedback set score = 4, comment = 'Test comment ZZZ'`).catch(() => ({ affectedRows: 0 }));
+    expect(up.affectedRows).toBe(0);
+    await as(A).query(`delete from decision_feedback`).catch(() => {});
+    expect(await rows(admin, `select score, comment from decision_feedback`)).toEqual([{ score: 3, comment: 'Test comment AAA' }]);
+    await reset();
+  });
+  test('a supervisor of another cohort cannot read or change it', async () => {
+    await putD(S1, DEC_A, 'released', 3);
+    expect(await rows(as(S2), `select * from decision_feedback`)).toEqual([]);
+    const r = await as(S2).query(`update decision_feedback set comment = 'Test comment ZZZ'`).catch(() => ({ affectedRows: 0 }));
+    expect(r.affectedRows).toBe(0);
+    await reset();
+  });
+  test('one row per answer; a release needs a score or a comment; deleting the answer deletes its feedback', async () => {
+    await admin.query(`insert into decision_feedback (decision_id, author_id) values ($1,$2)`, [DEC_A, S1]);
+    await denied(admin.query(`insert into decision_feedback (decision_id, author_id) values ($1,$2)`, [DEC_A, S1]));
+    await denied(admin.query(`insert into decision_feedback (decision_id, author_id, status, comment) values ($1,$2,'released','  ')`, [DEC_B, S1]));
+    await admin.query(`insert into decisions (id, user_id, client_id, session_id, decision_id, response) values ($1,$2,$1,'intake-s1','d9','測試回應')`, [id(350), A]);
+    await admin.query(`insert into decision_feedback (decision_id, author_id) values ($1,$2)`, [id(350), S1]);
+    await admin.query(`delete from decisions where id = $1`, [id(350)]);
+    expect((await rows(admin, `select decision_id from decision_feedback`)).map((r) => r.decision_id)).toEqual([DEC_A]);
     await reset();
   });
   test('releasing is audited without content; released cannot return to draft; the target cannot move', async () => {

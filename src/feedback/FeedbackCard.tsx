@@ -1,13 +1,13 @@
 import { useEffect, useId } from 'react';
 import { useAuth } from '../auth/AuthContext';
 import { useT } from '../i18n';
-import type { FeedbackRow } from './model';
+import type { FeedbackCore } from './model';
 import { markSeen } from './unread';
 
 const day = (iso: string) => iso.slice(0, 10);
 
 /** The supervisor's score and comment, as the student reads it. Only ever given a released row. */
-export function FeedbackScore({ row }: { row: FeedbackRow }) {
+export function FeedbackScore({ row }: { row: FeedbackCore }) {
   const t = useT().feedback;
   return (
     <>
@@ -19,7 +19,7 @@ export function FeedbackScore({ row }: { row: FeedbackRow }) {
 }
 
 /** Shown under a practice question the student has answered, when the supervisor released feedback on it. */
-export function FeedbackCard({ row }: { row: FeedbackRow }) {
+export function FeedbackCard({ row }: { row: FeedbackCore }) {
   const t = useT().feedback;
   const id = useId();
   const userId = useAuth().profile?.id;

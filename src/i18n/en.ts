@@ -280,6 +280,7 @@ const enStrings = {
     } as Record<string, string>,
     supervisor: {
       selfCheck: 'Student self-check:',
+      decisionsNote: 'You can score and comment on each walkthrough answer too. The student sees it only after you release it.',
       heading: 'Your feedback on this response',
       scoreLegend: 'Score',
       noScore: 'No score',
@@ -295,10 +296,14 @@ const enStrings = {
       nothingToRelease: 'Add a score or a comment first.',
       releaseAll: (n: number) => `Release all ${n} drafts`,
       releaseAllNone: 'No drafts to release',
-      releaseAllConfirm: (n: number, name: string) => `Release ${n} ${n === 1 ? 'draft' : 'drafts'} to ${name}? The student can read ${n === 1 ? 'it' : 'them'} straight away.`,
+      releaseAllConfirm: (practice: number, walkthrough: number, name: string) => {
+        const n = practice + walkthrough;
+        const what = [practice > 0 && `${practice} practice ${practice === 1 ? 'draft' : 'drafts'}`, walkthrough > 0 && `${walkthrough} walkthrough ${walkthrough === 1 ? 'draft' : 'drafts'}`].filter(Boolean).join(' and ') || '0 drafts';
+        return `Release ${what} to ${name}? The student can read ${n === 1 ? 'it' : 'them'} straight away.`;
+      },
       releaseAllYes: 'Yes, release',
       cancel: 'Cancel',
-      releasedAll: (n: number) => `Released ${n}.`,
+      releasedAll: (practice: number, walkthrough: number) => `Released ${practice} practice and ${walkthrough} walkthrough.`,
       skippedEmpty: (n: number) => `${n} empty ${n === 1 ? 'draft was' : 'drafts were'} left as drafts: add a score or a comment first.`,
       needsMigration: 'Scoring is switched on, but the database update 0009 has not been applied yet. See docs/SETUP-class.md, part D.',
       loadError: 'Could not load your scores and comments. The responses below are still shown.',
@@ -307,6 +312,7 @@ const enStrings = {
       colPending: 'To score',
       pending: (n: number) => `${n} to score`,
       drafts: (n: number) => `${n} ${n === 1 ? 'draft' : 'drafts'}`,
+      ofWalkthrough: (n: number) => `(${n} in walkthroughs)`,
       none: 'All scored',
       unavailable: '–',
     },
@@ -319,7 +325,9 @@ const enStrings = {
       working: 'Preparing…',
       done: 'The file was saved to your device.',
       error: 'Could not prepare the file. Check your connection and try again.',
-      headers: ['Student', 'Stage', 'Module', 'Level', 'Item', 'Response', 'Student self-check', 'Submitted', 'Supervisor score', 'Supervisor comment', 'Feedback status'] as string[],
+      headers: ['Student', 'Type', 'Stage', 'Module', 'Level', 'Item', 'Walkthrough session', 'Response', 'Student self-check', 'Submitted', 'Supervisor score', 'Supervisor comment', 'Feedback status'] as string[],
+      /** The "Type" column. For a walkthrough row, Item is the decision point's code and Response is the option the student chose or what they wrote. */
+      typeNames: { attempt: 'Practice', decision: 'Walkthrough' } as Record<string, string>,
     },
     student: {
       cardHeading: 'Supervisor feedback',
@@ -331,6 +339,10 @@ const enStrings = {
       needsMigration: 'Feedback is not set up yet.',
       newBadge: 'New',
       yourResponse: 'Your response',
+      yourChoice: 'Your choice',
+      walkthroughLabel: (module: string, session: string) => `${module} · Walkthrough · ${session}`,
+      unknownWalkthrough: 'A walkthrough answer',
+      openWalkthrough: 'Open this walkthrough',
       openQuestion: 'Open this question',
       unknownItem: 'A practice question',
       back: 'Back to the home page',

@@ -29,7 +29,7 @@ export function createFakeDb(): FakeDb {
   let clock = Date.parse('2026-11-15T00:00:00.000Z');
   let allowed = Infinity;
   const db: FakeDb = {
-    tables: { profiles: [], cohorts: [], attempts: [], decisions: [], reflections: [], unlocks: [], audit_log: [], ai_feedback: [], ai_disagreements: [], ai_usage: [], ai_budget: [], attempt_feedback: [] },
+    tables: { profiles: [], cohorts: [], attempts: [], decisions: [], reflections: [], unlocks: [], audit_log: [], ai_feedback: [], ai_disagreements: [], ai_usage: [], ai_budget: [], attempt_feedback: [], decision_feedback: [] },
     networkDown: false,
     failReads: new Set<string>(),
     missingTables: new Set<string>(),
@@ -114,16 +114,18 @@ class Query implements PromiseLike<Res> {
       this.db.writes++;
       out = [];
       for (const r of this.rows) {
-        // Written by insert: cohort_stages (unique cohort_id, stage) and attempt_feedback (unique attempt_id).
+        // Written by insert: cohort_stages (unique cohort_id, stage), attempt_feedback (unique attempt_id) and decision_feedback (unique decision_id).
         const dup = this.table === 'attempt_feedback'
           ? table.some((e) => e.attempt_id === r.attempt_id)
-          : table.some((e) => e.cohort_id === r.cohort_id && e.stage === r.stage);
+          : this.table === 'decision_feedback'
+            ? table.some((e) => e.decision_id === r.decision_id)
+            : table.some((e) => e.cohort_id === r.cohort_id && e.stage === r.stage);
         if (dup) {
           return { data: null, status: 409, error: { message: 'duplicate key value violates unique constraint', code: '23505', details: '', hint: '' } };
         }
         const now = new Date(this.tick()).toISOString();
         const row: Row = { id: crypto.randomUUID(), created_at: now, ...r };
-        if (this.table === 'attempt_feedback') {
+        if (this.table === 'attempt_feedback' || this.table === 'decision_feedback') {
           // What the database trigger does: its own clock, and released_at only for a released row.
           row.created_at = now; row.updated_at = now; row.score ??= null; row.comment ??= '';
           row.status ??= 'draft'; row.released_at = row.status === 'released' ? now : null;
@@ -137,7 +139,7 @@ class Query implements PromiseLike<Res> {
       out = table.filter((r) => this.filters.every(([c, v]) => r[c] === v) && this.within.every(([c, vs]) => vs.includes(r[c])));
       for (const r of out) {
         const now = new Date(this.tick()).toISOString();
-        if (this.table === 'attempt_feedback') {
+        if (this.table === 'attempt_feedback' || this.table === 'decision_feedback') {
           // The trigger's rules: released never goes back to draft; released_at is set once; updated_at always moves.
           if (r.status === 'released' && this.patch.status === 'draft') return { data: null, status: 403, error: { message: 'released feedback cannot go back to draft', code: '42501', details: '', hint: '' } };
           if (r.status !== 'released' && this.patch.status === 'released') r.released_at = now;

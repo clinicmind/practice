@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { StudentFeedbackApi } from './api';
 import { isMissingTable } from '../progress/storeError';
-import type { FeedbackRow } from './model';
+import type { DecisionFeedbackRow, FeedbackRow } from './model';
 
 const EnabledContext = createContext(false);
 
@@ -15,19 +15,26 @@ export const useFeedbackEnabled = (): boolean => useContext(EnabledContext);
 export const StudentFeedbackContext = createContext<StudentFeedbackApi | null>(null);
 export const useStudentFeedbackApi = (): StudentFeedbackApi | null => useContext(StudentFeedbackContext);
 
-export type Released = { status: 'loading' } | { status: 'ready'; rows: FeedbackRow[] } | { status: 'missing' } | { status: 'error' };
+export type Released<T = FeedbackRow> = { status: 'loading' } | { status: 'ready'; rows: T[] } | { status: 'missing' } | { status: 'error' };
 
-/** The student's released feedback, read once. `null` api (feedback off, guest, local mode): nothing is requested. */
-export function useReleasedFeedback(api: StudentFeedbackApi | null, reload = 0): Released {
-  const [state, setState] = useState<Released>({ status: 'loading' });
+function useRead<T>(api: StudentFeedbackApi | null, read: (api: StudentFeedbackApi) => Promise<T[]>, reload: number): Released<T> {
+  const [state, setState] = useState<Released<T>>({ status: 'loading' });
   useEffect(() => {
     if (!api) return;
     let live = true;
-    api.listReleased().then(
+    read(api).then(
       (rows) => live && setState({ status: 'ready', rows }),
       (e) => live && setState({ status: isMissingTable(e) ? 'missing' : 'error' }),
     );
     return () => { live = false; };
-  }, [api, reload]);
+    // `read` is always a module-level function below.
+  }, [api, reload]); // eslint-disable-line react-hooks/exhaustive-deps
   return state;
 }
+const readAttempts = (api: StudentFeedbackApi) => api.listReleased();
+const readDecisions = (api: StudentFeedbackApi) => api.listReleasedDecisions();
+
+/** The student's released feedback on practice responses, read once. `null` api (feedback off, guest, local mode): nothing is requested. */
+export const useReleasedFeedback = (api: StudentFeedbackApi | null, reload = 0): Released => useRead(api, readAttempts, reload);
+/** The same for walkthrough answers. */
+export const useReleasedDecisionFeedback = (api: StudentFeedbackApi | null, reload = 0): Released<DecisionFeedbackRow> => useRead(api, readDecisions, reload);

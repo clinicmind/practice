@@ -9,6 +9,8 @@ import { modulePath, useStageParam } from '../stages';
 import { useStore } from '../StoreContext';
 import { FallbackNotice, useGateOptional } from './ModuleGate';
 import { NotFound } from './NotFound';
+import { FeedbackCard } from '../feedback/FeedbackCard';
+import { useReleasedDecisionFeedback, useStudentFeedbackApi } from '../feedback/FeedbackContext';
 
 export function WalkthroughPage() {
   const s = useT();
@@ -24,6 +26,10 @@ export function WalkthroughPage() {
   // "Walk through it again": answers that were already saved when the learner pressed it are set aside for this run.
   // They are never deleted; they stay in the record (and still count for unlocking).
   const [earlier, setEarlier] = useState<ReadonlySet<string>>(new Set());
+  // Feedback the supervisor released on these answers. `null` api (switch off, guest, local mode): nothing is requested.
+  const released = useReleasedDecisionFeedback(useStudentFeedbackApi());
+  const feedbackOf = (answerId: string | undefined) =>
+    answerId && released.status === 'ready' ? released.rows.find((r) => r.decisionRowId === answerId) : undefined;
   const topRef = useRef<HTMLHeadingElement>(null);
   const restarted = useRef(false);
   useEffect(() => { if (restarted.current) { restarted.current = false; topRef.current?.focus(); } });
@@ -80,12 +86,15 @@ export function WalkthroughPage() {
         {visible.map((turn) => (
           <li key={`${turn.id}:${earlier.size}`}>
             {isDecision(turn) ? (
-              <DecisionPointView
-                sessionId={session.id}
-                decision={turn}
-                answer={answerOf(turn.id)}
-                onAnswer={answer}
-              />
+              <>
+                <DecisionPointView
+                  sessionId={session.id}
+                  decision={turn}
+                  answer={answerOf(turn.id)}
+                  onAnswer={answer}
+                />
+                {(() => { const f = feedbackOf(answerOf(turn.id)?.id); return f ? <FeedbackCard row={f} /> : null; })()}
+              </>
             ) : (
               <p className={`turn turn-${turn.speaker}`}>
                 <strong>{turn.speaker === 'therapist' ? t.speakerTherapist : t.speakerClient}:</strong> {turn.text}

@@ -91,12 +91,12 @@ function InviteCode({ code }: { code: string }) {
 function PendingCell({ pending, id }: { pending: Pending; id: string }) {
   const f = useT().feedback.cohort;
   if (pending.status !== 'ready') return <>{f.unavailable}</>;
-  const c = pending.byStudent.get(id) ?? { pending: 0, drafts: 0 };
+  const c = pending.byStudent.get(id) ?? { pending: 0, drafts: 0, walkPending: 0, walkDrafts: 0 };
   if (c.pending === 0 && c.drafts === 0) return <>{f.none}</>;
   return (
     <>
-      {c.pending > 0 && <div>{f.pending(c.pending)}</div>}
-      {c.drafts > 0 && <div className="muted">{f.drafts(c.drafts)}</div>}
+      {c.pending > 0 && <div>{f.pending(c.pending)}{c.walkPending > 0 && <>{' '}<span className="muted">{f.ofWalkthrough(c.walkPending)}</span></>}</div>}
+      {c.drafts > 0 && <div className="muted">{f.drafts(c.drafts)}{c.walkDrafts > 0 && <>{' '}{f.ofWalkthrough(c.walkDrafts)}</>}</div>}
     </>
   );
 }

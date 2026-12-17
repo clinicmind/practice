@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { useT } from '../i18n';
-import { canRelease, COMMENT_MAX, feedbackState, type FeedbackRow, type Score } from './model';
+import { canRelease, COMMENT_MAX, feedbackState, type FeedbackCore, type Score } from './model';
 import { SCORES } from './scoreLabels';
 
 type Message = 'saved' | 'error' | 'empty' | null;
@@ -9,9 +9,9 @@ type Message = 'saved' | 'error' | 'empty' | null;
  * The supervisor's score and comment for one response. `onSave` resolves with the saved row, or rejects; this component
  * never shows or logs the response, only the comment the supervisor is typing.
  */
-export function FeedbackForm({ attemptId, row, onSave }: {
-  attemptId: string;
-  row: FeedbackRow | null;
+export function FeedbackForm({ targetId, row, onSave }: {
+  targetId: string;
+  row: FeedbackCore | null;
   onSave: (input: { score: Score | null; comment: string }, release: boolean) => Promise<void>;
 }) {
   const s = useT();
@@ -39,7 +39,7 @@ export function FeedbackForm({ attemptId, row, onSave }: {
     }
   }
 
-  const name = `${uid}-score-${attemptId}`;
+  const name = `${uid}-score-${targetId}`;
   return (
     <div className="feedback-form">
       <p className="fb-title"><strong>{t.supervisor.heading}</strong> <span className={state === 'none' ? 'badge' : 'badge flag'}>{t.state[state]}</span></p>

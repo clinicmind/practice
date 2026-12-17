@@ -49,13 +49,13 @@ test.describe('the build with the switch on', () => {
     await middle.getByRole('radio', { name: `4 ${t.score[4]}` }).check();
     await middle.getByRole('button', { name: t.supervisor.saveDraft }).click();
     await expect(middle.getByText(t.supervisor.saved)).toBeVisible();
-    await page.getByRole('button', { name: t.supervisor.releaseAll(1) }).click();
-    await expect(page.getByText(t.supervisor.releaseAllConfirm(1, 'Bea'))).toBeVisible();
+    await page.getByRole('button', { name: t.supervisor.releaseAll(2) }).click();
+    await expect(page.getByText(t.supervisor.releaseAllConfirm(1, 1, 'Bea'))).toBeVisible();
     await page.getByRole('button', { name: t.supervisor.cancel }).click();
     await expect(middle.getByText(t.state.draft)).toBeVisible();
-    await page.getByRole('button', { name: t.supervisor.releaseAll(1) }).click();
+    await page.getByRole('button', { name: t.supervisor.releaseAll(2) }).click();
     await page.getByRole('button', { name: t.supervisor.releaseAllYes }).click();
-    await expect(page.getByText(t.supervisor.releasedAll(1))).toBeVisible();
+    await expect(page.getByText(t.supervisor.releasedAll(1, 1))).toBeVisible();
     await expect(middle.getByText(t.state.released, { exact: true })).toBeVisible();
   });
 
@@ -80,13 +80,13 @@ test.describe('the build with the switch on', () => {
     await as(page, 'fb-student');
     await page.goto(FB + '/');
     const t = en.feedback;
-    await expect(page.getByRole('link', { name: t.navNew(1) })).toBeVisible();
+    await expect(page.getByRole('link', { name: t.navNew(2) })).toBeVisible();
     await shot(page, 'student-home-link-en-1440');
-    await page.getByRole('link', { name: t.navNew(1) }).click();
+    await page.getByRole('link', { name: t.navNew(2) }).click();
     await expect(page.getByRole('heading', { level: 1, name: t.student.pageHeading })).toBeVisible();
     await expect(page.getByText('測試留言 AAA。你問得很開放。')).toBeVisible();
-    await expect(page.getByText(t.scoreLine(3, t.score[3]))).toBeVisible();
-    await expect(page.getByText(t.student.newBadge, { exact: true })).toBeVisible();
+    await expect(page.getByText(t.scoreLine(3, t.score[3])).first()).toBeVisible();
+    await expect(page.getByText(t.student.newBadge, { exact: true }).first()).toBeVisible();
     await expect(page.getByText('Draft comment BBB')).toHaveCount(0);
     await shot(page, 'student-feedback-page-en-1440');
     // Back home: nothing is new any more.
@@ -106,9 +106,9 @@ test.describe('the build with the switch on', () => {
   test('the Chinese interface', async ({ page }) => {
     await as(page, 'fb-student', 'zh-Hant');
     await page.goto(FB + '/');
-    await page.getByRole('link', { name: zhHant.feedback.navNew(1) }).click();
+    await page.getByRole('link', { name: zhHant.feedback.navNew(2) }).click();
     await expect(page.getByRole('heading', { level: 1, name: zhHant.feedback.student.pageHeading })).toBeVisible();
-    await expect(page.getByText(zhHant.feedback.scoreLine(3, zhHant.feedback.score[3]!))).toBeVisible();
+    await expect(page.getByText(zhHant.feedback.scoreLine(3, zhHant.feedback.score[3]!)).first()).toBeVisible();
     await shot(page, 'student-feedback-page-zh-1440');
   });
 
@@ -157,7 +157,7 @@ test.describe('the build with the switch on', () => {
       await page.getByRole('table').getByRole('link', { name: 'Bea' }).click();
       await page.locator('.attempt-list > li').first().waitFor();
       await scan('student page with scoring');
-      await page.getByRole('button', { name: T.feedback.supervisor.releaseAll(1) }).click();
+      await page.getByRole('button', { name: T.feedback.supervisor.releaseAll(2) }).click();
       await scan('student page, release-all confirmation');
       await shot(page, `supervisor-student-${locale === 'en' ? 'en' : 'zh'}-390`);
       expect(problems).toEqual([]);
@@ -173,9 +173,9 @@ test.describe('the build with the switch on', () => {
         await noSideways(page);
       };
       await page.goto(FB + '/');
-      await page.getByRole('link', { name: T.feedback.navNew(1) }).click();
+      await page.getByRole('link', { name: T.feedback.navNew(2) }).click();
       await page.getByRole('heading', { level: 1, name: T.feedback.student.pageHeading }).waitFor();
-      await page.getByText(T.feedback.student.newBadge, { exact: true }).waitFor();
+      await page.getByText(T.feedback.student.newBadge, { exact: true }).first().waitFor();
       await scan('feedback page');
       await shot(page, `student-feedback-page-${locale === 'en' ? 'en' : 'zh'}-390`);
       await page.getByRole('link', { name: T.feedback.student.openQuestion }).click();
