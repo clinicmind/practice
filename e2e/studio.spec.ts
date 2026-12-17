@@ -14,7 +14,8 @@ import type { DbtCase, GeneralCase } from '../src/studio/types';
 // phone, and no sideways scrolling on every step. Also walks case J (DBT) at 360px in each language, with the same checks. Screenshots go next to the person-centred ones, so the same
 // GitHub Actions artifact and ref carry them.
 const BASE = 'http://127.0.0.1:4183';
-const REAL = 'http://127.0.0.1:4175'; // the normal build: no studio
+const REAL = 'http://127.0.0.1:4175'; // the normal build: the studio is on (owner opened it to students, 2026-12-17)
+const OFF = 'http://127.0.0.1:4179'; // VITE_PRACTICE_STUDIO=false: no studio
 const SHOTS = 'test-results/person-centred';
 test.use({ baseURL: BASE, reducedMotion: 'reduce' });
 mkdirSync(SHOTS, { recursive: true });
@@ -256,17 +257,22 @@ for (const [loc, { ui, cases }] of Object.entries(LOCALES)) {
   });
 }
 
-test('the normal build has no studio: the page does not exist', async ({ page }) => {
-  await page.goto(`${REAL}/practice/studio/m`);
+test('the normal build has the studio (open to students since 2026-12-17)', async ({ page }) => {
+  await page.goto(`${REAL}/practice/studio`);
+  await expect(page.getByRole('heading', { level: 1, name: uiEn.heading })).toBeVisible();
+});
+
+test('a build with VITE_PRACTICE_STUDIO=false has no studio: the page does not exist', async ({ page }) => {
+  await page.goto(`${OFF}/practice/studio/m`);
   await expect(page.getByRole('heading', { name: en.notFound.heading })).toBeVisible();
 });
 
-test('builds without the switch carry none of the studio code or case texts', () => {
+test('a build with VITE_PRACTICE_STUDIO=false carries none of the studio code or case texts', () => {
   const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => {
     const p = join(dir, f);
     return statSync(p).isDirectory() ? files(p) : [p];
   });
-  for (const dir of ['dist', 'dist-real']) {
+  for (const dir of ['dist-extras-off']) {
     if (!existsSync(dir)) continue;
     for (const f of files(dir).filter((p) => p.endsWith('.js'))) {
       const text = readFileSync(f, 'utf8');

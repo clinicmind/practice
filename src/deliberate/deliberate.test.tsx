@@ -81,6 +81,23 @@ describe('a round of deliberate practice', () => {
     expect(screen.getByText('Reflect the feeling before asking a question.')).toBeInTheDocument();
   });
 
+  test('on a phone the aim box starts folded to one line, and opens on a tap', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 600px'), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+    const user = userEvent.setup();
+    await mount('/s/foundations/m/intake/drills/easy', true);
+    await screen.findByRole('textbox', { name: /your response/i });
+    const box = document.querySelector('details.aim-box') as HTMLDetailsElement;
+    expect(box.open).toBe(false);
+    await user.click(screen.getByText(d.aim.label, { selector: 'summary' }));
+    expect(box.open).toBe(true);
+  });
+
+  test('on a wider screen the aim box starts open', async () => {
+    await mount('/s/foundations/m/intake/drills/easy', true);
+    await screen.findByRole('textbox', { name: d.aim.label });
+    expect((document.querySelector('details.aim-box') as HTMLDetailsElement).open).toBe(true);
+  });
+
   test('too easy and too much each give their own advice; the aim is optional', async () => {
     const user = userEvent.setup();
     await mount('/s/foundations/m/intake/drills/easy', true, true);

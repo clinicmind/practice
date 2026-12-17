@@ -107,7 +107,7 @@ test.describe('AI-on build: student', () => {
   test('the same screens work in Traditional Chinese', async ({ page }) => {
     await page.goto('/m/intake/drills/easy');
     await page.getByRole('button', { name: '繁體中文' }).click();
-    await page.getByRole('textbox').fill(ANSWER);
+    await page.locator('textarea').fill(ANSWER);
     await page.getByRole('button', { name: zhHant.drill.submit }).click();
     await page.getByRole('checkbox').first().check();
     await page.getByRole('checkbox').nth(1).check();

@@ -114,9 +114,10 @@ for (const [loc, s] of Object.entries(LOCALES)) {
         await page.goto('/s/foundations');
         const arc = page.locator('.arc > li');
         await expect(arc.first()).toContainText(loc === 'en' ? 'Care and Do No Harm' : '善待與不傷害');
-        await expect(arc.nth(0)).not.toHaveClass(/arc-locked/);
-        await expect(arc.nth(1)).not.toHaveClass(/arc-locked/);
-        await expect(arc.nth(2)).toHaveClass(/arc-locked/);
+        // The eight standalone foundations modules (ethics first) and the first chained module (intake) are open; the next is locked.
+        for (let i = 0; i <= 8; i++) await expect(arc.nth(i)).not.toHaveClass(/arc-locked/);
+        await expect(arc.nth(8)).toContainText(loc === 'en' ? /Intake/ : /初次會談/);
+        await expect(arc.nth(9)).toHaveClass(/arc-locked/);
         await expect(arc.first().locator('img[src^="/img/module-ethics-"]')).toHaveCount(1);
         await shot(page, `${loc}-${vp}-07-stage`);
         await page.goto('/s/foundations/m/ethics');
@@ -130,6 +131,8 @@ for (const [loc, s] of Object.entries(LOCALES)) {
       test('deliberate practice: the aim box on a level, the guide and the log', async ({ page }) => {
         const d = s.deliberate;
         await page.goto('/s/foundations/m/ethics/drills/easy');
+        const aimBox = page.locator('details.aim-box');
+        if (!(await aimBox.evaluate((e) => (e as HTMLDetailsElement).open))) await aimBox.locator('summary').click(); // folded on a phone
         await expect(page.getByRole('textbox', { name: d.aim.label })).toBeVisible();
         await shot(page, `${loc}-${vp}-09-level-aim`);
         await page.goto('/practice');
