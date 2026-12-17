@@ -64,7 +64,7 @@ describe('supervisor: scoring on the student page', () => {
     ]);
     expect(within(oldest!).getByRole('textbox', { name: t.supervisor.commentLabel })).toBeVisible();
     expect(within(oldest!).getByText(t.state.none)).toBeVisible();
-    expect(screen.getByText(t.supervisor.scoreWordsDraft)).toBeVisible();
+    expect(screen.queryByText(t.supervisor.scoreWordsDraft)).toBeNull(); // owner approved the score words 2026-12-17
   });
 
   test('save a draft, then release, then edit after release', async () => {
@@ -154,7 +154,7 @@ describe('supervisor: scoring on the student page', () => {
     await screen.findByRole('list', { name: zhHant.supervisor.attemptsHeading });
     expect(screen.getAllByText(zhHant.feedback.supervisor.heading).length).toBe(2);
     expect(screen.getAllByRole('radio', { name: `3 ${zhHant.feedback.score[3]}` }).length).toBe(2);
-    expect(screen.getByText(zhHant.feedback.supervisor.scoreWordsDraft)).toBeVisible();
+    expect(screen.queryByText(zhHant.feedback.supervisor.scoreWordsDraft)).toBeNull();
   });
 });
 

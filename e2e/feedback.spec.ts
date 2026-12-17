@@ -34,7 +34,7 @@ test.describe('the build with the switch on', () => {
     await expect(page.getByRole('columnheader', { name: t.cohort.colPending })).toBeVisible();
     await page.getByRole('table').getByRole('link', { name: 'Bea' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bea' })).toBeVisible();
-    await expect(page.getByText(t.supervisor.scoreWordsDraft)).toBeVisible();
+    await expect(page.getByText(t.supervisor.scoreWordsDraft)).toHaveCount(0); // owner approved the score words 2026-12-17
     const items = page.locator('.attempt-list > li');
     await expect(items).toHaveCount(3);
     const newest = items.nth(0); // intake-e03, already released then edited
@@ -190,17 +190,17 @@ test.describe('the build with the switch on', () => {
   }
 });
 
-test.describe('the build with the switch off (the live site)', () => {
-  test('a supervisor sees no scoring, no column, no export', async ({ page }) => {
+test.describe('the normal build (the live site; switch on in the source since 2026-12-17)', () => {
+  test('a supervisor sees the scoring, the pending column and the export', async ({ page }) => {
     await page.addInitScript(() => sessionStorage.setItem('e2e-fake-user', 'sup'));
     await page.goto(SUP_OLD + '/supervisor');
     await page.getByRole('heading', { level: 1 }).waitFor();
-    await expect(page.getByRole('columnheader', { name: en.feedback.cohort.colPending })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: en.feedback.export.button })).toHaveCount(0);
+    await expect(page.getByRole('columnheader', { name: en.feedback.cohort.colPending })).toHaveCount(1);
+    await expect(page.getByRole('button', { name: en.feedback.export.button })).toHaveCount(1);
     await page.getByRole('table').getByRole('link', { name: 'Alice' }).first().click();
     await page.locator('.attempt-list > li').first().waitFor();
     await expect(page.getByText(en.feedback.supervisor.scoreWordsDraft)).toHaveCount(0);
-    await expect(page.getByRole('radio')).toHaveCount(0);
+    await expect(page.getByRole('radio').first()).toBeVisible();
   });
 
   test('the Feedback address does not exist, and the stand-in backend is in no normal bundle', async ({ page }) => {

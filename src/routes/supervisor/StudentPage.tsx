@@ -12,6 +12,7 @@ import { useSupervisorApi } from '../../supervisor/SupervisorContext';
 import { FeedbackForm } from '../../feedback/FeedbackForm';
 import { useFeedbackEnabled } from '../../feedback/FeedbackContext';
 import { canRelease, type FeedbackRow } from '../../feedback/model';
+import { SCORE_LABELS_REVIEWED } from '../../feedback/scoreLabels';
 import { isMissingTable } from '../../progress/storeError';
 
 const Heading = ({ level, children }: { level: 3 | 4; children: ReactNode }) => (level === 3 ? <h3>{children}</h3> : <h4>{children}</h4>);
@@ -219,7 +220,7 @@ export function StudentPage() {
         {fb.status === 'error' && <p role="alert" className="error">{tf.loadError}</p>}
         {fbRows && newest.length > 0 && (
           <div className="fb-bulk">
-            <p className="muted">{tf.scoreWordsDraft}</p>
+            {!SCORE_LABELS_REVIEWED && <p className="muted">{tf.scoreWordsDraft}</p>}
             {confirmAll ? (
               <div role="group" aria-label={tf.releaseAll(drafts.length)}>
                 <p>{tf.releaseAllConfirm(drafts.filter((r) => canRelease(r.score, r.comment)).length, detail.displayName)}</p>

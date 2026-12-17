@@ -14,15 +14,12 @@ const row = (o: Partial<FeedbackRow> = {}): FeedbackRow => ({
 });
 
 describe('the switch', () => {
-  test('is off in the source, and off for a build that does not ask', () => {
-    expect(FEEDBACK_ENABLED).toBe(false);
-    expect(feedbackFlag({})).toBe(false);
-    expect(feedbackFlag({ VITE_FEEDBACK_ENABLED: '' })).toBe(false);
-    expect(feedbackFlag({ VITE_FEEDBACK_ENABLED: '1' })).toBe(false);
-    expect(feedbackFlag({ VITE_FEEDBACK_ENABLED: 'true' })).toBe(true);
+  test('is on in the source (owner approved 2026-12-17, after 0009 was applied and verified on 2026-12-16)', () => {
+    expect(FEEDBACK_ENABLED).toBe(true);
+    expect(feedbackFlag({})).toBe(true);
   });
-  test('the score words are still a draft', () => {
-    expect(SCORE_LABELS_REVIEWED).toBe(false);
+  test('the score words are approved by the owner (2026-12-17)', () => {
+    expect(SCORE_LABELS_REVIEWED).toBe(true);
   });
 });
 
