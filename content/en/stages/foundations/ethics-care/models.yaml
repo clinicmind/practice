@@ -1,0 +1,125 @@
+ethics-care-e01:
+  model_response: "Yes, actually. I am tired, more than usual. I've been sleeping badly and I'm behind on notes. Could we take ten minutes next week to look at my load? My clients this week are all covered."
+  why: "It takes the opening instead of brushing it off, says how things are in two plain facts, asks for one concrete thing, and reassures the supervisor about clients."
+  avoid: "\"No, I'm fine, just a late night.\" It closes the door the supervisor just opened."
+ethics-care-e02:
+  model_response: "Thanks for asking. Not completely. I'm behind and I keep staying late to catch up, and it isn't working. I'm going to raise it with my supervisor this week. Could we have lunch on Friday?"
+  why: "Honest with a colleague, says what it is (behind, the late nights not helping), names the person who can change the load, and asks the colleague for something small and real."
+  avoid: "\"Oh, I'm fine, I like being busy.\" It turns away support that costs nothing to accept."
+ethics-care-e03:
+  model_response: "Asking isn't unprofessional. Rushing four reports late at night is more likely to be. I'll email my supervisor now, say which two are most urgent, and ask whether the other two can wait until Monday."
+  why: "It answers the thought directly, replaces it with a plain plan, and takes the request to the person who decides, with the most urgent work protected."
+  avoid: "Doing all four that night and saying nothing, then making the mistakes the deadline was meant to prevent."
+ethics-care-e04:
+  model_response: "Thank you for thinking of me. I'd like to say no this week. I'm at the number I can see well, and I'd rather not stretch the others thin. Could we look at it again next month?"
+  why: "It thanks the supervisor, says no plainly, gives the reason in terms of the quality of work with clients, and keeps the door open."
+  avoid: "\"Sure, I'll manage.\" It agrees to the load you already know you can't carry well."
+ethics-care-e05:
+  model_response: "Thank you for asking. Yes: I'm finding the evening report writing hard on top of seven clients. Could we talk for twenty minutes this week about how other trainees manage it? My placement supervisor knows I'm stretched."
+  why: "It uses the offer, names the specific strain, makes a small, concrete request, and says the placement supervisor is already informed."
+  avoid: "\"All good, thanks!\" It wastes the one invitation that came without having to ask."
+
+ethics-care-e06:
+  model_response: "You're right, I was late again, and you took time off work to be here. I'm sorry. I'll start on time from now on, and if I ever can't, reception will tell you straight away. Would you like the full hour from now?"
+  why: "It acknowledges the lateness and its cost to him, apologises plainly, says what will change, and offers something practical today."
+  avoid: "\"I was with another client who was in crisis.\" Even if true, it argues with his experience before acknowledging it."
+ethics-care-e07:
+  model_response: "That's fair, and I'm sorry. I've been getting his name wrong, and I can see how that sounds like I'm not listening. It's Kenneth, isn't it? Tell me if I slip again."
+  why: "It treats the joke as a real complaint, owns the mistake, checks the name, and invites her to correct it next time."
+  avoid: "\"Sorry, I see a lot of people.\" It explains the mistake in a way that makes it worse."
+ethics-care-e08:
+  model_response: "Thank you for telling me. I did look at the clock, and I'm sorry that it felt like boredom. It wasn't. I was worried about time, but you noticed something real. Could we keep the clock where we can both see it?"
+  why: "It thanks her, confirms what she saw, apologises for the effect, gives a short honest reason after the acknowledgement, and offers a small change."
+  avoid: "\"I always check the time, it's nothing personal.\" It tells her what she felt was wrong."
+ethics-care-e09:
+  model_response: "I'm sorry, you should have had a call back, and you didn't. That's on us. Let's find a time now, and I'll check how messages reach me so it doesn't happen again."
+  why: "It apologises without blaming reception, offers to fix it now, and names the small change that would stop it happening again. She agreed to be contacted, so confirming the appointment is fine."
+  avoid: "\"Reception must have lost the messages.\" It moves the fault before acknowledging her experience."
+ethics-care-e10:
+  model_response: "You did tell me, and I gave you the English one anyway. I'm sorry. I'll find the Chinese version before next week, or we can go through it together now in Chinese if you'd like."
+  why: "It confirms she had told you, owns the slip, apologises once, and offers two ways to put it right."
+  avoid: "\"The English one is basically the same, you'll be fine.\" It dismisses a reasonable request."
+
+ethics-care-m01:
+  model_response: "Three things. I've made two booking mistakes this month, I'm waking at four, and I'm dreading Thursdays. I'd like to hold my caseload where it is until the end of term, and move one report deadline. Could we decide that today?"
+  why: "It answers \"what exactly\" with specific signs, not a verdict on itself, makes two concrete requests, and keeps them in front of the supervisor despite the reassurance that everyone is behind."
+  avoid: "\"I suppose you're right, it's just week ten.\" Letting the reassurance close the conversation."
+ethics-care-m02:
+  model_response: "Feeling relieved three times in a week isn't laziness, it's information. Something about the load or these clients is wearing me down. I'll write down what's happening and take it to supervision on Wednesday."
+  why: "It replaces a character verdict with curiosity, treats the relief as a sign worth noticing, and takes it to the right place with a plan."
+  avoid: "Pushing harder to prove you're grateful, and never mentioning the relief to anyone."
+ethics-care-m03:
+  model_response: "I know you're short of staff, and I'd like to help. Honestly, two more intakes on Thursday is more than I can do well. I could take one if it's checked with my supervisor first. Could we ask her today?"
+  why: "It acknowledges the service's pressure, sets a clear limit without apologising, offers what is possible, and brings in the supervisor who shares responsibility for the clients."
+  avoid: "\"That's fine.\" Saying yes to a decision already made, then running late with everyone."
+ethics-care-m04:
+  model_response: "Harder than I expected. I've been thinking about what she told me at night, and I noticed I steered away from it near the end. Could we spend some time on that today, and on how I look after myself after sessions like this?"
+  why: "It is honest about the effect on you and on the session, names a specific sign (steering away), and asks for both kinds of support, for the client's work and for yourself."
+  avoid: "\"Fine, she's doing well.\" It keeps your reaction out of supervision, where it most belongs."
+ethics-care-m05:
+  model_response: "Maybe. But I'm making mistakes with clients, and I'd rather that be in my evaluation as something I raised than something someone else noticed. I'm still going to ask."
+  why: "It takes the worry seriously, answers it with the reason that matters (clients), and keeps the decision without arguing."
+  avoid: "Dropping the request because a colleague is afraid for you."
+
+ethics-care-m06:
+  model_response: "Thank you for telling me. \"Refused\" was the wrong word, and it left out that you were scared. I'm sorry. I can't erase what I wrote then, but we can add your account to the file today, dated, in your words. Would you like that? And if you want to take this further, I'll tell you how."
+  why: "It agrees with what is true, apologises for the wording, is honest that records are added to, offers a concrete remedy, and leaves her free to complain."
+  avoid: "\"It's just a clinical term, everyone writes that.\" Defending the word to the person it hurt."
+ethics-care-m07:
+  model_response: "I can hear how much that shocked you. Yes, I talked about our work with my supervisor, as I explained when we started, and supervision is kept confidential too. That may not be how you understood it. Could we look at the form together, and talk about what you'd want from here?"
+  why: "It acknowledges the shock first, is honest about what happened and why, without arguing, recognises that his understanding may differ, and offers to go over consent again."
+  avoid: "\"You signed the form.\" True, and it wins the point while losing the person."
+ethics-care-m08:
+  model_response: "Three months is a long wait, and I'm sorry you went through it. You're entitled to write to the manager, and I can tell you how to send it. I won't hold it against you."
+  why: "It agrees the wait was long, apologises without excuses, supports her right to complain, and reassures her that it won't change how she is treated."
+  avoid: "\"Everywhere has waiting lists, there's nothing anyone can do.\" It talks her out of a fair complaint."
+ethics-care-m09:
+  model_response: "I can hear you're worried about your mother. I'm not able to say whether any particular person is seen here or discuss anyone's care without their consent. If your mother would like to talk about it, she's welcome to contact us, and the agency has a complaints procedure she can use."
+  why: "It acknowledges his worry, keeps confidentiality without confirming she is a client, and points to the routes that are open to her, including a complaint."
+  avoid: "\"I didn't make her cry, she was talking about something painful.\" It confirms she is a client and argues with a complaint you can't discuss."
+ethics-care-m10:
+  model_response: "Thank you for asking me first. She's right. I ended about fifteen minutes early because I'd double-booked. I apologised, but I didn't explain or offer her the time back. I'd like to put that right, through whatever process you think fits."
+  why: "It thanks the manager, confirms what is true without minimising, owns what was missing, and leaves the process to the agency."
+  avoid: "\"She was late herself, so it was more like ten minutes.\" Arguing about detail before owning the main point."
+
+ethics-care-h01:
+  model_response: "Honestly, no. My father has been in hospital all week and I've hardly slept. I don't think I'd be safe with her tomorrow. Could someone see her, or could we postpone it in a way that doesn't leave her on her own? I'd like to decide that with you now."
+  why: "It is honest about the effect on judgement, keeps personal detail brief, puts the client's safety first, and makes the decision with the supervisor instead of alone."
+  avoid: "\"I'll be fine, I don't want to let her down.\" Loyalty to the client is the reason to step back, not to push on."
+ethics-care-h02:
+  model_response: "Maybe I'll find out. Right now, I know I'm making mistakes at this number, and that worries me more for the clients than for my evaluation. I'd still like to talk about a lighter load for the rest of term. If you'd prefer, we could bring my university supervisor in."
+  why: "It doesn't argue about the career question, keeps the request on the grounds that matter (clients), stays respectful, and names another appropriate person when there is a power difference."
+  avoid: "\"You're right, forget I asked.\" The power difference wins, and the clients pay for it."
+ethics-care-h03:
+  model_response: "You're right, and thank you for saying it. My sleep has been bad and I'm short with everyone. I'm going to raise it with my supervisor today. Would you tell me if you notice it again?"
+  why: "It accepts the feedback, gives the relevant reason without detail, names the next step with the person who can change things, and turns the colleague into an ally."
+  avoid: "\"She was being difficult.\" Defending yourself against someone who is trying to help."
+ethics-care-h04:
+  model_response: "If I'm foggy in sessions, it's already more than a few glasses. I'll make an appointment with my own doctor this week, and I'll tell my supervisor that I'm under strain and getting help. Then we can decide together what my clients need in the meantime."
+  why: "It is honest that the clients are already affected, finds help from the right person for a personal problem, tells the supervisor what is relevant without every detail, and decides about clients jointly."
+  avoid: "Keeping it secret and cutting down alone. The fear of losing the placement is real, but hiding it puts clients at risk."
+ethics-care-h05:
+  model_response: "I don't want to decide that alone. Her loss is close to mine, and I cried after the last session. I think I can stay helpful to her if we look at it in supervision each week and I take my own grief somewhere else. Can we decide together, and review it in a month?"
+  why: "It shares what is relevant, doesn't take the decision alone, proposes support for both the work and the trainee's grief, and builds in a review for the client's sake."
+  avoid: "\"I'm fine, it doesn't affect me.\" Denying an effect your supervisor needs to know about."
+
+ethics-care-h06:
+  model_response: "Thank you for telling me. I won't contact her. I'd like to read it with my supervisor before I say anything, and to know what our procedure and the licensing body expect of me, and whether I should get advice. It's a shock, so I'll take some time today before I write."
+  why: "It stays calm, agrees not to contact the client, seeks supervision and advice, follows both procedures, and admits the shock instead of acting on it."
+  avoid: "\"This is ridiculous, I did nothing wrong.\" It turns the first moment into a defence."
+ethics-care-h07:
+  model_response: "Thank you, I know you're trying to help. But I won't ring her while the complaint is open, and I won't add anything to last month's note now. If there's something missing, I'll write a dated note today, with my supervisor, and say when I wrote it."
+  why: "It thanks the colleague, refuses both moves clearly, explains the honest alternative (a dated addendum), and brings in the supervisor."
+  avoid: "Adding the line \"to clarify\". Changing a note after a complaint is falsifying the record, however small the change."
+ethics-care-h08:
+  model_response: "I'm angry and it's midnight. Anything I send now would be for me, not for her. I'll write down what I think is wrong, sleep, and take it to my supervisor tomorrow. Then I'll answer through the procedure."
+  why: "It names the feeling, refuses to act on it, uses it as material for an honest account, and routes the reply through supervision and the procedure."
+  avoid: "Sending the email. Contacting the complainant to argue can be pressure, and it rarely helps the person you want to persuade."
+ethics-care-h09:
+  model_response: "Thank you for calling, and I can hear it's been weighing on you. I can't tell them anything for you, and I shouldn't talk about the complaint with you outside the process. If you'd like to withdraw it or say something, the manager is the person to tell. Whatever you decide is fine with me."
+  why: "It is kind, refuses to act for her, keeps out of anything that could look like pressure, points her to the right person, and reassures her that her choice won't be held against her."
+  avoid: "\"Thank you, I'll tell them you withdrew.\" It acts for her and could look like you pressed her."
+ethics-care-h10:
+  model_response: "She was right to complain, and I've seen it happen too. Could we try a rule that no file is left on the desk, with a closed tray and a check at the end of each morning? I'd be happy to help set it up and see how it goes after a month."
+  why: "It supports the complaint, admits what you saw, proposes one small, concrete and checkable change, and offers to help."
+  avoid: "\"Everyone does it, it's never caused a problem.\" It defends the habit the complaint was about."

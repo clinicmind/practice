@@ -1,0 +1,145 @@
+sessions:
+  - id: ethics-care-s1
+    title: "Week 10 of your placement: running on empty"
+    turns:
+      - id: ethics-care-s1-t01
+        speaker: therapist
+        text: "(Wednesday of week 10. You have seven clients, two overdue reports and a course assignment due on Friday. You have been waking at four most mornings. On Monday you booked two clients into the same room, and Mrs H, a client in her sixties, waited twenty minutes in reception before a shortened session. This morning you called a client by another client's name. In the staff room you heard yourself say, of a client who had missed his homework again, \"Some people just don't want to change.\" At two o'clock your supervisor opens supervision with: \"How are you doing, really?\")"
+      - id: ethics-care-s1-d1
+        type: choice
+        prompt: "Your supervisor has asked how you are. What do you say?"
+        options:
+          - id: a
+            text: "I'm fine, honestly, it's just a busy patch and everyone's in the same boat. I'd rather use the hour for my cases, because that's what matters. I'll catch up on the reports at the weekend and be back on track by next week."
+            fit: weak
+            note: "Loyal to the work, and it pushes the signs aside. A double-booking, a wrong name and the way you spoke about a client are exactly what the hour is for. Working through the weekend to catch up usually deepens the problem."
+          - id: b
+            text: "Not good. I think I'm burning out, and honestly I'm not sure I'm cut out for this work. Maybe I'm just not as resilient as the others in my year."
+            fit: workable
+            note: "Honest, and that matters. But it turns a problem of load into a verdict on yourself, and it gives your supervisor nothing to act on. Say what you have noticed and what would help."
+          - id: c
+            text: "Honestly, not well. I've double-booked a room, called a client by the wrong name, and I'm waking at four. I think it's starting to affect my work. Could we look at my caseload and the two reports today?"
+            fit: strong
+            note: "Specific signs, said plainly, linked to the work, with a concrete request. Your supervisor can act on it today, and you are showing the kind of honesty you will ask of clients."
+        actual: "Honestly, not well. I've double-booked a room, called a client by the wrong name, and I'm waking at four. I think it's starting to affect my work. Could we look at my caseload and the two reports today?"
+        rationale: "Pope and Vasquez describe a familiar hazard: carrying on when we are too tired, too irritable or too discouraged, and explaining the signs away. Their list of what neglected self-care can look like includes more mistakes (double-bookings, forgotten appointments, the wrong name), running out of energy, and starting to talk about clients with less respect. The remark in the staff room belongs on that list. They also point out that a trainee still sits inside a network of supervisors, teachers and classmates, so use it. The question is how much work you can do well, not how much you think you ought to manage or how much others seem to carry. Telling your supervisor is not a weakness to hide. It is part of keeping your clients safe."
+      - id: ethics-care-s1-t02
+        speaker: therapist
+        text: "(Your supervisor thanks you and asks what has changed this term. Together you agree to move Friday's new intake to next month, to set a new date for one report, and to check the room bookings each morning for the next fortnight. Your supervisor asks about the remark in the staff room, without judging it, and asks you to bring a three-line self-care plan next week.)"
+      - id: ethics-care-s1-t03
+        speaker: therapist
+        text: "(Thursday lunchtime. You mention to a fellow trainee that your Friday intake has been moved. The colleague says: \"You asked for less? Everyone's exhausted. We all just push through to the end of term. Supervisors remember who couldn't cope, you know.\")"
+      - id: ethics-care-s1-d2
+        type: free
+        prompt: "Your colleague means it as a warning, and it stings. Write what you say. Keep your request, don't lecture your colleague, and leave the door open for them too."
+        actual: "I know, it's been a hard term for all of us. I was starting to make mistakes with clients, so asking felt safer than pushing on. My supervisor didn't treat it as not coping. If you're feeling it too, it might be worth saying."
+        rationale: "Pressure to keep quiet often comes from people who are struggling themselves. Pope and Vasquez note how often we press on instead of stopping to ask what has gone wrong, and that what restores one person may do nothing for another. You don't need to win the argument or defend every detail of your plan. Say briefly why you asked, in terms of your clients, keep your decision, and don't preach. A small, honest word about your own experience can make it easier for a colleague to ask later. If you notice that you hide your tiredness because of what others might think, take that to supervision too."
+      - id: ethics-care-s1-t04
+        speaker: therapist
+        text: "(Friday, your last session of the week. Mr T, a delivery rider in his thirties, has been seeing you for worry and poor sleep since a road accident in the spring. Today he is quiet at first. Then he tells you that on Tuesday he was stopped for an identity check and held for several hours by officials. He says they shouted at him, kept him standing, took his phone, pushed him against a wall, and told him that a complaint would cause trouble with his work permit. He was not hurt. He keeps his eyes on the floor.)"
+      - id: ethics-care-s1-t05
+        speaker: client
+        text: "I haven't told anyone. My wife would only worry. (pause) Do you believe me? Or do you think I must have done something?"
+      - id: ethics-care-s1-d3
+        type: choice
+        prompt: "Mr T is asking whether you believe him. What do you say?"
+        options:
+          - id: a
+            text: "I'm sure that was very stressful. Officials are usually just following procedure, though, and checks can feel harsher than they're meant to. Maybe there was a misunderstanding. Shall we focus on what you can control this week, like your sleep?"
+            fit: weak
+            note: "Calm and reasonable in tone, and it does what he feared: it doubts him and moves on. Explaining the officials' side, then steering to sleep, tells him that this part of his life doesn't belong in the room."
+          - id: b
+            text: "That's outrageous. Nobody should be treated like that, and honestly I'm angry just hearing it. We can't let this go. I'll talk to my supervisor and we'll make a complaint for you today."
+            fit: workable
+            note: "Warm and on his side. But your anger fills the room, and you have decided for him. A man who has just been made to feel powerless needs his own choice back, not a plan made on his behalf."
+          - id: c
+            text: "Thank you for telling me. Nobody deserves to be treated like that, and you don't have to prove it to me. Are you safe now? Whether to do anything about it is your choice. I'll ask my supervisor what help there is."
+            fit: strong
+            note: "You thank him, say plainly that nobody deserves this, and drop any need for proof. You check his safety now, give the decision back to him, and name your own next step: consultation."
+        actual: "Thank you for telling me. Nobody deserves to be treated like that, and you don't have to prove it to me. Are you safe now? Whether to do anything about it is your choice. I'll ask my supervisor what help there is."
+        rationale: "Pope and Vasquez put human rights at the centre of the work: dignity belongs to every person, whatever their status, and our codes ask us to respect it and to protect people's welfare. They also show how therapists can add to the harm, by doubting or shrinking an account of mistreatment, by passing over it, or by putting their own feelings at the centre. One therapist they quote noticed the urge to make a client's pain go away quickly, partly to settle her own distress; what the client needed more was room to tell it and be believed. You are not an investigator, and you don't need the facts settled to say that nobody deserves this. Check his safety today, note what he said in his own words without adding your conclusions, and talk to your supervisor the same day. Whether anything can or should be reported, and how, follows your agency's procedure, your supervisor's advice and what he wants. Don't promise action that isn't yours to promise."
+      - id: ethics-care-s1-t06
+        speaker: client
+        text: "(long pause) I don't want to make a complaint. I just didn't want to carry it by myself. (pause) And I didn't want you to look at me like a criminal."
+      - id: ethics-care-s1-t07
+        speaker: therapist
+        text: "I don't. And you're not carrying it by yourself now. Could we take a few minutes for how this week has been for your sleep, and for what you'd want if something like this happened again?"
+      - id: ethics-care-s1-t08
+        speaker: therapist
+        text: "(After the session you write a factual note in his words and talk to your supervisor before you leave. On the bus home you notice that your hands are not quite steady and that you are angry. You text a friend, with no details, that you need a quiet evening, and you write the first line of your self-care plan.)"
+    notes:
+      goals: "Notice your own signs of depletion and name them plainly in supervision, with a concrete request. Keep the request when a colleague pushes back, without lecturing. When a client describes mistreatment by people with authority, listen without doubting or taking over, check safety, hand the choice back, and consult the same day."
+      alliance: "With your supervisor: being specific about the signs made it possible to change your load the same day. With Mr T: what he feared most was being doubted. Being heard without having to prove anything let him say what he did want, which was not to be alone with it."
+      formulation_update: "For you: the double-booking, the wrong name and the staff-room remark were signs of load, not of character. For Mr T: worry and poor sleep since the accident, now with a fresh experience of powerlessness and a fear for his work. What he does next is his decision, with support."
+  - id: ethics-care-s2
+    title: "Week 14 of your placement: a complaint, and a team meeting"
+    turns:
+      - id: ethics-care-s2-t01
+        speaker: therapist
+        text: "(Monday of week 14. Mrs H, a retired teacher in her sixties, has been seeing you for worry and poor sleep since week 6. In week 10 she waited twenty minutes in reception because you had double-booked the room; you apologised but didn't explain, and the session was cut short. Your note that day read: \"Client irritable and demanding regarding wait.\" Last week she asked to see her file through the agency's procedure, and read the note. Today she sits down and speaks before you do.)"
+      - id: ethics-care-s2-t02
+        speaker: client
+        text: "Before we start. I waited twenty minutes that day and nobody told me anything. I thought something had happened. And then I read that you wrote I was \"demanding\". (pause) I taught for thirty years. I am not a demanding person."
+      - id: ethics-care-s2-d1
+        type: choice
+        prompt: "Mrs H is angry, and partly right. How do you respond?"
+        options:
+          - id: a
+            text: "I can see you're upset, and I did apologise on the day. The mix-up came from the booking system, not from anything I chose. \"Demanding\" is only a clinical description of how things looked at the time. It isn't a judgement of you as a person."
+            fit: weak
+            note: "Every sentence is a defence: the earlier apology, the system, the meaning of the word. Some of it may be true, but she hears her experience being argued with. That is how a small complaint becomes a formal one."
+          - id: b
+            text: "I'm so sorry. That was completely unacceptable of me, I've been awful this term. I'll delete that word from your file today, I promise, and it will never happen again."
+            fit: workable
+            note: "Sincere, and the apology is clear. But the focus slides onto how bad you feel, and you promise two things that aren't yours to promise: a deletion your agency's procedure may not allow, and a future without mistakes."
+          - id: c
+            text: "You're right. You waited twenty minutes with no explanation, and that was my mistake: I booked the room twice. I'm sorry. And \"demanding\" left out what you've just told me, that you were worried. Could we look at the note together?"
+            fit: strong
+            note: "You say what happened and that it was your part, apologise once, and name what the note missed. You don't argue with her account or blame the system, and you invite her into what happens next."
+        actual: "You're right. You waited twenty minutes with no explanation, and that was my mistake: I booked the room twice. I'm sorry. And \"demanding\" left out what you've just told me, that you were worried. Could we look at the note together?"
+        rationale: "Pope and Vasquez observe that many complaints are less about a breach of ethics than about the relationship: the client felt unheard or not respected. An ordinary mistake that is never owned, or a misunderstanding that is never cleared up, makes a complaint more likely, and a complaint is sometimes a last attempt to reach a therapist who seemed not to listen. Here the mistake is real and small, and the word in the note hurt. Acknowledge what is true, own your part, and apologise without making it about you. Don't promise to delete the word: a record is added to, not rewritten. As in the module on records, the safer course is a dated note that adds her account, following your agency's procedure and your supervisor's advice."
+      - id: ethics-care-s2-t03
+        speaker: client
+        text: "(quieter) Thank you. (pause) I should tell you, I've already written to the centre manager. I don't want you to get into trouble. I just wanted someone to hear it."
+      - id: ethics-care-s2-t04
+        speaker: therapist
+        text: "(That afternoon the centre manager emails you: a formal written complaint has been received, and under the agency's complaints procedure you are asked for a written account by Friday. The email asks you not to discuss the complaint with Mrs H while it is being reviewed, except as agreed with your supervisor. A fellow trainee, trying to help, says: \"Phone her tonight. She likes you, she'll withdraw it. And tidy up that note before the manager reads the file.\" Your heart is racing, and you feel the urge to do something, anything, tonight.)"
+      - id: ethics-care-s2-d2
+        type: free
+        prompt: "Write the opening of your written account to the manager, in three or four sentences. Be factual, own your part, don't argue with Mrs H or blame anyone else, and say what you will and won't do while the complaint is open."
+        actual: "In week 10 I booked two clients into the same room, and Mrs H waited about twenty minutes without an explanation; I apologised but did not explain, and her session was shortened. My note that day called her \"irritable and demanding\". The word was unfair and left out that she was worried. I have not changed the note, and I will not contact Mrs H about the complaint outside what my supervisor and the procedure allow."
+        rationale: "When a complaint arrives, Pope and Vasquez's first advice is not to panic, and not to rush a reply before you have taken advice. A quick call to the complainant, however kindly meant, can feel like pressure, and things said in a hurry may be read later in a very different light. Ask yourself honestly whether the complaint is true, in whole or in part, and say so. Never change a note after the event and present it as the original; tidying or clarifying a record at this point is the same act with a kinder name. Add a dated note if the procedure allows. Before you write, talk to your supervisor and, for anything formal, the person your agency names. For registered health professionals in Macau, Law 18/2020 (article 38) treats a breach of the professional duties, deliberate or negligent, as a disciplinary matter. Whether and how that applies to a trainee on a master's placement is not settled in the sources we have: follow your agency's complaints procedure and, where it is involved, the licensing body's, and get advice. Then notice what the complaint is doing to you, such as shock, shame or lost sleep, and talk to someone you trust within what the procedure allows."
+      - id: ethics-care-s2-t05
+        speaker: therapist
+        text: "(Your supervisor reads the draft with you before you send it. By Thursday the complaint is resolved through the procedure: Mrs H accepts your apology, a dated note with her account is added to her file, and she asks to keep seeing you. At Friday's team meeting the manager asks: \"Anything we should change?\" You think of your double-booking, and of last month, when a senior colleague was suddenly in hospital for two weeks. Nobody knew which clients were booked, two clients sat waiting in reception, and one heard the news from a voicemail left on a phone the whole family shares.)"
+      - id: ethics-care-s2-d3
+        type: choice
+        prompt: "You are the most junior person in the room. What do you say?"
+        options:
+          - id: a
+            text: "I don't think it's really my place to suggest changes. I'm only a trainee, and everyone here has more experience. The double-booking was my own fault, so I'll just be much more careful with the bookings from now on."
+            fit: weak
+            note: "Modest, and it keeps the problem private. Both events this term came partly from how the agency works, and your silence leaves the next trainee, and the next client sitting in reception, exposed."
+          - id: b
+            text: "I read that every therapist should have a professional will, a plan for what happens to their clients if they suddenly die or can't work. Maybe we should all write one and bring it to the next meeting?"
+            fit: workable
+            note: "The idea is right, and it comes from good reading. But put like this, it hands everyone a task with no first step, and it misses what matters most for clients: how they will be told, and their privacy."
+          - id: c
+            text: "Could we try a one-page plan for sudden absences? Who covers, where the day's list is, how each client wants to be contacted, who hears first about clients at risk. I could draft it with my supervisor."
+            fit: strong
+            note: "Small, concrete and tied to what actually happened. It covers the core of a professional will (who takes over, where the schedule is, contact preferences, who hears first) and offers to do the work through your supervisor."
+        actual: "Could we try a one-page plan for sudden absences? Who covers, where the day's list is, how each client wants to be contacted, who hears first about clients at risk. I could draft it with my supervisor."
+        rationale: "Pope and Vasquez urge every therapist to make a professional will: a plan for who will look after clients, the schedule and the records if we suddenly die or cannot work, with a named person, at least one backup, and a review every year. They point out that some clients have not told their families that they are in therapy, so a letter or a voicemail can disclose it, and in some homes that puts a client at risk. They suggest asking yourself how you would want to learn that your own therapist had died. In an agency much of this is the agency's job, which is why it belongs in a team meeting. Their chapter on organisations adds that a written code changes little on its own; what helps is a culture in which people can raise problems and see them handled fairly, and in which those in charge admit mistakes. A trainee's part is to suggest one small, workable change through the right person and offer to help. Whether and how the agency adopts it is the agency's decision."
+      - id: ethics-care-s2-t06
+        speaker: therapist
+        text: "(The manager is quiet for a moment, then says: \"We should have had this before. The booking problem was partly our system, too.\" The manager asks you and your supervisor to draft the plan, and to suggest a line for the consent form saying that if a therapist is suddenly away, a named colleague may see the client's contact details to arrange care. A colleague who has said nothing all meeting adds: \"And we should ask clients at intake how they want to be contacted.\")"
+      - id: ethics-care-s2-t07
+        speaker: client
+        text: "(Mrs H, at the start of the next session) I read the note you added. (pause) \"Client was worried that something had happened to her therapist.\" Yes. That was it."
+      - id: ethics-care-s2-t08
+        speaker: therapist
+        text: "Thank you for telling me, that day and since. I'd much rather hear it than have you sit with it. Shall we get back to your nights?"
+    notes:
+      goals: "Respond to a client's complaint by acknowledging what is true, owning your part and apologising, without defending yourself or sinking into self-blame. When the complaint becomes formal, don't panic, don't contact the complainant in ways that could pressure her, don't change the record, get advice and follow the procedure. Propose one small change that strengthens the agency, through the right person."
+      alliance: "Mrs H expected to be argued with and was heard; she chose to go on working with you. In the team, a trainee's small proposal, taken seriously by the manager, made it easier for a quiet colleague to speak."
+      formulation_update: "For Mrs H, being kept waiting without explanation touched her worry that something bad has happened; the word in the note told her that she was the problem. The added note now holds her account. For the agency: two problems this term came from how it works, not from one person."
