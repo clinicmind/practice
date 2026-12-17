@@ -32,7 +32,7 @@ export function StudioIndexPage() {
               <h2>{c.title}</h2>
               <p>{c.summary}</p>
               {copy && <p className="muted studio-case-saved">{t.savedOn(shortDate(copy.savedAt, locale))}</p>}
-              <Link className="btn primary" to={`/practice/studio/${c.id}`}>{t.open}<span className="visually-hidden">: {c.title}</span></Link>
+              <Link className="btn primary" to={`/practice/studio/${c.id}`} aria-label={`${t.open}: ${c.title}`}>{t.open}</Link>
             </li>
           );
         })}

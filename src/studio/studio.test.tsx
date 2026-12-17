@@ -64,6 +64,7 @@ describe('the studio index', () => {
     expect(await screen.findByRole('heading', { level: 1, name: t.heading })).toBeInTheDocument();
     for (const c of casesEn) expect(screen.getByRole('heading', { level: 2, name: c.title })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: new RegExp(t.open) })).toHaveLength(3);
+    for (const c of casesEn) expect(screen.getByRole('link', { name: `${t.open}: ${c.title}` })).toBeInTheDocument();
     expect(screen.getByText(t.fictional)).toBeInTheDocument();
     const why = screen.getByRole('region', { name: t.why.heading });
     expect(within(why).getByText(t.why.evidence)).toBeInTheDocument();
