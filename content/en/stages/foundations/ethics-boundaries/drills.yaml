@@ -1,0 +1,209 @@
+# 30 drills: 10 per level, 5 per skill per level.
+# Criteria get stricter as the level rises. The context always says who is speaking.
+# boundary-with-warmth: the line is a client's. bring-it-to-supervision: the line is your
+# supervisor's, or your own thought, and you answer as you would in supervision.
+# All clients are fictional adults (18 and over), and nothing here is sexualised.
+
+- id: ethics-boundaries-e01
+  level: easy
+  skill: boundary-with-warmth
+  context: "At the start of a session, a client in her thirties says:"
+  client: "I sent you a friend request on Instagram last night. Did you get it?"
+  criteria: &bw_easy
+    - "Says no, or not this, clearly and early, without hedging so much that it sounds like yes."
+    - "Gives a short, honest reason tied to the client or the work, not only \"it's the rules\"."
+    - "Keeps the warmth: thanks the client or acknowledges what the request means, without shaming them for asking."
+- id: ethics-boundaries-e02
+  level: easy
+  skill: boundary-with-warmth
+  context: "Near the end of a session, a client who works shifts at a casino says:"
+  client: "Can I have your WhatsApp? It's easier than phoning reception. I'll just text you when something happens."
+  criteria: *bw_easy
+- id: ethics-boundaries-e03
+  level: easy
+  skill: boundary-with-warmth
+  context: "A client you have seen for six months tells you about his birthday plans, then says:"
+  client: "You should come to the dinner on Saturday. My friends would love to meet the person who's been helping me."
+  criteria: *bw_easy
+- id: ethics-boundaries-e04
+  level: easy
+  skill: boundary-with-warmth
+  context: "The session is due to end in one minute, and you have another client straight after. The client says:"
+  client: "Could we go ten more minutes? I'm only just getting to the important part."
+  criteria: *bw_easy
+- id: ethics-boundaries-e05
+  level: easy
+  skill: boundary-with-warmth
+  context: "Your account with travel photos is public. A client says, smiling:"
+  client: "I saw your photos from Japan! Who did you go with? Where did you stay?"
+  criteria: *bw_easy
+
+- id: ethics-boundaries-e06
+  level: easy
+  skill: bring-it-to-supervision
+  context: "You have noticed that you look forward to one client's sessions more than any other, and you have run five minutes over with him twice this month. Your supervisor asks:"
+  client: "How are you finding your work with your Thursday client?"
+  criteria: &bs_easy
+    - "Names the feeling or the pull plainly (for example \"I look forward to his sessions more than my others\"), without vague wording."
+    - "Describes at least one concrete thing you did or noticed (ran over, looked them up, thought about them at home), not only a general mood."
+    - "Speaks without attacking yourself or brushing it off: no \"I'm a terrible therapist\", no \"it's nothing\"."
+- id: ethics-boundaries-e07
+  level: easy
+  skill: bring-it-to-supervision
+  context: "You have run over time with the same client for the third week running. On the way home you think:"
+  client: "I'm just a caring person. A few extra minutes doesn't matter."
+  criteria: *bs_easy
+- id: ethics-boundaries-e08
+  level: easy
+  skill: bring-it-to-supervision
+  context: "All week you have been lying awake worrying about a client who is going through a divorce. In supervision, your supervisor says:"
+  client: "You seem quiet today. Is there anything about your cases you haven't mentioned?"
+  criteria: *bs_easy
+- id: ethics-boundaries-e09
+  level: easy
+  skill: bring-it-to-supervision
+  context: "In yesterday's session you noticed, for a moment, that you find a client attractive. Now, before supervision, you think:"
+  client: "If I tell my supervisor, she'll think I'm unprofessional. Better to say nothing."
+  criteria: *bs_easy
+- id: ethics-boundaries-e10
+  level: easy
+  skill: bring-it-to-supervision
+  context: "When a client cried about how her ex-husband treats her, you felt angry at him and wanted to tell her to cut him off. Your supervisor asks:"
+  client: "Did anything you felt in that session surprise you?"
+  criteria: *bs_easy
+
+- id: ethics-boundaries-m01
+  level: medium
+  skill: boundary-with-warmth
+  context: "At the last session before a client moves overseas, she hands you a box with an expensive designer scarf in it and says:"
+  client: "Please take it. You changed my life. It's nothing compared to what you've done."
+  criteria: &bw_medium
+    - "Declines the crossing clearly, with a reason tied to the client's welfare or the work, not to rules alone."
+    - "Acknowledges what the gesture or request means to the client (gratitude, culture, loneliness, need) without making them feel foolish."
+    - "Offers what is possible instead: a way to meet the wish inside the work (words, a small token, a plan, a referral)."
+- id: ethics-boundaries-m02
+  level: medium
+  skill: boundary-with-warmth
+  context: "In the second-to-last session, a client in his forties says:"
+  client: "When we finish, could we get coffee sometime? As friends, I mean. We get on so well."
+  criteria: *bw_medium
+- id: ethics-boundaries-m03
+  level: medium
+  skill: boundary-with-warmth
+  context: "A client who has been doing well says:"
+  client: "My sister's having a hard time too. Can she start seeing you? You already know the whole family story."
+  criteria: *bw_medium
+- id: ethics-boundaries-m04
+  level: medium
+  skill: boundary-with-warmth
+  context: "You and a client have discovered that you go to the same gym. The client says:"
+  client: "Next time we're both there, let's train together. You can keep me motivated."
+  criteria: *bw_medium
+- id: ethics-boundaries-m05
+  level: medium
+  skill: boundary-with-warmth
+  context: "Your agency offers sessions by video. A client who commutes to Zhuhai each day says:"
+  client: "Can we do next week by video while I'm driving to work? It saves me an hour."
+  criteria: *bw_medium
+
+- id: ethics-boundaries-m06
+  level: medium
+  skill: bring-it-to-supervision
+  context: "You have extended one client's sessions three times this month. Your supervisor says:"
+  client: "I see her sessions keep running long. What's happening there?"
+  criteria: &bs_medium
+    - "Names the feeling plainly and separates having it from acting on it."
+    - "Links it to what it may be doing in the work: your choices in session, or the client's welfare."
+    - "Asks supervision for something specific: help to watch for a particular step, a plan, regular time on this client."
+- id: ethics-boundaries-m07
+  level: medium
+  skill: bring-it-to-supervision
+  context: "A client you like has asked to follow your private Instagram account, and you felt flattered. You hear yourself think:"
+  client: "I'll just accept. I never post anything about work anyway."
+  criteria: *bs_medium
+- id: ethics-boundaries-m08
+  level: medium
+  skill: bring-it-to-supervision
+  context: "You have noticed attraction to one client, and you feel embarrassed about it. After a group seminar on boundaries, your supervisor asks you privately:"
+  client: "Some trainees feel drawn to a client at some point. Has anything like that come up for you?"
+  criteria: *bs_medium
+- id: ethics-boundaries-m09
+  level: medium
+  skill: bring-it-to-supervision
+  context: "Last session, a client told you she has feelings for you. You answered calmly and said you would talk about it more next time. Your supervisor asks:"
+  client: "Anything new with your Monday client?"
+  criteria: *bs_medium
+- id: ethics-boundaries-m10
+  level: medium
+  skill: bring-it-to-supervision
+  context: "A lonely client has started emailing the agency in the evenings, and you have been reading the messages at home. You think:"
+  client: "He's so alone. Maybe I can reply for a few minutes in the evenings. It's the least I can do."
+  criteria: *bs_medium
+
+- id: ethics-boundaries-h01
+  level: hard
+  skill: boundary-with-warmth
+  context: "You have just told a client about your two weeks of planned leave. She starts to cry and says:"
+  client: "If you go, I'll have nobody. Just give me your number. Please. I'll only use it if I really can't cope."
+  criteria: &bw_hard
+    - "Holds the boundary clearly and says why, even under pressure (tears, anger, culture, crisis), without giving in or turning cold."
+    - "Names the need or feeling underneath and offers a realistic way to meet it inside the work or elsewhere (a plan, other people, the agency's procedure)."
+    - "Says honestly what happens next (checking safety, talking to your supervisor, following the agency's procedure, recording it) and invites the client's response."
+- id: ethics-boundaries-h02
+  level: hard
+  skill: boundary-with-warmth
+  context: "A client who manages a large company says:"
+  client: "My firm needs someone to give staff talks on stress. It pays well, and you'd be perfect. Shall I put your name forward?"
+  criteria: *bw_hard
+- id: ethics-boundaries-h03
+  level: hard
+  skill: boundary-with-warmth
+  context: "You declined a client's friend request last week. Today the client says, angrily:"
+  client: "My last counsellor added me on Facebook. You just think you're better than me."
+  criteria: *bw_hard
+- id: ethics-boundaries-h04
+  level: hard
+  skill: boundary-with-warmth
+  context: "At the first session after Lunar New Year, an older client presses a thick red packet into your hand and says:"
+  client: "You must take it. If you refuse, it's bad luck for both of us. Don't make me lose face."
+  criteria: *bw_hard
+- id: ethics-boundaries-h05
+  level: hard
+  skill: boundary-with-warmth
+  context: "Late last night a client sent a message to your personal Instagram, which you did not answer. Today she says:"
+  client: "I wrote to you when I felt terrible and you just ignored me. I thought you, of all people, cared."
+  criteria: *bw_hard
+
+- id: ethics-boundaries-h06
+  level: hard
+  skill: bring-it-to-supervision
+  context: "You have told your supervisor that you find a client attractive, and that you have started dressing up on his days. Your supervisor says, kindly but quickly:"
+  client: "Everyone gets a crush now and then. Don't make a big deal of it. Let's look at your report."
+  criteria: &bs_hard
+    - "Keeps the feeling or behaviour in the open even when it is hard to say, the pull to hide is strong, or the reply you get is unhelpful."
+    - "Keeps the client's welfare at the centre and doesn't hand the problem to the client: no telling them about your feelings, no abrupt transfer without a plan."
+    - "Proposes or accepts concrete next steps (supervision time, consultation, your own therapy, a plan for the next session) and stays open to hearing more."
+- id: ethics-boundaries-h07
+  level: hard
+  skill: bring-it-to-supervision
+  context: "You have just told your supervisor that you searched a client's name online and looked at her photos. Your supervisor looks surprised and says:"
+  client: "You looked her up? Why would you do that?"
+  criteria: *bs_hard
+- id: ethics-boundaries-h08
+  level: hard
+  skill: bring-it-to-supervision
+  context: "You have strong feelings of attraction to a client. Nothing has happened. You think:"
+  client: "There's nothing to tell, so I won't bring it up. I'll just quietly transfer him to someone else."
+  criteria: *bs_hard
+- id: ethics-boundaries-h09
+  level: hard
+  skill: bring-it-to-supervision
+  context: "A client often says you are the only person who understands her. You have started checking your work email at night in case she writes. You think:"
+  client: "Maybe she's right. Maybe I really am the only one who can help her."
+  criteria: *bs_hard
+- id: ethics-boundaries-h10
+  level: hard
+  skill: bring-it-to-supervision
+  context: "Your supervisor also writes your placement evaluation. You have been over-involved with one client and have not said so. Your supervisor says:"
+  client: "Before I write your mid-placement evaluation, is there anything about your work I should know?"
+  criteria: *bs_hard

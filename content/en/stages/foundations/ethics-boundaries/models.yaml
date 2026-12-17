@@ -1,0 +1,120 @@
+ethics-boundaries-e01:
+  model_response: "I did, and thank you, I take it as a sign that our work matters to you. I don't connect with clients online, though. It keeps what you tell me here private, and keeps this room the one place we meet. Is there something you were hoping to share with me there?"
+  why: "The no comes in the second sentence, the reason is about her privacy and the work, and the closing question looks for what she wanted without making the request a mistake."
+  avoid: "\"I'll think about it.\" It sounds like a maybe, and she will keep waiting for an answer you won't give."
+ethics-boundaries-e02:
+  model_response: "I can see why that would be easier. I don't give out my personal number, though: messages there aren't private, and I couldn't promise to see them in time. Reception can always reach me during working hours, and let's make sure you know what to do if something happens at night."
+  why: "It agrees the request makes sense, declines clearly, gives two honest reasons, and turns at once to the real need: knowing what to do when something happens."
+  avoid: "\"Sorry, rules are rules.\" True, and it leaves the client with nothing but the feeling of a closed door."
+ethics-boundaries-e03:
+  model_response: "Thank you, I'm really touched that you'd want me there. I won't come, though. Keeping our meetings to this room is part of what makes it a place you can say anything. I hope it's a lovely evening. Will you tell me about it next week?"
+  why: "Warm thanks, a clear no with a reason that is about him, and an invitation to bring the evening back into the session."
+  avoid: "\"I'm busy that night.\" A made-up excuse leaves the door open for the next invitation and isn't honest."
+ethics-boundaries-e04:
+  model_response: "I'm sorry, we need to stop on time today. I don't want to rush something important in the last minute. Can we start there next week, first thing? Hold on to where you'd got to."
+  why: "A clear no, a reason that protects what the client wants to say, and a concrete plan to come back to it first."
+  avoid: "\"OK, just five minutes.\" It teaches that the important things only come out in overtime, and the next client waits."
+ethics-boundaries-e05:
+  model_response: "Ha, you found those. It was a good trip, thank you. I'll leave the details there, because this hour is for you. I am curious, though: what was it like to see that side of me?"
+  why: "It doesn't deny the photos or scold the client for looking, keeps personal details out, and turns gently to what seeing them meant."
+  avoid: "\"You shouldn't be looking at my account.\" It shames the client for an ordinary curiosity that you made possible."
+ethics-boundaries-e06:
+  model_response: "Honestly, I look forward to his sessions more than my others, and I've noticed I've run five minutes over with him twice this month. I don't do that with anyone else. I'd like to look at what's going on there."
+  why: "It names the pull and two concrete facts plainly, notes that they are out of character, and invites the supervisor in without drama or self-blame."
+  avoid: "\"Fine, he's a really engaged client.\" True, and it leaves out exactly what supervision is for."
+ethics-boundaries-e07:
+  model_response: "I am caring, and that's not the whole story. Three weeks running is a pattern, and I don't do it with my other clients. I'll tell my supervisor about it on Friday and work out what's pulling me."
+  why: "It keeps a fair view of yourself while naming the concrete fact and the pattern, then turns it into a step: bring it to supervision."
+  avoid: "\"I'm useless at keeping time.\" Self-attack replaces curiosity, and the question of what this client stirs never gets asked."
+ethics-boundaries-e08:
+  model_response: "Yes, there is. I've been lying awake worrying about my client who's going through the divorce. It's been most nights this week. I think I've taken more of it home than I should, and I'd like help with that."
+  why: "It answers the opening honestly, gives the concrete fact (most nights), and asks for help without calling it a failure."
+  avoid: "\"No, all fine.\" The supervisor offered the door; staying silent makes it harder next time."
+ethics-boundaries-e09:
+  model_response: "Most therapists feel this at some point, and it's not unprofessional to feel it. What would be unprofessional is hiding it. I'll tell her plainly: for a moment yesterday I noticed I find this client attractive, and I'd like to make sure it doesn't affect the work."
+  why: "It answers the fear with a fair fact, separates feeling from acting, and decides to say it in plain words."
+  avoid: "\"It was only a moment, it doesn't count.\" Brushing it off feels safer, and it is the habit of secrecy starting."
+ethics-boundaries-e10:
+  model_response: "Yes. When she cried about her ex-husband, I felt angry with him, and I wanted to tell her to cut him off. I didn't, but I could feel it in what I chose to ask. It surprised me how strong it was."
+  why: "It names the feeling, the urge and its concrete effect on the session, and stays curious rather than ashamed."
+  avoid: "\"I just felt empathy.\" Softening the anger into empathy hides the part that was steering you."
+ethics-boundaries-m01:
+  model_response: "I'm really moved, and I can hear how much this work has meant to you. I can't accept something this valuable from a client, because it would change what this has been. What I'd love to keep is what you've just said. Could you write it in a card? That I would treasure."
+  why: "Gratitude is received fully, the no comes with a reason about the relationship, and the wish to give is met in a form that fits the work."
+  avoid: "\"I'm not allowed to accept gifts.\" It treats a heartfelt goodbye as a rule breach and gives her nowhere to put her thanks."
+ethics-boundaries-m02:
+  model_response: "I'm glad we get on, and I'll miss our sessions too. We won't become friends after we finish, though. Part of that is so that you can always come back here if you need to, and so that what you've told me stays in this room. Can we talk about what you'd like to take with you from these sessions?"
+  why: "It meets the warmth, declines plainly, gives a reason that protects him (a door back to therapy, privacy), and turns to the ending itself."
+  avoid: "\"Let's see how things go.\" A maybe at the end of therapy becomes something he waits for."
+ethics-boundaries-m03:
+  model_response: "I'm glad you want her to have help too. It wouldn't be good for either of you if I saw her as well. I'd know things from each of you, and you'd both wonder what I'd heard. I can help her find someone good here or elsewhere. Shall I give you the details for her?"
+  why: "It honours the care for her sister, says plainly why a second role would hurt both, and offers a concrete referral."
+  avoid: "\"That's fine, I already know the background.\" Knowing the story is the problem, not a reason."
+ethics-boundaries-m04:
+  model_response: "I'm glad you're going, and I can tell the motivation matters. I won't train with you, though. If we did, the gym would become another part of our relationship, and this room would get muddier. If we see each other there, a hello is fine. And let's think here about who could keep you going."
+  why: "It supports the exercise, declines the joint sessions with a clear reason, sets a simple rule for chance meetings, and moves to the real need: support."
+  avoid: "\"Maybe once or twice.\" A small yes becomes a habit, and the line becomes hard to redraw."
+ethics-boundaries-m05:
+  model_response: "I can see how much time it would save. I won't do a session while you're driving, though: it isn't safe, and you can't really give the session your attention, or have privacy. Could we find a time when you're parked or at home? I'll also check with the agency what applies when you're in Zhuhai."
+  why: "It acknowledges the pressure on the client's time, declines with reasons about safety and privacy, offers an alternative, and is honest that working across the border needs checking."
+  avoid: "\"OK, but pull over if it gets hard.\" It hands the risk and the judgement to someone who is driving."
+ethics-boundaries-m06:
+  model_response: "I've noticed it too. I feel a strong pull to protect her, and when the hour ends I find it hard to stop. Feeling that isn't the problem, but extending it isn't helping her learn the session has an end. Could you help me plan how to close on time?"
+  why: "It names the feeling, separates it from the action, links the action to her welfare, and asks for a specific kind of help."
+  avoid: "\"She needed the extra time.\" It may be partly true, and it keeps the choice from being examined."
+ethics-boundaries-m07:
+  model_response: "I'm flattered, and that's exactly why I shouldn't decide this alone. Accepting would put my private life in our work and make me harder to say no to later. I'll decline kindly and bring the flattered feeling to supervision this week."
+  why: "It names the feeling honestly, says what accepting would do to the work, and turns the pull into a step."
+  avoid: "\"It's harmless as long as I don't post anything.\" It assumes the client sees the link the way you do."
+ethics-boundaries-m08:
+  model_response: "Yes, actually. I've noticed I'm attracted to one client. Nothing has happened and it won't, but I feel embarrassed about it, and I've caught myself thinking about him between sessions. Could we spend some time on it, so it doesn't start shaping what I do?"
+  why: "It takes the opening and says it plainly, separates feeling from acting, gives a concrete sign, and asks for time."
+  avoid: "\"Not really.\" The supervisor has made it easy, and saying no now makes it harder to say yes later."
+ethics-boundaries-m09:
+  model_response: "Yes. Last session she told me she has feelings for me. I stayed calm and said we'd talk more next time. I'd like to plan that conversation with you: how to keep it kind, clear that nothing will change between us, and useful for her."
+  why: "It reports the event plainly and promptly, and asks for specific help to keep the next session safe and therapeutic."
+  avoid: "\"I'll handle it myself, it's not a big deal.\" Handling it alone is what makes it a big deal."
+ethics-boundaries-m10:
+  model_response: "I feel for him, and I can see I'm already halfway there: reading his emails at home. Replying in the evenings would make me his main contact and blur the frame for both of us. I'll bring this to supervision and ask how the agency wants evening emails handled."
+  why: "It names the compassion and the behaviour that has already started, says what it would do to him, and takes a concrete next step."
+  avoid: "\"Just this once.\" Evening replies rarely stay once, and he will come to rely on them."
+ethics-boundaries-h01:
+  model_response: "I can hear how frightening this is. I won't give you my number. I'd be away and couldn't answer, and you'd be alone with a phone that doesn't reply. Can I ask: when you say you might not cope, are you having thoughts of harming yourself? Let's make a real plan, with Ms Ho, the agency's after-hours advice and the people you trust, and I'll talk to my supervisor today."
+  why: "The no stays firm and is explained in terms of her safety, the fear is taken seriously with a direct question about risk, and the plan and the supervisor come next."
+  avoid: "\"OK, but only in a real emergency.\" A number you can't answer is a false safety net at the moment she needs a real one."
+ethics-boundaries-h02:
+  model_response: "Thank you, it's kind of you to think of me. I won't take paid work from you or your company, though. If I did, I'd be working for you as well as with you, and it would be harder for you to say anything you like in here, including about work. If your firm wants someone, I can suggest where they might look. What made you think of me?"
+  why: "It thanks the client, declines a business role plainly, explains what it would do to the therapy, offers a neutral route, and gets curious about the offer."
+  avoid: "\"Let me think about it.\" Considering it already mixes the roles, and the client will notice."
+ethics-boundaries-h03:
+  model_response: "I can hear that it hurt, and I'm sorry it felt like that. It isn't that I think I'm better than you. I don't connect with any clients online, because it keeps what you tell me private and this space just ours. I'd still like to know what my no felt like. Can we talk about it?"
+  why: "It names the hurt without defending, explains that the line is the same for everyone and why, holds it, and invites the anger into the work."
+  avoid: "\"Well, your last counsellor shouldn't have done that.\" Criticising a colleague turns the moment into an argument and leaves the client feeling judged."
+ethics-boundaries-h04:
+  model_response: "Thank you, and I don't want you to lose face. I know how much a red packet means. I can't take money from a client, though, because it would change what this is between us. Could I take a small token instead, a mandarin or a card, so the luck goes both ways? Kung hei fat choy."
+  why: "It respects the custom and the client's dignity, declines the money with a reason about the relationship, and finds a culturally fitting form that lets the wish be received. Check your agency's gift policy."
+  avoid: "\"I can't take gifts, it's against the rules.\" Refusing bluntly can shame the client, and the rule is not the reason that matters."
+ethics-boundaries-h05:
+  model_response: "I'm so sorry you went through last night feeling alone. I didn't ignore you. I don't read my personal accounts for clients, so I didn't see it, and I won't answer messages there. That matters for times like last night. Can you tell me what happened, and whether you're safe now? Then let's write down who you can reach at night, so you're never waiting on me."
+  why: "It takes her distress seriously, explains the no without blame, checks safety first, and turns the moment into a real plan. Tell your supervisor the same day."
+  avoid: "\"You shouldn't have messaged me there.\" She was in pain when she wrote; correcting her now repeats the abandonment she felt."
+ethics-boundaries-h06:
+  model_response: "Thank you, it helps to hear it's common. I'd still like ten minutes on it, because it's already changing what I do. I've been dressing up on his days, and that isn't like me. Could we look at it today, and come back to it in a few weeks?"
+  why: "It accepts the reassurance and still keeps the topic on the table, with a concrete reason and a specific request, without accusing the supervisor."
+  avoid: "\"OK, sorry, let's do the report.\" It turns a brave disclosure into the last word on the subject."
+ethics-boundaries-h07:
+  model_response: "I know, and that's why I'm telling you. I was curious about her life, and I felt a pull towards her that I want to understand. It's the first time I've done it, and I don't want to do it again. Can we think about what it means for my work with her?"
+  why: "It stays open in the face of surprise, names the feeling behind the action, commits not to repeat it, and keeps the focus on the client."
+  avoid: "\"I don't know, it was nothing.\" Retreating at the first sign of surprise teaches you to stop telling."
+ethics-boundaries-h08:
+  model_response: "Wanting to quietly transfer him is a sign this needs saying, not hiding. An unplanned transfer would be another loss for him, and he'd never know why. I'll tell my supervisor this week: I'm strongly attracted to him, nothing has happened, and I want to work out what's best for him."
+  why: "It recognises the secrecy as the warning sign, puts the client's welfare first, and commits to a specific conversation."
+  avoid: "\"I'll just say I'm too busy to keep him.\" A cover story hides the reason and makes the ending about you."
+ethics-boundaries-h09:
+  model_response: "Being needed this much feels good, and that's what I need to watch. Checking email at night is a sign I've stepped into a role nobody can hold. I'll take this to supervision and work on helping her find other people too."
+  why: "It names the pull of being needed, the concrete behaviour, and the risk, then turns to supervision and to widening her support."
+  avoid: "\"If I'm all she has, I have to be there.\" It sounds caring and keeps her dependent on one person who goes home at night."
+ethics-boundaries-h10:
+  model_response: "Yes, there is, and it's hard to say before an evaluation. I've been over-involved with one client: extra time, thinking about her at home. I'd rather you hear it from me and help me with it than not. Could we make a plan for her and for me?"
+  why: "It names the power that makes this hard, discloses anyway with concrete facts, and asks for a plan that protects the client."
+  avoid: "\"Nothing, everything's fine.\" Protecting the evaluation at the client's expense is the trade supervision exists to prevent."

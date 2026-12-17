@@ -1,0 +1,16 @@
+slug: ethics-boundaries
+version: 1.0.0
+title: "Boundaries, screens and attraction"
+intro: "The frame of therapy, its times, its room, its one kind of relationship, is part of what makes it safe. In this module you follow T, a fictional 33-year-old cook you have been seeing for low mood since his father died, through two sessions: the one where you tell him about your planned leave, and the first one back, held by video because of a typhoon. Along the way come a request to follow you online, a chance meeting in a small city, and your own feelings about him, which you take to supervision. Then you practise two skills: declining a boundary crossing (a gift, a friend request, extra contact, a second role) warmly, saying why, and keeping the relationship; and naming your own feelings, including attraction or over-involvement, to your supervisor clearly and without shame. Feelings like these happen to most therapists and are not a failing. Acting on attraction to a client is never acceptable, in any form. The move is to say it out loud in supervision, early. When you are unsure what the law or your agency requires, follow the agency's procedure and talk to your supervisor."
+skills:
+  - boundary-with-warmth
+  - bring-it-to-supervision
+reflection_prompts:
+  - id: ethics-boundaries-r1
+    text: "Which boundary is hardest for you to hold: ending on time, turning down a gift, not answering a message, keeping your own life out of the room? What do you fear will happen to the relationship if you hold it?"
+  - id: ethics-boundaries-r2
+    text: "In a city this size, where could you meet a client by chance: your gym, a temple or church, a family banquet, the bus? Decide now what you would do in the moment, and what you would say about it at the next session."
+  - id: ethics-boundaries-r3
+    text: "Imagine telling your supervisor that you find a client attractive, or that you worry about one in a way that follows you home. What would make it hard to say? What would you need from your supervisor, and from yourself, to say it anyway?"
+  - id: ethics-boundaries-r4
+    text: "Search for yourself as a curious client would. What can they find: photos, opinions, where you live, who you love? Is there anything you would change, and what would you say if a client mentioned something they had seen?"

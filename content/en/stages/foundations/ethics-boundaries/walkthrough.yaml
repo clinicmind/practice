@@ -1,0 +1,139 @@
+sessions:
+  - id: ethics-boundaries-s1
+    title: "Session 17: three weeks' notice"
+    turns:
+      - id: ethics-boundaries-s1-t01
+        speaker: therapist
+        text: "(You have seen T every week since September. He is 33, works as a cook in a hotel kitchen, and came because of low mood and loneliness in the year since his father died. He is warm, funny, and quick to look after other people. In three weeks you have two weeks of planned leave. Your supervisor has agreed the plan: if T needs an appointment while you are away, reception will book him with Ms Ho, a staff psychologist, and the agency's usual after-hours advice still applies.)"
+      - id: ethics-boundaries-s1-d1
+        type: choice
+        prompt: "Your leave starts in three weeks. When and how do you tell T?"
+        options:
+          - id: a
+            text: "(You wait until the last session before you go.) T, just so you know, I won't be here for the next two weeks. I didn't want to mention it any earlier and give you something extra to worry about. We'll pick up right where we left off as soon as I'm back."
+            fit: weak
+            note: "Kind in intent, and it takes away the time he would need. Telling him at the last moment leaves no session to notice what the break stirs in him, and no chance to plan for it together."
+          - id: b
+            text: "Before we start, I want to tell you something in good time. I'll be away for two weeks, starting three weeks from today. If you need someone while I'm away, Ms Ho here can see you. How is that to hear?"
+            fit: strong
+            note: "Three weeks' notice, the dates, who covers, and a question that makes room for his reaction. You leave the rest of today, and two more sessions, to work with whatever comes up."
+          - id: c
+            text: "One thing before we start: I'm away for two weeks from the 20th. It's only a short break, and you've been doing really well lately, so I'm sure you'll be fine. Anyway, let's get on with today."
+            fit: workable
+            note: "Good notice and clear dates. But the reassurance closes the door on his reaction before he has one, and he leaves without knowing what he can do if he needs help while you are away."
+        actual: "Before we start, I want to tell you something in good time. I'll be away for two weeks, starting three weeks from today. If you need someone while I'm away, Ms Ho here can see you. How is that to hear?"
+        rationale: "Pope and Vasquez ask therapists to tell clients about a planned absence as early as they reasonably can. Many clients take a break in their stride; some react strongly, and early notice gives them time to notice that, to work on it in the sessions before and after, and to gather other support. Clarifying when you are and are not available, and who covers when you are not, is part of informed consent, not an extra. You know that loss has shaped T's last year, so give the news plainly, with the plan, and then ask how it lands."
+      - id: ethics-boundaries-s1-t02
+        speaker: client
+        text: "(laughs) Two weeks! Good for you. Everyone needs a break. (pause) Can I add you on WhatsApp? Just in case. I won't bother you, I promise. (grins) I already found your Instagram, by the way. The one with the cat."
+      - id: ethics-boundaries-s1-d2
+        type: choice
+        prompt: "T asks for your personal number, and mentions he has found your Instagram. What do you say?"
+        options:
+          - id: a
+            text: "Sorry, but it's agency policy. I'm not allowed to give clients my number or connect with them on social media. If you need anything at all while I'm away, please just call reception."
+            fit: workable
+            note: "Clear, correct, and it gives him the right route. But policy is the only reason, nothing acknowledges why he is asking, and straight after hearing about the break he may hear it as being pushed away."
+          - id: b
+            text: "Ha, that cat gets more likes than I do. OK, go on, you can message me, but only for real emergencies, and I'll answer as soon as I can. I'd honestly rather you had someone to reach while I'm away than nobody at all."
+            fit: weak
+            note: "Generous, and it makes a promise you can't keep: you won't be watching messages on leave, and an emergency line that nobody watches is worse than none. It also moves his health information onto a personal phone and app, and opens a second channel that is hard to close later."
+          - id: c
+            text: "I'm glad you'd want to reach me, and I won't share my number or connect online. Messages there aren't secure, and I won't see them while I'm away. Let's plan who you can reach instead. And it's OK that you looked me up."
+            fit: strong
+            note: "A clear no, early, with reasons that are about him, his privacy and a promise you could not keep, then a turn to what will help. Saying it's fine that he looked keeps it from becoming an awkward secret between you."
+        actual: "I'm glad you'd want to reach me, and I won't share my number or connect online. Messages there aren't secure, and I won't see them while I'm away. Let's plan who you can reach instead. And it's OK that you looked me up."
+        rationale: "Pope and Vasquez point out that many clients are curious about their therapist's life and will search for whatever they can find, and that what we post in public becomes part of our professional self whether we mean it to or not. Linking with a client on social media starts a new kind of relationship, and they ask us to think it through before entering it: this client, our approach, consent, records. For a trainee, follow your agency's policy, and give the reasons in terms of the client. In Macau, messages about his health on a personal app are sensitive personal data (Law 8/2005, article 7), and if the app keeps data on servers outside Macau, that counts as a transfer out of Macau (article 19). A warm no is not a rejection. Being clear about what contact is possible between sessions, and what is there when you are not, is what lets him rely on it."
+      - id: ethics-boundaries-s1-t03
+        speaker: client
+        text: "Yeah. Fair. (quiet) It's just… when Dad went into hospital, nobody told us how long. Two weeks, they said. Then he didn't come home."
+      - id: ethics-boundaries-s1-d3
+        type: free
+        prompt: "The break has brought back his father's last weeks. Write what you say. Acknowledge what it stirs without promising more than you can, and make a plan with him for the two weeks."
+        actual: "That helps me understand. The last time someone said two weeks, they didn't come back. I'll be back on the 4th, here, at this time. Can we use today and the next two sessions to plan? Who you could call on a bad evening, what helps, and how to book Ms Ho if you want her."
+        rationale: "Name the link he has made, briefly and in his words, without turning it into an interpretation. Be concrete about your return: a day, a place, a time. You cannot promise that nothing will happen to you, and Pope and Vasquez warn against the comforting myth, shared by therapists and clients, that the therapist is invulnerable. What you can do is plan. They suggest that working out together what the client will do when the therapist is unreachable lets the client take a realistic share of looking after themselves and leaves them less helpless when the absence comes. Ask about the people in his own life, not only about services. If there were any signs of risk, the plan would follow your agency's procedure, and you would talk to your supervisor the same day."
+      - id: ethics-boundaries-s1-t04
+        speaker: client
+        text: "OK. My cousin, maybe. She always says call any time. (pause) And the hiking group I keep saying I'll try. Sundays. I'll go. Write it down so I can't get out of it."
+      - id: ethics-boundaries-s1-t05
+        speaker: therapist
+        text: "(You write the plan on a card for him: his cousin, the Sunday hiking group, reception's number for an appointment with Ms Ho, and the agency's after-hours advice. The session ends eight minutes late, the second week in a row. On the bus home, you notice you are still thinking about him.)"
+    notes:
+      goals: "Tell T about the leave three weeks ahead, with dates and who covers. Decline a personal number and an online connection warmly, with reasons that are about him. Hear what the break stirs, and make a plan with him for the two weeks."
+      alliance: "T heard a no without feeling dropped. He linked the break to his father himself, and made a plan he had chosen."
+      formulation_update: "Absence carries the weight of his father's death: \"two weeks\" once meant for ever. He looks after others and asks for little, then reaches for more contact when a loss looms. A plan he helped make, with people from his own life in it, is a small step away from being alone with it."
+  - id: ethics-boundaries-s2
+    title: "Session 18: back, by video"
+    turns:
+      - id: ethics-boundaries-s2-t01
+        speaker: therapist
+        text: "(Your first session after the leave. A typhoon signal is up, and the agency has moved today's sessions to video on its approved platform. T joins from his phone. Behind him you can hear a television and voices.)"
+      - id: ethics-boundaries-s2-t02
+        speaker: client
+        text: "Hey! Sorry, I'm at my cousin's place, my windows were rattling all night. They're in the kitchen. It's fine, they can't hear. (grins) You look different on a screen."
+      - id: ethics-boundaries-s2-d1
+        type: choice
+        prompt: "The session is starting by video, with T's family in the next room. What do you do first?"
+        options:
+          - id: a
+            text: "Good to see you, and I'm glad you're somewhere safe with family. Let's dive straight in, then, there's a lot to catch up on after two weeks. How were they? I've been wondering how the hiking went, and whether you called your cousin."
+            fit: weak
+            note: "Warm, and it skips everything video needs. You don't know who can hear him, where he is if the call drops or something goes wrong, or whether he would say the same things if he were alone."
+          - id: b
+            text: "I'm sorry, but if there are other people in the flat, we can't really have a proper session today. It wouldn't be private enough for you. Let's rebook for when the signal comes down and you can come in to the centre instead."
+            fit: workable
+            note: "You take privacy seriously, which is right. But you cancel his first session back without asking what is possible, and after a break he found hard, that is a lot to lose."
+          - id: c
+            text: "Good to see you. First: is there a room where no one can hear you, and do you have earphones? Which address are you at, in case we're cut off? If it isn't private enough, we can just do a short check-in."
+            fit: strong
+            note: "You check privacy at his end, where he is in case of an emergency, and what happens if the call drops, then leave the choice with him. A minute of practical questions makes the rest of the hour possible."
+        actual: "Good to see you. First: is there a room where no one can hear you, and do you have earphones? Which address are you at, in case we're cut off? If it isn't private enough, we can just do a short check-in."
+        rationale: "Pope and Vasquez note that video assumes both people can speak freely, and that this is not always true. Ask whether the platform is secure (use the one your agency has approved), whether each of you has a private space without interruptions or listeners, and whether the client is comfortable showing you where he is. They also urge planning for the moment technology fails. Knowing his address and a number to call him back on means you can respond if the call drops at a hard moment, or if something urgent happens. Your duty of professional secrecy (Law 18/2020, article 34) does not stop at the edge of your own screen: check his side too, then let him decide what is private enough."
+      - id: ethics-boundaries-s2-t03
+        speaker: client
+        text: "(moves, puts in earphones) OK, back room, door shut. (pause) The two weeks… honestly, not bad. I called my cousin twice. I went hiking both Sundays. (smiles, then hesitates) And I think I saw you there. Last Sunday, at the back of the group. I didn't say hi in case it was weird. Is it weird?"
+      - id: ethics-boundaries-s2-d2
+        type: choice
+        prompt: "T has joined the hiking group you go to on Sundays. What do you say?"
+        options:
+          - id: a
+            text: "It's not weird to ask. But to keep our work clear, it might be better if you found a different group, or went on another day of the week instead. There are lots of hiking groups around Macau to choose from."
+            fit: workable
+            note: "You protect the frame, and the cost lands on him. The group was his idea, his plan for the break and a step out of loneliness. Asking him to give it up so that you feel comfortable puts your boundary ahead of his welfare."
+          - id: b
+            text: "Not weird, it's a small city. Thanks for telling me. Going twice is a big step; I don't want you to lose it. If we meet, you choose whether to say hello. I'll keep it short and won't say how we know each other."
+            fit: strong
+            note: "You name it calmly, thank him for raising it, protect his step towards other people, and agree a plan that guards his privacy, with the choice of greeting left to him."
+          - id: c
+            text: "Small world! You should have come over and said hello. Next time, come and find me at the back and we can walk together for a bit and chat. It would be really nice to see you outside this room for once."
+            fit: weak
+            note: "Friendly, and it turns a chance meeting into a second relationship. Walking together on Sundays would bring friendship into the therapy without either of you deciding it, and make it harder for him to talk here about the group, or about you."
+        actual: "Not weird, it's a small city. Thanks for telling me. Going twice is a big step; I don't want you to lose it. If we meet, you choose whether to say hello. I'll keep it short and won't say how we know each other."
+        rationale: "In a small community, meeting clients outside the room is often unavoidable. Pope and Vasquez separate this kind of incidental contact from a dual relationship, and argue against both rigid rules applied by reflex and casual crossings. Among the common errors they list are believing that whatever takes place outside the session leaves the therapy untouched, and assuming the client understands a crossing the way we do. So talk about it openly, agree a plan that protects his privacy, and keep any meeting brief. Whether you should change your own Sundays is a question for supervision, not one to push on to him. Macau's law on health professionals (Law 18/2020) does not spell out rules on social contact with clients; the guidance comes from professional ethics and your agency."
+      - id: ethics-boundaries-s2-t04
+        speaker: client
+        text: "OK. Deal. (laughs) You at the back, me at the front. (pause) You know, you're kind of the only person I can really talk to."
+      - id: ethics-boundaries-s2-t05
+        speaker: therapist
+        text: "(You feel a warm rush at that. You say you're glad the sessions help, and that it's good he's calling his cousin too. The session ends on time. Afterwards you sit for a minute. Over the past month you have run over twice. During your leave you looked at his public Instagram once. Before today's call you checked your hair in the camera. And more than once you have noticed that you find him attractive. Nothing has happened. You feel embarrassed, and part of you would rather not mention any of it.)"
+      - id: ethics-boundaries-s2-t06
+        speaker: therapist
+        text: "(In supervision on Friday, your supervisor asks: \"How are things going with T?\")"
+      - id: ethics-boundaries-s2-d3
+        type: free
+        prompt: "Write what you say to your supervisor. Name what you have noticed, plainly and without attacking yourself, and ask for what you need."
+        actual: "Mostly good, and there's something I find hard to say. I look forward to his sessions more than my others. I've run over twice, I looked at his Instagram during my leave, and I've noticed I find him attractive. Nothing has happened, and nothing will. I'd like help making sure it isn't shaping what I do with him. And he's joined my Sunday hiking group."
+        rationale: "Pope and Vasquez report that in national surveys in the United States, more than four in five psychologists and social workers said they had felt attracted to a client at least once, that most of them felt guilty, anxious or confused about it, and that only about one in ten felt their training had prepared them. Feeling attracted is not unethical. The responsibility is to notice it and deal with it early, and for a trainee that means supervision. One of their checks is about secrecy: if you would not want colleagues to know about something you are doing or considering, the reluctance is itself a warning. The small things you noticed, running over, looking him up, checking your hair, are the out-of-character steps worth naming before they become habits. Say the facts and the feeling plainly. Don't punish yourself, and don't decide alone to transfer him: his welfare comes first, and an abrupt ending would be one more loss."
+      - id: ethics-boundaries-s2-t07
+        speaker: therapist
+        text: "(Your supervisor thanks you, and says that feelings like these are common, and that saying them out loud is what stops them steering the work. Feeling them is not wrong. Acting on them would be, always, and so would telling T about them. You agree a plan: you keep to time, you don't look at his social media, and you spend a few minutes on T in supervision each week. If the feelings grow or trouble you, your own therapy is a good place for them too. For now you will join the Saturday group instead, so that T keeps his Sundays.)"
+      - id: ethics-boundaries-s2-t08
+        speaker: client
+        text: "(The next Thursday, back in the room. At ten to the hour you begin to wrap up. He glances at the clock.) Same time next week?"
+      - id: ethics-boundaries-s2-t09
+        speaker: therapist
+        text: "Same time next week."
+    notes:
+      goals: "Set up a video session safely: privacy at both ends, his location, and what happens if the call drops. Treat a chance meeting in a small city openly, protecting his privacy and his step towards other people. Bring your own feelings, including attraction, to supervision plainly and early."
+      alliance: "T came back to find the frame still there: on time, private and steady. The hiking group stayed his."
+      formulation_update: "\"You're the only one I can really talk to\" is both progress and risk: closeness in the room is new for him, and he still has few other places to put it. The work is to widen those places, his cousin and the group, not for you to become the only one."
