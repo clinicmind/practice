@@ -710,7 +710,7 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 .studio-nav, .studio-tools { display: flex; flex-wrap: wrap; gap: 0.6rem 0.75rem; margin: 1.25rem 0 0; }
 .studio-tools { padding-top: 1rem; border-top: 1px solid var(--line); }
 .studio-privacy { font-size: 0.88rem; margin-top: 0.75rem; }
-.studio-status:empty { display: none; }
+/* The live region stays in the page even when empty: a region added or shown at the moment of the message is often not read. */
 .studio-status { font-weight: 500; color: var(--pine); }
 .studio select { font: inherit; width: 100%; min-height: 44px; padding: 0.55rem 0.75rem; border: 1px solid #8b9794; border-radius: 10px; background: #fff; color: var(--ink); }
 .studio .field textarea { min-height: 4.5rem; }

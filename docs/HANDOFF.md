@@ -1,6 +1,6 @@
 # 交接文件
 
-最後更新：2026-12-17（走讀決策點的督導評分與回饋，在功能分支 `claude/decision-feedback`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-17（個案概念化與治療規劃工作坊，在功能分支 `claude/pcp-studio`；之前：走讀決策點的督導評分與回饋，在 `claude/decision-feedback`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 **2026-12-14 插圖第一批上線**：擁有人批准的 16 張插圖放在入口頁（主圖、三步驟、階段小圖、虛構個案）、階段頁標題下、模組頁和練習頁標題的級別石頭、完成一個級別的訊息卡、`/progress` 資料少於 5 筆時、督導還沒有班級時、登入頁（只在桌面）、找不到頁面。走讀頁、練習題內、督導看作答的頁面不放圖（`e2e/illustrations.spec.ts` 檢查）。只有入口頁主圖有 alt（i18n `landing.heroAlt`），其他旁邊已有同義文字，alt 留空。檔案在 `public/img/`（WebP，每張 2–3 個寬度），由 `python3 scripts/make-illustrations.py <PNG 資料夾>` 產生，同時寫 `src/illustrations/manifest.ts`；顯示用 `<Illustration>`（`src/illustrations/Illustration.tsx`）。Service worker 不預先快取圖片，第一次顯示時才存（`cm-img-v1`）。**加第二批**：把 PNG 放進同一資料夾，在腳本的 `IMAGES` 加名稱和寬度，重跑腳本，再在頁面放 `<Illustration name=… sizes=…>`；純裝飾的圖 alt 留空。
 
@@ -15,6 +15,8 @@
 **2026-12-16 刻意練習第二輪（只在功能分支 `claude/person-centred-prologue`，未合併；擁有人要求上線前先問）**：說出聲再打字的提示、困難級作答前「停十秒」（那個詞不儲存）、練習紀錄頁的每週節奏卡、可列印的練習單 `/practice/worksheets`（看聽感覺、小步角色扮演、督導時段練習），督導班別頁有連結。全部在 `VITE_PRACTICE_DELIBERATE` 後面。另外：2026-12-15 那次只改文件的 a282edc，Cloudflare 第一次建置失敗、第二次成功（15:54Z），正式網站是 a282edc。
 
 **2026-12-16 第三輪（同一功能分支，未合併）**：`e2e/person-centred.spec.ts` 每張截圖都跑 axe 和手機 44px 目標檢查，找到並修好三個問題（序章「離開序章」、暖身「跳過暖身」在手機太小；「停十秒」標題跳級）。轉移評估草稿（A／B 兩版各 8 個情境、量表、盲評程序）在擁有人的 Claude Doc，不在 repo，以免學生看到題目；設計摘要見 `docs/design/2026-12-15-person-centred.md` 最後一節。
+
+**2026-12-17 個案概念化與治療規劃工作坊（分支 `claude/pcp-studio`，由 `claude/person-centred-prologue` 開出，未合併；對學生開放前要問擁有人）**：`/practice/studio` 三個虛構個案（M 到第 6 次會談、驚恐的大學生 L、有被動求死念頭的照顧者 W），一步一畫面：資料、問題清單、（W 的風險：三格必填，示範寫明當天諮詢督導）、5P 格（按選項分類，不用拖拉）、維持機制和反證、文化、對個案說的頭兩句、治療計劃（目標連到循環的部分）、新資料後修改、和「一個好版本」並排加 8 項不計分的自我檢查。開關 `VITE_PRACTICE_STUDIO`（預設關；關時沒有路由、沒有連結、不寫 localStorage，建置也不含程式和文字；主 JS 只多 0.2 kB gzip）。入口在 `/practice`。作答只在頁面；按鈕才存 `cm.practice.studio.v1`（每個個案一份、有上限、可刪）；可列印。不碰 Supabase。文字全在 `src/studio/content/en.ts`、`zh-Hant.ts`（簡中自動產生，不提交）。詳見 `docs/design/2026-12-15-person-centred.md`「個案概念化與治療規劃工作坊」。測試：`npm run check` 1681 通過、2 失敗（`scripts/build-functions.test.ts` 兩個「committed file」測試，原因是這個工作目錄的 node_modules 是符號連結，esbuild 的路徑註解不同；改動前的基線同樣失敗，和本功能無關）；`packages/deid` 142、`packages/ai-feedback` 106 另外跑，全過。新增 `e2e/studio.spec.ts`（`dist-person` 也開了工作坊；e2e workflow 也在這個分支推送時跑），**本機沒跑過**。擁有人要審：兩個 content 檔；五條標「細節待核對」的文獻；M 的量度用她的情緒紀錄而不是量表分數（依 CLIENT_M.md）。
 
 **同日追加**：倫理模組改放基礎階段第一個、不鎖後面（`standalone`）；序章專用音樂「晨光」（程式合成，無版權問題）；6 張插圖（Muse M-012）已收到並接上序章、首頁序章卡、`/practice`、`/practice/log` 和倫理模組小圖，等擁有人批准圖片。
 
