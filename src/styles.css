@@ -572,7 +572,7 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
    Tool voice (sans) for the aim and the effort check; ochre marks where the student decides. */
 .aim-box { border: 1px dashed var(--ochre); background: var(--ochre-tint); border-radius: 12px; padding: 0.8rem 1rem; margin: 0 0 1.25rem; }
 .aim-h { display: block; font-weight: 600; color: var(--ochre-ink); }
-summary.aim-h { display: list-item; cursor: pointer; min-height: 24px; }
+summary.aim-h { display: list-item; cursor: pointer; min-height: 44px; padding: 0.6rem 0; box-sizing: border-box; }
 @media (max-width: 600px) { .aim-box { padding: 0.5rem 0.8rem; margin-bottom: 0.9rem; } .warmup-link { margin: 0 0 0.5rem; } }
 .aim-box .muted { margin: 0.15rem 0 0.6rem; font-size: 0.9rem; }
 .aim-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
