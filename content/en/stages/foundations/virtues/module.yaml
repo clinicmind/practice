@@ -1,0 +1,16 @@
+slug: virtues
+version: 1.0.0
+title: "The therapist's virtues"
+intro: "Rules tell you what not to do. They don't tell you how to hold a life story that only the client has lived. That asks something of your character, and therapy, done well, asks something of the client's too. This module draws on Duff Waring's The Healing Virtues (we name chapters and retell the ideas in our own words): therapy as a practice in which both people grow certain strengths. For you, the honesty to hold your ideas about a client as guesses, and to say what you don't know. For the client, the courage, honesty with herself and effort that the work needs, chosen at her own pace. You follow M through two sessions: one where your guess about her goes a step too far, and one where she calls herself lazy and asks you to decide for her. Then you practise two skills: holding a hypothesis with humility, and inviting the client's own agency without blame. One rule runs through all of it. Virtue words describe what you both practise. They are never a verdict on the client."
+skills:
+  - epistemic-humility
+  - invite-agency
+reflection_prompts:
+  - id: virtues-r1
+    text: "The prologue says every life has its weight, and that it took M eleven years to reach the chair. When you offered her a guess about what \"I've used one up\" means, you were holding a piece of that weight. What helps you hold a guess about someone's life firmly enough to be useful, and loosely enough to be corrected? What do you do when you notice you're attached to being right?"
+  - id: virtues-r2
+    text: "Waring (ch. 7) argues that each kind of therapy asks both people for particular strengths. Take four approaches you will meet: CBT, psychodynamic work, EFT and DBT. What does each ask of the client: honesty in keeping records, courage to stay with a feeling, persistence with practice, acceptance alongside change? What does each ask of the therapist? Which one asks most of you, and which strength would you need to grow first?"
+  - id: virtues-r3
+    text: "Think of a time someone named your character, kindly or not: \"so responsible\", \"too sensitive\", \"brave\". How did the word land, and what did you feel you now had to live up to? When might a virtue word from you sound like a judgment to a client, even when you mean it warmly?"
+  - id: virtues-r4
+    text: "Waring suggests (ch. 7, ch. 8) that this work grows the therapist's character too, and that such strengths are learned less from rules than from the example of people we work beside. Which strength has the training asked most of you so far: patience, hope, curiosity, honesty about mistakes? Whose example has taught you most about it, and what would you like to ask your supervisor about it?"
