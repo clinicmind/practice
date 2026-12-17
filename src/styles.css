@@ -621,7 +621,6 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 
 /* The five-minute warm-up: the moment stays in view above each step; the minute is a slow line, never a lock. */
 .warmup-link { margin: 0 0 0.75rem; font-size: 0.95rem; }
-.dp-warmup { margin: -0.75rem 0 1.5rem; }
 .warmup-scene { margin: 0 0 1.5rem; padding: 1rem 1.15rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 .warmup-scene-h { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
 .warmup-speech { font-family: var(--serif); font-size: 1.15rem; line-height: 1.55; margin: 0 0 0.5rem; }
@@ -668,12 +667,54 @@ html[data-focus='on'] { --paper: #f6f0e4; --line: #ddd3c0; --pine-tint: #ebeee3;
 .dp-rhythm-days { font-weight: 500; }
 .dp-rhythm-source { font-size: 0.82rem; margin-bottom: 0; }
 .dp-sheet { margin: 1.75rem 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
-.dp-sheet h2 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin: 0 0 0.5rem; }
+.dp-sheet h3 { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; margin: 0 0 0.5rem; }
 .dp-sheet-before { color: var(--muted); font-size: 0.95rem; }
 .dp-sheet ol { padding-left: 1.4rem; }
 .dp-sheet li { margin: 0.45rem 0; line-height: 1.55; }
 .dp-sheet-source { font-size: 0.82rem; }
+.dp-sheet-group > h2 { margin-top: 2.5rem; }
+.dp-sheet-group > h2:focus { outline: none; }
+.dp-sheet-note { font-size: 0.95rem; border-left: 2px solid var(--line); padding-left: 0.65rem; }
+.dp-sheet-links, .dp-links, .dp-contents ul { list-style: none; padding: 0; margin: 0.5rem 0 1rem; }
+.dp-sheet-links a, .dp-links a, .dp-contents a { display: inline-flex; align-items: center; min-height: 44px; }
+.dp-links-top { margin: -0.75rem 0 1.5rem; }
+.dp-ladder { margin: 0.75rem 0 1rem; padding: 0.9rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.dp-ladder-h { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem; }
+.dp-ladder ol { padding-left: 1.4rem; margin: 0; }
+.dp-ladder li { margin: 0.6rem 0; }
+.dp-ladder-who { font-weight: 600; color: var(--pine); margin-right: 0.5rem; }
+.dp-ladder-text { font-family: var(--serif); font-size: 1.05rem; }
+.dp-ladder-cue { display: block; font-style: italic; color: var(--muted); font-size: 0.92rem; }
+.dp-ladder-cue:lang(zh) { font-style: normal; }
+/* The longer path on /practice */
+.dp-path { margin: 2.5rem 0 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.dp-path-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1.25rem; }
+.dp-path-item h3 { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; margin: 0 0 0.3rem; }
+.dp-path-item p { margin: 0 0 0.45rem; }
+/* When practice is hard: /practice/inner-game */
+.ig-fieldset { border: 0; padding: 0; margin: 0.75rem 0 1rem; min-width: 0; }
+.ig-fieldset legend { font-weight: 500; margin-bottom: 0.25rem; }
+.ig-text { display: block; width: 100%; max-width: 28rem; margin: 0.3rem 0 0; }
+.ig-kind { font-family: var(--serif); font-size: 1.1rem; border-left: 3px solid var(--pine); padding: 0.1rem 0 0.1rem 0.8rem; }
+.ig-reply { margin: 0.25rem 0 0; }
+.ig-chosen { font-family: var(--serif); font-size: 1.15rem; border-left: 3px solid var(--pine); padding: 0.2rem 0 0.2rem 0.9rem; white-space: pre-wrap; }
+.ig-care { margin-top: 2rem; font-size: 0.95rem; }
+/* Bring this to supervision: /practice/supervision */
+.sv-sheet, .sv-supervisors { margin: 1.5rem 0; }
+.sv-field h3, .sv-point h3 { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; margin: 1.25rem 0 0.3rem; }
+.sv-prompt { margin: 0 0 0.3rem; }
+.sv-note { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.3rem; }
+.sv-box { border: 1px solid #8b9794; border-radius: 6px; min-height: 6.5rem; margin: 0.4rem 0 0.75rem; }
+.sv-boundary { font-size: 0.95rem; border-left: 2px solid var(--line); padding-left: 0.65rem; margin-top: 1.5rem; }
+.sv-supervisors { padding-top: 1rem; border-top: 1px solid var(--line); }
+.sv-point p { margin: 0 0 0.4rem; }
+.sv-agenda { padding-left: 1.2rem; }
+.sv-agenda li { margin: 0.35rem 0; }
 @media print {
   .dp-sheet { break-inside: avoid; border-top-color: #000; }
   .dp-sheets .lede { margin-bottom: 0.5rem; }
+  .dp-ladder { border-color: #000; }
+  .sv-field { break-inside: avoid; }
+  .sv-box { min-height: 4.5cm; border-color: #000; }
+  .sv-supervisors { break-before: page; border-top: 0; }
 }

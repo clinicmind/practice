@@ -48,7 +48,7 @@ export function LogPage() {
         {entries.length > 0 && <p className="dp-rhythm-days">{r.days(practiceDays(entries))}</p>}
         <p className="muted dp-rhythm-source">{r.source}</p>
       </section>
-      <p><Link to="/practice">{l.toGuide}</Link> · <Link to="/practice/worksheets">{s.deliberate.worksheets.guideLink}</Link></p>
+      <p><Link to="/practice">{l.toGuide}</Link> · <Link to="/practice/worksheets">{s.deliberate.worksheets.guideLink}</Link> · <Link to="/practice/inner-game">{s.deliberate.innerGame.guideLink}</Link></p>
     </div>
   );
 }

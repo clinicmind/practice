@@ -183,6 +183,59 @@ for (const [loc, s] of Object.entries(LOCALES)) {
         await page.pdf({ path: `${SHOTS}/${loc}-${vp}-17-worksheets.pdf` }).catch(() => undefined);
         await page.emulateMedia({ media: 'screen' });
       });
+
+      test('third round: the longer path, the new worksheets, the inner game and the supervision sheet', async ({ page }) => {
+        const d = s.deliberate;
+        await page.goto('/practice');
+        const path = page.getByRole('region', { name: d.guide.pathHeading });
+        await expect(path.getByRole('heading', { level: 3 })).toHaveCount(d.guide.path.length);
+        await path.scrollIntoViewIfNeeded();
+        await shot(page, `${loc}-${vp}-18-guide-path`);
+
+        await page.goto('/practice/worksheets');
+        await expect(page.getByRole('heading', { level: 3 })).toHaveCount(d.worksheets.groups.flatMap((g) => g.sheets).length);
+        const contents = page.getByRole('navigation', { name: d.worksheets.contents });
+        await contents.getByRole('link', { name: d.worksheets.groups[2].title }).click();
+        await expect(page.getByRole('heading', { level: 2, name: d.worksheets.groups[2].title })).toBeFocused();
+        await shot(page, `${loc}-${vp}-19-worksheets-all`);
+        await page.emulateMedia({ media: 'print' });
+        await expect(contents).toBeHidden();
+        await page.emulateMedia({ media: 'screen' });
+
+        const g = d.innerGame;
+        await page.goto('/practice');
+        await page.getByRole('link', { name: g.guideLink }).click();
+        await expect(page.getByRole('heading', { level: 1, name: g.heading })).toBeVisible();
+        await page.getByRole('checkbox', { name: g.notice.options[0] }).check();
+        await shot(page, `${loc}-${vp}-20-inner-notice`);
+        await page.getByRole('button', { name: g.next }).click();
+        await expect(page.getByRole('heading', { level: 2, name: g.name.title })).toBeFocused();
+        await page.getByRole('radio', { name: g.name.options.must.label }).check();
+        await expect(page.getByText(g.name.options.must.reply)).toBeVisible();
+        await shot(page, `${loc}-${vp}-21-inner-name`);
+        await page.getByRole('button', { name: g.next }).click();
+        await expect(page.getByRole('heading', { level: 2, name: g.step.title })).toBeFocused();
+        await page.getByRole('radio', { name: g.step.options[1].label }).check();
+        await page.getByRole('button', { name: g.finish }).click();
+        await expect(page.getByRole('heading', { level: 2, name: g.done.heading })).toBeFocused();
+        await shot(page, `${loc}-${vp}-22-inner-done`);
+        await page.getByRole('link', { name: g.done.go }).click();
+        await expect(page).toHaveURL(/\/practice\/warmup$/);
+        // Nothing from the exercise is kept on the device.
+        expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain(g.step.options[1].label);
+
+        const v = d.supervision;
+        await page.goto('/practice');
+        await page.getByRole('link', { name: v.guideLink }).click();
+        await expect(page.getByRole('heading', { level: 1, name: v.heading })).toBeVisible();
+        await expect(page.getByRole('heading', { level: 2, name: v.supervisorHeading })).toBeVisible();
+        await shot(page, `${loc}-${vp}-23-supervision`);
+        await page.emulateMedia({ media: 'print' });
+        await expect(page.getByRole('button', { name: v.print })).toBeHidden();
+        await expect(page.locator('.sv-box').first()).toBeVisible();
+        await page.pdf({ path: `${SHOTS}/${loc}-${vp}-24-supervision.pdf` }).catch(() => undefined);
+        await page.emulateMedia({ media: 'screen' });
+      });
     });
   }
 }

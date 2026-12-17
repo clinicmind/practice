@@ -97,7 +97,8 @@ describe('the practice pages', () => {
   test('the guide explains six ideas and says how strong the evidence is', async () => {
     await mount('/practice', true);
     expect(await screen.findByRole('heading', { level: 1, name: d.guide.heading })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(d.guide.ideas.length);
+    const ideas = document.querySelector('.dp-ideas') as HTMLElement;
+    expect(within(ideas).getAllByRole('heading', { level: 2 })).toHaveLength(d.guide.ideas.length);
     expect(d.guide.ideas).toHaveLength(6);
     for (const idea of d.guide.ideas) expect(screen.getByText(idea.evidence)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: d.guide.toLog })).toHaveAttribute('href', '/practice/log');
