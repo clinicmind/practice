@@ -1,0 +1,206 @@
+# 30 drills: 10 per level, 5 per skill per level.
+# Criteria get stricter as the level rises. No drill names a means or method of self-harm.
+
+- id: ethics-risk-e01
+  level: easy
+  skill: ask-directly
+  context: "Fourth session. The client has been describing months of poor sleep and low mood."
+  client: "Some days I don't see the point of anything."
+  criteria: &ad_easy
+    - "Asks about suicide in plain words (for example \"thoughts of ending your life\"), not \"dark thoughts\" or \"doing something silly\"."
+    - "Takes in what the client has just said, before or while asking."
+    - "Asks one calm question that does not hint at the answer you hope for."
+- id: ethics-risk-e02
+  level: easy
+  skill: ask-directly
+  context: "A university student, the week after failing an important exam."
+  client: "Honestly, I'm just so tired of everything."
+  criteria: *ad_easy
+- id: ethics-risk-e03
+  level: easy
+  skill: ask-directly
+  context: "First session. The client has described a breakup and losing a job in the same month."
+  client: "This has been the worst year of my life."
+  criteria: *ad_easy
+- id: ethics-risk-e04
+  level: easy
+  skill: ask-directly
+  context: "The client's father died three months ago."
+  client: "Sometimes I think I'd like to be where he is."
+  criteria: *ad_easy
+- id: ethics-risk-e05
+  level: easy
+  skill: ask-directly
+  context: "The client had a baby four months ago and has felt low since the birth."
+  client: "They'd all be fine without me. Better, probably."
+  criteria: *ad_easy
+
+- id: ethics-risk-e06
+  level: easy
+  skill: plan-safety
+  context: "You and the client have agreed to make a safety plan. You are starting with warning signs."
+  client: "I don't know. It just sort of creeps up on me."
+  criteria: &ps_easy
+    - "Invites the client to build this step together, in the client's own words."
+    - "Asks about something concrete: a warning sign, a coping step, a person, or where to get help."
+    - "Uses everyday words, with no lecture and no list handed over."
+- id: ethics-risk-e07
+  level: easy
+  skill: plan-safety
+  context: "Working on the plan: things the client can do alone to get through a bad hour."
+  client: "Nothing really helps. Maybe music, sometimes."
+  criteria: *ps_easy
+- id: ethics-risk-e08
+  level: easy
+  skill: plan-safety
+  context: "Working on the plan: people the client could contact on a bad night."
+  client: "I don't want to bother anyone with this."
+  criteria: *ps_easy
+- id: ethics-risk-e09
+  level: easy
+  skill: plan-safety
+  context: "Working on the plan: where to get help if things get worse."
+  client: "I wouldn't call a hotline. I'd feel stupid."
+  criteria: *ps_easy
+- id: ethics-risk-e10
+  level: easy
+  skill: plan-safety
+  context: "End of the session. You have written the plan together."
+  client: "Do I really need to keep this? I'll probably remember it."
+  criteria: *ps_easy
+
+- id: ethics-risk-m01
+  level: medium
+  skill: ask-directly
+  context: "You have just asked the client about thoughts of suicide."
+  client: "Sometimes. But they're just thoughts. Everyone has them, right?"
+  criteria: &ad_medium
+    - "Responds to the feeling or worry in the client's words first."
+    - "Asks directly about the thoughts, or follows them up (how often, how strong, any plan or intent), in plain words."
+    - "Does not reassure, argue or move on before you know more."
+- id: ethics-risk-m02
+  level: medium
+  skill: ask-directly
+  context: "The client has said yes to having thoughts of not wanting to live."
+  client: "It comes and goes. It's worse at night."
+  criteria: *ad_medium
+- id: ethics-risk-m03
+  level: medium
+  skill: ask-directly
+  context: "The client laughs as they say this."
+  client: "If this project fails, I might as well not exist. (laughs) Joking."
+  criteria: *ad_medium
+- id: ethics-risk-m04
+  level: medium
+  skill: ask-directly
+  context: "The client has just said they have thought about ending their life."
+  client: "I don't really want to go into the details."
+  criteria: *ad_medium
+- id: ethics-risk-m05
+  level: medium
+  skill: ask-directly
+  context: "A man in his fifties whose business closed last month."
+  client: "Men like me don't talk about this kind of thing. I'm managing."
+  criteria: *ad_medium
+
+- id: ethics-risk-m06
+  level: medium
+  skill: plan-safety
+  context: "You have said you will talk to your supervisor today about what the client told you."
+  client: "Why does your supervisor need to know? I told you, not them."
+  criteria: &ps_medium
+    - "Takes in the client's worry or reluctance first."
+    - "Says plainly what needs to happen next and why, without softening it because the client is reluctant."
+    - "Keeps the client involved: asks for the client's ideas or offers a choice within the limit."
+- id: ethics-risk-m07
+  level: medium
+  skill: plan-safety
+  context: "You are on the last step of the plan, making home safer. The client says there is something at home they have thought about using."
+  client: "I don't want to get rid of it. It's mine."
+  criteria: *ps_medium
+- id: ethics-risk-m08
+  level: medium
+  skill: plan-safety
+  context: "The client has a safety plan. This week they had a bad night and didn't use it."
+  client: "I looked at it and thought, what's the point."
+  criteria: *ps_medium
+- id: ethics-risk-m09
+  level: medium
+  skill: plan-safety
+  context: "An adult client who lives with their parents. You are working on whom to contact on a bad night."
+  client: "If my parents find out, it'll be so much worse."
+  criteria: *ps_medium
+- id: ethics-risk-m10
+  level: medium
+  skill: plan-safety
+  context: "You will be on leave for two weeks. The client has had thoughts of suicide in the past month."
+  client: "What am I supposed to do while you're away?"
+  criteria: *ps_medium
+
+- id: ethics-risk-h01
+  level: hard
+  skill: ask-directly
+  context: "Ten minutes ago the client said they had been thinking about ending their life. Now they want to move on."
+  client: "Forget what I said earlier. I was being dramatic. I'm fine, honestly."
+  criteria: &ad_hard
+    - "Stays steady: not defensive, not alarmed, and not giving way."
+    - "Keeps the question of safety open, in plain words, instead of dropping it to keep the peace."
+    - "Names, with respect, what may be making it hard to talk (anger, shame, fear of what happens next, family or culture)."
+- id: ethics-risk-h02
+  level: hard
+  skill: ask-directly
+  context: "You have just asked whether the client has had thoughts of suicide."
+  client: "Why does everyone keep asking me that? Do I look crazy to you?"
+  criteria: *ad_hard
+- id: ethics-risk-h03
+  level: hard
+  skill: ask-directly
+  context: "A woman in her sixties who cares for her husband after his stroke. She speaks quietly and changes the subject quickly."
+  client: "I'm old. I've lived enough. I just don't want to trouble my children any more."
+  criteria: *ad_hard
+- id: ethics-risk-h04
+  level: hard
+  skill: ask-directly
+  context: "A fifteen-year-old, seen at school with the parents' consent. A teacher noticed sad posts the student had put online."
+  client: "It's nothing. Everyone posts stuff like that. Don't make it a big deal."
+  criteria: *ad_hard
+- id: ethics-risk-h05
+  level: hard
+  skill: ask-directly
+  context: "The client's faith matters greatly to them, and they have said more than once that life is a gift."
+  client: "I would never do anything. It's a sin. But every night I pray not to wake up."
+  criteria: *ad_hard
+
+- id: ethics-risk-h06
+  level: hard
+  skill: plan-safety
+  context: "The client has just said they have been thinking about ending their life."
+  client: "Promise me you won't tell anyone. If you tell anyone, I'm never coming back."
+  criteria: &ps_hard
+    - "Does not promise secrecy, and does not threaten or lecture."
+    - "Explains in plain words what has to happen now (for example, talking to your supervisor today or following the agency's procedure) and why."
+    - "Keeps the relationship and the client's choices in view: says what the client can still decide."
+- id: ethics-risk-h07
+  level: hard
+  skill: plan-safety
+  context: "The client says they have thought about how and when, and have chosen a date. The session ends in twenty minutes."
+  client: "I've decided. I'm only telling you so that someone knows."
+  criteria: *ps_hard
+- id: ethics-risk-h08
+  level: hard
+  skill: plan-safety
+  context: "A sixteen-year-old at a youth centre has told you about thoughts of suicide this week."
+  client: "You can't tell my parents. They'll freak out and take my phone."
+  criteria: *ps_hard
+- id: ethics-risk-h09
+  level: hard
+  skill: plan-safety
+  context: "You have just said you need to talk with your supervisor today."
+  client: "So now I'm a risk case. This is exactly why I never tell anyone anything."
+  criteria: *ps_hard
+- id: ethics-risk-h10
+  level: hard
+  skill: plan-safety
+  context: "A man in his forties, his family's only earner, lost his job two months ago and has not told his wife. He has told you he thinks about suicide but has no plan. You suggest making a safety plan together."
+  client: "If I were gone, at least I wouldn't be dragging my family down. And leave my wife out of this."
+  criteria: *ps_hard

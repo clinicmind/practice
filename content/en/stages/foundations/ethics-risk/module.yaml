@@ -1,0 +1,16 @@
+slug: ethics-risk
+version: 1.0.0
+title: "When a client speaks of not wanting to live"
+intro: "A client who says she wishes she wouldn't wake up is trusting you with something she may never have said aloud. What she needs first is not a procedure but a steady person who can hear it, ask about it in plain words, and stay. In this module you follow client M through two sessions after a setback at work: a sentence about everyone being better off without her, a request to tell no one, a plan made together, and a session she doesn't come to. Then you practise two skills: asking directly about suicide, and building safety with the client rather than for her. Nothing here describes a method of self-harm. If the subject touches your own life, pause, and talk to someone you trust or to your supervisor."
+skills:
+  - ask-directly
+  - plan-safety
+reflection_prompts:
+  - id: ethics-risk-r1
+    text: "When M said everyone would have an easier time if she wasn't around, what happened in you before you answered: in your body, in your thoughts? Did you feel a pull to reassure her, change the subject, or soften the question?"
+  - id: ethics-risk-r2
+    text: "Which words about suicide are hardest for you to say aloud, in English and in Cantonese? Say this module's question aloud three times. What changes the third time?"
+  - id: ethics-risk-r3
+    text: "A promise of secrecy, quick reassurance, handing the client to someone else: when you are anxious about a client's safety, which are you most likely to reach for? What might it cost the client?"
+  - id: ethics-risk-r4
+    text: "After a hard session about risk, who will you talk to, besides your supervisor? What helps you put the day down, so that you can be fully present for the next client?"
