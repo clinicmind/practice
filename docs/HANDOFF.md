@@ -16,7 +16,7 @@
 
 **2026-12-16 第三輪（同一功能分支，未合併）**：`e2e/person-centred.spec.ts` 每張截圖都跑 axe 和手機 44px 目標檢查，找到並修好三個問題（序章「離開序章」、暖身「跳過暖身」在手機太小；「停十秒」標題跳級）。轉移評估草稿（A／B 兩版各 8 個情境、量表、盲評程序）在擁有人的 Claude Doc，不在 repo，以免學生看到題目；設計摘要見 `docs/design/2026-12-15-person-centred.md` 最後一節。
 
-**2026-12-17 刻意練習第四輪：Rousmaniere 全書的實作內容（分支 `claude/pcp-dp-book`，從 `claude/person-centred-prologue` 開出，未合併；同一個開關 `VITE_PRACTICE_DELIBERATE`，正式網站不變）**：練習單 `/practice/worksheets` 改為四組八張（看／聽／感覺拆開、耐力階梯用虛構個案 M、R、J 的句子、檢視自己的每一步、看專家錄影要有准許、練某個取向並連到 EFT／DBT 階段）；新頁 `/practice/inner-game`「練習很難的時候」（三步，什麼都不存）；新頁 `/practice/supervision`「帶去督導」（可列印的單＋給督導的八點，督導班別頁有連結）；`/practice` 加「更長的路」五點，證據強弱照舊標示。細節、要審的文字和未核對的引用：`docs/design/2026-12-15-person-centred.md`「刻意練習」第四輪。e2e 新測試只在 GitHub Actions 跑，本機沒跑。
+**2026-12-17 刻意練習第四輪：Rousmaniere 全書的實作內容（分支 `claude/pcp-dp-book`，從 `claude/person-centred-prologue` 開出，未合併；同一個開關 `VITE_PRACTICE_DELIBERATE`，正式網站不變）**：練習單 `/practice/worksheets` 改為四組八張（看／聽／感覺拆開、耐力階梯用虛構個案 M、R、J 的句子、檢視自己的每一步、看專家錄影要有准許、練某個取向並連到 EFT／DBT 階段）；新頁 `/practice/inner-game`「練習很難的時候」（三步，什麼都不存）；新頁 `/practice/supervision`「帶去督導」（可列印的單＋給督導的八點，督導班別頁有連結）；`/practice` 加「更長的路」五點，證據強弱照舊標示。細節、要審的文字和未核對的引用：`docs/design/2026-12-15-person-centred.md`「刻意練習」第四輪。e2e 新測試只在 GitHub Actions 跑，本機沒跑；`.github/workflows/e2e.yml` 只在推送到 `claude/person-centred-prologue` 時自動跑，這個分支要手動觸發（`gh workflow run e2e.yml --ref claude/pcp-dp-book`，會用 Actions 分鐘），或合併回 `claude/person-centred-prologue` 後自動跑。
 
 **同日追加**：倫理模組改放基礎階段第一個、不鎖後面（`standalone`）；序章專用音樂「晨光」（程式合成，無版權問題）；6 張插圖（Muse M-012）已收到並接上序章、首頁序章卡、`/practice`、`/practice/log` 和倫理模組小圖，等擁有人批准圖片。
 
