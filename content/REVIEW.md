@@ -134,3 +134,11 @@
 | ethics-boundaries | zh-Hant | 1.0.0 | 2026-12-17 |
 | ethics-care | en | 1.0.0 | 2026-12-17 |
 | ethics-care | zh-Hant | 1.0.0 | 2026-12-17 |
+| ethics | zh-Hans | 0.1.0 | 2026-12-17 |
+| ethics-risk | zh-Hans | 1.0.0 | 2026-12-17 |
+| ethics-judgement | zh-Hans | 1.0.0 | 2026-12-17 |
+| virtues | zh-Hans | 1.0.0 | 2026-12-17 |
+| ethics-culture | zh-Hans | 1.0.0 | 2026-12-17 |
+| ethics-records | zh-Hans | 1.0.0 | 2026-12-17 |
+| ethics-boundaries | zh-Hans | 1.0.0 | 2026-12-17 |
+| ethics-care | zh-Hans | 1.0.0 | 2026-12-17 |

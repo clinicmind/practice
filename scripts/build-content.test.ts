@@ -564,15 +564,15 @@ describe('the ethics-risk module (suicidal risk), registered for students', () =
     expect(en.standalone.slice(0, 2)).toEqual(['ethics', SLUG]);
   });
 
-  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
-    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
+  test('it is registered in REVIEW.md for en, zh-Hant and zh-Hans (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
+  test('the default build ships it reviewed and standalone in en, zh-Hant and zh-Hans, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant']) {
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
       const m = idx.modules.find((x: any) => x.slug === SLUG);
       expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
@@ -630,15 +630,15 @@ describe('the ethics-judgement module (rationalisations and moral courage), regi
     expect(en.standalone.slice(0, 3)).toEqual(['ethics', 'ethics-risk', SLUG]);
   });
 
-  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
-    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
+  test('it is registered in REVIEW.md for en, zh-Hant and zh-Hans (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
+  test('the default build ships it reviewed and standalone in en, zh-Hant and zh-Hans, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant']) {
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
       const m = idx.modules.find((x: any) => x.slug === SLUG);
       expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
@@ -714,15 +714,15 @@ describe('the virtues module (the therapist\'s virtues), registered for students
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('ethics-risk'));
   });
 
-  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
-    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
+  test('it is registered in REVIEW.md for en, zh-Hant and zh-Hans (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
+  test('the default build ships it reviewed and standalone in en, zh-Hant and zh-Hans, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant']) {
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
       const m = idx.modules.find((x: any) => x.slug === SLUG);
       expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
@@ -784,15 +784,15 @@ describe('the ethics-culture module (respect, power and culture), registered for
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('virtues'));
   });
 
-  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
-    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
+  test('it is registered in REVIEW.md for en, zh-Hant and zh-Hans (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
+  test('the default build ships it reviewed and standalone in en, zh-Hant and zh-Hans, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant']) {
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
       const m = idx.modules.find((x: any) => x.slug === SLUG);
       expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
@@ -864,15 +864,15 @@ describe('the ethics-records module (records, reports and confidentiality), regi
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('virtues'));
   });
 
-  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
-    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
+  test('it is registered in REVIEW.md for en, zh-Hant and zh-Hans (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
+  test('the default build ships it reviewed and standalone in en, zh-Hant and zh-Hans, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant']) {
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
       const m = idx.modules.find((x: any) => x.slug === SLUG);
       expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
@@ -962,15 +962,15 @@ describe('the ethics-boundaries module (boundaries, screens and attraction), reg
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('ethics-records'));
   });
 
-  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
-    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
+  test('it is registered in REVIEW.md for en, zh-Hant and zh-Hans (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
+  test('the default build ships it reviewed and standalone in en, zh-Hant and zh-Hans, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant']) {
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
       const m = idx.modules.find((x: any) => x.slug === SLUG);
       expect(m, loc).toMatchObject({ reviewed: true, standalone: true });
@@ -1104,15 +1104,15 @@ describe('the ethics-care module (caring for yourself and your workplace), regis
     expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('ethics-records'));
   });
 
-  test('it is registered in REVIEW.md for en and zh-Hant (owner approved and opened it to students, 2026-12-17)', () => {
-    for (const loc of ['en', 'zh-Hant']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
+  test('it is registered in REVIEW.md for en, zh-Hant and zh-Hans (owner approved and opened it to students, 2026-12-17)', () => {
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) expect(new RegExp(`^\|\s*${SLUG}\s*\|\s*${loc}\s*\|`, 'm').test(reviewRows), loc).toBe(true);
   });
 
-  test('the default build ships it reviewed and standalone in en and zh-Hant, students see it, and the main course still opens', async () => {
+  test('the default build ships it reviewed and standalone in en, zh-Hant and zh-Hans, students see it, and the main course still opens', async () => {
     const { reviewedPrefix } = await import('../src/progress/rules');
     const out = mkdtempSync(join(tmpdir(), 'real-'));
-    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
-    for (const loc of ['en', 'zh-Hant']) {
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
       const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
       const m = idx.modules.find((x: any) => x.slug === SLUG);
       expect(m, loc).toMatchObject({ reviewed: true, standalone: true });

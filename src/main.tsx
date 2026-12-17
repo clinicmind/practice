@@ -36,7 +36,7 @@ const prologueEnabled = prologueFlag(import.meta.env);
 const deliberateEnabled = deliberateFlag(import.meta.env);
 // The case formulation and treatment planning studio is on unless the build sets VITE_PRACTICE_STUDIO=false (owner, 2026-12-17).
 const studioEnabled = studioFlag(import.meta.env);
-// Growth (practice map, rhythm, points, check-ins, badges) is off unless the build sets VITE_PRACTICE_GROWTH=true exactly.
+// Growth (practice map, rhythm, points, check-ins, badges) is on unless the build sets VITE_PRACTICE_GROWTH=false (owner, 2026-12-17).
 const growthEnabled = growthFlag(import.meta.env);
 
 async function start() {

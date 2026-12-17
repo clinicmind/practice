@@ -46,8 +46,8 @@ const toEnd = async (user: ReturnType<typeof userEvent.setup>) => {
 };
 const growthKeys = () => [...storage.m.keys(), ...Object.keys(localStorage)].filter((x) => x.startsWith(GROWTH_PREFIX));
 
-describe('growthFlag: off unless the build says exactly "true"', () => {
-  test.each([[{}, false], [{ VITE_PRACTICE_GROWTH: 'false' }, false], [{ VITE_PRACTICE_GROWTH: '1' }, false], [{ VITE_PRACTICE_GROWTH: 'TRUE' }, false], [{ VITE_PRACTICE_GROWTH: 'true' }, true]])('%j', (env, want) => expect(growthFlag(env)).toBe(want));
+describe('growthFlag: on unless the build says "false" (owner opened it to students 2026-12-17)', () => {
+  test.each([[{}, true], [{ VITE_PRACTICE_GROWTH: 'false' }, false], [{ VITE_PRACTICE_GROWTH: '1' }, true], [{ VITE_PRACTICE_GROWTH: 'TRUE' }, true], [{ VITE_PRACTICE_GROWTH: 'true' }, true]])('%j', (env, want) => expect(growthFlag(env)).toBe(want));
 });
 
 describe('with the switch off (what students get today)', () => {

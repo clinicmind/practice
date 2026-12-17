@@ -55,7 +55,7 @@ const StudioIndexPage = STUDIO_IN_BUILD ? lazy(() => import('./studio/StudioInde
 const StudioCasePage = STUDIO_IN_BUILD ? lazy(() => import('./studio/StudioCasePage').then((m) => ({ default: m.StudioCasePage }))) : null;
 // Growth (practice map, rhythm, points, check-ins, badges): the two pages load when opened. With VITE_PRACTICE_GROWTH
 // not "true" this is a build-time `false`, so neither page is shipped.
-const GROWTH_IN_BUILD: boolean = import.meta.env.VITE_PRACTICE_GROWTH === 'true' || import.meta.env.MODE === 'test';
+const GROWTH_IN_BUILD: boolean = import.meta.env.VITE_PRACTICE_GROWTH !== 'false' || import.meta.env.MODE === 'test';
 const GrowthPage = GROWTH_IN_BUILD ? lazy(() => import('./growth/GrowthPage').then((m) => ({ default: m.GrowthPage }))) : null;
 const CheckInPage = GROWTH_IN_BUILD ? lazy(() => import('./growth/CheckInPage').then((m) => ({ default: m.CheckInPage }))) : null;
 const StudentPage = lazy(() => import('./routes/supervisor/StudentPage').then((m) => ({ default: m.StudentPage })));
