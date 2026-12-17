@@ -949,3 +949,143 @@ describe('the ethics-records module (records, reports and confidentiality), writ
     expect(text).not.toMatch(/論盡|All About Macau/i);
   });
 });
+
+describe('the ethics-boundaries module (boundaries, screens and attraction), written but not registered', () => {
+  const CONTENT = join(__dirname, '..', 'content');
+  const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
+  const SLUG = 'ethics-boundaries';
+  const dir = (loc: string) => join(CONTENT, loc, 'stages', 'foundations', SLUG);
+  const textOf = (loc: string) => readdirSync(dir(loc)).map((f) => readFileSync(join(dir(loc), f), 'utf8')).join('\n');
+  const moduleText = () => ['en', 'zh-Hant'].map(textOf).join('\n');
+
+  test('both stage.yaml files list it after ethics-records and before intake; English marks it standalone after ethics-records', () => {
+    for (const loc of ['en', 'zh-Hant']) {
+      const st = parse(readFileSync(join(CONTENT, loc, 'stages', 'foundations', 'stage.yaml'), 'utf8'));
+      const i = st.modules.indexOf(SLUG);
+      expect(i, loc).toBeGreaterThan(st.modules.indexOf('ethics-records'));
+      expect(i, loc).toBeLessThan(st.modules.indexOf('intake'));
+    }
+    const en = parse(readFileSync(join(CONTENT, 'en', 'stages', 'foundations', 'stage.yaml'), 'utf8'));
+    expect(en.standalone).toContain(SLUG);
+    expect(en.standalone.indexOf(SLUG)).toBeGreaterThan(en.standalone.indexOf('ethics-records'));
+  });
+
+  test('it is not registered in REVIEW.md (owner review first)', () => {
+    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  });
+
+  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+    const { reviewedPrefix } = await import('../src/progress/rules');
+    const out = mkdtempSync(join(tmpdir(), 'real-'));
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+      const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
+      expect(idx.modules.find((x: any) => x.slug === SLUG), loc).toMatchObject({ reviewed: false, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
+      const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
+      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
+      expect(shown).toEqual(without);
+      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain('intake');
+    }
+  });
+
+  test('authoring preview: valid in both languages, 2 sessions, 4-6 decision points, 30 drills (5 per skill per level), 3-4 reflections', async () => {
+    const out = mkdtempSync(join(tmpdir(), 'real-'));
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale, includeUnreviewed: true });
+    for (const loc of ['en', 'zh-Hant']) {
+      const mod = JSON.parse(readFileSync(join(out, loc, 'foundations', SLUG, 'module.json'), 'utf8'));
+      expect(mod.meta.version).toBe('1.0.0');
+      expect(mod.meta.skills).toEqual(['boundary-with-warmth', 'bring-it-to-supervision']);
+      expect(mod.meta.reflection_prompts.length).toBeGreaterThanOrEqual(3);
+      expect(mod.meta.reflection_prompts.length).toBeLessThanOrEqual(4);
+      expect(mod.sessions).toHaveLength(2);
+      const decisions = mod.sessions.flatMap((s: any) => s.turns.filter((t: any) => 'type' in t));
+      expect(decisions.length).toBeGreaterThanOrEqual(4);
+      expect(decisions.length).toBeLessThanOrEqual(6);
+      expect(decisions.some((d: any) => d.type === 'free')).toBe(true);
+      expect(decisions.some((d: any) => d.type === 'choice')).toBe(true);
+      expect(mod.drills).toHaveLength(30);
+      for (const level of ['easy', 'medium', 'hard']) {
+        for (const skill of mod.meta.skills) expect(mod.drills.filter((d: any) => d.level === level && d.skill === skill)).toHaveLength(5);
+      }
+      expect(Object.keys(JSON.parse(readFileSync(join(out, loc, 'foundations', SLUG, 'models.json'), 'utf8')))).toHaveLength(30);
+    }
+  });
+
+  test('its sessions use numbers no other walkthrough uses, so the course timelines never clash', () => {
+    const stages = join(CONTENT, 'en', 'stages');
+    const numbers = (file: string) =>
+      [...readFileSync(file, 'utf8').matchAll(/^\s*title:\s*"?Session (\d+)/gm)].map((m) => Number(m[1]));
+    const others = new Set<number>();
+    for (const st of readdirSync(stages, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+      for (const m of readdirSync(join(stages, st.name), { withFileTypes: true }).filter((d) => d.isDirectory())) {
+        if (m.name === SLUG) continue;
+        const f = join(stages, st.name, m.name, 'walkthrough.yaml');
+        if (existsSync(f)) for (const n of numbers(f)) others.add(n);
+      }
+    }
+    const mine = numbers(join(dir('en'), 'walkthrough.yaml'));
+    expect(mine).toHaveLength(2);
+    for (const n of mine) expect(others.has(n), `session ${n}`).toBe(false);
+  });
+
+  test('every drill says who is speaking: a client, a supervisor, or your own thought', () => {
+    const WHO = {
+      en: /\b(client|supervisor|you|yourself)\b/i,
+      'zh-Hant': /個案|督導|你/,
+    } as const;
+    const SAYS = {
+      en: /\b(says|asks|tells|writes|think|thinks|replies)\b/i,
+      'zh-Hant': /說|問|寫|想|回覆|告訴/,
+    } as const;
+    for (const loc of ['en', 'zh-Hant'] as const) {
+      const drills = parse(readFileSync(join(dir(loc), 'drills.yaml'), 'utf8'));
+      for (const d of drills) {
+        expect(WHO[loc].test(d.context), `${loc} ${d.id}: who`).toBe(true);
+        expect(SAYS[loc].test(d.context), `${loc} ${d.id}: says`).toBe(true);
+      }
+      // The supervision drills are never a client's line: the context names the supervisor or your own thought.
+      for (const d of drills.filter((x: any) => x.skill === 'bring-it-to-supervision')) {
+        const self = loc === 'en' ? /\b(supervisor|yourself|you think|you hear yourself)\b/i : /督導|你心想|你對自己說|你聽到自己/;
+        expect(self.test(d.context), `${loc} ${d.id}: supervisor or own thought`).toBe(true);
+      }
+    }
+  });
+
+  test('attraction is named as normal, acting on it as never acceptable, and the move as supervision; nothing sexualised', () => {
+    const en = parse(readFileSync(join(dir('en'), 'module.yaml'), 'utf8')).intro;
+    const zh = parse(readFileSync(join(dir('zh-Hant'), 'module.yaml'), 'utf8')).intro;
+    expect(en).toMatch(/attraction/i);
+    expect(en).toMatch(/never/i);
+    expect(en).toMatch(/supervis/i);
+    expect(zh).toMatch(/吸引/);
+    expect(zh).toMatch(/絕不|永遠不/);
+    expect(zh).toMatch(/督導/);
+    expect(textOf('en').match(/\b(sex|sexual(ly)?|sexy|erotic|kiss(es|ed|ing)?|naked|aroused|arousal|flirt(ing|s|ed)?|dating|romance|romantic|bed|bedroom)\b/i)?.[0]).toBeUndefined();
+    expect(textOf('zh-Hant').match(/性(吸引|關係|行為|幻想|慾|感)|親吻|接吻|裸|情慾|色情|調情|約會|拍拖|浪漫|床/)?.[0]).toBeUndefined();
+  });
+
+  test('nothing involves a minor: no age under 18, no school-age clients', () => {
+    for (const loc of ['en', 'zh-Hant'] as const) {
+      const text = textOf(loc);
+      const ages = [...text.matchAll(/(\d+)(?:-year-old| years old|\s*歲)/g)].map((m) => Number(m[1]));
+      for (const a of ages) expect(a, `${loc} age ${a}`).toBeGreaterThanOrEqual(18);
+    }
+    expect(textOf('en').match(/\b(teen(ager)?s?|adolescents?|minors?|schoolgirls?|schoolboys?|pupils?)\b/i)?.[0]).toBeUndefined();
+    expect(textOf('zh-Hant').match(/未成年|青少年|中學生|小學生|少女|少年/)?.[0]).toBeUndefined();
+  });
+
+  test('names no diagnosis, medication or copyrighted scale', async () => {
+    const { findForbiddenTerms } = await import('./review-precheck');
+    expect(findForbiddenTerms(moduleText()).map((t) => t.term)).toEqual([]);
+  });
+
+  test("cites only the Macau laws in the owner's law notes (07-澳門法規條文整理.md), and never the outlet the owner asked us not to cite", () => {
+    const text = moduleText();
+    const cited = new Set([...text.matchAll(/(?:Law|第)\s*(\d+\/\d+)/g)].map((m) => m[1]));
+    for (const law of cited) expect(['8/2005', '2/2016', '18/2020', '32/2021'], law).toContain(law);
+    expect(cited.size).toBeGreaterThan(0);
+    expect(text).not.toMatch(/論盡|All About Macau/i);
+  });
+});
