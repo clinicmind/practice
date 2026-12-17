@@ -6,6 +6,7 @@ modules:
   - ethics-judgement
   - virtues
   - ethics-culture
+  - ethics-records
   - intake
   - alliance
   - assessment

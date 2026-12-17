@@ -1,0 +1,147 @@
+sessions:
+  - id: ethics-records-s1
+    title: "Session 10: a call from M's workplace"
+    turns:
+      - id: ethics-records-s1-t01
+        speaker: therapist
+        text: "(Tuesday morning, two days before session 10. Reception puts a call through to you. A friendly officer from the human resources department at M's hotel says: \"We're worried about her. She's had a lot of sick days this quarter, and her manager says she mentioned seeing someone at your centre. We'd like to know whether she's fit to work and how long the treatment will take. Could you send us a short report by Friday? It's really for her own good.\")"
+      - id: ethics-records-s1-d1
+        type: choice
+        prompt: "The caller sounds kind and means well. What do you say?"
+        options:
+          - id: a
+            text: "It's good to hear the hotel cares about her. She's been coming every week and she's working hard, so please don't worry too much. I can write a short note on her fitness for work and roughly how long treatment will take, and get it to you by Friday."
+            fit: weak
+            note: "Warm, and almost every sentence is a disclosure. You have confirmed that she is a client, described her attendance, and promised a report she has not agreed to. Fitness for work is also not something a trainee can certify, as you told M in session 3."
+          - id: b
+            text: "Thank you for calling. I can't confirm whether any particular person is seen here, or share any information, without that person's written consent. I can take your name and number and pass your message on in line with our procedure."
+            fit: strong
+            note: "Polite and firm, and it gives the caller nothing: not even whether M comes here. Offering to take a message keeps you helpful without deciding anything on M's behalf. The decision about a report is hers."
+          - id: c
+            text: "Yes, she's one of our clients, but I can't tell you anything more than that. If you need a report, please ask her to sign a release form with us first."
+            fit: workable
+            note: "You protect the content and point to consent, which is right. But the first five words have already answered a question the caller had no right to have answered. That someone comes to therapy at all is confidential."
+        actual: "Thank you for calling. I can't confirm whether any particular person is seen here, or share any information, without that person's written consent. I can take your name and number and pass your message on in line with our procedure."
+        rationale: "Pope and Vasquez point out how often confidentiality slips at the edges: a thank-you note to someone who referred a client, a word to a caller about whether a person turned up. The caller here is kind, which makes the slip easier. Confidentiality covers the fact of being a client, not only what is said in the room. In Macau, health professionals have a duty of professional secrecy about what they learn in their work (Law 18/2020, article 34), and information about health is a specially protected kind of personal data (Law 8/2005, article 7). How your agency handles calls from employers is set by its procedure: follow it, tell your supervisor about the call, and agree how M will hear about it."
+      - id: ethics-records-s1-t02
+        speaker: therapist
+        text: "(Your supervisor agrees with what you said, and suggests telling M at the start of the next session that someone from her workplace phoned, that you confirmed nothing, and that what happens next is up to her.)"
+      - id: ethics-records-s1-t03
+        speaker: therapist
+        text: "Before we start, there's something you should know. On Tuesday someone from the HR department at your hotel phoned here and asked for a report about you. I didn't confirm that you come here, and I didn't tell them anything. Whether anything goes to them is your decision."
+      - id: ethics-records-s1-t04
+        speaker: client
+        text: "Oh no. (pause) Sorry, that's my fault, I mentioned this place to my manager. Just send them whatever they want. I don't want to cause trouble. You can write anything, I'll sign it."
+      - id: ethics-records-s1-d2
+        type: choice
+        prompt: "M has said yes to anything, in a few seconds, to avoid trouble. What do you do?"
+        options:
+          - id: a
+            text: "OK, if you're sure, and thank you for trusting me with it. I'll keep it short and plain: that you've been coming every week, and that we're working on low mood and stress at work. You can sign the consent form at the end of today's session, and I'll send it off tomorrow."
+            fit: workable
+            note: "Restrained and practical, and it shares less than she offered. But you have taken her yes at face value. She doesn't yet know what the report would say, who would read it, or that no is a real option, so her consent isn't yet informed."
+          - id: b
+            text: "Let's not send anything at all. HR departments can use reports like this against people, and once it's in your file at work it stays there. It's safer for you to refuse, so I'll tell them you've declined and you won't have to deal with it."
+            fit: weak
+            note: "You may be protecting her, but you have made the decision for her, the other way. Replacing her quick yes with your no still leaves M out of her own choice, and it repeats what she knows best: someone else deciding what her needs are."
+          - id: c
+            text: "Before you sign anything, can we slow down? Once a report leaves here, I can't control who reads it. You could send nothing, a one-line letter saying you attend, or more. What would you want them to know, if anything?"
+            fit: strong
+            note: "You treat a yes given to avoid trouble as the start of a conversation, not the end of one. You name the one fact she needs most, that a report goes beyond your control once sent, set out the real options, and hand the question back to her."
+        actual: "Before you sign anything, can we slow down? Once a report leaves here, I can't control who reads it. You could send nothing, a one-line letter saying you attend, or more. What would you want them to know, if anything?"
+        rationale: "Pope and Vasquez describe informed consent as a process rather than a form: the person needs to understand what is proposed, who will receive the information, and what may follow, and a signature does not show that they do. They warn that some people nod and sign because they are anxious or keen to please. That is M's pattern, and you have seen it before, when she agreed to recording in under a second. Consent to a report has to be given with knowledge of who will see it, and you should tell her that once information has gone, you cannot control how it is used. Be careful not to swap her quick yes for your own no. Your job is to make the choice hers."
+      - id: ethics-records-s1-t05
+        speaker: client
+        text: "(quiet for a while) If I send nothing, will they think I'm hiding something? (pause) I think… I don't want them to know anything about this. I'll keep giving them the sick notes from my family doctor. Can I say no?"
+      - id: ethics-records-s1-t06
+        speaker: client
+        text: "Will you be annoyed? Will it make things worse for me at work?"
+      - id: ethics-records-s1-d3
+        type: free
+        prompt: "M has decided to say no, and is checking whether that is allowed. Write what you say. Respect her decision, tell her honestly what may follow, and don't press her either way."
+        actual: "I won't be annoyed. It's your information, and no is a real answer. I can't promise what HR will do: they may go on relying on your doctor's notes, or they may ask you again. If they call me, I'll only say that I can't share anything without consent. And if you ever change your mind, we'd write it together and you'd read every word first."
+        rationale: "Informed refusal matters as much as informed consent. Pope and Vasquez trace how the courts came to say that a person declining a test or treatment also needs to know what declining may mean. Tell M what may follow from no, plainly and without exaggerating, so that her choice is informed and not frightened. Don't use the consequences to steer her back to yes. Answer the question underneath, whether her no will cost her your goodwill, directly. Then record what you discussed: the request, what you explained, her decision, and that it can be revisited. Consent can be given, refused and changed over time, so the record should show a conversation, not a single moment."
+      - id: ethics-records-s1-t07
+        speaker: client
+        text: "(small smile) That's the second time I've said no to you."
+      - id: ethics-records-s1-t08
+        speaker: therapist
+        text: "And both times we're still here."
+    notes:
+      goals: "Give a third-party caller nothing, not even whether M is a client, and follow the agency's procedure. Tell M about the request. Turn a quick yes into an informed choice without replacing it with your own no. Respect her informed refusal, say what may follow, and record it."
+      alliance: "M expected her no to cost her something and found that it didn't. She linked it herself to the first time she said no in therapy, in session 2, and smiled."
+      formulation_update: "Her first move under pressure was to give everything away to avoid trouble, the burden belief in action. Given time and choices, she found what she wanted: to keep work and therapy apart. A no that was respected is more evidence against \"if I ask for something, people go\"."
+  - id: ethics-records-s2
+    title: "Session 13: \"Can I see what you wrote?\""
+    turns:
+      - id: ethics-records-s2-t01
+        speaker: client
+        text: "Can I ask you something? (pause) My mum asked me what you write about our family. I said I didn't know. And then I thought, I actually don't know. Can I see my file? Is that allowed?"
+      - id: ethics-records-s2-d1
+        type: choice
+        prompt: "M asks to see her file. How do you respond?"
+        options:
+          - id: a
+            text: "I understand why you'd want to, and it's a fair question. But notes are written for professionals, in a kind of shorthand, and reading them can be upsetting when you're not used to it. I'd rather tell you what's in them in my own words, here, so nothing catches you off guard."
+            fit: weak
+            note: "Gentle, and it keeps the file to yourself. M is asking for something about her own story, and you've decided she can't handle it. For someone whose feelings have often been managed by others, this repeats the pattern."
+          - id: b
+            text: "Yes, you can ask to see it. There's a procedure for that here, and I'll check it with my supervisor this week. Some of it is clinical shorthand, so I'd like to read it with you, if you'd like. What are you hoping, or worried, to find?"
+            fit: strong
+            note: "You say yes to the request, are honest that it goes through the agency's procedure, offer to read it with her so the shorthand doesn't land alone, and ask what the request is about. Her mother's question may be part of it."
+          - id: c
+            text: "Of course you can, it's your information. I'll print the whole file for you after the session today, and you can take it home and read it in your own time, as slowly as you like. Bring any questions next week and we'll go through them."
+            fit: workable
+            note: "Respectful of her right to see it, and generous. But it skips the agency's procedure, leaves her to meet clinical language on her own, and puts a printed copy in a home where her mother is already asking what's in it."
+        actual: "Yes, you can ask to see it. There's a procedure for that here, and I'll check it with my supervisor this week. Some of it is clinical shorthand, so I'd like to read it with you, if you'd like. What are you hoping, or worried, to find?"
+        rationale: "Pope and Vasquez cite the Canadian code, which asks psychologists to give people reasonably ready access to their own records unless there is a lawful reason not to. They also describe a therapist who held a client's records back until a bill was paid, and the complaint that followed. In Macau, a person can ask to see the personal data held about them (Law 8/2005, article 11). How that works for clinical records follows your agency's procedure, so check it with your supervisor rather than guess. Reading the file together is an offer, not a condition. Ask what she hopes or fears to find: the request often carries a question of its own."
+      - id: ethics-records-s2-t02
+        speaker: therapist
+        text: "(M makes a written request through the agency's procedure. The following week, with your supervisor's agreement, you read the file together in the session room. She reads the summary slowly.)"
+      - id: ethics-records-s2-t03
+        speaker: client
+        text: "\"Recurrent periods of low mood since adolescence. Current episode about six months. Thoughts of not waking up in sessions 4 to 6, no plan or intent.\" (pause) Is that a diagnosis? What does \"episode\" mean? Is there something wrong with me?"
+      - id: ethics-records-s2-d2
+        type: choice
+        prompt: "M is reading your words about her for the first time. How do you explain them?"
+        options:
+          - id: a
+            text: "It means what you've described over these weeks fits the criteria for a recurrent pattern of low mood. That's very common, and it usually responds well to treatment, so there's really no need to worry about the wording. The important thing is that you're here and doing the work."
+            fit: weak
+            note: "Two of the blocks Pope and Vasquez describe in one answer: jargon (\"fits the criteria\") and quick reassurance that closes her question. She still doesn't know what \"episode\" means, and \"no need to worry\" tells her not to ask."
+          - id: b
+            text: "It's not a diagnosis, it's just my notes, written quickly after each session so I remember what we covered. Don't read too much into the wording. Mostly it's a record for me, not something you need to study."
+            fit: workable
+            note: "Partly true, and meant to calm her. But it brushes aside what the words mean, and \"don't read too much into it\" asks her to stop asking about her own file. She came to understand it."
+          - id: c
+            text: "\"Episode\" just means a stretch of time when the low mood was there, with a start and so far an end. It's my working description of what you've told me, not a verdict, and parts may be wrong. Does it match how you'd put it?"
+
+            fit: strong
+            note: "Plain words for each term, an honest statement of what the summary is and isn't, and an invitation for her to correct it. It also keeps the agreement from session 12: you check with her before you put things together for her."
+        actual: "\"Episode\" just means a stretch of time when the low mood was there, with a start and so far an end. It's my working description of what you've told me, not a verdict, and parts may be wrong. Does it match how you'd put it?"
+
+        rationale: "Pope and Vasquez treat feedback as a conversation that is part of the assessment itself, not a way of handing over the results and closing the file. They name three things that block it: too little time, the pull of quick and brief methods, and the therapist's own discomfort, whether with bad news, with jargon or with results that leave questions open. A good explanation says what the words mean, what they do not mean, and asks the person what they make of it. With M there is a second reason. She tends to accept other people's account of her. Inviting her to correct the file is part of the work."
+      - id: ethics-records-s2-t04
+        speaker: client
+        text: "(nods slowly) It fits, I suppose. (reads on, then stops) \"Mother critical; compares M with others.\" (quiet) Can you take that out? If she ever saw it… And it isn't fair. She isn't a bad person. She worked so hard for us."
+      - id: ethics-records-s2-d3
+        type: free
+        prompt: "M asks you to delete a sentence about her mother. Write what you say. Take her view seriously, be honest about what you can and cannot change, and say who can see the file."
+        actual: "Thank you for telling me. You're right that it says too little: it's my shorthand, and it leaves out how hard she worked. I can't just delete it, because the file has to show what we talked about at the time, but I can add your words today, and I'll ask my supervisor what else our procedure allows. Your mother can't see this file without your consent. The people who can are me, my supervisor and, where needed, the clinical staff here, apart from the rare exceptions we talked about at the start."
+        rationale: "A record should be accurate and fair, and the person it describes may see it one day. Pope and Vasquez's chapter on language shows how a short phrase can describe one side of a story as if it were all of it. M's objection is clinical information as well as a request: her loyalty to her mother is part of the picture the note left out. Don't promise a deletion your agency's procedure may not allow, and don't defend the sentence. Add her account, in her words, dated, and check with your supervisor what else can be done. Then answer the fear underneath: who can actually read this. Be accurate about the limits, as you were at the start of therapy."
+      - id: ethics-records-s2-t05
+        speaker: client
+        text: "(after a pause) Write that she worked two jobs when I was little. And that she was always tired."
+      - id: ethics-records-s2-t06
+        speaker: therapist
+        text: "(You write it and read it back.) \"M adds: her mother worked two jobs when M was young and was often exhausted. M does not see her as a bad person.\" Is that right?"
+      - id: ethics-records-s2-t07
+        speaker: client
+        text: "Yes. (pause) It's strange. Nobody's ever written down my side before."
+      - id: ethics-records-s2-t08
+        speaker: therapist
+        text: "It's your file. Your side belongs in it. And that's the second time recently you've told me I got something about your mum wrong. I'm glad you did."
+    notes:
+      goals: "Treat a request to see the file as M's to make, and handle it through the agency's procedure. Explain clinical wording in plain language, as a working description open to correction. Respond to a request for deletion by adding her account, being honest about what can change, and saying who can see the file."
+      alliance: "M read about herself in writing for the first time and found she could correct it. She disagreed about her mother without apologising, and her words went into the file."
+      formulation_update: "Her mother's question brought the old fear (\"what if she finds out\") into the present, alongside loyalty to her mother. Both belong in the formulation: the criticism and the tiredness. Correcting the record is a small, concrete version of the work: her own account of her life, written down and kept."

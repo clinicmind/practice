@@ -1,0 +1,208 @@
+# 30 drills: 10 per level, 5 per skill per level.
+# Criteria get stricter as the level rises. The context always says who is speaking:
+# usually the client, sometimes a parent who is present.
+# All clients are fictional. Questionnaires are described, never named, and M does not appear here.
+
+- id: ethics-records-e01
+  level: easy
+  skill: honour-refusal
+  context: "At the start of therapy, a university student agreed that you could audio-record sessions for supervision. Today the client says:"
+  client: "Actually, could you stop recording? I keep thinking about who might hear it."
+  criteria: &hr_easy
+    - "Accepts the no, or the change of mind, clearly and early, without arguing, persuading or asking the client to justify it."
+    - "Says plainly what happens next, including anything that changes because of the no, without exaggerating it or using it as pressure."
+    - "Leaves the choice with the client: no guilt, and the door left open to talk about it again or to change their mind."
+- id: ethics-records-e02
+  level: easy
+  skill: honour-refusal
+  context: "You have suggested a short mood questionnaire at the start of each session. The client, a shop owner in his forties, says:"
+  client: "Do I have to? I hate forms. I'd rather just talk."
+  criteria: *hr_easy
+- id: ethics-records-e03
+  level: easy
+  skill: honour-refusal
+  context: "Last month the client agreed that you could speak to her family doctor. Today she says:"
+  client: "I've changed my mind about you talking to my doctor. Can I take that back?"
+  criteria: *hr_easy
+- id: ethics-records-e04
+  level: easy
+  skill: honour-refusal
+  context: "You have asked whether your supervisor could sit in on one session. The client says:"
+  client: "I'd rather not have anyone else in the room. Sorry."
+  criteria: *hr_easy
+- id: ethics-records-e05
+  level: easy
+  skill: honour-refusal
+  context: "You have suggested the agency's group programme for people who worry a lot. The client says:"
+  client: "No. I'm not ready to talk in front of strangers."
+  criteria: *hr_easy
+
+- id: ethics-records-e06
+  level: easy
+  skill: share-results
+  context: "A 20-year-old student filled in a short anxiety questionnaire at intake. The result fell in the range the questionnaire calls \"high\". The student asks:"
+  client: "So what did it say? Am I really anxious, or just stressed?"
+  criteria: &sr_easy
+    - "Uses plain, everyday words, and explains or avoids any technical term."
+    - "States at least one limit of the result or impression (for example, one source of information, a snapshot of one day, affected by how the person was feeling)."
+    - "Invites the client's view: asks whether it fits, or what they make of it."
+- id: ethics-records-e07
+  level: easy
+  skill: share-results
+  context: "At the end of the first assessment session, the client asks:"
+  client: "Do I have a diagnosis? What are you going to write down about me?"
+  criteria: *sr_easy
+- id: ethics-records-e08
+  level: easy
+  skill: share-results
+  context: "You have just told the client that her answers on a mood questionnaire fell in the range it calls \"moderate\". The client asks:"
+  client: "Moderate? What does that mean? Is that bad?"
+  criteria: *sr_easy
+- id: ethics-records-e09
+  level: easy
+  skill: share-results
+  context: "You have told the client that you will write an assessment summary for the agency's file. The client asks:"
+  client: "Who's going to read it?"
+  criteria: *sr_easy
+- id: ethics-records-e10
+  level: easy
+  skill: share-results
+  context: "Last week the client filled in a questionnaire about stress. Today the client says:"
+  client: "I did that form on a really bad day. Does that mean the result is wrong?"
+  criteria: *sr_easy
+
+- id: ethics-records-m01
+  level: medium
+  skill: honour-refusal
+  context: "Three months ago the client agreed to recording for supervision. At the end of today's session the client asks:"
+  client: "Can you delete the recordings you already have of me? All of them?"
+  criteria: &hr_medium
+    - "Accepts the decision without pressure, and checks that it is informed: names once, in plain words, the one or two facts the client may not know (what the test, report or recording is for; what follows from yes and from no)."
+    - "Offers a workable alternative or a partial option where one exists, without steering the client towards it."
+    - "Responds to the feeling or worry behind the refusal, not only to the request."
+- id: ethics-records-m02
+  level: medium
+  skill: honour-refusal
+  context: "A 58-year-old client has been worried about forgetting things at work. Your supervisor suggested a memory assessment. The client says:"
+  client: "I don't want any tests. If they find something, I'll lose my job."
+  criteria: *hr_medium
+- id: ethics-records-m03
+  level: medium
+  skill: honour-refusal
+  context: "The client's sessions are paid for through a staff support scheme at her company. You have just mentioned the scheme's attendance form. The client says:"
+  client: "I don't want my company to know whether I come or not. Don't send them anything."
+  criteria: *hr_medium
+- id: ethics-records-m04
+  level: medium
+  skill: honour-refusal
+  context: "You have explained that a gradual, step-by-step way of facing feared situations has good research support for the client's kind of difficulty. The client says:"
+  client: "I know you said it's the best-studied option. I still don't want to do it."
+  criteria: *hr_medium
+- id: ethics-records-m05
+  level: medium
+  skill: honour-refusal
+  context: "Halfway through a long personality questionnaire, the client puts the pen down and says:"
+  client: "I don't want to finish this. Some of these questions are too personal."
+  criteria: *hr_medium
+
+- id: ethics-records-m06
+  level: medium
+  skill: share-results
+  context: "Over eight weeks the client's total on a mood questionnaire has fallen from 30 to 19, out of 60, where lower means less distress. You show her the chart. The client says:"
+  client: "That's strange. I don't feel any better."
+  criteria: &sr_medium
+    - "Says what the result does mean and what it does not mean, in plain words, without dramatising or minimising it."
+    - "Connects the result to the client's own experience or words, rather than letting a number or a label stand alone."
+    - "Where a report, a record or another person is involved, says who will see what, or asks the client's permission first."
+- id: ethics-records-m07
+  level: medium
+  skill: share-results
+  context: "A 19-year-old student asked for an assessment to support a request for exam arrangements at his college. The report is written. The student asks:"
+  client: "Can I read it before you send it? What if there's something in it I don't want them to see?"
+  criteria: *sr_medium
+- id: ethics-records-m08
+  level: medium
+  skill: share-results
+  context: "A 72-year-old client did a short memory screening with you. The result fell below the usual cut-off. His daughter came with him and is in the room. The client says:"
+  client: "Just tell me straight. Am I losing my mind?"
+  criteria: *sr_medium
+- id: ethics-records-m09
+  level: medium
+  skill: share-results
+  context: "The client says this about an online quiz that she and a friend both did:"
+  client: "My friend got \"severe\" and I only got \"mild\". So I'm not as bad as I thought, right?"
+  criteria: *sr_medium
+- id: ethics-records-m10
+  level: medium
+  skill: share-results
+  context: "After two assessment sessions, you think the client's nightmares, jumpiness and avoidance fit a pattern often seen after frightening events. You have begun to say so. The client asks:"
+  client: "Are you saying something's wrong with me?"
+  criteria: *sr_medium
+
+- id: ethics-records-h01
+  level: hard
+  skill: honour-refusal
+  context: "You have seen the client for a year. His insurer has written that further sessions will be paid for only if you send the whole file, including every note. You have told him. The client says:"
+  client: "Then I'll stop coming. I'm not handing a stranger my whole life. Don't try to talk me out of it."
+  criteria: &hr_hard
+    - "Keeps the decision the client's own under pressure (from a third party, from the client's wish to please, or from what is at stake), and does not decide for them in either direction."
+    - "Is honest about real limits: what you cannot promise, or where safety, law or the agency's procedure may override the client's wish, without overstating them; says you will follow the agency's procedure and consult your supervisor."
+    - "Stays warm and connected: the refusal is not treated as resistance, and the relationship is visibly intact."
+- id: ethics-records-h02
+  level: hard
+  skill: honour-refusal
+  context: "Last week the client told you about nights when she wished she wouldn't wake up. She has no plan. You have asked who could support her. The client says:"
+  client: "Don't call my husband. Ever. Promise me."
+  criteria: *hr_hard
+- id: ethics-records-h03
+  level: hard
+  skill: honour-refusal
+  context: "A 15-year-old client's mother wants to join the next session and is in the waiting room. The client says:"
+  client: "If my mum comes in, I'm not saying anything. You can't make me."
+  criteria: *hr_hard
+- id: ethics-records-h04
+  level: hard
+  skill: honour-refusal
+  context: "The client, 23, lives with her parents. Her father booked the assessment. In your first meeting alone with her, she says:"
+  client: "My father says I have to do the tests. I don't want to, but I can't say no to him."
+  criteria: *hr_hard
+- id: ethics-records-h05
+  level: hard
+  skill: honour-refusal
+  context: "The client was referred to the agency as a condition of a court order. You have explained the form that would let you report his attendance to the officer who follows up the order. The client says:"
+  client: "I'm not signing it. What happens in here is nobody's business."
+  criteria: *hr_hard
+
+- id: ethics-records-h06
+  level: hard
+  skill: share-results
+  context: "The client, 45, grew up speaking Tagalog and works in Macau. A mood questionnaire in English, developed and tested elsewhere, gave a very high result. The client asks:"
+  client: "It says I'm very depressed. Is that true? I just miss my children."
+  criteria: &sr_hard
+    - "Gives an honest picture, including uncertainty or an unwelcome result, without hiding behind jargon or reassurance."
+    - "Names the specific limits that matter here (language, norms, setting, who was present, what the report is for) and what follows from them."
+    - "Treats disagreement or distress as information: invites it, takes it seriously, and is open to revising the wording while keeping the record accurate; where a report is involved, says who will see it and that the client can read it first."
+- id: ethics-records-h07
+  level: hard
+  skill: share-results
+  context: "After a long sick leave, the client's employer has asked for a report. The client has agreed in principle, and asks:"
+  client: "OK, send it. But what exactly will they see? Will my manager know about my childhood?"
+  criteria: *sr_hard
+- id: ethics-records-h08
+  level: hard
+  skill: share-results
+  context: "You have shared your impression that worry plays a large part in the client's sleeplessness. The client says:"
+  client: "You've got it wrong. I'm not anxious. I'm angry, and I have every right to be."
+  criteria: *sr_hard
+- id: ethics-records-h09
+  level: hard
+  skill: share-results
+  context: "At his parents' request you have assessed a 12-year-old boy's attention. The boy is in the room for the feedback. His father says:"
+  client: "So does he have an attention problem or not? Just give us a yes or no."
+  criteria: *sr_hard
+- id: ethics-records-h10
+  level: hard
+  skill: share-results
+  context: "The client is reading your draft report for her employer's fitness-for-work review. She looks up and says:"
+  client: "This makes me sound broken. \"Significant impairment\"? I still go to work every day."
+  criteria: *sr_hard

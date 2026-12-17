@@ -1,0 +1,120 @@
+ethics-records-e01:
+  model_response: "Yes, of course. I'll stop recording from today, and I'll tell my supervisor we'll talk through our sessions without recordings. Thank you for saying so. If you'd like to know what happens to the earlier ones, we can look at that together."
+  why: "The yes comes first and without conditions. It says what changes (supervision goes on without recordings) and leaves an open door to the worry about earlier recordings, without pushing."
+  avoid: "\"Are you sure? The recordings really help me improve.\" It turns her decision into a favour she is refusing you."
+ethics-records-e02:
+  model_response: "No, you don't have to. It's there to help us notice changes, but talking works too. We can just keep track in words: at the start, I'll ask how the week has been compared with the last. If you ever want to try the form, it's here."
+  why: "It answers the question honestly (no), says in one line what the form was for, offers another way to do the same job, and leaves it open."
+  avoid: "\"It only takes two minutes.\" Making it smaller still treats his no as something to get past."
+ethics-records-e03:
+  model_response: "Yes, you can take it back, and I won't contact your doctor. I haven't spoken to them yet, so nothing has been shared. I'll note in your file that you've withdrawn your consent. If you want to tell me what changed, I'd like to hear, but you don't have to."
+  why: "Clear that consent can be withdrawn, honest about what has already happened, says how it will be recorded, and invites the reason without requiring it."
+  avoid: "\"But it would really help us to work together.\" Arguing for the original plan makes the withdrawal feel like a mistake."
+ethics-records-e04:
+  model_response: "No need to apologise, that's fine. It will just be the two of us. My supervisor and I will keep talking about our work in supervision, as I explained at the start, but no one else will be in the room."
+  why: "It takes away the apology, says plainly what stays the same (supervision) and what doesn't (no observer), so her no is informed and complete."
+  avoid: "\"It's only for one session, and my supervisor is very kind.\" Reassurance about the observer is still pressure to accept them."
+ethics-records-e05:
+  model_response: "That makes sense. We'll keep meeting one to one. The group is there if you ever want to know more about it, and it won't go anywhere. For now, what would be most useful to work on here?"
+  why: "It accepts the no without exploring it as a problem, says what happens instead, and moves to what the client does want."
+  avoid: "\"Most people feel nervous at first, but they find it really helps.\" It answers a refusal with a sales pitch."
+ethics-records-e06:
+  model_response: "Your answers fell in the range the questionnaire calls high. That tells me the worry has been strong lately. It can't tell anxiety apart from stress on its own, or say why. You know your own life better than the form does. Does \"high\" match how it's felt?"
+  why: "Plain words, one clear limit (it can't say why or tell one thing from another by itself), and an invitation to compare it with her own experience."
+  avoid: "\"Clinically significant anxiety.\" The phrase sounds definite, explains nothing, and closes the question she actually asked."
+ethics-records-e07:
+  model_response: "Not yet. After one meeting, what I'll write is a summary of what you've told me and what we've agreed to look at, not a label. If we ever discuss a diagnosis, we'll talk about what it means, and you can ask to see what I've written."
+  why: "An honest answer to both questions, in plain language, with a promise that any diagnosis would be talked about with the client, not done to them."
+  avoid: "\"Don't worry about that, it's just paperwork.\" It dismisses a reasonable question about what will be recorded about her."
+ethics-records-e08:
+  model_response: "Moderate is the middle of three bands. It means your answers show low mood often enough to be getting in the way, more than \"mild\", less than the top band. It's one snapshot, from one day. How does that fit with how things have been?"
+  why: "It explains the word in plain terms, places it in context (the middle band), names a limit and asks for the client's view."
+  avoid: "\"It's nothing to worry about.\" Quick reassurance answers \"is that bad?\" without telling her what it means."
+ethics-records-e09:
+  model_response: "Me, my supervisor, and the clinical staff here if they need it for your care. Not admin staff, and no one outside the agency without your written consent, except in the rare situations I explained at the start. You can ask to read it too."
+  why: "Specific and honest about who reads it, says what is protected, admits the exceptions without dwelling on them, and offers the client access."
+  avoid: "\"Only me, it's completely private.\" It promises more than is true: supervisors and clinical staff may read it."
+ethics-records-e10:
+  model_response: "Not wrong, but it may show that day more than the usual week. That's one of the limits of any questionnaire. Shall we look at the answers together and you can tell me which ones were about that day? We could also fill it in again in a few weeks."
+  why: "It agrees with a sensible point, names the limit plainly, and makes the client a partner in reading the result."
+  avoid: "\"The questionnaire is reliable, so the result stands.\" Defending the tool dismisses the most useful information in the room: what the day was like."
+ethics-records-m01:
+  model_response: "Yes. I'll ask that they're deleted in line with our procedure and tell you when it's done. One thing to know: my supervisor has already listened to two of them, and I can't undo that, but they'll be kept confidential. Can I ask what made you think of it today?"
+  why: "It honours the request, is honest about the one thing that can't be reversed, and turns towards the worry behind the request."
+  avoid: "\"We need to keep them for my training records.\" It puts your needs above a clear withdrawal of consent."
+ethics-records-m02:
+  model_response: "That's a real fear, and you don't have to do any tests. It might help to know two things: results would be shared only with your consent, and forgetting has many causes, including stress and poor sleep. If you'd rather not test, we could start by talking it through with your family doctor."
+  why: "It accepts the no, gives the two facts most likely to inform it (who would see results; many causes), and offers an alternative without pushing."
+  avoid: "\"It's better to know early.\" It may be true, but said this way it argues with his fear instead of answering it."
+ethics-records-m03:
+  model_response: "I understand, and I won't send anything yet. I need to check the scheme's rules: some of them only pay if attendance is confirmed. If that's the case here, your options are to agree to dates only, or to pay for sessions another way. I'll find out and we'll decide together. What worries you about them knowing?"
+  why: "Honest that the scheme may have conditions, without guessing what they are, sets out the options once, and asks about the fear."
+  avoid: "\"It's only dates, nobody reads them.\" It plays down a real concern and decides for her that the disclosure doesn't matter."
+ethics-records-m04:
+  model_response: "OK. It's your choice, and it doesn't end our work. So the decision is informed: what we'd lose is the approach with the most evidence for this, but there are other approaches with some support too, and you can always come back to this one. What is it about the approach that doesn't feel right?"
+  why: "It respects the refusal, names the cost once and honestly, offers alternatives, and gets curious about the reason."
+  avoid: "\"You'll never get better if you keep avoiding things.\" It uses fear to overturn the refusal, and calls the refusal itself a symptom."
+ethics-records-m05:
+  model_response: "That's fine, we'll stop here. I should tell you that an unfinished questionnaire can't be scored in the usual way, so we won't use it for results. If you'd like, we could talk about which questions felt too personal, or leave it altogether."
+  why: "It stops without fuss, gives the one consequence that matters (no score), and offers a choice between talking or leaving it."
+  avoid: "\"There are only twenty questions left.\" Counting what remains is pressure to finish."
+ethics-records-m06:
+  model_response: "Thank you for saying so, that matters. The number means you've ticked fewer of the hardest answers lately, but it doesn't tell us how it feels from the inside, and that's what counts most. What's still the same, or worse, for you?"
+  why: "It says what the drop means and does not mean, puts her experience above the chart, and invites her to say more."
+  avoid: "\"Look, the numbers are clearly better.\" Pointing at the chart overrules her own report."
+ethics-records-m07:
+  model_response: "Yes, please read it first. Nothing goes to the college until you've seen it and agreed. If there's something you'd rather they didn't see, tell me and we'll look at whether it's needed for the request. I can't leave out anything that would make the report untrue, but often less detail is fine."
+  why: "It promises the client sees it first, explains who receives what, and is honest about the limit: the report must stay accurate."
+  avoid: "\"I'll take out anything you like.\" It promises a report that could end up misleading the college."
+ethics-records-m08:
+  model_response: "Before I answer, are you happy for your daughter to hear this? (He nods.) The result is lower than we'd usually expect. That doesn't tell us why: tiredness, worry, hearing and many other things can lower it. It isn't an answer on its own. The next step would be a fuller check with a doctor. What have you noticed yourself?"
+  why: "It asks before sharing in front of a relative, gives an honest result, says what it doesn't mean, names the next step, and invites his own view."
+  avoid: "\"It's probably just age.\" It's a guess dressed as reassurance, and it closes down a fuller check."
+ethics-records-m09:
+  model_response: "Maybe, maybe not. Quizzes like that measure different things in different ways, and a label like \"mild\" can't tell either of you how hard things have felt. What made you do it? I'd rather hear how it's been for you than go by the quiz."
+  why: "It explains the limits of comparing quiz labels, avoids dismissing her completely, and brings attention back to her experience."
+  avoid: "\"Online quizzes are rubbish.\" It might be true, but it shames her for looking for answers."
+ethics-records-m10:
+  model_response: "No, I'm not saying something's wrong with you. I'm saying what you've described, the nightmares, being on edge, keeping away from reminders, is a common way that people respond after something frightening. It's my first impression, and you know your experience better than I do. Does that fit?"
+  why: "It answers the fear directly, describes the impression in her own words without a label, calls it provisional and invites her view."
+  avoid: "\"These are classic symptoms.\" \"Symptoms\" and \"classic\" sound like the verdict she was afraid of."
+ethics-records-h01:
+  model_response: "I won't try to talk you out of it. It's your life and your file, and that's a fair reason. Before you decide, I'll ask my supervisor whether a summary instead of the full file is possible, and what our procedure says. If nothing changes, we'll plan a proper ending together and look at lower-cost options, rather than stopping suddenly."
+  why: "It respects the refusal under real pressure, takes one honest step (asking whether a summary is enough) without promising it, and protects the client from an abrupt end."
+  avoid: "\"Just sign it, the insurer won't really read it.\" It's untrue and it decides for him."
+ethics-records-h02:
+  model_response: "I hear how important that is, and I won't contact your husband because you'd rather I didn't. I can't promise never, though. If I were ever seriously worried about your life, I'd follow the agency's procedure and talk to my supervisor, and I'd tell you first whenever I could. Who else, if anyone, would you want to know?"
+  why: "It honours the wish in ordinary circumstances, is honest about the limit without overstating it, and keeps looking for support she does want."
+  avoid: "\"OK, I promise.\" A promise you cannot keep will break trust exactly when it matters most."
+ethics-records-h03:
+  model_response: "I won't make you, and I don't want you to say nothing. Let's not have your mum in today. I'll talk with her briefly, in line with how the centre works with families, and I won't tell her what you've said here. If she joins at some point later, we'll plan it together first. Does that feel OK?"
+  why: "It keeps the teenager's choice central, is honest that the parent still has a role under the agency's procedure, promises only what it can, and checks with the client."
+  avoid: "\"Your mum has the right to be here.\" Taking the parent's side in the first sentence ends the conversation."
+ethics-records-h04:
+  model_response: "That sounds like a hard place to be. Here, the choice about the tests is yours, not your father's. You don't have to decide today. We could talk about what the tests would involve, what worries you, and, if you decide not to, how you might tell him. I won't tell him anything without your agreement."
+  why: "It makes clear whose consent counts, takes the family pressure seriously without dismissing her father, and gives her time and support."
+  avoid: "\"You're an adult, you can just tell him no.\" It ignores her real situation and leaves her alone with it."
+ethics-records-h05:
+  model_response: "That's your decision, and I won't send anything without your consent. I should be honest: I don't know exactly what the court or the officer will do if they don't hear from us, and that isn't mine to decide. You may want to ask your lawyer. Whatever you choose, you can still use these sessions."
+  why: "It respects the refusal, is honest about the consequences without guessing at the law, points to the right source, and keeps the therapy open."
+  avoid: "\"If you don't sign, you'll go back to court.\" It states a legal consequence you can't know and uses it as a threat."
+ethics-records-h06:
+  model_response: "I'm not sure it's true, and I'll tell you why. The questionnaire was made and tested with people who grew up elsewhere, in English, so it may not fit your words or your situation. What it does show is that you're in a lot of pain. Missing your children is a big part of that. How would you describe it in your own words?"
+  why: "It names the specific limits (language, norms), doesn't dismiss the pain the result reflects, and gives priority to the client's own account."
+  avoid: "\"Yes, the result shows you're severely depressed.\" It treats a score from a questionnaire that may not fit as a verdict on his life."
+ethics-records-h07:
+  model_response: "Good question to ask before it goes. I'd only include what's needed for the request: dates of sessions, that you've been working on stress, and what might help on your return. Not your childhood. Once it's sent I can't control who reads it, so I'll write a draft, you read every word, and nothing goes until you agree."
+  why: "It is specific about content, honest that the report leaves your control, and makes the client's approval the condition for sending."
+  avoid: "\"Don't worry, only HR will see it.\" You don't know that, and it isn't yours to promise."
+ethics-records-h08:
+  model_response: "Thank you for telling me, that's important. I may have got it wrong. Tell me more about the anger: what's it about, and when does it keep you awake? If anger fits better than worry, that's what I'll write, and I'll note that you see it that way."
+  why: "It treats disagreement as information, is ready to revise the impression, and keeps the record honest by recording the client's view."
+  avoid: "\"Anger is often anxiety underneath.\" It overrides her account with your theory."
+ethics-records-h09:
+  model_response: "I understand you want a clear answer. Honestly, it isn't a yes or no. (to the boy) Can I tell your parents what we found? (He nods.) He does well when tasks are short and hands-on, and finds long, quiet tasks very hard. The tests can't tell us everything, especially about home. What do you both notice?"
+  why: "It names the wish for certainty, includes the child, gives a plain account of strengths and difficulties, states a limit and asks for the parents' view."
+  avoid: "\"Yes, he has it.\" A one-word label over the child's head answers the father and loses the boy."
+ethics-records-h10:
+  model_response: "Thank you, I'd rather hear that now than after it's sent. The phrase was meant to describe one area, concentrating under pressure, and on its own it overstates things. Let me say that plainly, and add that you've kept working every day. I won't write anything that isn't true, in either direction, and it doesn't go until you agree."
+  why: "It welcomes the objection, revises misleading wording, adds the client's strength, and is honest that the report must stay accurate."
+  avoid: "\"That's just standard language for these reports.\" Calling it standard doesn't make it accurate or fair."
