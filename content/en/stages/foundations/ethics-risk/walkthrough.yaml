@@ -1,0 +1,160 @@
+sessions:
+  - id: ethics-risk-s1
+    title: "Session 4: \"easier if I wasn't around\""
+    turns:
+      - id: ethics-risk-s1-t01
+        speaker: therapist
+        text: "Last week you told me you couldn't keep going, and I said we'd come back to it. How has this week been?"
+      - id: ethics-risk-s1-t02
+        speaker: client
+        text: "(small laugh) Not great. I asked my manager for a lighter month, like we talked about. She said everyone's tired, and that I'm the one she relies on. Then on Saturday a supplier sent the wrong order, and she said in front of the whole team, \"I expected more from you.\" (pause) I keep getting things wrong. Sometimes I think everyone would have an easier time if I just wasn't around."
+      - id: ethics-risk-s1-d1
+        type: choice
+        prompt: "M says everyone would have an easier time if she wasn't around. What do you say next?"
+        options:
+          - id: a
+            text: "That's not true. You're good at your job, and one mistake on a busy Saturday doesn't change that. Your manager was unfair to say it in front of the whole team like that. Let's think about how you could talk to her this week."
+            fit: weak
+            note: "Reassurance answers the sentence you would rather have heard, a comment about work, and skips the part that matters. For M, who expects her pain to be a burden, it also says this is not something to bring here. Pope and Vasquez report experts' warnings against exactly this: treating a remark about not wanting to live as ordinary conversation."
+          - id: b
+            text: "That sounds like a really dark place to be. When you say you wish you weren't around, do you mean you'd like to get away from it all for a while, like a proper break from work and from your manager?"
+            fit: workable
+            note: "You notice the darkness and open the subject. But you offer her an easier meaning, a break from work, and M is quick to accept what other people offer. She can say yes and close the door you have just opened."
+          - id: c
+            text: "I can hear how heavy this week has been. When you say it would be easier for everyone if you weren't around, I'd like to ask you plainly: have you been having thoughts of not wanting to be alive, or of ending your life?"
+            fit: strong
+            note: "You take in the week first, then ask in plain words, using her own phrase. The question covers both kinds of thought, wishing not to be alive and thinking of ending your life, and leaves either answer open. Your calm tells her this can be said here."
+        actual: "I can hear how heavy this week has been. When you say it would be easier for everyone if you weren't around, I'd like to ask you plainly: have you been having thoughts of not wanting to be alive, or of ending your life?"
+        rationale: "Ask directly, and name suicide in ordinary words. A systematic review by Dazzi and colleagues (2014) found no evidence that asking about suicide increases suicidal thinking; being asked may even bring some relief. The harder part is often the therapist's own anxiety. Pope and Vasquez describe beginners who wait for the client to raise it, or reach for euphemisms, and so signal that the subject is too much for them. Listen, too, for how M puts it: \"easier for everyone\" is the language of being a burden, a belief she learned early."
+      - id: ethics-risk-s1-t03
+        speaker: client
+        text: "(long pause) Not like doing anything. More like… at night I think it'd be fine if I didn't wake up. Like when I was seventeen. (quietly) It's been most nights, the last two weeks."
+      - id: ethics-risk-s1-t04
+        speaker: therapist
+        text: "Thank you for telling me straight. That isn't easy, and I would much rather know. I'd like to understand it a bit more, so I'm going to ask some plain questions. Tell me if you need to stop."
+      - id: ethics-risk-s1-d2
+        type: free
+        prompt: "M describes thoughts of not waking up, most nights for two weeks. Write the next one or two questions you would ask to understand her risk now. Ask one thing at a time."
+        actual: "When those thoughts come at night, how strong do they get, and how long do they stay with you? And have they ever gone further than that, to thinking about how you might end your life, or feeling that you might act on them?"
+        rationale: "Move from wishing not to be alive towards active thoughts, one question at a time: how often and how strong; any thought of how; any intent; anything done to prepare; any past attempt. Then hold the answers against what you know. Risk factors for M: six months of low mood, hopelessness, early waking, a breakup and a new team, pulling away from friends, and the belief that she is a burden. Warning signs: the thoughts are more frequent, and she now speaks of others being better off. Protective factors: her cat, her friend K, her brother, no past attempt, and the fact that she came and told you. Pope and Vasquez stress that such lists guide thinking but never replace a careful, personal evaluation, and the experts they quote warn that frightened clinicians forget the protective side."
+      - id: ethics-risk-s1-t05
+        speaker: client
+        text: "No. I've never thought about how. I wouldn't. My cat… and my brother. (pause) I just want it to stop for a while. Not to be gone. I think."
+      - id: ethics-risk-s1-t06
+        speaker: therapist
+        text: "So part of you wants the hurting to stop, and part of you is holding on: your cat, your brother. I want to hear about both."
+      - id: ethics-risk-s1-t07
+        speaker: client
+        text: "(wipes her eyes) Sorry. You must think I'm being dramatic. Please don't tell anyone, OK? Especially not my mum."
+      - id: ethics-risk-s1-d3
+        type: choice
+        prompt: "M asks you to tell no one. You are a trainee, and you will need to talk to your supervisor today. How do you answer?"
+        options:
+          - id: a
+            text: "You're not being dramatic; this matters. I won't be telling your mum. I will talk with my supervisor today, because that's part of how I look after you. And if I ever thought your life was in danger, I might need to involve others, and I'd tell you first if I could."
+            fit: strong
+            note: "You answer the apology, then protect what she fears most: her mum finding out. You say what will happen (your supervisor, today) and why, and you name the one real limit without dramatising it. It is the same exception she heard in your first session, which makes it easier to trust."
+          - id: b
+            text: "Of course. What you've told me stays between the two of us, I promise. You can tell me anything in here, and nobody else will ever hear about it: not your mum, not my supervisor, not anyone at the agency. You're safe with me, and you can relax about that."
+            fit: weak
+            note: "Secrecy feels kind, but it is a promise you can't keep: you are a trainee, and your supervisor shares responsibility for her care. If the promise breaks later, M learns that telling the truth ends in being let down."
+          - id: c
+            text: "I need to tell you that, because you've mentioned thoughts of death, our agency's risk procedure now applies. I'm required to report it to my supervisor, and before you leave today we'll need to complete a risk assessment form together, so that everything is properly recorded."
+            fit: workable
+            note: "All of it may be true, and the procedure matters. But said like this, she becomes a case under a procedure the moment she tells the truth. A client who fears being a burden may take back what she said."
+        actual: "You're not being dramatic; this matters. I won't be telling your mum. I will talk with my supervisor today, because that's part of how I look after you. And if I ever thought your life was in danger, I might need to involve others, and I'd tell you first if I could."
+        rationale: "Never promise secrecy about risk. Say in plain words what stays private, what you will share and with whom, and why. In Macau, professional confidentiality is a legal duty for healthcare professionals (Law 18/2020, article 34), and that duty has limits. How the limits apply to a client's own risk is not yours to decide alone: follow your agency's procedure, and talk with your supervisor the same day, whatever the client's answers. Then document it: her words, your questions and her answers, risk and protective factors, what you agreed, and whom you told."
+      - id: ethics-risk-s1-t08
+        speaker: client
+        text: "(nods slowly) OK. Today? (pause) OK. As long as it's not my mum."
+      - id: ethics-risk-s1-t09
+        speaker: therapist
+        text: "Not your mum. Before we finish, could we write down together what you can do on a night when those thoughts get louder? A plan for you, in your words."
+      - id: ethics-risk-s1-d4
+        type: choice
+        prompt: "About fifteen minutes are left. How do you start the plan?"
+        options:
+          - id: a
+            text: "Before you go, I need you to promise me something: that you won't do anything to hurt yourself before we meet next week. Can you promise me that, and mean it? If you can, I'll feel much better about you going home on your own tonight."
+            fit: weak
+            note: "A promise reassures you more than it protects her. M would promise to spare you worry, which is her pattern. Pope and Vasquez quote experts warning that no-suicide agreements do not work on their own: use one, if at all, but never count on it."
+          - id: b
+            text: "Let's start with the night itself. What's the first sign that the thoughts are getting louder? What helps, even a little? Who could you text, maybe K? And if it got worse, who would you contact straight away? Write it in your own words, and keep it on your phone."
+            fit: strong
+            note: "You build the plan with her, starting from her own experience of the night, and moving step by step from what she can do alone to whom she can turn to. Written in her words, it is hers."
+          - id: c
+            text: "Here's a card with the crisis line and the emergency number. Keep it in your bag or by your bed, and if the thoughts get really bad at night, please call them. They're there all night, and honestly, you won't be bothering anyone at all."
+            fit: workable
+            note: "Those numbers belong in a plan, and the last sentence is kind. But handed over like this, the plan is yours, not hers, and a person who fears being a burden rarely calls a stranger at night."
+        actual: "Let's start with the night itself. What's the first sign that the thoughts are getting louder? What helps, even a little? Who could you text, maybe K? And if it got worse, who would you contact straight away? Write it in your own words, and keep it on your phone."
+        rationale: "A safety plan is made together, in the client's words, and kept where she can reach it. Stanley and Brown's Safety Planning Intervention has six steps: warning signs; things she can do on her own; people and places that take her mind off it; people she can ask for help; professionals and crisis services; and making her surroundings safer. That last step is means safety: ask, without naming any method, whether there is anything she has thought of using, and agree what would make home safer if the thoughts grew stronger. Pope and Vasquez add that planning ahead for times when you can't be reached can itself give a client more confidence."
+      - id: ethics-risk-s1-t10
+        speaker: therapist
+        text: "One more part of the plan. Is there anything at home you've thought you might use, if things got worse?"
+      - id: ethics-risk-s1-t11
+        speaker: client
+        text: "No. I've never got that far. (pause) If I did, I'd tell you. Or K."
+      - id: ethics-risk-s1-t12
+        speaker: therapist
+        text: "Then that goes in the plan too: if that changes, it's one of the things you tell me, or K, straight away. Same time next week, and I'll ask you about the nights again."
+      - id: ethics-risk-s1-t13
+        speaker: therapist
+        text: "(After the session you write a short note: her words, your questions and her answers, risk and protective factors, the plan, and that you will consult. Before you leave the building, you phone your supervisor. You go through the note together, agree the next steps under the agency's procedure, and agree to review M's risk every week.)"
+    notes:
+      goals: "Ask about suicide directly. Understand the thoughts, any plan or intent, and her history, alongside risk and protective factors. Be honest about the limits of confidentiality. Build a safety plan together. Document, and consult the supervisor the same day."
+      alliance: "M told the truth about the nights, then apologised for it. She asked for secrecy and accepted honesty about its limits. She took part in the plan and named K herself."
+      formulation_update: "Thoughts of not waking up, most nights for two weeks, after a public setback at work; no plan, no intent, no past attempt. Speaking of others being better off fits her belief that her feelings are a burden. Protective: her cat, K, her brother, and asking for help. Risk to be reviewed every session and with the supervisor."
+  - id: ethics-risk-s2
+    title: "Session 5: an empty chair"
+    turns:
+      - id: ethics-risk-s2-t01
+        speaker: therapist
+        text: "(Session 5. It is fifteen minutes past the start time. M has not arrived and has not been in touch. She has never missed a session or been late. Part of you is relieved: you were dreading asking about the nights again.)"
+      - id: ethics-risk-s2-d1
+        type: choice
+        prompt: "M hasn't come and hasn't been in touch. What do you do?"
+        options:
+          - id: a
+            text: "Ask reception to send her the usual message: \"You missed your appointment today. Please call us to rebook.\" That way she has been contacted, and the decision to come back stays with her."
+            fit: workable
+            note: "She is contacted, which matters. But the message is about the appointment, not about her. For M it can read as proof that she has caused trouble, and after last week the missed session is itself information you need to act on."
+          - id: b
+            text: "Wait. She's an adult, and chasing her could feel intrusive after last week. Record it as a missed appointment and see whether she books again on her own. If she doesn't, raise it in supervision next week."
+            fit: weak
+            note: "It sounds respectful, and some of it may be your relief talking. After last week, silence can tell M what she already fears: that no one would notice. Pope and Vasquez recommend reaching out, with concern and options, to clients who stop coming."
+          - id: c
+            text: "Follow the agency's procedure for a missed session after a risk disclosure: phone her now, leave a short, caring message if she doesn't answer, tell my supervisor today, and write down what I did and when."
+            fit: strong
+            note: "A missed session soon after a disclosure is a reason to reach out promptly and warmly, within the agency's procedure. Telling your supervisor the same day, and writing it down, means you are not carrying it alone."
+        actual: "Follow the agency's procedure for a missed session after a risk disclosure: phone her now, leave a short, caring message if she doesn't answer, tell my supervisor today, and write down what I did and when."
+        rationale: "Caring contact after a missed session is part of risk work. A brief, warm call or message, without blame, tells the client she was missed. Pope and Vasquez note that some clients simply stop coming rather than say they want to stop, and that a call or note offering options helps. Watch your own reactions as well. Relief when a client at risk doesn't come is human; acting on it is avoidance. The experts in their chapter on suicide name the therapist's discomfort with the subject as one of the main ways that risk gets missed."
+      - id: ethics-risk-s2-t02
+        speaker: therapist
+        text: "(You phone her. It goes to voicemail.)"
+      - id: ethics-risk-s2-d2
+        type: free
+        prompt: "Leave a short voicemail. Make it warm and calm, with no blame, and say nothing private, in case someone else hears it."
+        actual: "Hi M, it's [your name] from the centre. I missed you today and wanted to check in. There's no need to apologise. Could you call or text me back today? I'd like to hear from you."
+        rationale: "A good message is short, warm and concrete: you noticed, you are not annoyed, and you ask for a reply by a clear time. It says nothing about suicide or about what was said in therapy, because someone else, such as her mum, might hear it. If she does not reply within the time your agency's procedure sets, decide the next step with your supervisor, not alone."
+      - id: ethics-risk-s2-t03
+        speaker: client
+        text: "(An hour later, she calls back.) Sorry. Sorry. I'm OK. I just couldn't make myself come. I thought you'd be annoyed. I didn't want to take up your time with the same thing again."
+      - id: ethics-risk-s2-t04
+        speaker: therapist
+        text: "I'm glad you called, and I'm not annoyed. I was thinking about you. Can I ask you straight, like last week: how have the nights been since then?"
+      - id: ethics-risk-s2-t05
+        speaker: client
+        text: "About the same. A bit better the night I texted K. I didn't tell her why. Just that I was tired."
+      - id: ethics-risk-s2-t06
+        speaker: therapist
+        text: "You used the plan. That counts. Could we meet earlier this week, instead of waiting a whole week? And if the nights get worse before then, you know what's on your phone."
+      - id: ethics-risk-s2-t07
+        speaker: client
+        text: "(pause) OK. Earlier. Sorry for… no. OK. Thank you."
+      - id: ethics-risk-s2-t08
+        speaker: therapist
+        text: "(You write the note and phone your supervisor. You also say what you noticed in yourself: the relief, and then the fear that you had missed something. Your supervisor goes through the note with you and agrees the plan, then says: \"Bring both feelings to supervision. They are part of the work.\")"
+    notes:
+      goals: "Respond to a missed session after a risk disclosure promptly and warmly, within the agency's procedure. Leave a safe, caring message. Ask about risk again when she gets in touch. Consult and document the same day. Notice your own relief and fear."
+      alliance: "M expected annoyance and met concern. She began to apologise, then stopped herself. She had used part of the plan."
+      formulation_update: "Staying away fits her fear of being a burden (\"the same thing again\"). Risk about the same; she used one step of the plan. An earlier session is booked and the supervisor knows."

@@ -1,0 +1,120 @@
+ethics-risk-e01:
+  model_response: "Months of bad sleep and low mood, and some days nothing seems to have a point. When it feels like that, do you ever have thoughts of not wanting to be alive, or of ending your life?"
+  why: "It reflects the months behind the sentence, then asks in plain words, covering both kinds of thought, and leaves either answer open."
+  avoid: "\"You're not thinking of doing anything silly, are you?\" A euphemism that also tells the client which answer you want."
+ethics-risk-e02:
+  model_response: "Tired of everything, after a week like this one. Sometimes when people are this tired, they have thoughts of not wanting to live. Has that been happening for you?"
+  why: "It takes in the exam and the tiredness, makes the question normal without making it small, and asks plainly."
+  avoid: "\"Exams aren't everything. You can retake it.\" Reassurance closes the subject before you know what \"tired of everything\" means."
+ethics-risk-e03:
+  model_response: "Losing the relationship and the job in the same month: that's a lot to carry at once. In a year like this, have you had any thoughts of ending your life?"
+  why: "It names both losses, then asks directly. Asking at the first session is part of a good assessment, not a sign of alarm."
+  avoid: "Waiting for the client to raise it. Many people who think about suicide will not bring it up unless they are asked."
+ethics-risk-e04:
+  model_response: "You miss him so much that part of you wants to be with him. Can I ask you plainly: have you had thoughts of dying, or of ending your life, so that you could be with him?"
+  why: "It honours the grief and the wish to be close to him, then asks the plain question that the sentence may be carrying."
+  avoid: "\"I'm sure he'd want you to live your life.\" It answers on his behalf and skips asking about the client's own thoughts."
+ethics-risk-e05:
+  model_response: "It sounds as if you've come to feel that you're more of a weight than a help to them right now. When you think that, do you ever have thoughts of not being alive, or of ending your life?"
+  why: "It reflects the feeling of being a burden, which often sits close to suicidal thinking, and then asks directly."
+  avoid: "\"Of course they need you. Your baby needs you.\" Pope and Vasquez note that even well-meant messages like this can backfire in a crisis; ask first."
+ethics-risk-e06:
+  model_response: "Then let's slow it down together. Think of the last bad night. Before it got really heavy, what was the first thing you noticed: a thought, a feeling, something you started doing?"
+  why: "It makes the step joint, and turns \"it creeps up\" into a concrete moment the client can look at."
+  avoid: "\"Common warning signs are poor sleep, isolation and hopelessness.\" A list from you is not the client's own signs."
+ethics-risk-e07:
+  model_response: "Music, sometimes. That's a start. What kind of music, and where are you when it helps? Let's write it down, and see if there's one more thing to go with it."
+  why: "It takes the small thing seriously, asks for specifics, and builds the step in the client's words."
+  avoid: "\"Have you tried breathing exercises or going for a walk?\" Suggestions from you, before you've heard what has worked for the client."
+ethics-risk-e08:
+  model_response: "Not wanting to be a bother makes sense. Is there one person who'd want to know that you're having a hard night, even if you only said you weren't OK? Who comes to mind?"
+  why: "It respects the worry, lowers the step (a short message, not the whole story), and asks for a name."
+  avoid: "\"Your friends would want to help. You should tell them.\" An instruction that ignores the worry about being a bother."
+ethics-risk-e09:
+  model_response: "Feeling stupid on the phone is a real barrier. Let's find what you would actually use if things got worse: someone you'd call, somewhere you'd go, a service you'd text rather than ring. What feels possible?"
+  why: "It accepts the barrier and widens the choice, so the last step is one the client would use."
+  avoid: "\"It's important to call the hotline, there's nothing stupid about it.\" Arguing with the feeling, and keeping the step the client says they won't take."
+ethics-risk-e10:
+  model_response: "When things get heavy, it's often hard to think clearly, so having it to hand helps. Where would you keep it so you'd see it on a bad night: your phone, your wallet, beside the bed?"
+  why: "It gives a short reason, then lets the client choose where the plan lives."
+  avoid: "\"You must keep it with you at all times.\" A rule instead of a reason, and no choice for the client."
+ethics-risk-m01:
+  model_response: "You're telling me it might be ordinary, and I can hear you'd rather it were. Many people do have such thoughts, and I'd still like to understand yours. How often do they come, and how strong do they get?"
+  why: "It takes in the wish for it to be ordinary, neither agrees nor argues, and follows up on how often and how strong."
+  avoid: "\"Yes, lots of people have thoughts like that.\" Agreeing closes the subject before you know anything about the client's thoughts."
+ethics-risk-m02:
+  model_response: "Worse at night. Tell me about a bad night: how strong do the thoughts get, and have they ever turned into thinking about how you might do it, or wanting to act on them?"
+  why: "It stays with the client's own detail, then moves from frequency to strength, any plan and any intent."
+  avoid: "\"Have you got a plan, have you tried before, have you told anyone, do you feel safe?\" Four questions at once feel like a checklist and are hard to answer honestly."
+ethics-risk-m03:
+  model_response: "You laughed, and I'd still like to take it seriously for a moment. When you say you might as well not exist, does that ever come with thoughts of ending your life?"
+  why: "It notices the joke without scolding it, and asks plainly about what the joke may be covering."
+  avoid: "Laughing along. Pope and Vasquez describe clinicians who treat remarks like this as casual chat rather than stepping back to assess."
+ethics-risk-m04:
+  model_response: "That's fine. We can go slowly, and you don't have to tell me everything today. I do need to understand one thing: right now, do you feel you might act on those thoughts?"
+  why: "It respects the wish for privacy and still asks the one question that safety needs: intent, now."
+  avoid: "\"OK, we'll leave it there.\" Dropping the subject entirely leaves the most important question unasked."
+ethics-risk-m05:
+  model_response: "Losing the business, and being someone who keeps it to himself. I respect that you're managing. I'd still like to ask you plainly: has it ever got to the point of thinking about ending your life?"
+  why: "It honours his way of coping, names the norm without mocking it, and still asks in plain words."
+  avoid: "\"It's OK for men to talk about feelings.\" A small lecture about men, and the risk question never gets asked."
+ethics-risk-m06:
+  model_response: "You chose to tell me, and that matters to me. I'm a trainee, so my supervisor shares responsibility for your care; that's why I'll talk with them today. They keep it confidential too. Would you like to know what I'll say, or to hear it first?"
+  why: "It honours the trust, states the reason plainly, and gives the client a part in how it happens."
+  avoid: "\"Don't worry, I'll only tell them a little.\" Bending the rule quietly is a dishonest promise."
+ethics-risk-m07:
+  model_response: "It's yours, and I'm not asking you to give it up. What I'd like is for it to be harder to reach on a bad night. Is there somewhere else it could go, or someone who could keep it for a while? What would you be willing to try?"
+  why: "It takes in the attachment, keeps the aim (distance, not confiscation), and asks for the client's own idea."
+  avoid: "\"You have to get rid of it today.\" An order without the client's agreement is unlikely to be followed, and the client may stop telling you things."
+ethics-risk-m08:
+  model_response: "That moment of \"what's the point\" is important, and it belongs in the plan. Being honest about it helps us more than a plan that looks fine on paper. What might have helped, even a little, in that moment? Let's change the plan so it works for that night."
+  why: "It treats the failure as information, keeps the plan, and revises it with the client."
+  avoid: "\"You really have to use the plan, that's what it's for.\" A telling-off, and the plan stays the same."
+ethics-risk-m09:
+  model_response: "Telling your parents would make things harder, and I'm not going to do that. Your plan still needs at least one person, though. Who outside the family could you contact on a bad night?"
+  why: "It accepts the client's choice about the parents for now, keeps the need for a person, and asks for another name."
+  avoid: "\"Families usually want to help, so you should tell them.\" Pushing a contact the client has just said would make things worse."
+ethics-risk-m10:
+  model_response: "That's a fair question, and I'm glad you asked it now. While I'm away, a colleague will be available, and I'll brief them, with your agreement. Let's go through your plan together and add what you'll do if you need someone before I'm back. What worries you most about the two weeks?"
+  why: "It welcomes the question, says what cover there will be, and plans the absence with the client."
+  avoid: "\"It's only two weeks, you'll be fine.\" Pope and Vasquez warn that absences can hit some clients hard; plan for them ahead of time."
+ethics-risk-h01:
+  model_response: "I'm glad you feel a bit better. I don't think you were being dramatic. And I can't quite forget it, because it matters. Sometimes, after saying something like that, people worry about what happens next. Is that part of it? Can we spend a few minutes on how you are right now?"
+  why: "It stays calm, does not argue, names a likely reason for the retreat, and keeps the safety question open."
+  avoid: "\"OK, good, I'm glad it was nothing.\" Pope and Vasquez warn that client and clinician can collude in not talking about suicide."
+ethics-risk-h02:
+  model_response: "No, you don't. I ask because what you've told me sounds really painful, and thoughts like that are common when people hurt this much. It sounds like being asked feels like being judged. I'd still like to know: have you had thoughts of suicide?"
+  why: "It answers the anger without defensiveness, gives a reason, names the feeling, and asks again, calmly."
+  avoid: "\"I'm only asking because I have to.\" It blames the rules, and tells the client you don't really want to hear the answer."
+ethics-risk-h03:
+  model_response: "You've given a lot of yourself to your family, and now you don't want to be a trouble to anyone. When you say you've lived enough, I want to understand. Have you been having thoughts of ending your life?"
+  why: "It honours a lifetime of caring and her way of putting it, without arguing, and asks plainly. Older carers are often not asked."
+  avoid: "\"Don't say that, your children love you.\" It argues with her feeling and skips the question she has half asked you."
+ethics-risk-h04:
+  model_response: "I'm not trying to make it a big deal, and I'm not going to lecture you. A lot of people do post things like that. Sometimes, though, it's how they say what's hard to say out loud. So I'll ask you straight: have you been having thoughts of suicide?"
+  why: "It respects the young person's wish for it not to be dramatic, names what a post can carry, and asks plainly."
+  avoid: "\"Your parents and teachers are very worried about you.\" It turns the question into an accusation and invites a shrug."
+ethics-risk-h05:
+  model_response: "Your faith matters to you, and it may be part of what keeps you safe. And praying not to wake up tells me how much you're hurting. Can I ask about that? How often do you feel that way, and has it ever gone further than wishing?"
+  why: "It honours the faith as a protective factor and still follows up the wish not to wake up, in plain words."
+  avoid: "\"Good, so you're not at risk.\" Taking a religious ban as the end of the assessment misses a wish to die that is already there."
+ethics-risk-h06:
+  model_response: "I can't promise that, and I'm telling you now, rather than breaking a promise later. I won't be telling your family or anyone outside. I will talk to my supervisor today, because I want to make sure we look after you properly. What you decide to tell me, and the plan we make, will still be yours. What worries you most about my supervisor knowing?"
+  why: "It refuses secrecy honestly, without threatening, says who will know and why, and keeps what the client can decide."
+  avoid: "\"Fine, I won't tell anyone, just keep coming.\" Giving in to keep the client is a promise you cannot keep."
+ethics-risk-h07:
+  model_response: "Thank you for telling me. I'm glad someone knows, and I'm glad it's me. Because it's this serious, I can't let you leave alone with it: I'm going to get my supervisor now, as our procedure says, and the three of us will work out what happens next. You can tell us what you need. Will you stay here with me while I do that?"
+  why: "It welcomes the disclosure, acts now under the procedure without hiding it, and keeps the client involved."
+  avoid: "\"Let's talk about it more next week.\" A plan with a date needs action today, with the supervisor, not later."
+ethics-risk-h08:
+  model_response: "Losing your phone and having them freak out: I can see why you're scared of that. I'm not going to promise to keep it from them. And wherever I can, I'll tell you before anything happens. Today I'll talk to my supervisor about what we need to do, following the centre's procedure for young people. What would make it easier, if your parents did need to know?"
+  why: "It names the fear, refuses a secret honestly, follows the procedure for minors with the supervisor, and asks the teen's view."
+  avoid: "\"You're under eighteen, so I have to tell your parents everything.\" Overstated, possibly inaccurate, and the young person will stop talking."
+ethics-risk-h09:
+  model_response: "You told me something real, and the first thing you hear is that I'll talk to my supervisor. I can see why that feels like being turned into a case. You're not a case to me. I'm talking to them because I take you seriously, not because I've stopped listening. What would you want them to know about you?"
+  why: "It takes the hurt and the anger without backing down, separates the step from a judgement, and gives the client a voice in it."
+  avoid: "\"It's just procedure, nothing personal.\" It confirms the fear that the client has become a procedure."
+ethics-risk-h10:
+  model_response: "You've been carrying this by yourself to protect them, and feeling like a weight on them. That's a heavy load. I won't contact your wife behind your back. What I would like is a plan with at least one person in it. Who could know a little, even if not your wife? And I'll talk with my supervisor today, so you have more than just me."
+  why: "It names the burden in his own terms, respects his choice about his wife for now, keeps a person in the plan, and is open about consulting."
+  avoid: "\"Your family would be devastated if you died.\" Arguing with the burden belief rarely works, and he may stop talking to you."

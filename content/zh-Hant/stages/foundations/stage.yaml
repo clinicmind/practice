@@ -2,6 +2,7 @@ stage: foundations
 title: 基礎
 modules:
   - ethics
+  - ethics-risk
   - intake
   - alliance
   - assessment

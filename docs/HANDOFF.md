@@ -1,6 +1,10 @@
 # 交接文件
 
-最後更新：2026-12-17（個案概念化與治療規劃工作坊，在功能分支 `claude/pcp-studio`；之前：走讀決策點的督導評分與回饋，在 `claude/decision-feedback`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+最後更新：2026-12-17（個案概念化工作坊 `claude/pcp-studio`、第二個倫理模組 `ethics-risk` `claude/pcp-ethics-risk`、刻意練習書其餘章節 `claude/pcp-dp-book`，三者已合併到 `claude/person-centred-prologue`）。
+
+- 細節：2026-12-17（個案概念化與治療規劃工作坊，在功能分支 `claude/pcp-studio`；之前：走讀決策點的督導評分與回饋，在 `claude/decision-feedback`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
+
+- 細節：2026-12-17（第二個倫理模組 `ethics-risk`，在功能分支 `claude/pcp-ethics-risk`；之前一筆：走讀決策點的督導評分與回饋，`claude/decision-feedback`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
 **2026-12-14 插圖第一批上線**：擁有人批准的 16 張插圖放在入口頁（主圖、三步驟、階段小圖、虛構個案）、階段頁標題下、模組頁和練習頁標題的級別石頭、完成一個級別的訊息卡、`/progress` 資料少於 5 筆時、督導還沒有班級時、登入頁（只在桌面）、找不到頁面。走讀頁、練習題內、督導看作答的頁面不放圖（`e2e/illustrations.spec.ts` 檢查）。只有入口頁主圖有 alt（i18n `landing.heroAlt`），其他旁邊已有同義文字，alt 留空。檔案在 `public/img/`（WebP，每張 2–3 個寬度），由 `python3 scripts/make-illustrations.py <PNG 資料夾>` 產生，同時寫 `src/illustrations/manifest.ts`；顯示用 `<Illustration>`（`src/illustrations/Illustration.tsx`）。Service worker 不預先快取圖片，第一次顯示時才存（`cm-img-v1`）。**加第二批**：把 PNG 放進同一資料夾，在腳本的 `IMAGES` 加名稱和寬度，重跑腳本，再在頁面放 `<Illustration name=… sizes=…>`；純裝飾的圖 alt 留空。
 
@@ -19,6 +23,8 @@
 **2026-12-17 個案概念化與治療規劃工作坊（分支 `claude/pcp-studio`，由 `claude/person-centred-prologue` 開出，未合併；對學生開放前要問擁有人）**：`/practice/studio` 三個虛構個案（M 到第 6 次會談、驚恐的大學生 L、有被動求死念頭的照顧者 W），一步一畫面：資料、問題清單、（W 的風險：三格必填，示範寫明當天諮詢督導）、5P 格（按選項分類，不用拖拉）、維持機制和反證、文化、對個案說的頭兩句、治療計劃（目標連到循環的部分）、新資料後修改、和「一個好版本」並排加 8 項不計分的自我檢查。開關 `VITE_PRACTICE_STUDIO`（預設關；關時沒有路由、沒有連結、不寫 localStorage，建置也不含程式和文字；主 JS 只多 0.2 kB gzip）。入口在 `/practice`。作答只在頁面；按鈕才存 `cm.practice.studio.v1`（每個個案一份、有上限、可刪）；可列印。不碰 Supabase。文字全在 `src/studio/content/en.ts`、`zh-Hant.ts`（簡中自動產生，不提交）。詳見 `docs/design/2026-12-15-person-centred.md`「個案概念化與治療規劃工作坊」。測試：`npm run check` 1681 通過、2 失敗（`scripts/build-functions.test.ts` 兩個「committed file」測試，原因是這個工作目錄的 node_modules 是符號連結，esbuild 的路徑註解不同；改動前的基線同樣失敗，和本功能無關）；`packages/deid` 142、`packages/ai-feedback` 106 另外跑，全過。新增 `e2e/studio.spec.ts`（`dist-person` 也開了工作坊；e2e workflow 也在這個分支推送時跑），**本機沒跑過**。擁有人要審：兩個 content 檔；五條標「細節待核對」的文獻；M 的量度用她的情緒紀錄而不是量表分數（依 CLIENT_M.md）。
 
 **同日追加**：倫理模組改放基礎階段第一個、不鎖後面（`standalone`）；序章專用音樂「晨光」（程式合成，無版權問題）；6 張插圖（Muse M-012）已收到並接上序章、首頁序章卡、`/practice`、`/practice/log` 和倫理模組小圖，等擁有人批准圖片。
+
+**2026-12-17 第二個倫理模組 `ethics-risk`「當個案說不想活」（分支 `claude/pcp-ethics-risk`，由 `claude/person-centred-prologue` 開出；未合併、未登記 `content/REVIEW.md`，學生看不到）**：英文和繁中，1.0.0。走讀 2 節（第 4 次：M 工作受挫後有被動念頭，低至中度；第 5 次：M 缺席），6 個決策點；練習 30 題，技能 `ask-directly`、`plan-safety`；4 條反思。放在 `ethics` 之後，兩個 `stage.yaml` 都加了，英文 `standalone` 也加了，所以不擋解鎖鏈。正式建置的輸出和改動前只差 index.json 多一行 `reviewed:false`（督導帳號會看到它標「未審核」，和 `ethics` 一樣）。新測試：`scripts/build-content.test.ts` 的 `the ethics-risk module` 一段（順序、未登記、正式課程不變、結構、不含方法字詞）、`rules.test.ts` 兩個獨立模組並排；改了三個計數（插圖 21→22 並把 `ethics-risk` 放進 `PENDING_ART`、AI 成本 630→660 題、選項長度 21→22 個模組）。內容依據 Pope & Vasquez 第 22、15、17 章（改寫）和 `07-澳門法規條文整理.md`（只用第 18/2020 號法律第三十四條「保密是義務、有界限」，處置一律寫「按機構程序、當天找督導」）。擁有人要審的 5 點和設計見 `docs/design/2026-12-15-person-centred.md`「第二個倫理模組」和「擁有人要審的文字」。測試：`npm run check` 的 vitest 1659 通過、2 失敗（`scripts/build-functions.test.ts`，因 node_modules 是符號連結，已知）；tsc 兩次都過；`packages/deid` 142、`packages/ai-feedback` 106 通過（因 vitest 失敗，`check` 不會自動跑到這兩個，另外手動跑）。沒跑 e2e（本機沒有瀏覽器）。
 
 **先讀這段（2026-12-13 現況摘要）**：下面第 1 節表格裡寫「未合併」「等顧問覆核」的分支，**全部已合併並上線**：無障礙與效能、比較兩個回應、學生功能（再改一次等）、自學模式＋離線、學習證據、簡體中文（20 個模組已登記）、公開入口頁、12 項使用問題、選項長度偏誤兩輪、「下一題」捲回頁頂。內容方面，基礎 8 個、EFT 1–6、DBT 1–6 共 20 個模組三種語言都已登記（DBT 4–6 在 2026-12-06 登記；選項長度修正後的版本在 2026-12-13 登記）。報告功能仍然關閉，`0005`、`0006` 仍未套用。第 1 節的狀態欄保留當時的寫法，只作歷史紀錄；現在真正要做的事見第 6 節開頭。最後一次完整測試：`npm run check` 1401＋142＋106、`npm run e2e` 165 通過、4 跳過（2026-12-13 無障礙掃描擴大到新畫面後，見第 5 節「無障礙與效能」末段）。
 
