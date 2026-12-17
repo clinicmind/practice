@@ -1,12 +1,14 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLocale, useT } from '../i18n';
 import { NotFound } from '../routes/NotFound';
 import { usePageMeta } from '../seo/PageMeta';
 import { useStudio } from './StudioContext';
 import { deleteCopy, emptyWork, loadCopy, OWN_FACTS_MAX, saveCopy, type Work } from './storage';
-import { CYCLE_PARTS, FIVE_P, isCyclePart, isP, stepsFor, type Excerpt, type P, type StepKey, type StudioCase } from './types';
-import type { StudioUi } from './content/en';
+import { CYCLE_PARTS, FIVE_P, isCyclePart, isP, stepsFor, type GeneralCase, type P, type StepKey, type StudioCase } from './types';
+import { DbtModelView, DbtStep, DbtWorkView } from './dbt';
+import { EftModelView, EftStep, EftWorkView } from './eft';
+import { Box, ExcerptView, None, Piece, Text, type StepProps, type T } from './parts';
 import { shortDate, useStudioContent } from './useCases';
 
 /** /practice/studio/:caseId */
@@ -21,32 +23,8 @@ export function StudioCasePage() {
   return <Workshop key={c.id} c={c} t={content.ui} />;
 }
 
-type T = StudioUi;
-
-function ExcerptView({ ex }: { ex: Excerpt }) {
-  return (
-    <figure className="warmup-scene studio-excerpt">
-      <figcaption className="warmup-scene-h">{ex.label}</figcaption>
-      {ex.lines.map((l) => (
-        <p key={l.text} className={l.kind === 'cue' ? 'warmup-cue' : l.kind === 'therapist' ? 'warmup-speech studio-therapist' : 'warmup-speech'}>{l.text}</p>
-      ))}
-    </figure>
-  );
-}
-
-/** A labelled box. `hint` goes in aria-describedby. */
-function Box({ label, value, onChange, hint, rows = 3, inputRef }: {
-  label: ReactNode; value: string; onChange: (v: string) => void; hint?: string; rows?: number; inputRef?: (el: HTMLTextAreaElement | null) => void;
-}) {
-  const id = useId();
-  return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
-      {hint && <p id={`${id}-h`} className="muted studio-hint">{hint}</p>}
-      <textarea id={id} ref={inputRef} rows={rows} maxLength={1500} value={value} aria-describedby={hint ? `${id}-h` : undefined} onChange={(e) => onChange(e.target.value)} />
-    </div>
-  );
-}
+/** The self-check of a case: the general one, or the EFT or DBT one. */
+const checksFor = (c: StudioCase, t: T): string[] => (c.kind === 'eft' ? t.eft.checks : c.kind === 'dbt' ? t.dbt.checks : t.steps.review.checks);
 
 function Workshop({ c, t }: { c: StudioCase; t: T }) {
   const s = useT();
@@ -142,19 +120,10 @@ function Workshop({ c, t }: { c: StudioCase; t: T }) {
         <h3>{t.steps.review.yours}</h3>
         <WorkView c={c} t={t} work={work} />
         <h2>{t.steps.review.checkHeading}</h2>
-        <ul>{t.steps.review.checks.map((label, k) => <li key={label}>{work.checks[k] ? '☑' : '☐'} {label}</li>)}</ul>
+        <ul>{checksFor(c, t).map((label, k) => <li key={label}>{work.checks[k] ? '☑' : '☐'} {label}</li>)}</ul>
       </div>
     </div>
   );
-}
-
-interface StepProps {
-  step: StepKey; c: StudioCase; t: T; work: Work;
-  set: <K extends keyof Work>(k: K, v: Work[K]) => void;
-  setWork: (f: (w: Work) => Work) => void;
-  setStatus: (s: string) => void;
-  riskError: boolean;
-  riskRefs: React.MutableRefObject<(HTMLTextAreaElement | null)[]>;
 }
 
 function StepBody(props: StepProps) {
@@ -175,6 +144,15 @@ function StepBody(props: StepProps) {
             <p className="studio-measure-score">{c.file.measure.score}</p>
             <p className="muted">{c.file.measure.note}</p>
           </div>
+          {c.evidence && (
+            <div className="studio-why studio-case-evidence">
+              <h3>{t.evidenceHeading}</h3>
+              <p>{c.evidence.text}</p>
+              <ol className="studio-refs">
+                {c.evidence.refs.map((r) => <li key={r.text}>{r.text}{r.verify && <span className="muted"> {t.evidenceVerify}</span>}</li>)}
+              </ol>
+            </div>
+          )}
         </>
       );
     }
@@ -191,6 +169,47 @@ function StepBody(props: StepProps) {
       );
     }
     case 'risk': return <RiskStep {...props} />;
+    case 'sharing': {
+      const f = t.steps.sharing;
+      return (
+        <>
+          <p>{c.kind === 'eft' ? t.eft.sharingIntro : f.intro}</p>
+          <Box label={f.label} value={work.opening} onChange={(v) => set('opening', v)} />
+          {c.kind === 'general' && <p><Link to="/s/foundations/m/formulation">{f.skillLink}</Link></p>}
+        </>
+      );
+    }
+    case 'newinfo': {
+      const f = t.steps.newinfo;
+      const labels = c.kind === 'eft' ? { line: t.eft.newinfoLine, goal: t.eft.newinfoGoal } : c.kind === 'dbt' ? { line: t.dbt.newinfoLine, goal: t.dbt.newinfoGoal } : { line: f.line, goal: f.goal };
+      const mine = c.kind === 'eft' ? { h: t.eft.yourCore, text: work.eft.core } : c.kind === 'general' ? { h: f.yourLoop, text: work.mechanism } : null;
+      return (
+        <>
+          <p>{f.intro}</p>
+          <ExcerptView ex={c.newInfo} />
+          {mine && mine.text.trim() && (
+            <>
+              <p className="warmup-yours-h">{mine.h}</p>
+              <p className="warmup-yours">{mine.text}</p>
+            </>
+          )}
+          <Box label={labels.line} value={work.revisedLine} onChange={(v) => set('revisedLine', v)} />
+          <Box label={labels.goal} value={work.revisedGoal} onChange={(v) => set('revisedGoal', v)} />
+        </>
+      );
+    }
+    case 'review': return <ReviewStep {...props} />;
+    default:
+      if (c.kind === 'eft') return <EftStep {...props} c={c} />;
+      if (c.kind === 'dbt') return <DbtStep {...props} c={c} />;
+      return <GeneralStep {...props} c={c} />;
+  }
+}
+
+/** The general cases' own steps: 5P grid, maintenance cycle, culture, treatment plan. */
+function GeneralStep(props: StepProps<GeneralCase>) {
+  const { step, t, work, set } = props;
+  switch (step) {
     case 'fivep': return <FivePStep {...props} />;
     case 'mechanism': {
       const f = t.steps.mechanism;
@@ -212,35 +231,8 @@ function StepBody(props: StepProps) {
         </>
       );
     }
-    case 'sharing': {
-      const f = t.steps.sharing;
-      return (
-        <>
-          <p>{f.intro}</p>
-          <Box label={f.label} value={work.opening} onChange={(v) => set('opening', v)} />
-          <p><Link to="/s/foundations/m/formulation">{f.skillLink}</Link></p>
-        </>
-      );
-    }
     case 'plan': return <PlanStep {...props} />;
-    case 'newinfo': {
-      const f = t.steps.newinfo;
-      return (
-        <>
-          <p>{f.intro}</p>
-          <ExcerptView ex={c.newInfo} />
-          {work.mechanism.trim() && (
-            <>
-              <p className="warmup-yours-h">{f.yourLoop}</p>
-              <p className="warmup-yours">{work.mechanism}</p>
-            </>
-          )}
-          <Box label={f.line} value={work.revisedLine} onChange={(v) => set('revisedLine', v)} />
-          <Box label={f.goal} value={work.revisedGoal} onChange={(v) => set('revisedGoal', v)} />
-        </>
-      );
-    }
-    case 'review': return <ReviewStep {...props} />;
+    default: return null;
   }
 }
 
@@ -261,7 +253,7 @@ function RiskStep({ c, t, work, set, riskError, riskRefs }: StepProps) {
   );
 }
 
-function FivePStep({ c, t, work, setWork, setStatus }: StepProps) {
+function FivePStep({ c, t, work, setWork, setStatus }: StepProps<GeneralCase>) {
   const f = t.steps.fivep;
   const gridId = useId();
   const addId = useId();
@@ -345,7 +337,7 @@ function FivePStep({ c, t, work, setWork, setStatus }: StepProps) {
   );
 }
 
-function PlanStep({ t, work, set }: StepProps) {
+function PlanStep({ t, work, set }: StepProps<GeneralCase>) {
   const f = t.steps.plan;
   const id = useId();
   const setGoal = (k: number, patch: Partial<Work['goals'][number]>) => set('goals', work.goals.map((g, j) => (j === k ? { ...g, ...patch } : g)));
@@ -378,21 +370,14 @@ function PlanStep({ t, work, set }: StepProps) {
   );
 }
 
-/** One labelled piece of an answer; "(not written)" when empty. */
-function Piece({ label, text, t, sub = false }: { label: string; text: string; t: T; sub?: boolean }) {
-  const H = sub ? 'h5' : 'h4';
-  return (
-    <>
-      <H>{label}</H>
-      {text.trim() ? <p className="studio-answer">{text}</p> : <p className="muted">{t.steps.review.noAnswer}</p>}
-    </>
-  );
-}
-
-const None = ({ t }: { t: T }) => <p className="muted">{t.steps.review.noAnswer}</p>;
-
 /** The student's own work, used beside the model and on paper. */
 function WorkView({ c, t, work }: { c: StudioCase; t: T; work: Work }) {
+  if (c.kind === 'eft') return <EftWorkView c={c} t={t} work={work} />;
+  if (c.kind === 'dbt') return <DbtWorkView c={c} t={t} work={work} />;
+  return <GeneralWorkView c={c} t={t} work={work} />;
+}
+
+function GeneralWorkView({ c, t, work }: { c: GeneralCase; t: T; work: Work }) {
   const m = t.model;
   const problems = work.problems.filter((p) => p.trim());
   const goals = work.goals.filter((g) => g.text.trim() || g.intervention.trim() || g.rationale.trim() || g.part);
@@ -443,12 +428,13 @@ function WorkView({ c, t, work }: { c: StudioCase; t: T; work: Work }) {
   );
 }
 
-function Text({ h, sub = false, children }: { h: string; sub?: boolean; children: string }) {
-  const H = sub ? 'h5' : 'h4';
-  return <><H>{h}</H><p>{children}</p></>;
+function ModelView({ c, t, work }: { c: StudioCase; t: T; work: Work }) {
+  if (c.kind === 'eft') return <EftModelView c={c} t={t} work={work} />;
+  if (c.kind === 'dbt') return <DbtModelView c={c} t={t} work={work} />;
+  return <GeneralModelView c={c} t={t} work={work} />;
 }
 
-function ModelView({ c, t, work }: { c: StudioCase; t: T; work: Work }) {
+function GeneralModelView({ c, t, work }: { c: GeneralCase; t: T; work: Work }) {
   const m = t.model;
   const x = c.model;
   return (
@@ -515,6 +501,7 @@ function ModelView({ c, t, work }: { c: StudioCase; t: T; work: Work }) {
 
 function ReviewStep({ c, t, work, setWork }: StepProps) {
   const f = t.steps.review;
+  const checks = checksFor(c, t);
   const id = useId();
   return (
     <>
@@ -532,10 +519,10 @@ function ReviewStep({ c, t, work, setWork }: StepProps) {
       <fieldset className="studio-checks">
         <legend>{f.checkHeading}</legend>
         <p className="muted">{f.checkNote}</p>
-        {f.checks.map((label, k) => (
+        {checks.map((label, k) => (
           <label key={label} className="check">
             <input type="checkbox" checked={work.checks[k] === true}
-              onChange={(e) => setWork((w) => { const checks = f.checks.map((_, j) => w.checks[j] === true); checks[k] = e.target.checked; return { ...w, checks }; })} />
+              onChange={(e) => setWork((w) => { const next = checks.map((_, j) => w.checks[j] === true); next[k] = e.target.checked; return { ...w, checks: next }; })} />
             <span>{label}</span>
           </label>
         ))}
