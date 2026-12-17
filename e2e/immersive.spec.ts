@@ -51,7 +51,7 @@ test.describe('background sound', () => {
     await expect.poll(() => ctxTime(page), { timeout: 8000 }).toBeGreaterThan(1.5); // the graph is really running
 
     // Moving on inside the app keeps the sound going; writing turns it down (and nothing in the audio graph complains).
-    await page.getByRole('link', { name: /Intake \(fixture\)/ }).click();
+    await page.getByRole('link', { name: 'Intake (fixture)', exact: true }).click();
     await page.getByRole('link', { name: /easy/i }).click();
     await page.locator('textarea').focus();
     await page.waitForTimeout(500);
@@ -224,7 +224,7 @@ test.describe('page changes', () => {
   test('following a link fades between pages with the browser\'s view transition', async ({ page }) => {
     await page.addInitScript(countTransitions);
     await page.goto('/');
-    await page.getByRole('link', { name: /Intake \(fixture\)/ }).click();
+    await page.getByRole('link', { name: 'Intake (fixture)', exact: true }).click();
     await expect(page).toHaveURL(/\/s\/foundations\/m\/intake$/);
     await page.getByRole('heading', { level: 1 }).waitFor();
     expect(await transitions(page)).toBeGreaterThanOrEqual(1);
@@ -237,7 +237,7 @@ test.describe('page changes', () => {
     test('startViewTransition is never called, and links still work', async ({ page }) => {
       await page.addInitScript(countTransitions);
       await page.goto('/');
-      await page.getByRole('link', { name: /Intake \(fixture\)/ }).click();
+      await page.getByRole('link', { name: 'Intake (fixture)', exact: true }).click();
       await expect(page).toHaveURL(/\/s\/foundations\/m\/intake$/);
       await page.getByRole('heading', { level: 1 }).waitFor();
       await page.getByRole('link', { name: /session 1/i }).click();

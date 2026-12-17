@@ -93,7 +93,7 @@ test.describe('the build with the switch on', () => {
     await page.getByRole('link', { name: t.student.back }).click();
     await expect(page.getByRole('link', { name: t.nav, exact: true })).toBeVisible();
     // The question that has released feedback shows the card; one with only a draft does not.
-    await page.getByRole('link', { name: /Intake/ }).first().click();
+    await page.locator('a.module-title', { hasText: 'Intake' }).first().click();
     await page.getByRole('link', { name: new RegExp(en.levels.easy) }).first().click();
     // The question that opens first is the first one with no answer; with all three answered it is the first question.
     const previous = page.getByRole('button', { name: en.drill.previous });

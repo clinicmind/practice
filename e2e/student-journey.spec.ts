@@ -95,10 +95,10 @@ test('corrupt storage does not white-screen; backup kept and notice shown once',
   });
   await page.goto('/');
   await expect(page.getByRole('status')).toContainText(/could not be read/i);
-  await expect(page.getByRole('link', { name: /Intake \(fixture\)/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Intake (fixture)', exact: true })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('cm.practice.v1.corrupt'))).toBe('{broken');
   await page.reload();
-  await expect(page.getByRole('link', { name: /Intake \(fixture\)/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Intake (fixture)', exact: true })).toBeVisible();
   await expect(page.getByText(/could not be read/i)).toHaveCount(0);
 });
 
@@ -121,7 +121,7 @@ test.describe('usable at 360px wide', () => {
       expect(sw).toBeLessThanOrEqual(cw);
     };
     await page.goto('/');
-    await expect(page.getByRole('link', { name: /Intake/ })).toBeVisible();
+    await expect(page.locator('a.module-title', { hasText: 'Intake' })).toBeVisible();
     await noOverflow();
     await page.goto('/m/intake');
     await expect(page.getByRole('heading', { name: /Intake/ })).toBeVisible();
