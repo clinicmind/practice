@@ -10,7 +10,7 @@ import { casesEn, uiEn } from './content/en';
 import { casesZhHant, uiZhHant } from './content/zh-Hant';
 import { studioFlag } from './StudioContext';
 import { MAX_COPY_CHARS, STUDIO_KEY, deleteCopy, emptyWork, loadCopy, saveCopy } from './storage';
-import { FIVE_P, stepsFor } from './types';
+import { CHAIN_PARTS, DBT_LEVELS, EFT_MARKERS, EFT_TASKS, EMOTION_TYPES, FIVE_P, TASK_FOR_MARKER, stepsFor, type DbtCase, type EftCase, type GeneralCase } from './types';
 
 const t = uiEn;
 let built: string;
@@ -39,7 +39,7 @@ describe('studioFlag: off unless the build says "true"', () => {
 });
 
 describe('with the switch off (what students get today)', () => {
-  test.each(['/practice/studio', '/practice/studio/m', '/practice/studio/w'])('%s is a page that does not exist', async (url) => {
+  test.each(['/practice/studio', '/practice/studio/m', '/practice/studio/w', '/practice/studio/r', '/practice/studio/j'])('%s is a page that does not exist', async (url) => {
     mount(url, { studio: false });
     expect(await screen.findByRole('heading', { name: en.notFound.heading })).toBeInTheDocument();
     expect(studioKeys()).toEqual([]);
@@ -59,11 +59,16 @@ describe('the studio index', () => {
     await user.click(await screen.findByRole('link', { name: en.deliberate.studioLink }));
     expect(await screen.findByRole('heading', { level: 1, name: t.heading })).toBeInTheDocument();
   });
-  test('lists three made-up cases and explains why the structure is what it is', async () => {
+  test('lists the made-up cases in three groups (general, EFT, DBT) and explains why the structure is what it is', async () => {
     mount('/practice/studio');
     expect(await screen.findByRole('heading', { level: 1, name: t.heading })).toBeInTheDocument();
-    for (const c of casesEn) expect(screen.getByRole('heading', { level: 2, name: c.title })).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: new RegExp(t.open) })).toHaveLength(3);
+    const groups = { general: ['m', 'l', 'w'], eft: ['r'], dbt: ['j'] } as const;
+    for (const [kind, ids] of Object.entries(groups) as [keyof typeof groups, readonly string[]][]) {
+      const region = screen.getByRole('region', { name: t.groups[kind].heading });
+      expect(within(region).getByRole('heading', { level: 2, name: t.groups[kind].heading })).toBeInTheDocument();
+      expect(within(region).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(ids.map((id) => casesEn.find((c) => c.id === id)!.title));
+    }
+    expect(screen.getAllByRole('link', { name: new RegExp(t.open) })).toHaveLength(5);
     for (const c of casesEn) expect(screen.getByRole('link', { name: `${t.open}: ${c.title}` })).toBeInTheDocument();
     expect(screen.getByText(t.fictional)).toBeInTheDocument();
     const why = screen.getByRole('region', { name: t.why.heading });
@@ -77,8 +82,10 @@ describe('the studio index', () => {
   });
 });
 
-const m = casesEn.find((c) => c.id === 'm')!;
-const w = casesEn.find((c) => c.id === 'w')!;
+const m = casesEn.find((c) => c.id === 'm')! as GeneralCase;
+const w = casesEn.find((c) => c.id === 'w')! as GeneralCase;
+const r = casesEn.find((c) => c.id === 'r')! as EftCase;
+const j = casesEn.find((c) => c.id === 'j')! as DbtCase;
 const next = async (user: ReturnType<typeof userEvent.setup>) => user.click(screen.getByRole('button', { name: t.next }));
 const stepHeading = (title: string) => screen.findByRole('heading', { level: 2, name: title });
 
@@ -244,8 +251,8 @@ describe('the case with risk', () => {
     expect(w.risk!.model.consult).toMatch(/supervisor/i);
     expect(w.risk!.model.consult).toMatch(/today|same day/i);
   });
-  test('only the third case has a risk step', () => {
-    expect(casesEn.filter((c) => c.risk).map((c) => c.id)).toEqual(['w']);
+  test('only W and J have a risk step', () => {
+    expect(casesEn.filter((c) => c.risk).map((c) => c.id)).toEqual(['w', 'j']);
     expect(stepsFor(m)).not.toContain('risk');
     expect(stepsFor(w)).toEqual(['file', 'problems', 'risk', 'fivep', 'mechanism', 'culture', 'sharing', 'plan', 'newinfo', 'review']);
   });
@@ -305,11 +312,11 @@ describe('storage', () => {
 });
 
 describe('content', () => {
-  test('three cases in both languages, the same shape', () => {
-    expect(casesEn.map((c) => c.id)).toEqual(['m', 'l', 'w']);
-    expect(casesZhHant.map((c) => c.id)).toEqual(['m', 'l', 'w']);
-    for (const c of casesEn) {
-      const z = casesZhHant.find((x) => x.id === c.id)!;
+  test('five cases in both languages; the three general ones have the same shape', () => {
+    expect(casesEn.map((c) => [c.id, c.kind])).toEqual([['m', 'general'], ['l', 'general'], ['w', 'general'], ['r', 'eft'], ['j', 'dbt']]);
+    expect(casesZhHant.map((c) => [c.id, c.kind])).toEqual(casesEn.map((c) => [c.id, c.kind]));
+    for (const c of casesEn.filter((x): x is GeneralCase => x.kind === 'general')) {
+      const z = casesZhHant.find((x) => x.id === c.id)! as GeneralCase;
       expect(z.facts.map((f) => [f.id, f.p])).toEqual(c.facts.map((f) => [f.id, f.p]));
       expect(z.file.excerpts.length).toBe(c.file.excerpts.length);
       expect(z.model.problems.length).toBe(c.model.problems.length);
@@ -341,8 +348,331 @@ describe('content', () => {
       expect(c.risk!.model.protective.length).toBeGreaterThan(0);
       expect(c.risk!.model.safety.length).toBeGreaterThan(0);
     }
+    for (const c of [j, casesZhHant.find((x) => x.id === 'j')!]) {
+      expect(c.risk!.model.risk.length).toBeGreaterThan(0);
+      expect(c.risk!.model.protective.length).toBeGreaterThan(0);
+      expect(c.risk!.model.safety.length).toBeGreaterThan(0);
+    }
+    expect(j.risk!.model.consult).toMatch(/supervisor/i);
+    expect(j.risk!.model.consult).toMatch(/same day/i);
+    expect(casesZhHant.find((x) => x.id === 'j')!.risk!.model.consult).toMatch(/督導/);
+    expect(casesZhHant.find((x) => x.id === 'j')!.risk!.model.consult).toMatch(/當天/);
     expect(casesZhHant.find((x) => x.id === 'w')!.risk!.model.consult).toMatch(/督導/);
     expect(casesZhHant.find((x) => x.id === 'w')!.risk!.model.consult).toMatch(/當天|今天/);
   });
 });
 
+
+describe('steps per case', () => {
+  test('the EFT case: markers, emotion types, core pain and a task plan, then sharing, new information and review', () => {
+    expect(stepsFor(r)).toEqual(['file', 'problems', 'markers', 'emotions', 'pain', 'tasks', 'sharing', 'newinfo', 'review']);
+  });
+  test('the DBT case: risk first, then the biosocial account, targets, a chain, solutions and commitment', () => {
+    expect(stepsFor(j)).toEqual(['file', 'risk', 'biosocial', 'targets', 'chain', 'solutions', 'commitment', 'newinfo', 'review']);
+  });
+  test('the DBT case always has the risk step, and general cases never get the model-specific steps', () => {
+    expect(stepsFor({ ...j, risk: undefined } as unknown as DbtCase)).toContain('risk');
+    for (const c of [m, w]) for (const k of ['markers', 'emotions', 'pain', 'tasks', 'biosocial', 'targets', 'chain', 'solutions', 'commitment']) expect(stepsFor(c)).not.toContain(k);
+  });
+  test('each marker has its matching task, and the type lists are in teaching order', () => {
+    expect(EFT_MARKERS).toEqual(['feltSense', 'split', 'unfinished', 'puzzling', 'none']);
+    expect(EFT_MARKERS.map((k) => TASK_FOR_MARKER[k])).toEqual(['focusing', 'twoChair', 'emptyChair', 'unfolding', 'exploration']);
+    expect([...EFT_TASKS].sort()).toEqual(Object.values(TASK_FOR_MARKER).sort());
+    expect(EMOTION_TYPES).toEqual(['primaryAdaptive', 'primaryMaladaptive', 'secondary', 'instrumental']);
+  });
+  test('the target hierarchy is in DBT order: life-threatening, therapy-interfering, quality of life, skills', () => {
+    expect(DBT_LEVELS).toEqual(['lifeThreatening', 'therapyInterfering', 'qualityOfLife', 'skills']);
+    expect(CHAIN_PARTS).toEqual(['vulnerability', 'prompt', 'link', 'behaviour', 'consequence']);
+  });
+});
+
+const go = async (user: ReturnType<typeof userEvent.setup>, n: number) => { for (let k = 0; k < n; k++) await next(user); };
+
+describe('the EFT case (Client R)', () => {
+  test('markers: sort each session moment by tapping a marker type (keyboard works), the grid follows', async () => {
+    const user = userEvent.setup();
+    mount('/practice/studio/r');
+    expect(await screen.findByRole('heading', { level: 1, name: r.title })).toBeInTheDocument();
+    await stepHeading(t.steps.file.title);
+    expect(screen.getByText(t.stepOf(1, 9))).toBeInTheDocument();
+    await go(user, 2);
+    expect(await stepHeading(t.steps.markers.title)).toHaveFocus();
+    const moment = r.moments[0];
+    const group = screen.getByRole('radiogroup', { name: moment.text });
+    for (const k of EFT_MARKERS) expect(within(group).getByRole('radio', { name: t.markers[k].label })).toBeInTheDocument();
+    await user.click(within(group).getByRole('radio', { name: t.markers.split.label }));
+    const grid = screen.getByRole('region', { name: t.steps.markers.gridHeading });
+    expect(within(within(grid).getByRole('list', { name: t.markers.split.label })).getByText(moment.text)).toBeInTheDocument();
+    await user.keyboard('{ArrowRight}');
+    expect(within(within(grid).getByRole('list', { name: t.markers.unfinished.label })).getByText(moment.text)).toBeInTheDocument();
+  });
+
+  test('walks to the review: emotion types, core pain, a task for a marker, and the model with the differences marked', async () => {
+    const user = userEvent.setup();
+    mount('/practice/studio/r');
+    await stepHeading(t.steps.file.title);
+    expect(screen.getByRole('heading', { level: 3, name: t.evidenceHeading })).toBeInTheDocument();
+    await next(user);
+    await user.type(screen.getByRole('textbox', { name: t.steps.problems.label(1) }), 'Shouts at his son, then regrets it');
+    await next(user);
+    await stepHeading(t.steps.markers.title);
+    const wrong = r.moments.find((x) => x.marker !== 'none')!;
+    await user.click(within(screen.getByRole('radiogroup', { name: wrong.text })).getByRole('radio', { name: t.markers.none.label }));
+    await next(user);
+    expect(await stepHeading(t.steps.emotions.title)).toHaveFocus();
+    const em = r.emotions[0];
+    const eg = screen.getByRole('radiogroup', { name: em.text });
+    for (const k of EMOTION_TYPES) expect(within(eg).getByRole('radio', { name: t.emotionTypes[k].label })).toBeInTheDocument();
+    await user.click(within(eg).getByRole('radio', { name: t.emotionTypes[em.type].label }));
+    await next(user);
+    expect(await stepHeading(t.steps.pain.title)).toHaveFocus();
+    await user.type(screen.getByRole('textbox', { name: t.steps.pain.core }), 'Something wrong with me');
+    await next(user);
+    expect(await stepHeading(t.steps.tasks.title)).toHaveFocus();
+    const task1 = screen.getByRole('combobox', { name: `${t.steps.tasks.entry(1)}: ${t.steps.tasks.task}` });
+    expect(within(task1).getAllByRole('option').slice(1).map((o) => o.textContent)).toEqual(EFT_TASKS.map((k) => t.eftTasks[k]));
+    await user.type(screen.getByRole('textbox', { name: `${t.steps.tasks.entry(1)}: ${t.steps.tasks.marker}` }), '"Useless", at midnight');
+    await user.selectOptions(task1, 'twoChair');
+    await next(user);
+    await stepHeading(t.steps.sharing.title);
+    expect(screen.getByText(t.eft.sharingIntro)).toBeInTheDocument();
+    await next(user);
+    await stepHeading(t.steps.newinfo.title);
+    expect(screen.getByText(r.newInfo.label)).toBeInTheDocument();
+    expect(within(screen.getByRole('region', { name: t.steps.newinfo.title })).getByText('Something wrong with me')).toBeInTheDocument();
+    await user.type(screen.getByRole('textbox', { name: t.eft.newinfoGoal }), 'Offer unfolding for the milk');
+    await next(user);
+    expect(await stepHeading(t.steps.review.title)).toHaveFocus();
+    const yours = screen.getByRole('region', { name: t.steps.review.yours });
+    const model = screen.getByRole('region', { name: t.steps.review.model });
+    expect(within(yours).getByText('Something wrong with me')).toBeInTheDocument();
+    expect(within(yours).getByText('"Useless", at midnight')).toBeInTheDocument();
+    expect(within(yours).getByText('Offer unfolding for the milk')).toBeInTheDocument();
+    expect(within(model).getByText(r.model.core)).toBeInTheDocument();
+    expect(within(model).getByText(new RegExp(t.steps.review.sortDiff(t.markers.none.label).replace(/[()]/g, '.')))).toBeInTheDocument();
+    const boxes = within(screen.getByRole('group', { name: t.steps.review.checkHeading })).getAllByRole('checkbox');
+    expect(boxes.map((b) => b.closest('label')!.textContent)).toEqual(t.eft.checks);
+    expect(studioKeys()).toEqual([]);
+  });
+});
+
+describe('the DBT case (Client J)', () => {
+  test('the risk step comes first after the file and cannot be skipped empty; the model says to consult the supervisor the same day', async () => {
+    const user = userEvent.setup();
+    mount('/practice/studio/j');
+    expect(await screen.findByRole('heading', { level: 1, name: j.title })).toBeInTheDocument();
+    await stepHeading(t.steps.file.title);
+    expect(screen.getByText(t.stepOf(1, 9))).toBeInTheDocument();
+    await next(user);
+    expect(await stepHeading(t.steps.risk.title)).toHaveFocus();
+    expect(screen.getByText(j.risk.intro)).toBeInTheDocument();
+    await next(user);
+    expect(screen.getByRole('alert')).toHaveTextContent(t.steps.risk.missing);
+    expect(screen.getByRole('textbox', { name: t.steps.risk.risk })).toHaveFocus();
+    await user.type(screen.getByRole('textbox', { name: t.steps.risk.risk }), 'Acts fast when upset');
+    await user.type(screen.getByRole('textbox', { name: t.steps.risk.protective }), 'Came on her own');
+    await next(user);
+    expect(screen.getByRole('textbox', { name: t.steps.risk.safety })).toHaveFocus();
+    await user.type(screen.getByRole('textbox', { name: t.steps.risk.safety }), 'Ask again after a missed session');
+    await next(user);
+    expect(await stepHeading(t.steps.biosocial.title)).toHaveFocus();
+  });
+
+  test('targets are sorted into the hierarchy, shown in hierarchy order', async () => {
+    const user = userEvent.setup();
+    mount('/practice/studio/j');
+    await stepHeading(t.steps.file.title);
+    await next(user);
+    for (const k of ['risk', 'protective', 'safety'] as const) await user.type(screen.getByRole('textbox', { name: t.steps.risk[k] }), 'x');
+    await go(user, 2);
+    expect(await stepHeading(t.steps.targets.title)).toHaveFocus();
+    const grid = screen.getByRole('region', { name: t.steps.targets.gridHeading });
+    expect(within(grid).getAllByRole('heading', { level: 4 }).map((h) => h.textContent)).toEqual(DBT_LEVELS.map((k) => t.levels[k].label));
+    const target = j.targets.find((x) => x.level === 'therapyInterfering')!;
+    await user.click(within(screen.getByRole('radiogroup', { name: target.text })).getByRole('radio', { name: t.levels.therapyInterfering.label }));
+    expect(within(within(grid).getByRole('list', { name: t.levels.therapyInterfering.label })).getByText(target.text)).toBeInTheDocument();
+  });
+
+  test('the chain: links can be put in order with move buttons (focus stays, the move is announced) and each link given its part', async () => {
+    const user = userEvent.setup();
+    mount('/practice/studio/j');
+    await stepHeading(t.steps.file.title);
+    await next(user);
+    for (const k of ['risk', 'protective', 'safety'] as const) await user.type(screen.getByRole('textbox', { name: t.steps.risk[k] }), 'x');
+    await go(user, 3);
+    expect(await stepHeading(t.steps.chain.title)).toHaveFocus();
+    const list = screen.getByRole('list', { name: t.steps.chain.orderHeading });
+    const texts = () => within(list).getAllByRole('listitem').map((li) => li.querySelector('.studio-link-text')!.textContent);
+    const byId = (id: string) => j.chain.find((x) => x.id === id)!.text;
+    expect(texts()).toEqual(j.chainStart.map(byId));
+    const second = byId(j.chainStart[1]!);
+    const up = screen.getByRole('button', { name: t.steps.chain.up(second) });
+    await user.click(up);
+    expect(texts()[0]).toBe(second);
+    expect(screen.getByRole('button', { name: t.steps.chain.up(second) })).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent(t.steps.chain.moved(second, 1, j.chain.length));
+    const down = screen.getByRole('button', { name: t.steps.chain.down(second) });
+    await user.click(down);
+    expect(texts()[1]).toBe(second);
+    expect(screen.getByRole('button', { name: t.steps.chain.down(second) })).toHaveFocus();
+    const link = j.chain[0]!;
+    const g = screen.getByRole('radiogroup', { name: link.text });
+    for (const k of CHAIN_PARTS) expect(within(g).getByRole('radio', { name: t.chainParts[k].label })).toBeInTheDocument();
+    await user.click(within(g).getByRole('radio', { name: t.chainParts.prompt.label }));
+    expect(within(g).getByRole('radio', { name: t.chainParts.prompt.label })).toBeChecked();
+  });
+
+  test('walks to the review: the model chain is in order with my differences marked, and the self-check is DBT-specific', async () => {
+    const user = userEvent.setup();
+    mount('/practice/studio/j');
+    await stepHeading(t.steps.file.title);
+    await next(user);
+    for (const k of ['risk', 'protective', 'safety'] as const) await user.type(screen.getByRole('textbox', { name: t.steps.risk[k] }), 'x');
+    await next(user);
+    await stepHeading(t.steps.biosocial.title);
+    await user.type(screen.getByRole('textbox', { name: t.steps.biosocial.sensitivity }), 'Feelings come fast and strong');
+    await next(user);
+    await stepHeading(t.steps.targets.title);
+    await next(user);
+    await stepHeading(t.steps.chain.title);
+    const link = j.chain.find((x) => x.part === 'behaviour')!;
+    await user.click(within(screen.getByRole('radiogroup', { name: link.text })).getByRole('radio', { name: t.chainParts.consequence.label }));
+    await next(user);
+    expect(await stepHeading(t.steps.solutions.title)).toHaveFocus();
+    const linkBox = screen.getByRole('combobox', { name: `${t.steps.solutions.entry(1)}: ${t.steps.solutions.link}` });
+    await user.selectOptions(linkBox, j.model.solutions[0]!.link);
+    await user.selectOptions(screen.getByRole('combobox', { name: `${t.steps.solutions.entry(1)}: ${t.steps.solutions.skill}` }), 'stopFirst');
+    await next(user);
+    expect(await stepHeading(t.steps.commitment.title)).toHaveFocus();
+    await user.type(screen.getByRole('textbox', { name: t.steps.commitment.step }), 'Phone in another room for two weeks');
+    await next(user);
+    await stepHeading(t.steps.newinfo.title);
+    await next(user);
+    expect(await stepHeading(t.steps.review.title)).toHaveFocus();
+    const yours = screen.getByRole('region', { name: t.steps.review.yours });
+    const model = screen.getByRole('region', { name: t.steps.review.model });
+    expect(within(yours).getByText('Feelings come fast and strong')).toBeInTheDocument();
+    expect(within(yours).getByText('Phone in another room for two weeks')).toBeInTheDocument();
+    const chain = within(model).getByRole('list', { name: t.dbt.model.chain });
+    expect(within(chain).getAllByRole('listitem').map((li) => li.querySelector('.studio-link-text')!.textContent)).toEqual(j.chain.map((x) => x.text));
+    expect(within(chain).getByText(new RegExp(t.steps.review.sortDiff(t.chainParts.consequence.label).replace(/[()]/g, '.')))).toBeInTheDocument();
+    expect(within(model).getByText(j.risk.model.consult)).toBeInTheDocument();
+    const boxes = within(screen.getByRole('group', { name: t.steps.review.checkHeading })).getAllByRole('checkbox');
+    expect(boxes.map((b) => b.closest('label')!.textContent)).toEqual(t.dbt.checks);
+    expect(studioKeys()).toEqual([]);
+  });
+});
+
+describe('the model-specific cases: content', () => {
+  const pairs = [[r, casesZhHant.find((x) => x.id === 'r')! as EftCase], [j, casesZhHant.find((x) => x.id === 'j')! as DbtCase]] as const;
+  test('the EFT case has the same shape in both languages, and every marker type but one is used', () => {
+    const z = pairs[0][1];
+    expect(z.kind).toBe('eft');
+    expect(z.moments.map((x) => [x.id, x.marker])).toEqual(r.moments.map((x) => [x.id, x.marker]));
+    expect(z.emotions.map((x) => [x.id, x.type])).toEqual(r.emotions.map((x) => [x.id, x.type]));
+    expect(z.model.tasks.map((x) => x.task)).toEqual(r.model.tasks.map((x) => x.task));
+    expect(r.moments.length).toBeGreaterThanOrEqual(5);
+    expect(new Set(r.moments.map((x) => x.marker)).size).toBeGreaterThanOrEqual(4);
+    for (const k of ['primaryAdaptive', 'primaryMaladaptive', 'secondary'] as const) expect(r.emotions.some((x) => x.type === k), k).toBe(true);
+    expect(r.model.tasks.length).toBeGreaterThanOrEqual(2);
+    expect(r.model.tasks.length).toBeLessThanOrEqual(3);
+    // Each task in the model answers the marker it is for.
+    for (const task of r.model.tasks) expect(Object.values(TASK_FOR_MARKER)).toContain(task.task);
+  });
+  test('the DBT case has the same shape in both languages; the chain starts shuffled and runs vulnerability → prompt → links → behaviour → consequences', () => {
+    const z = pairs[1][1];
+    expect(z.kind).toBe('dbt');
+    expect(z.targets.map((x) => [x.id, x.level])).toEqual(j.targets.map((x) => [x.id, x.level]));
+    expect(z.chain.map((x) => [x.id, x.part])).toEqual(j.chain.map((x) => [x.id, x.part]));
+    expect(z.chainStart).toEqual(j.chainStart);
+    expect(z.model.solutions.map((x) => [x.link, x.skill])).toEqual(j.model.solutions.map((x) => [x.link, x.skill]));
+    for (const level of DBT_LEVELS) expect(j.targets.some((x) => x.level === level), level).toBe(true);
+    expect([...j.chainStart].sort()).toEqual(j.chain.map((x) => x.id).sort());
+    expect(j.chainStart).not.toEqual(j.chain.map((x) => x.id));
+    const parts = j.chain.map((x) => x.part);
+    expect(parts[0]).toBe('vulnerability');
+    expect(parts.indexOf('prompt')).toBeGreaterThan(parts.lastIndexOf('vulnerability'));
+    expect(parts.indexOf('behaviour')).toBeGreaterThan(parts.indexOf('prompt'));
+    expect(parts.indexOf('link')).toBeGreaterThan(parts.indexOf('prompt'));
+    expect(parts.indexOf('link')).toBeLessThan(parts.indexOf('behaviour'));
+    expect(parts[parts.length - 1]).toBe('consequence');
+    for (const s of j.model.solutions) expect(j.chain.map((x) => x.id)).toContain(s.link);
+  });
+  test('self-checks of 6 to 8 items, and evidence notes with real references, in both languages', () => {
+    for (const ui of [uiEn, uiZhHant]) {
+      for (const list of [ui.eft.checks, ui.dbt.checks]) {
+        expect(list.length).toBeGreaterThanOrEqual(6);
+        expect(list.length).toBeLessThanOrEqual(8);
+      }
+    }
+    expect(uiZhHant.eft.checks).toHaveLength(uiEn.eft.checks.length);
+    expect(uiZhHant.dbt.checks).toHaveLength(uiEn.dbt.checks.length);
+    for (const [en, zh] of pairs) {
+      expect(zh.evidence!.refs.map((x) => x.verify)).toEqual(en.evidence!.refs.map((x) => x.verify));
+      expect(en.evidence!.text).toMatch(/evidence/i);
+    }
+    expect(r.evidence!.refs.map((x) => x.text).join(' ')).toMatch(/Greenberg, L\. S\., & Goldman, R\. N\. \(2007\)/);
+    const dbtRefs = j.evidence!.refs.map((x) => x.text).join(' ');
+    expect(dbtRefs).toMatch(/Linehan, M\. M\. \(1993\)/);
+    expect(dbtRefs).toMatch(/Linehan, M\. M\. \(2015\)/);
+    expect(dbtRefs).toMatch(/Rizvi, S\. L\. \(2019\)/);
+  });
+  test('the model answers say "one good version, not the answer", through the shared model note', () => {
+    expect(t.steps.review.modelNote).toMatch(/one good version, not the answer/i);
+    expect(uiZhHant.steps.review.modelNote).toMatch(/不是標準答案/);
+  });
+  test('names no means or method of self-harm, in either language (the DBT and EFT cases)', () => {
+    const EN = /\b(pills?|overdos\w*|tablets?|rope|hang\w*|jump\w*|knife|knives|blade|razor|cut(?:ting|s)?|poison\w*|gun|firearm|bridge\w*|rooftop|charcoal|ledge|wrists?|medication|medicine|burn\w*)\b/i;
+    const ZH = /藥|跳樓|跳下|燒炭|上吊|割|刀|安眠|農藥|天台|頂樓|橋上|槍|毒|燙/;
+    for (const [en, zh] of pairs) {
+      expect(JSON.stringify(en).match(EN)?.[0], en.id).toBeUndefined();
+      expect(JSON.stringify(zh).match(ZH)?.[0], zh.id).toBeUndefined();
+    }
+    expect(JSON.stringify(uiEn.dbt).match(EN)?.[0]).toBeUndefined();
+    expect(JSON.stringify(uiZhHant.dbt).match(ZH)?.[0]).toBeUndefined();
+  });
+});
+
+describe('storage, for the model-specific cases', () => {
+  test('still one copy per case; EFT and DBT work come back as saved', () => {
+    const s = new Mem();
+    const a = emptyWork(r); a.eft.markers = { [r.moments[0]!.id]: 'split' }; a.eft.core = 'not good enough';
+    a.eft.tasks[0] = { marker: 'midnight', task: 'twoChair', why: 'a split', hold: 'if overwhelmed' };
+    const b = emptyWork(j); b.dbt.targets = { [j.targets[0]!.id]: 'qualityOfLife' }; b.dbt.order = [...j.chainStart].reverse();
+    b.dbt.parts = { [j.chain[0]!.id]: 'vulnerability' }; b.dbt.solutions[0] = { link: j.chain[2]!.id, skill: 'stopFirst', what: 'window', why: 'before typing' };
+    expect(saveCopy(s, 'r', a)).toBe('saved');
+    expect(saveCopy(s, 'j', b)).toBe('saved');
+    expect(saveCopy(s, 'm', emptyWork(m))).toBe('saved');
+    expect(loadCopy(s, 'r')!.work.eft).toEqual(a.eft);
+    expect(loadCopy(s, 'j')!.work.dbt).toEqual(b.dbt);
+    expect(loadCopy(s, 'm')!.work.eft).toEqual(emptyWork().eft);
+    deleteCopy(s, 'r');
+    expect(loadCopy(s, 'r')).toBeNull();
+    expect(loadCopy(s, 'j')).not.toBeNull();
+  });
+  test('broken EFT and DBT parts are cleaned, not trusted', () => {
+    const s = new Mem();
+    s.setItem(STUDIO_KEY, JSON.stringify({ version: 1, cases: { j: { savedAt: '2026-12-17T10:00:00.000Z', work: {
+      eft: { markers: { a: 'nonsense', b: 'split' }, tasks: [{ task: 'hypnosis', why: 3 }] },
+      dbt: { targets: { a: 'top' }, order: 'no', parts: { a: 'prompt', b: 7 }, solutions: 'x', reason: 9 },
+    } } } }));
+    const got = loadCopy(s, 'j')!.work;
+    expect(got.eft.markers).toEqual({ b: 'split' });
+    expect(got.eft.tasks[0]).toEqual({ marker: '', task: '', why: '', hold: '' });
+    expect(got.dbt.targets).toEqual({});
+    expect(got.dbt.order).toEqual([]);
+    expect(got.dbt.parts).toEqual({ a: 'prompt' });
+    expect(got.dbt.solutions).toEqual(emptyWork().dbt.solutions);
+    expect(got.dbt.reason).toBe('');
+  });
+});
+
+describe('Traditional Chinese, the model-specific cases', () => {
+  test('the DBT case reads in Chinese', async () => {
+    localStorage.setItem('cm.practice.locale', 'zh-Hant');
+    mount('/practice/studio/j');
+    const c = casesZhHant.find((x) => x.id === 'j')!;
+    expect(await screen.findByRole('heading', { level: 1, name: c.title })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: uiZhHant.steps.file.title })).toBeInTheDocument();
+  });
+});
