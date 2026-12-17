@@ -3,6 +3,7 @@ title: Foundations
 modules:
   - ethics
   - ethics-risk
+  - ethics-judgement
   - intake
   - alliance
   - assessment
@@ -15,3 +16,4 @@ modules:
 standalone:
   - ethics
   - ethics-risk
+  - ethics-judgement

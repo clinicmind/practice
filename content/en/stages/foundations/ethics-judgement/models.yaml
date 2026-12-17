@@ -1,0 +1,120 @@
+ethics-judgement-e01:
+  model_response: "Hang on. \"No one reads them\" isn't why notes exist: they're for her care, and for whoever sees her next. Writing it from memory next week is how details go missing. I'll write three honest lines now and finish properly tomorrow."
+  why: "It names the exact step that doesn't hold (no one checking is not the same as it not mattering), stays kind, and turns the tiredness into a smaller task rather than no task."
+  avoid: "\"I'm so lazy and unprofessional.\" Attacking yourself feels like taking responsibility, but it names no reasoning and leads to no next step."
+ethics-judgement-e02:
+  model_response: "Maybe. But two cancellations could mean a lot of things: shift work, childcare, feeling worse, or feeling unsure about us. If we decide it's her character, we stop asking. Could her therapist phone her and find out what's getting in the way?"
+  why: "It names the leap from behaviour to character in plain words, offers other explanations without arguing, and suggests a way to find out."
+  avoid: "\"That's the fundamental attribution error.\" The label may be right, but jargon delivered as a correction reads as a lecture and helps no one."
+ethics-judgement-e03:
+  model_response: "Shares tell us it's popular, not that it helps. Before we give it to clients, could we check who made it and whether anyone has tested it? If there's nothing, we could at least tell clients it's untested and decide with them."
+  why: "It separates popularity from evidence in one sentence and turns the doubt into a practical check."
+  avoid: "\"Social media is full of rubbish.\" Dismissing the source is not the same as checking the claim."
+ethics-judgement-e04:
+  model_response: "Not meaning harm doesn't undo it: she started talking without knowing the limits. The fix is simple. I'll explain them at the start of next session, note that I missed it, and mention it in supervision."
+  why: "It names the excuse (good intentions) without beating yourself up, and lists three small, concrete repairs."
+  avoid: "\"She didn't seem bothered, so it's fine.\" No complaint is not the same as no problem."
+ethics-judgement-e05:
+  model_response: "I get that it's just us. But a real first name plus the details we share could identify her, and it's her private information, not ours. Could we agree to use codes like \"Client A\", and edit the earlier messages?"
+  why: "It acknowledges the point that seems reasonable, names why \"everyone does it\" doesn't change the risk, and makes a specific, easy request."
+  avoid: "\"That's against the law and you could get reported.\" A threat makes people defensive and the messages stay."
+ethics-judgement-e06:
+  model_response: "Thanks. Earlier I saw a client file left open on the shared printer, with the name showing. I turned it face down and didn't read it. I wasn't sure of our procedure: should I tell someone, and who?"
+  why: "The concern comes first and plainly, it says what you did and didn't do, and it ends with a clear question about procedure."
+  avoid: "Starting with \"It's probably nothing, but…\" and talking around it. The concern gets lost before it is said."
+ethics-judgement-e07:
+  model_response: "I'd rather not, sorry. I wasn't at the group, so my signature would say something that isn't true. Could the person who ran it sign, or shall we ask the coordinator what to do?"
+  why: "A plain no, the reason in one sentence, and two easy alternatives. It refuses the act without judging the colleague."
+  avoid: "Signing \"just this once\" to keep the peace. A record is only worth what it truthfully says."
+ethics-judgement-e08:
+  model_response: "Yes, one thing. My new client's main difficulty is eating, and I've had no training in that. I want to do right by her. Could we talk about whether I'm the right person, and if I am, what extra supervision or reading I'd need?"
+  why: "It names the limit of your competence directly and turns it into a shared question, which is exactly what supervision is for."
+  avoid: "Saying nothing and reading up over the weekend. Learning is good, but the client is already relying on you."
+ethics-judgement-e09:
+  model_response: "Can we stop there? We're right by the waiting room and people might hear. Let's keep it for supervision, without names."
+  why: "Short, immediate and specific. It stops the harm now and offers the proper place for the conversation."
+  avoid: "Listening uncomfortably and saying nothing. Every second of the story is heard by people who shouldn't hear it."
+ethics-judgement-e10:
+  model_response: "Thanks for explaining. I'm worried that saying an address aloud here means other people in the waiting room hear it. Could we ask the coordinator whether clients could write it on the form instead?"
+  why: "It thanks the receptionist, who is only following instructions, names the specific risk, and suggests a simple change through the right person."
+  avoid: "\"That's a terrible rule.\" The receptionist didn't make it, and nothing changes."
+ethics-judgement-m01:
+  model_response: "I can see why that's reassuring. But no study showing harm isn't the same as a study showing it helps; it may just mean nobody has looked. For a client who's struggling, I'd want some evidence that it works, or at least to tell her it's untested. Do you know if anyone has studied it?"
+  why: "It acknowledges the reassurance, names the appeal to ignorance in everyday words, says why it matters for the client, and asks a question that keeps the conversation going."
+  avoid: "\"That's an appeal to ignorance.\" Accurate and unhelpful: it wins the point and loses the colleague."
+ethics-judgement-m02:
+  model_response: "That's a big change, and I'm glad she felt better. But a drop straight after one session could be relief, wanting to please us, or a bad day passing. To know it was the technique, we'd need to see whether it lasts and how it compares. Could we check her ratings again over the next few weeks?"
+  why: "It shares the colleague's pleasure, then names the after-therefore-because leap, gives plausible alternatives and proposes a fair test."
+  avoid: "\"One case proves nothing.\" True, but it dismisses the client's experience along with the claim."
+ethics-judgement-m03:
+  model_response: "Two good weeks are real, and I'm relieved. But \"after the plan\" isn't the same as \"because of the plan\", and \"better\" isn't the same as \"safe\", especially from someone who tells me she's better to spare me. The review takes ten minutes. I'll do it now."
+  why: "It credits the improvement, names two specific leaps (after to because, better to safe), links them to this client, and ends with the task."
+  avoid: "Skipping the review \"because she's improving\" and promising yourself to be extra careful next week."
+ethics-judgement-m04:
+  model_response: "I understand why paying feels like it gives them a say. But paying doesn't make them the client: he's an adult, and what he says is confidential within the limits we explained to him. We could ask what the parents want to know, and talk with him about what he's willing to share."
+  why: "It acknowledges the parents' position, names the confusion about who the client is, and offers a way to meet the parents' worry without breaking confidentiality."
+  avoid: "\"They have no rights here at all.\" It is too absolute, and it ignores that the family may matter a great deal to him."
+ethics-judgement-m05:
+  model_response: "I know the clinic has been stretched. But \"if the delay upset anyone\" makes it sound as if it might not have, and she has told us it did. \"These things happen\" also takes us out of it. Could we write: \"We kept you waiting for forty minutes, and we're sorry\"?"
+  why: "It acknowledges the pressure, names two specific language patterns (the conditional apology and the language of accidents), and offers a better sentence."
+  avoid: "\"That apology sounds fake.\" It judges the colleague, not the words, and offers nothing in their place."
+ethics-judgement-m06:
+  model_response: "I can see you really believe in it, and thank you for thinking of her. I'd like to use something with evidence behind it, and I'm wary of anything that gives her a quick \"better\", because she tends to say she's better to please people. I'll ask my supervisor, and I'd be glad to read anything published on it."
+  why: "It honours the colleague's intention, explains the concern for this client with only the detail needed, and names two concrete routes: supervision and the evidence."
+  avoid: "\"Sure, I'll give it a go.\" Agreeing to avoid friction puts the colleague's comfort ahead of the client."
+ethics-judgement-m07:
+  model_response: "I know it's meant as a joke, but I'm not comfortable laughing about a client's accent. He comes here to be taken seriously. Can we leave that one? I'm happy to talk about it later if you'd like."
+  why: "It gives the colleague the benefit of the doubt, says plainly why it matters for the client, asks for something small, and leaves room to talk."
+  avoid: "A tight smile and silence. Others read silence as agreement, and the client is joked about again."
+ethics-judgement-m08:
+  model_response: "I made a mistake. This morning I emailed a client's appointment letter to the wrong address; I noticed an hour later. It had her name and appointment time on it. I'd like to tell you everything I know and do whatever our procedure says, including telling her. What should I do first?"
+  why: "It is in the active voice and owns the act, gives the facts the supervisor needs, and asks for the procedure rather than hiding or minimising."
+  avoid: "\"There was a bit of an email issue this morning.\" The passive, vague version hides who did what and slows the repair."
+ethics-judgement-m09:
+  model_response: "I understand. People waiting four months are suffering too, and I don't want to take that lightly. My concern is clients in the middle of treatment with recent risk, for whom a sudden ending could do harm. Would you consider a way for supervisors to request more sessions in those cases?"
+  why: "It takes the coordinator's aim seriously, names the specific harm without unnecessary detail, and proposes a narrow, workable route."
+  avoid: "\"This rule is going to get someone killed.\" Alarm and accusation make it harder for the coordinator to listen."
+ethics-judgement-m10:
+  model_response: "I can see it would sound smoother. But it isn't what happened, and if she finds out, it costs her trust in all of us. Could we just say we made a booking mistake and we're sorry? I'm happy to make the call with you."
+  why: "It acknowledges what the colleague wants, names the cost of the euphemism to the client, and offers a truthful wording and practical help."
+  avoid: "Making the call as asked and feeling uneasy. The client is told something untrue in your voice."
+ethics-judgement-h01:
+  model_response: "Your experience is a lot of what I'm here to learn from, and I mean that. I'm not asking because I doubt you. It's that \"it has worked for my clients\" can't tell us what would have happened without it, and I'd like to be able to explain to clients why we choose it. Is there anything published you'd recommend I read?"
+  why: "It stays respectful in public, separates the person (whose experience is valued) from the reasoning (experience in place of evidence), and keeps the client's informed choice at the centre."
+  avoid: "Going quiet and resolving never to ask again. The fallacy wins, and so does the lesson that questions are unwelcome."
+ethics-judgement-h02:
+  model_response: "I understand you want to spare her worry, and you may be right that it's small. I'm uneasy, though: \"it would upset her\" and \"no one will read it\" are reasons for us, not for her, and it's her report. Could we work out together how to tell her and correct it, and check the agency's procedure for corrections?"
+  why: "It acknowledges the supervisor's care, names whose interests the two reasons serve, and proposes a concrete route through the agency's procedure, without accusing."
+  avoid: "\"I'm going to tell her whether you agree or not.\" It turns a disagreement into a confrontation and skips the procedure."
+ethics-judgement-h03:
+  model_response: "Before we move on, can I say one thing? We might be right, but we agreed very quickly, and nobody has asked whether she's seen a doctor. Silence might just mean people haven't had time to think. Could we check that first, so we don't miss a medical cause?"
+  why: "It speaks into the group's momentum without blaming anyone, names the false unanimity, and asks for one specific check in the client's interest."
+  avoid: "Saying nothing because everyone else seems sure. That is how a group's silence becomes a decision no one actually made."
+ethics-judgement-h04:
+  model_response: "Hold on. She said I wasn't listening, and I went straight to \"she's difficult\". I'm explaining her behaviour by her character and mine by the situation. Maybe I did miss something. Next time I'll ask her what I missed, and I'll bring this moment to supervision."
+  why: "It catches the bias in your own thinking honestly but without harshness, considers your part, and names two repairs."
+  avoid: "Deciding she is \"resistant\" and writing it in the note. The label explains nothing and closes the question."
+ethics-judgement-h05:
+  model_response: "I do think you care about your clients; that's not what I'm saying. It isn't about how long either of us has been here. It's about where the notes are: on a personal phone they're outside the agency's protection if it's lost. Could we look at the agency's procedure together, or ask the coordinator what's allowed?"
+  why: "It doesn't take the bait of the personal attack, separates the person from the practice, keeps the focus on the clients' records, and offers a proper route."
+  avoid: "\"Ten years doesn't make you right.\" Fighting the attack keeps everyone away from the actual question."
+ethics-judgement-h06:
+  model_response: "I understand what's at stake for the programme, and I want it to continue too. But her ratings haven't changed, and \"good progress\" would say something untrue about her in a report others will rely on. Could we write honestly what did change, and make the case for the programme separately? If we still disagree, could we take it to the coordinator together?"
+  why: "It acknowledges the real pressure, holds the line on truthfulness, offers a constructive alternative, and names a respectful next step if you can't agree."
+  avoid: "Writing \"some progress\" as a compromise. A softer untruth is still untrue, and the client's record carries it."
+ethics-judgement-h07:
+  model_response: "I do want to follow the rules, and I know this is your decision, not mine. I raised it because I think one client could be harmed, and I'd be failing her if I said nothing. I'm not trying to cause trouble. If the answer is no, I'd like to understand why, and I'll talk with my supervisor about the next step."
+  why: "It stays calm under a threat, accepts the coordinator's authority without dropping the concern, and names the proper next step."
+  avoid: "\"Then put it in my report.\" Defiance escalates; the client's interest gets lost in the fight."
+ethics-judgement-h08:
+  model_response: "I believe you'd never want to put a client at risk, and I'm sorry this year has been so hard. That's why I'm worried: today you seemed unsteady in a session. I won't gossip about it. I'd like you to talk to your supervisor yourself this week; if that doesn't happen, I'll need to raise it with mine. Is there anything I can do to help?"
+  why: "It is caring and direct at the same time, describes what you saw rather than labelling, gives the colleague the first chance to act, and is honest about what you will do next."
+  avoid: "Promising to keep it between the two of you. Kindness to the colleague then costs the clients."
+ethics-judgement-h09:
+  model_response: "I understand the pressure: if people go elsewhere, we can't help them. But \"guaranteed results\" is a promise no therapist can keep, and a client who isn't better after six sessions may think they've failed. Could we say instead what we actually offer and how we check progress? I'd be glad to help draft it."
+  why: "It takes the director's worry seriously, names the specific harm to clients of an untrue promise, and offers to help with an honest alternative."
+  avoid: "\"Everyone else exaggerates too, so fine.\" Others doing it doesn't make the promise true."
+ethics-judgement-h10:
+  model_response: "I know you're trying to keep things manageable, and I'm grateful for your support. But she told us a family member hits her, and I'm worried that leaving it out could leave her unprotected. I understand the law may require agencies to report suspected family violence. Could we look at the agency's procedure together today?"
+  why: "It acknowledges the supervisor, names the risk to the client plainly, and asks to follow the agency's procedure the same day. In Macau, Law 2/2016, article 6, requires entities that provide counselling, health or social services, and their staff, to inform the Social Welfare Bureau immediately when they suspect family violence; how that applies to a trainee goes through the agency's procedure."
+  avoid: "Agreeing to leave it out \"for now\". A record that omits what the client said can leave her without the protection she may need."

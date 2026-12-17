@@ -1,0 +1,130 @@
+sessions:
+  - id: ethics-judgement-s1
+    title: "The week of session 6: a quick fix and a late start"
+    turns:
+      - id: ethics-judgement-s1-t01
+        speaker: therapist
+        text: "(Monday, the staff room at your placement. A senior colleague, kind and well liked, hears that M is still low and still apologising in every session. The colleague says: \"Try my one-minute reset with her. She closes her eyes, pictures the bad feeling as a colour, and breathes it out while you count down from ten. It clears low mood in a session. I learned it at a weekend workshop and I've used it for years. My clients always feel better straight after, and there isn't one study showing it harms anyone.\")"
+      - id: ethics-judgement-s1-d1
+        type: choice
+        prompt: "Your senior colleague is trying to help. What do you say?"
+        options:
+          - id: a
+            text: "Thank you, that's really kind of you. I'll try it with her on Thursday. You've used it for years, and if your clients always feel better straight after, that's good enough for me. It can't hurt to try, and she could do with feeling better."
+            fit: weak
+            note: "Three reasons stand in for evidence: years of use (it worked before), feeling better straight after (after is not the same as because), and no study showing harm (no evidence of harm is not evidence of help). For M, an instant lift also rewards the better face she shows to please people."
+          - id: b
+            text: "Thank you for thinking of her. I'd like to check two things first: what has been published on it, and what my supervisor thinks. With M, \"better straight after\" is hard to read, because she often says she's better to please people."
+            fit: strong
+            note: "You thank your colleague, then say what would settle the question: the published evidence and your supervisor's view. You also name why the best evidence on offer, a rating straight after, is especially weak for this client. The door stays open."
+          - id: c
+            text: "Honestly, it doesn't sound evidence-based to me, so I won't be using it with her. I'd rather stick to the methods we were taught on the course, because at least I know those have been studied properly."
+            fit: workable
+            note: "Your caution is sound, but you dismiss the idea without looking, and the conversation ends there. \"What we were taught\" is also an appeal to authority. Checking first, and saying so, is both more respectful and more scientific."
+        actual: "Thank you for thinking of her. I'd like to check two things first: what has been published on it, and what my supervisor thinks. With M, \"better straight after\" is hard to read, because she often says she's better to please people."
+        rationale: "Pope and Vasquez treat staying grounded in science as an ethical duty, not only a clinical one. They urge us to question new claims actively: read the study itself rather than a workshop handout or a testimonial, and ask who was studied, compared with what, and whether anyone else has found the same. Each of your colleague's reasons is a familiar fallacy. Walk through the decision steps: state the question (would this help M?), check your competence (you were never trained in it), look at the research, and consult. In Macau, the professional duties in Law 18/2020, article 34, include not doing things that do not reasonably serve the client's interest. Whether a particular technique crosses that line is not yours to judge alone: take it to your supervisor."
+      - id: ethics-judgement-s1-t02
+        speaker: therapist
+        text: "(Your colleague shrugs: \"Suit yourself. Ask your supervisor, then.\" That evening you look the method up. You find a workshop website full of testimonials and no published studies. At supervision on Wednesday, your supervisor says: \"Good that you checked, and good that you were polite about it. With M, a quick fix also risks teaching her to show us a better face. Let's stay with the formulation.\")"
+      - id: ethics-judgement-s1-t03
+        speaker: therapist
+        text: "(Thursday, session 6. You stay too long finishing another client's report and start M's session twelve minutes late. You apologise. When you ask about the nights, she says the thoughts of not waking up came twice this week, with no plan and no intent. For the rest of the hour she is polite, and quieter than usual.)"
+      - id: ethics-judgement-s1-t04
+        speaker: client
+        text: "It's OK, really. You're busy. (pause) I didn't have much to say this week anyway."
+      - id: ethics-judgement-s1-t05
+        speaker: therapist
+        text: "Thank you for waiting. Being late was my doing, not yours. I wonder whether it landed somewhere, after what we've said about people not having time for you. You don't have to answer now."
+      - id: ethics-judgement-s1-t06
+        speaker: client
+        text: "(small smile) Maybe a bit. It's fine."
+      - id: ethics-judgement-s1-t07
+        speaker: therapist
+        text: "(After the session you write the note. Your first draft reads: \"Session commenced later than scheduled due to unforeseen circumstances. Client presented as guarded and minimally engaged. No concerns noted.\")"
+      - id: ethics-judgement-s1-d2
+        type: free
+        prompt: "Rewrite the note in two or three sentences, so that you, what happened, and what M said about the nights are all in it."
+        actual: "I started the session 12 minutes late because I overran with another client's report, and I apologised. M said it was fine, then was quieter than usual; she agreed it had \"landed a bit\", which fits her sense of not being a priority, and I will come back to it next session and in supervision. Risk review: thoughts of not waking up twice this week (most nights two weeks ago), no plan or intent, safety plan in place."
+        rationale: "Read the draft again and ask who is missing. \"Commenced later than scheduled\" is the passive voice: the session started late by itself. \"Unforeseen circumstances\" turns a choice into an accident. \"Guarded and minimally engaged\" puts the quietness inside M and leaves out what came before it. \"No concerns noted\" puts a general phrase where something specific belongs, what she said about the nights, so the people who rely on the note learn nothing. Pope and Vasquez show how these patterns of language hide responsibility, even when no one means to hide anything. Write the note so that you are in it, and record what you did and what followed. In Macau, people can ask to see personal data held about them (Law 8/2005, article 11). How that applies to clinical records follows your agency's procedure, but it is a good reason to write as if M might one day read the note."
+      - id: ethics-judgement-s1-t08
+        speaker: therapist
+        text: "(You rewrite the note and add one line for supervision: \"Started late; M went quiet. Talk about how I protect her session time.\")"
+    notes:
+      goals: "Check the evidence before using a technique a colleague likes, politely, and consult. Own a mistake, a late start, both in the session and in the note. Write notes in plain, specific, active language, including the risk review."
+      alliance: "M said the lateness was fine, then went quiet. When the therapist owned it without making a speech, she allowed that it had landed a bit."
+      formulation_update: "Lateness touches her belief that she is not a priority; she shows it by going quiet, not by saying so. A quick fix that produces an instant \"better\" would reward the same pattern. Thoughts of not waking up less frequent (twice this week), no plan or intent."
+  - id: ethics-judgement-s2
+    title: "The week of session 7: a Friday evening and a new rule"
+    turns:
+      - id: ethics-judgement-s2-t01
+        speaker: therapist
+        text: "(Friday, 7:40 p.m. You have seen four clients and still have three notes to write. The agency's weekly risk review form for M is due tonight; you fill it in and send it to your supervisor, and it takes about ten minutes. You catch yourself thinking: \"She said the nights were a bit better. Two good weeks since the plan, so the plan worked and she's fine. Nobody actually reads these forms on a Friday, and half the team sends theirs on Monday. I'll do it Monday.\")"
+      - id: ethics-judgement-s2-d1
+        type: choice
+        prompt: "Name what is happening in that thought. What do you do?"
+        options:
+          - id: a
+            text: "Three excuses: two good weeks isn't the same as safe, \"half the team\" isn't a reason, and nobody reading it isn't the point. I'm tired, so I'll do just this form tonight."
+            fit: strong
+            note: "You name each step kindly and specifically: an \"after\" turned into a \"because\" and then into \"safe\"; everyone-does-it; no-one-will-notice. And you take your tiredness seriously by shrinking the evening's work, not by skipping the part that protects M."
+          - id: b
+            text: "It's tiredness talking, and that's fair. I'll text my supervisor now that the form will be late, and fill it in first thing on Monday, before my first client."
+            fit: workable
+            note: "Honest, and you tell your supervisor, which matters. But the form exists so that someone else sees her risk before the weekend. Naming the tiredness is a start; it doesn't decide what can wait."
+          - id: c
+            text: "That isn't an excuse, it's clinical judgement. She's clearly improving, I know her better than any form does, and the form is mostly for the agency's records anyway. Monday is fine, and I'll write \"no change\" then."
+            fit: weak
+            note: "Calling it judgement doesn't make it judgement. Two weeks of \"a bit better\" from a client who reports improvement to please people is thin evidence, and \"I know her better than a form\" treats what you can see as all there is."
+        actual: "Three excuses: two good weeks isn't the same as safe, \"half the team\" isn't a reason, and nobody reading it isn't the point. I'm tired, so I'll do just this form tonight."
+        rationale: "Pope and Vasquez point out that the reasons we reach for at moments like this are dangerous precisely because they sound reasonable. Here, two good weeks after the plan become proof that the plan worked (after, therefore because), and then proof that she is safe (optimistic bias). \"Half the team sends theirs on Monday\" is a version of everyone-does-it, and \"nobody reads them\" is the no-one-will-complain excuse. Underneath sits a reason that is true: you are exhausted. Kahneman's phrase, which Pope and Vasquez borrow, fits as well: what you see is all there is. You see her two reports; you don't see the nights she didn't mention. Naming a rationalisation is not self-punishment. Be as kind and specific with yourself as you would be with a classmate, then do the small thing that protects the client."
+      - id: ethics-judgement-s2-t02
+        speaker: therapist
+        text: "(You do the form. It takes twelve minutes. You write that the thoughts came twice this week rather than most nights, with no plan or intent, and that M tends to report improvement, so this needs checking again next week.)"
+      - id: ethics-judgement-s2-t03
+        speaker: therapist
+        text: "(Monday morning, an email from the agency's service coordinator to all staff: \"From next month, to cut the waiting list, trainee cases will be limited to eight sessions. Clients who need more will return to the general waiting list, currently about four months. The rule applies to everyone equally, with no exceptions.\" M has had seven sessions. You think of the plan on her phone, and of her saying, \"I didn't want to take up your time.\")"
+      - id: ethics-judgement-s2-t04
+        speaker: therapist
+        text: "(At lunch a colleague says: \"Don't make waves. You're a trainee; they won't change it for you, and it could look bad on your placement report.\" Another colleague suggests quietly booking M's next sessions as a new intake, so that the count starts again.)"
+      - id: ethics-judgement-s2-d2
+        type: choice
+        prompt: "You believe a sudden ending at session 8 would harm M. What do you do with the new rule?"
+        options:
+          - id: a
+            text: "Say nothing, and quietly book M's next sessions as a new intake so that the count starts again. It protects her, nobody gets into trouble, and the coordinator never needs to know. Plenty of people get round rules like this."
+            fit: weak
+            note: "It protects M for now by making a record say something untrue, and it leaves the rule unchanged for every other client. Pope and Vasquez's account of how psychologists respond to moral distress includes acting in secret. It can feel like courage, but it avoids the conversation, and it spends the trust that the agency and M place in your records."
+          - id: b
+            text: "Accept it. At session 8, tell M kindly that the agency has a new limit, say I'm sorry it isn't my choice, and put her back on the waiting list with her safety plan and a date to check in."
+            fit: workable
+            note: "Kind and honest with M, and within the rule. But you believe the ending would harm her, and you haven't said so to anyone who could change it. Silence is one of the commonest responses to moral distress, and the distress tends to stay."
+          - id: c
+            text: "Take it to my supervisor today: what the rule would mean for a client mid-treatment with recent risk, and how we might ask the coordinator for a review route for clients like her."
+            fit: strong
+            note: "You start with the person who shares responsibility for M's care and knows the agency, you describe the likely harm specifically, and you look for a route that still respects the rule's aim. This is moral courage in its everyday form: raising it, through the proper channel, with a concrete request."
+        actual: "Take it to my supervisor today: what the rule would mean for a client mid-treatment with recent risk, and how we might ask the coordinator for a review route for clients like her."
+        rationale: "Pope and Vasquez call this moral distress: you can see what would be right, but a policy stands in the way, and doing the right thing may cost you something. They report a study by Austin and colleagues (2005) in which psychologists handled moral distress in six ways: staying silent, taking a stand, acting in secret, putting their energy into their own clients, reaching out to colleagues, or leaving. Work through the decision steps. Who is affected? M, and also the people who have waited four months, whom the coordinator is trying to help. What might the rule miss? It treats equal as fair: Pope and Vasquez call this the equality bias, because the same limit for everyone ignores that some clients carry more risk than others. Whom should you consult? Your supervisor, today. The decision is the agency's, not yours. Your part is to raise it clearly through the agency's procedure, and to record what you raised and when."
+      - id: ethics-judgement-s2-t05
+        speaker: therapist
+        text: "(Your supervisor listens, then says: \"Say it to the coordinator yourself, with me in the room. I'll back you, but it should come from the person who knows the client. Tell the coordinator only what is needed.\")"
+      - id: ethics-judgement-s2-d3
+        type: free
+        prompt: "Write the first two or three sentences you say to the coordinator. Be clear about your concern, respectful of the reason for the rule, and say no more about M than the coordinator needs."
+        actual: "Thank you for seeing us. I know the rule is meant to help people who have waited for months, and I want that too. My concern is one client in the middle of treatment, with recent risk that we review every week: ending at session eight could undo the safety we've built. Could supervisors request more sessions for clients like her?"
+        rationale: "Moral courage does not have to be loud. Say the concern early and plainly. Show that you understand the other person's aim, so that you are not arguing against a straw version of it. Share only what the listener needs: confidentiality applies inside the agency too. End with a concrete, workable request. You may not get everything. If you don't, the steps still apply: record what you raised, keep your supervisor involved, and look after yourself, because moral distress that stays unresolved wears people down. Pope and Vasquez note that it is common among clinicians and trainees alike, and that reaching out to colleagues is one of the ways people sustain themselves."
+      - id: ethics-judgement-s2-t06
+        speaker: therapist
+        text: "(The coordinator is quiet for a moment, then says: \"No one has put it like that. I can't drop the limit, but I'll take a review route for clients with risk to the director this week. Put the request in writing, with your supervisor.\" It isn't everything. You write the request with your supervisor that afternoon, and note in M's file what you raised and when.)"
+      - id: ethics-judgement-s2-t07
+        speaker: therapist
+        text: "(Two days later the request for M is approved. At session 8 you say nothing about the meetings. You do say:) Let's keep meeting every week for now. When it's time to finish, we'll plan the ending together, not suddenly."
+      - id: ethics-judgement-s2-t08
+        speaker: client
+        text: "OK. (pause) Good. I thought you might be getting tired of me."
+      - id: ethics-judgement-s2-t09
+        speaker: therapist
+        text: "I'm not tired of you. I'm glad you said that out loud, though. Could we stay with that worry for a minute?"
+    notes:
+      goals: "Catch your own rationalisation when tired, kindly and specifically, and do the small task that protects the client. Recognise moral distress. Raise a concern about an agency rule through the supervisor and the agency's procedure, clearly and respectfully, with a concrete request. Record what you raised."
+      alliance: "M did not hear about the meetings. She heard that therapy would continue and that the ending would be planned together, and she said aloud a fear she usually keeps to herself: that the therapist was getting tired of her."
+      formulation_update: "Her fear of being a burden shows up as expecting to be dropped; a sudden ending would have confirmed it. Risk: thoughts less frequent; weekly review with the supervisor continues. Further sessions approved; the eight-session rule is under review."

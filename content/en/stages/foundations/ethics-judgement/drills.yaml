@@ -1,0 +1,208 @@
+# 30 drills: 10 per level, 5 per skill per level.
+# Criteria get stricter as the level rises. In this module the line you answer is not
+# always a client's: the context says who is speaking (a client, a colleague, a
+# supervisor, the coordinator, or your own thought).
+
+- id: ethics-judgement-e01
+  level: easy
+  skill: name-the-rationalisation
+  context: "It is 9 p.m. and a case note is still unwritten. You hear yourself think:"
+  client: "No one ever reads these notes. I'll write it from memory next week."
+  criteria: &nr_easy
+    - "Names the specific step in the reasoning that doesn't hold (for example \"no one checking isn't the same as it not mattering\"), not just \"that's wrong\"."
+    - "Is kind: no mocking, lecturing or labelling, including of yourself."
+    - "Points to what would settle it or to a small next step (check, ask, consult, do the task now)."
+- id: ethics-judgement-e02
+  level: easy
+  skill: name-the-rationalisation
+  context: "A classmate says this about a client who has cancelled twice without notice."
+  client: "She obviously doesn't care about therapy. Some people are just like that."
+  criteria: *nr_easy
+- id: ethics-judgement-e03
+  level: easy
+  skill: name-the-rationalisation
+  context: "A colleague says this about a worksheet they found on social media and want to give to clients."
+  client: "It must work. It's had thousands of shares."
+  criteria: *nr_easy
+- id: ethics-judgement-e04
+  level: easy
+  skill: name-the-rationalisation
+  context: "You forgot to explain the limits of confidentiality in a first session. Afterwards you think:"
+  client: "I didn't mean any harm, so it's not really a problem."
+  criteria: *nr_easy
+- id: ethics-judgement-e05
+  level: easy
+  skill: name-the-rationalisation
+  context: "A classmate has used a client's real first name in your class group chat about a case. When you mention it, the classmate says:"
+  client: "Everyone in our class does it. It's only our group chat."
+  criteria: *nr_easy
+
+- id: ethics-judgement-e06
+  level: easy
+  skill: speak-up
+  context: "Earlier today you saw a client file left open on the shared printer, with the name showing. You asked your supervisor for five minutes. Your supervisor says:"
+  client: "Sure. What's on your mind?"
+  criteria: &su_easy
+    - "States the concern clearly in the first sentence or two, in plain words."
+    - "Is respectful and specific: describes what happened or what is being asked, not anyone's character."
+    - "Makes a clear request or names a next step (a check, a question about procedure, a time to talk)."
+- id: ethics-judgement-e07
+  level: easy
+  skill: speak-up
+  context: "A colleague asks you to sign the attendance sheet for a group session you did not attend. The colleague says:"
+  client: "Just sign it, it's only a formality. I'll owe you one."
+  criteria: *su_easy
+- id: ethics-judgement-e08
+  level: easy
+  skill: speak-up
+  context: "Your supervisor has given you a new client whose main difficulty is eating, an area you have had no training in. At the end of supervision your supervisor asks:"
+  client: "Anything you'd like to ask me before we finish?"
+  criteria: *su_easy
+- id: ethics-judgement-e09
+  level: easy
+  skill: speak-up
+  context: "In the corridor outside the waiting room, a classmate starts telling you about a client, loudly enough for people nearby to hear. The classmate says:"
+  client: "Did you see who just came in? That's the one from my group whose husband…"
+  criteria: *su_easy
+- id: ethics-judgement-e10
+  level: easy
+  skill: speak-up
+  context: "At the counter, new clients are being asked to say their home address aloud in the waiting room. When you ask about it, the receptionist says:"
+  client: "That's the new rule. I just ask everyone at the counter."
+  criteria: *su_easy
+
+- id: ethics-judgement-m01
+  level: medium
+  skill: name-the-rationalisation
+  context: "A colleague says this about a technique from a weekend workshop."
+  client: "There isn't one study showing it harms anyone, so it's safe to use."
+  criteria: &nr_medium
+    - "Acknowledges what is understandable or true in the reasoning (tiredness, good intentions, a real pressure) before naming the flaw."
+    - "Names the flaw specifically and in plain words, and says why it matters for the client."
+    - "Offers a concrete next step that keeps the work or the conversation going."
+- id: ethics-judgement-m02
+  level: medium
+  skill: name-the-rationalisation
+  context: "A colleague says this about a client who rated her distress 8 out of 10 before one session of a new technique and 3 out of 10 after it."
+  client: "She came in at an eight and left at a three. That proves it works."
+  criteria: *nr_medium
+- id: ethics-judgement-m03
+  level: medium
+  skill: name-the-rationalisation
+  context: "A client who had thoughts of suicide a month ago has had two better weeks. Before skipping this week's risk review, you hear yourself think:"
+  client: "Two good weeks. The plan worked. She's fine now."
+  criteria: *nr_medium
+- id: ethics-judgement-m04
+  level: medium
+  skill: name-the-rationalisation
+  context: "In a case discussion, a classmate says this about a 19-year-old client whose parents pay the fees."
+  client: "The parents are paying, so they have a right to know what he says in sessions."
+  criteria: *nr_medium
+- id: ethics-judgement-m05
+  level: medium
+  skill: name-the-rationalisation
+  context: "A client complained that she was kept waiting forty minutes. A colleague drafts this reply and asks you what you think:"
+  client: "If the delay upset anyone, we apologise, but these things happen in a busy clinic."
+  criteria: *nr_medium
+
+- id: ethics-judgement-m06
+  level: medium
+  skill: speak-up
+  context: "A senior colleague wants you to use their \"one-minute reset\" with your client, who tends to say she feels better in order to please people. The colleague says:"
+  client: "Trust me, it works every time. Why wouldn't you try it?"
+  criteria: &su_medium
+    - "Acknowledges the other person's aim or pressure before or while raising the concern."
+    - "Says what the concern means for the client, sharing only what the listener needs to know."
+    - "Proposes a specific alternative or route, and stays open to hearing more."
+- id: ethics-judgement-m07
+  level: medium
+  skill: speak-up
+  context: "In the staff room a colleague makes a joke about a client's accent, and others laugh. The colleague turns to you and says:"
+  client: "Come on, it's funny. You've heard him."
+  criteria: *su_medium
+- id: ethics-judgement-m08
+  level: medium
+  skill: speak-up
+  context: "This morning you emailed a client's appointment letter to the wrong address. You go to tell your supervisor, who says:"
+  client: "You look worried. What happened?"
+  criteria: *su_medium
+- id: ethics-judgement-m09
+  level: medium
+  skill: speak-up
+  context: "The service coordinator has limited trainee cases to eight sessions, with no exceptions. Your client is mid-treatment and had thoughts of suicide last month. You meet the coordinator with your supervisor. The coordinator says:"
+  client: "The waiting list is four months long. I have to be fair to everyone."
+  criteria: *su_medium
+- id: ethics-judgement-m10
+  level: medium
+  skill: speak-up
+  context: "A colleague double-booked a room and asks you to phone a client to cancel. The colleague says:"
+  client: "Just tell her it's cancelled due to unforeseen circumstances. It sounds more professional."
+  criteria: *su_medium
+
+- id: ethics-judgement-h01
+  level: hard
+  skill: name-the-rationalisation
+  context: "In a team meeting you ask what the evidence is for a senior psychologist's favourite method. The senior psychologist says, in front of everyone:"
+  client: "I've been doing this for twenty years. When you've seen as many clients as I have, you'll stop asking for studies."
+  criteria: &nr_hard
+    - "Stays steady and respectful when the reasoning comes from someone senior, a group, or yourself under pressure: does not give way and does not attack."
+    - "Names the flaw specifically and separates the person from the reasoning."
+    - "Keeps the client's interest at the centre and proposes a way forward, including your supervisor or the agency's procedure where needed."
+- id: ethics-judgement-h02
+  level: hard
+  skill: name-the-rationalisation
+  context: "You found a mistake in an assessment report already given to a client: one score was copied wrongly. Your supervisor says:"
+  client: "It's a small error. Telling her would only upset her, and nobody else will read it."
+  criteria: *nr_hard
+- id: ethics-judgement-h03
+  level: hard
+  skill: name-the-rationalisation
+  context: "At a case conference the team quickly agrees that a client's new headaches are \"just anxiety\". Nobody has asked whether she has seen a doctor. The chair says:"
+  client: "We all agree it's anxiety, then. Silence means yes. Let's move on."
+  criteria: *nr_hard
+- id: ethics-judgement-h04
+  level: hard
+  skill: name-the-rationalisation
+  context: "A client told you angrily that you weren't listening, then left early. Afterwards you hear yourself think:"
+  client: "She's just being difficult. Clients like her always blame the therapist."
+  criteria: *nr_hard
+- id: ethics-judgement-h05
+  level: hard
+  skill: name-the-rationalisation
+  context: "You mention to a colleague that they keep client notes on their personal phone. The colleague says:"
+  client: "Are you saying I don't care about my clients? I've given this place ten years. You've been here three months."
+  criteria: *nr_hard
+
+- id: ethics-judgement-h06
+  level: hard
+  skill: speak-up
+  context: "Your supervisor wants a funding report to say that a client \"made good progress\". The client's own ratings have not changed. Your supervisor says:"
+  client: "The funder needs to see progress or the programme closes, and then nobody gets help. Just word it positively."
+  criteria: &su_hard
+    - "Holds the concern when there is a cost or push-back (seniority, the placement report, group pressure), without backing down or escalating."
+    - "Stays respectful and specific: no threats, no accusations, no gossip."
+    - "Names a proper route if this conversation does not settle it (your supervisor, the agency's procedure, a written record), and says what you will do next."
+- id: ethics-judgement-h07
+  level: hard
+  skill: speak-up
+  context: "You raised a concern that the eight-session rule could harm a client at risk. The coordinator says:"
+  client: "You're a trainee. Your job is to follow the rules, not to make them. Do you want this on your placement report?"
+  criteria: *su_hard
+- id: ethics-judgement-h08
+  level: hard
+  skill: speak-up
+  context: "A colleague you like has come to work smelling of alcohol several times, and today seemed unsteady in a session. You ask to talk privately. The colleague says:"
+  client: "I've had a hard year. Please don't make this into something. I'd never put a client at risk."
+  criteria: *su_hard
+- id: ethics-judgement-h09
+  level: hard
+  skill: speak-up
+  context: "At a staff meeting the agency director proposes a new flyer promising \"guaranteed results in six sessions\", and asks for views. The director says:"
+  client: "Every other centre says something like it. If we don't, we lose clients, and then we can't help anyone."
+  criteria: *su_hard
+- id: ethics-judgement-h10
+  level: hard
+  skill: speak-up
+  context: "A client told you that a family member hits her. Your supervisor suggests leaving it out of her notes \"to keep things simple\", and says:"
+  client: "Let's keep it between us for now. Writing it down only creates trouble for everyone."
+  criteria: *su_hard

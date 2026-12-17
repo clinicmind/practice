@@ -1,0 +1,16 @@
+slug: ethics-judgement
+version: 1.0.0
+title: "When the reasons sound reasonable"
+intro: "Most ethical slips are not made by bad people. They are made by good, tired people with reasons that sound reasonable at the time: it has always worked, nobody reads these, everyone does it, that's the rule. In this module you follow a trainee through two weeks at placement with client M: a colleague's quick fix, a case note that leaves the therapist out, a Friday evening, and a new agency rule that would end M's therapy too soon. Then you practise two skills: naming a rationalisation, in your own head or a colleague's, kindly and specifically; and speaking up to a colleague, a supervisor or the agency, clearly and respectfully, even when it costs something. You are not asked to win arguments or to judge anyone. You are asked to notice, to name, and to raise it in the proper way. When you are unsure, follow the agency's procedure and talk to your supervisor."
+skills:
+  - name-the-rationalisation
+  - speak-up
+reflection_prompts:
+  - id: ethics-judgement-r1
+    text: "Every therapist has a favourite reason to reach for when the right thing is inconvenient. Which is yours: \"I'm too tired\", \"She's fine really\", \"Everyone does it\", \"It's not my place\", \"My supervisor said so\", or another? When are you most likely to use it, and what does it usually protect you from?"
+  - id: ethics-judgement-r2
+    text: "Think of the last case note or report you wrote, without writing any client details here. Where did a passive verb, a general word or a technical term stand in for what you actually did or saw? How would that sentence read if you were in it?"
+  - id: ethics-judgement-r3
+    text: "Think of a time you kept quiet about something you believed was wrong, at placement, at work or in class. What did the silence protect, and what did it cost? What would have made it a little easier to speak?"
+  - id: ethics-judgement-r4
+    text: "Which technique or idea in therapy do you believe in most? What evidence would change your mind, and have you ever gone looking for it?"

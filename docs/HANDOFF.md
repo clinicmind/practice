@@ -1,6 +1,6 @@
 # 交接文件
 
-最後更新：2026-12-17（個案概念化工作坊 `claude/pcp-studio`、第二個倫理模組 `ethics-risk` `claude/pcp-ethics-risk`、刻意練習書其餘章節 `claude/pcp-dp-book`，三者已合併到 `claude/person-centred-prologue`）。
+最後更新：2026-12-17（第三個倫理模組 `ethics-judgement`，功能分支 `claude/pcp-ethics-judgement`，未合併；之前：個案概念化工作坊 `claude/pcp-studio`、第二個倫理模組 `ethics-risk` `claude/pcp-ethics-risk`、刻意練習書其餘章節 `claude/pcp-dp-book`，三者已合併到 `claude/person-centred-prologue`）。
 
 - 細節：2026-12-17（個案概念化與治療規劃工作坊，在功能分支 `claude/pcp-studio`；之前：走讀決策點的督導評分與回饋，在 `claude/decision-feedback`）。由上一個 session 寫給接手的 session。每完成一個里程碑就更新這一頁。
 
@@ -26,6 +26,8 @@
 **同日追加**：倫理模組改放基礎階段第一個、不鎖後面（`standalone`）；序章專用音樂「晨光」（程式合成，無版權問題）；6 張插圖（Muse M-012）已收到並接上序章、首頁序章卡、`/practice`、`/practice/log` 和倫理模組小圖，等擁有人批准圖片。
 
 **2026-12-17 第二個倫理模組 `ethics-risk`「當個案說不想活」（分支 `claude/pcp-ethics-risk`，由 `claude/person-centred-prologue` 開出；未合併、未登記 `content/REVIEW.md`，學生看不到）**：英文和繁中，1.0.0。走讀 2 節（第 4 次：M 工作受挫後有被動念頭，低至中度；第 5 次：M 缺席），6 個決策點；練習 30 題，技能 `ask-directly`、`plan-safety`；4 條反思。放在 `ethics` 之後，兩個 `stage.yaml` 都加了，英文 `standalone` 也加了，所以不擋解鎖鏈。正式建置的輸出和改動前只差 index.json 多一行 `reviewed:false`（督導帳號會看到它標「未審核」，和 `ethics` 一樣）。新測試：`scripts/build-content.test.ts` 的 `the ethics-risk module` 一段（順序、未登記、正式課程不變、結構、不含方法字詞）、`rules.test.ts` 兩個獨立模組並排；改了三個計數（插圖 21→22 並把 `ethics-risk` 放進 `PENDING_ART`、AI 成本 630→660 題、選項長度 21→22 個模組）。內容依據 Pope & Vasquez 第 22、15、17 章（改寫）和 `07-澳門法規條文整理.md`（只用第 18/2020 號法律第三十四條「保密是義務、有界限」，處置一律寫「按機構程序、當天找督導」）。擁有人要審的 5 點和設計見 `docs/design/2026-12-15-person-centred.md`「第二個倫理模組」和「擁有人要審的文字」。測試：`npm run check` 的 vitest 1659 通過、2 失敗（`scripts/build-functions.test.ts`，因 node_modules 是符號連結，已知）；tsc 兩次都過；`packages/deid` 142、`packages/ai-feedback` 106 通過（因 vitest 失敗，`check` 不會自動跑到這兩個，另外手動跑）。沒跑 e2e（本機沒有瀏覽器）。
+
+**2026-12-17 第三個倫理模組 `ethics-judgement`「當理由聽起來很合理」（分支 `claude/pcp-ethics-judgement`，由 `claude/person-centred-prologue` 開出；未合併、未登記 `content/REVIEW.md`，學生看不到）**：英文和繁中，1.0.0。走讀 2 節（實習生的兩個星期：同事的速效方法、遲到和被動語態的紀錄；星期五晚上的藉口、機構的八次上限和向統籌提出），5 個決策點；練習 30 題，技能 `name-the-rationalisation`、`speak-up`；4 條反思。放在 `ethics-risk` 之後，兩個 `stage.yaml` 和英文 `standalone` 都加了。新測試：`build-content.test.ts` 的 `the ethics-judgement module` 一段（順序、未登記、正式課程不變、結構、每題情境寫明誰在說、不提擁有人不准引用的媒體），`rules.test.ts` 三個獨立模組並排；`ethics-risk` 的順序測試改成只檢查「緊接 `ethics`」；計數 插圖 22→23（`PENDING_ART` 加 `ethics-judgement`）、AI 成本 660→690 題、選項長度 22→23 個模組。依據 Pope & Vasquez 第 8–14 章（改寫、情境原創）和 `07-澳門法規條文整理.md`。擁有人要審的 5 點見 `docs/design/2026-12-15-person-centred.md`「第三個倫理模組」和「擁有人要審的文字」。另有分支 `claude/pcp-virtues` 也從同一點開出，合併時 `stage.yaml` 和三個計數可能衝突。測試：`npm run check` 的 vitest 1716 通過、2 失敗（`scripts/build-functions.test.ts`，因 node_modules 是符號連結，已知）；tsc 兩次都過；`packages/deid` 142、`packages/ai-feedback` 106 另外手動跑，通過。沒跑 e2e（本機沒有瀏覽器）。
 
 **先讀這段（2026-12-13 現況摘要）**：下面第 1 節表格裡寫「未合併」「等顧問覆核」的分支，**全部已合併並上線**：無障礙與效能、比較兩個回應、學生功能（再改一次等）、自學模式＋離線、學習證據、簡體中文（20 個模組已登記）、公開入口頁、12 項使用問題、選項長度偏誤兩輪、「下一題」捲回頁頂。內容方面，基礎 8 個、EFT 1–6、DBT 1–6 共 20 個模組三種語言都已登記（DBT 4–6 在 2026-12-06 登記；選項長度修正後的版本在 2026-12-13 登記）。報告功能仍然關閉，`0005`、`0006` 仍未套用。第 1 節的狀態欄保留當時的寫法，只作歷史紀錄；現在真正要做的事見第 6 節開頭。最後一次完整測試：`npm run check` 1401＋142＋106、`npm run e2e` 165 通過、4 跳過（2026-12-13 無障礙掃描擴大到新畫面後，見第 5 節「無障礙與效能」末段）。
 
