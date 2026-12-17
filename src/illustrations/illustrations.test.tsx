@@ -54,10 +54,10 @@ describe('module pictures', () => {
     const slugs = readdirSync(join(__dirname, '../../content/en/stages'), { withFileTypes: true })
       .filter((d) => d.isDirectory())
       .flatMap((d) => readdirSync(join(__dirname, '../../content/en/stages', d.name), { withFileTypes: true }).filter((m) => m.isDirectory()).map((m) => m.name));
-    expect(slugs.length).toBe(22);
+    expect(slugs.length).toBe(23);
     // Modules still waiting for an owner-approved picture. A module leaves this list
     // when its picture is approved, and before it is registered in content/REVIEW.md.
-    const PENDING_ART: string[] = ['ethics-risk'];
+    const PENDING_ART: string[] = ['ethics-risk', 'ethics-judgement'];
     for (const slug of slugs) {
       if (PENDING_ART.includes(slug)) {
         expect(MODULE_ART[slug], slug).toBeUndefined();

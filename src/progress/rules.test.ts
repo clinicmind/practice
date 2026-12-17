@@ -124,6 +124,16 @@ describe('walkthrough and modules', () => {
     expect(unlockedModules([], two)).toEqual(['ethics', 'ethics-risk', 'intake']);
     expect(unlockedModules([dec('ethics-risk-s1', 'd1')], two)).toEqual(['ethics', 'ethics-risk', 'intake']);
   });
+  test('three standalone modules first are all open and the chain still starts at the first chained module', () => {
+    const three = [
+      withEthics[0],
+      { slug: 'ethics-risk', sessions: [session('ethics-risk-s1', ['d1'])], standalone: true },
+      { slug: 'ethics-judgement', sessions: [session('ethics-judgement-s1', ['d1'])], standalone: true },
+      ...mods,
+    ];
+    expect(unlockedModules([], three)).toEqual(['ethics', 'ethics-risk', 'ethics-judgement', 'intake']);
+    expect(unlockedModules([dec('ethics-judgement-s1', 'd1')], three)).toEqual(['ethics', 'ethics-risk', 'ethics-judgement', 'intake']);
+  });
   test('the chain skips a standalone module in the middle', () => {
     const mid = [mods[0], { slug: 'ethics', sessions: [session('ethics-s1', ['d1'])], standalone: true }, mods[1]];
     expect(unlockedModules([], mid)).toEqual(['intake', 'ethics']);
@@ -143,6 +153,11 @@ describe('reviewedPrefix', () => {
     const list = [m('ethics', true, true), m('ethics-risk', false, true), m('a', true), m('b', true)];
     expect(reviewedPrefix(list).map((x) => x.slug)).toEqual(['ethics', 'a', 'b']);
     expect(previousInChain(list, 2)).toBeUndefined();
+  });
+  test('three standalone modules: unreviewed ones are skipped wherever they sit, the chain is untouched', () => {
+    const list = [m('ethics', true, true), m('ethics-risk', false, true), m('ethics-judgement', false, true), m('a', true), m('b', true)];
+    expect(reviewedPrefix(list).map((x) => x.slug)).toEqual(['ethics', 'a', 'b']);
+    expect(previousInChain(list, 3)).toBeUndefined();
   });
   test('a reviewed standalone module is kept', () => {
     expect(reviewedPrefix([m('ethics', true, true), m('a', true)]).map((x) => x.slug)).toEqual(['ethics', 'a']);

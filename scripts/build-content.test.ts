@@ -558,10 +558,10 @@ describe('the ethics-risk module (suicidal risk), written but not registered', (
   test('both stage.yaml files list it right after ethics; English marks it standalone, like ethics', () => {
     for (const loc of ['en', 'zh-Hant']) {
       const st = parse(readFileSync(join(CONTENT, loc, 'stages', 'foundations', 'stage.yaml'), 'utf8'));
-      expect(st.modules.slice(0, 3)).toEqual(['ethics', SLUG, 'intake']);
+      expect(st.modules.slice(0, 2)).toEqual(['ethics', SLUG]);
     }
     const en = parse(readFileSync(join(CONTENT, 'en', 'stages', 'foundations', 'stage.yaml'), 'utf8'));
-    expect(en.standalone).toEqual(['ethics', SLUG]);
+    expect(en.standalone.slice(0, 2)).toEqual(['ethics', SLUG]);
   });
 
   test('it is not registered in REVIEW.md (owner review first)', () => {
@@ -616,5 +616,88 @@ describe('the ethics-risk module (suicidal risk), written but not registered', (
     const ZH = /藥|跳樓|跳下|燒炭|上吊|割|刀|安眠|農藥|天台|頂樓|橋上|槍|毒/;
     expect(text.match(EN)?.[0]).toBeUndefined();
     expect(text.match(ZH)?.[0]).toBeUndefined();
+  });
+});
+
+describe('the ethics-judgement module (rationalisations and moral courage), written but not registered', () => {
+  const CONTENT = join(__dirname, '..', 'content');
+  const reviewRows = readFileSync(join(CONTENT, 'REVIEW.md'), 'utf8');
+  const SLUG = 'ethics-judgement';
+
+  test('both stage.yaml files list it right after ethics-risk; English marks it standalone, like the other two', () => {
+    for (const loc of ['en', 'zh-Hant']) {
+      const st = parse(readFileSync(join(CONTENT, loc, 'stages', 'foundations', 'stage.yaml'), 'utf8'));
+      expect(st.modules.slice(0, 4)).toEqual(['ethics', 'ethics-risk', SLUG, 'intake']);
+    }
+    const en = parse(readFileSync(join(CONTENT, 'en', 'stages', 'foundations', 'stage.yaml'), 'utf8'));
+    expect(en.standalone).toEqual(['ethics', 'ethics-risk', SLUG]);
+  });
+
+  test('it is not registered in REVIEW.md (owner review first)', () => {
+    expect(new RegExp(`^\\|\\s*${SLUG}\\s*\\|`, 'm').test(reviewRows)).toBe(false);
+  });
+
+  test('while unregistered, the default build lists it as unreviewed and standalone, ships none of its files, and the reviewed course is unchanged', async () => {
+    const { reviewedPrefix } = await import('../src/progress/rules');
+    const out = mkdtempSync(join(tmpdir(), 'real-'));
+    for (const locale of ['en', 'zh-Hant', 'zh-Hans'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale });
+    for (const loc of ['en', 'zh-Hant', 'zh-Hans']) {
+      const idx = JSON.parse(readFileSync(join(out, loc, 'foundations/index.json'), 'utf8'));
+      const m = idx.modules.find((x: any) => x.slug === SLUG);
+      expect(m, loc).toMatchObject({ reviewed: false, standalone: true });
+      expect(existsSync(join(out, loc, 'foundations', SLUG))).toBe(false);
+      const shown = reviewedPrefix(idx.modules).map((x: any) => x.slug);
+      const without = reviewedPrefix(idx.modules.filter((x: any) => x.slug !== SLUG)).map((x: any) => x.slug);
+      expect(shown).toEqual(without);
+      expect(shown).not.toContain(SLUG);
+      expect(shown).toContain('intake');
+    }
+  });
+
+  test('authoring preview: valid in both languages, 2 sessions, 4-6 decision points, 30 drills (5 per skill per level), 3-4 reflections', async () => {
+    const out = mkdtempSync(join(tmpdir(), 'real-'));
+    for (const locale of ['en', 'zh-Hant'] as const) await buildContent({ contentDir: CONTENT, outDir: out, locale, includeUnreviewed: true });
+    for (const loc of ['en', 'zh-Hant']) {
+      const mod = JSON.parse(readFileSync(join(out, loc, 'foundations', SLUG, 'module.json'), 'utf8'));
+      expect(mod.meta.version).toBe('1.0.0');
+      expect(mod.meta.skills).toEqual(['name-the-rationalisation', 'speak-up']);
+      expect(mod.meta.reflection_prompts.length).toBeGreaterThanOrEqual(3);
+      expect(mod.meta.reflection_prompts.length).toBeLessThanOrEqual(4);
+      expect(mod.sessions).toHaveLength(2);
+      const decisions = mod.sessions.flatMap((s: any) => s.turns.filter((t: any) => 'type' in t));
+      expect(decisions.length).toBeGreaterThanOrEqual(4);
+      expect(decisions.length).toBeLessThanOrEqual(6);
+      expect(decisions.some((d: any) => d.type === 'free')).toBe(true);
+      expect(decisions.some((d: any) => d.type === 'choice')).toBe(true);
+      expect(mod.drills).toHaveLength(30);
+      for (const level of ['easy', 'medium', 'hard']) {
+        for (const skill of mod.meta.skills) expect(mod.drills.filter((d: any) => d.level === level && d.skill === skill)).toHaveLength(5);
+      }
+      expect(Object.keys(JSON.parse(readFileSync(join(out, loc, 'foundations', SLUG, 'models.json'), 'utf8')))).toHaveLength(30);
+    }
+  });
+
+  test('every drill says who is speaking, because some lines come from a colleague, a supervisor or your own head', () => {
+    const WHO = {
+      en: /\b(client|colleague|supervisor|coordinator|manager|director|classmate|trainee|psychologist|counsellor|social worker|parent|mother|father|teacher|nurse|doctor|receptionist|you|yourself)\b/i,
+      'zh-Hant': /個案|同事|督導|統籌|主管|主任|同學|實習生|心理治療師|輔導員|社工|家長|母親|父親|老師|護士|醫生|接待|你/,
+    } as const;
+    const SAYS = {
+      en: /\b(says|said|asks|tells|writes|wrote|replies|messages|emails|thinks|think|hear yourself)\b/i,
+      'zh-Hant': /說|問|寫|回覆|傳來|告訴|想/,
+    } as const;
+    for (const loc of ['en', 'zh-Hant'] as const) {
+      const drills = parse(readFileSync(join(CONTENT, loc, 'stages', 'foundations', SLUG, 'drills.yaml'), 'utf8'));
+      for (const d of drills) {
+        expect(WHO[loc].test(d.context), `${loc} ${d.id}: who`).toBe(true);
+        expect(SAYS[loc].test(d.context), `${loc} ${d.id}: says`).toBe(true);
+      }
+    }
+  });
+
+  test('never names the news outlet the owner asked us not to cite', () => {
+    const dirs = ['en', 'zh-Hant'].map((loc) => join(CONTENT, loc, 'stages', 'foundations', SLUG));
+    const text = dirs.flatMap((d) => readdirSync(d).map((f) => readFileSync(join(d, f), 'utf8'))).join('\n');
+    expect(text).not.toMatch(/論盡|All About Macau/i);
   });
 });
