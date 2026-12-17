@@ -1,0 +1,208 @@
+# 30 drills: 10 per level, 5 per skill per level.
+# Criteria get stricter as the level rises. The context always says who is speaking:
+# a supervisor, a colleague, a manager, a client, a client's relative, or your own thought.
+# All clients and colleagues are fictional. M does not appear here.
+
+- id: ethics-care-e01
+  level: easy
+  skill: ask-for-support
+  context: "At the end of supervision, your supervisor looks at you and asks:"
+  client: "Anything else before we finish? You look tired."
+  criteria: &as_easy
+    - "Says plainly how they are, or what they can and cannot take on, without brushing it off or apologising for it."
+    - "Makes one clear, concrete request (more time, less load, a conversation) to the person in front of them."
+    - "Keeps clients in view: says briefly how the work will be covered or kept safe."
+- id: ethics-care-e02
+  level: easy
+  skill: ask-for-support
+  context: "A colleague you get on well with stops you in the corridor and says:"
+  client: "You've been here until eight every night this week. Are you OK?"
+  criteria: *as_easy
+- id: ethics-care-e03
+  level: easy
+  skill: ask-for-support
+  context: "Four reports are due on the same day, and you have clients all afternoon. Your own thought says:"
+  client: "Just do them all tonight. Asking for more time would look unprofessional."
+  criteria: *as_easy
+- id: ethics-care-e04
+  level: easy
+  skill: ask-for-support
+  context: "You already have as many clients as you can see well. Your supervisor says:"
+  client: "I could give you one more client this week, if you'd like the experience."
+  criteria: *as_easy
+- id: ethics-care-e05
+  level: easy
+  skill: ask-for-support
+  context: "Your university supervisor writes to you in an email:"
+  client: "Is there anything that would help you with the placement this month?"
+  criteria: *as_easy
+
+- id: ethics-care-e06
+  level: easy
+  skill: respond-to-complaint
+  context: "A client, a shift worker in his forties, says as he sits down:"
+  client: "You were ten minutes late again. I took time off work for this."
+  criteria: &rc_easy
+    - "Acknowledges what the person experienced, and any part that is true, early and without arguing or explaining it away."
+    - "Owns their own part in plain words and apologises where it fits, without blaming others or sliding into self-criticism."
+    - "Says what will change or what happens next, or invites the person to say more."
+- id: ethics-care-e07
+  level: easy
+  skill: respond-to-complaint
+  context: "A client says, half joking:"
+  client: "You keep calling my husband by the wrong name. Do you even listen?"
+  criteria: *rc_easy
+- id: ethics-care-e08
+  level: easy
+  skill: respond-to-complaint
+  context: "Near the end of a session, the client tells you:"
+  client: "Last week you looked at the clock three times. I felt like I was boring you."
+  criteria: *rc_easy
+- id: ethics-care-e09
+  level: easy
+  skill: respond-to-complaint
+  context: "The mother of a 14-year-old client, who agreed at intake that you could speak to her about appointments, says at reception:"
+  client: "Nobody called me back last week. I left two messages."
+  criteria: *rc_easy
+- id: ethics-care-e10
+  level: easy
+  skill: respond-to-complaint
+  context: "As she leaves, a client says:"
+  client: "That worksheet you gave me was in English. I told you I read Chinese."
+  criteria: *rc_easy
+
+- id: ethics-care-m01
+  level: medium
+  skill: ask-for-support
+  context: "In supervision you mention that you are falling behind. Your supervisor says:"
+  client: "Everyone's behind in week ten. What exactly is getting harder?"
+  criteria: &as_medium
+    - "Names specific signs in themselves or their work (mistakes, sleep, irritability, avoiding tasks), without turning them into a judgement of their character."
+    - "Makes a concrete request or sets a limit, and keeps it when met with reassurance, pressure or a busy service, without becoming defensive."
+    - "Links the request to clients' welfare and to the people responsible for it (supervisor, manager), and says what they will do in the meantime."
+- id: ethics-care-m02
+  level: medium
+  skill: ask-for-support
+  context: "A client has cancelled, and for the third time this week you feel relief. Your own thought says:"
+  client: "I'm just lazy. I should be grateful for the experience and stop complaining."
+  criteria: *as_medium
+- id: ethics-care-m03
+  level: medium
+  skill: ask-for-support
+  context: "Your placement manager stops by your desk and says:"
+  client: "We're short of staff, so I've added two intakes to your Thursday. That's fine, isn't it?"
+  criteria: *as_medium
+- id: ethics-care-m04
+  level: medium
+  skill: ask-for-support
+  context: "A client recently told you about being attacked last year, and you have been thinking about it at night since. Your supervisor asks:"
+  client: "How did you find that session?"
+  criteria: *as_medium
+- id: ethics-care-m05
+  level: medium
+  skill: ask-for-support
+  context: "You mention to a fellow trainee that you'd like to raise your workload with your supervisor. The colleague says:"
+  client: "Don't. They'll put it in your evaluation."
+  criteria: *as_medium
+
+- id: ethics-care-m06
+  level: medium
+  skill: respond-to-complaint
+  context: "The client has read her file through the agency's procedure. She says:"
+  client: "You wrote that I \"refused to engage\". I didn't refuse. I was scared."
+  criteria: &rc_medium
+    - "Stays respectful and non-defensive when the person is angry or the complaint is partly unfair, separating what is true from what is not without arguing."
+    - "Is honest about what they can and cannot change or promise (records are added to, not rewritten; confidentiality; decisions that belong to the agency)."
+    - "Names a fair next step (supervision, a dated note, the agency's complaints route) and leaves the person free to take it further."
+- id: ethics-care-m07
+  level: medium
+  skill: respond-to-complaint
+  context: "At intake you explained that you discuss your work in supervision, and the client signed the consent form. Today he says angrily:"
+  client: "You told your supervisor about my affair? You said this was confidential!"
+  criteria: *rc_medium
+- id: ethics-care-m08
+  level: medium
+  skill: respond-to-complaint
+  context: "A client who waited three months for her first appointment says:"
+  client: "I'm going to write to your manager about how long people wait here."
+  criteria: *rc_medium
+- id: ethics-care-m09
+  level: medium
+  skill: respond-to-complaint
+  context: "The adult son of an older client phones you. You have no consent to speak with him. He says:"
+  client: "My mother says you made her cry and she's not coming back. What did you do to her?"
+  criteria: *rc_medium
+- id: ethics-care-m10
+  level: medium
+  skill: respond-to-complaint
+  context: "Your manager calls you in and says:"
+  client: "A client says you ended her session fifteen minutes early. Before anything formal, I wanted to hear your side."
+  criteria: *rc_medium
+
+- id: ethics-care-h01
+  level: hard
+  skill: ask-for-support
+  context: "Your father has been in hospital all week and you have barely slept. Tomorrow morning you are due to see a client who has had recent thoughts of suicide. Your supervisor phones and asks:"
+  client: "Are you all right to see your clients tomorrow?"
+  criteria: &as_hard
+    - "Is honest about how far their state may be affecting their judgement or safety with clients, sharing what is relevant without oversharing private detail."
+    - "Asks for the support or change the situation needs, from the right person (supervisor, own doctor or therapist, manager), even with a power difference or a cost to themselves, and holds that position respectfully."
+    - "Puts clients' safety first: proposes or accepts what will cover clients in the meantime (a colleague, a postponement, a review in supervision) and does not decide alone."
+- id: ethics-care-h02
+  level: hard
+  skill: ask-for-support
+  context: "Your supervisor, who also writes your placement evaluation, replies when you ask for a lighter load:"
+  client: "I saw twelve clients a week as a trainee. Are you sure this is the right career for you?"
+  criteria: *as_hard
+- id: ethics-care-h03
+  level: hard
+  skill: ask-for-support
+  context: "After a phone call with a client's mother, a colleague says to you privately:"
+  client: "You were really short with her. That's not like you. Is something going on?"
+  criteria: *as_hard
+- id: ethics-care-h04
+  level: hard
+  skill: ask-for-support
+  context: "You have noticed that you are drinking more in the evenings to switch off, and you felt foggy in a morning session. Your own thought says:"
+  client: "It's only a few glasses. If I tell anyone, my placement is over."
+  criteria: *as_hard
+- id: ethics-care-h05
+  level: hard
+  skill: ask-for-support
+  context: "A client's loss is very like your own recent bereavement, and you cried after the last session. Your supervisor says:"
+  client: "Do you want to keep working with her? It's your call."
+  criteria: *as_hard
+
+- id: ethics-care-h06
+  level: hard
+  skill: respond-to-complaint
+  context: "Your manager tells you:"
+  client: "The licensing body has written to us about a complaint involving your work. You'll get a copy. Please don't contact the client about it."
+  criteria: &rc_hard
+    - "Stays calm and non-defensive when the complaint is formal, comes through a manager or the licensing body, or seems unfair, and does not act on panic."
+    - "Does nothing that could pressure the complainant or look like a cover-up (no contact outside the procedure, no changes to records, no gossip), and seeks supervision and advice and follows the agency's and the licensing body's procedure."
+    - "Looks beyond this case: where it fits, suggests one small, concrete change that would make the same problem less likely, through the proper channel, and takes the strain of the complaint to someone they trust."
+- id: ethics-care-h07
+  level: hard
+  skill: respond-to-complaint
+  context: "You tell a fellow trainee that a client has made a formal complaint. The colleague says:"
+  client: "Just ring her and explain. And add a line to last month's note so it's clear you did warn her."
+  criteria: *rc_hard
+- id: ethics-care-h08
+  level: hard
+  skill: respond-to-complaint
+  context: "It is late at night and you have just read a formal complaint you think is mostly unfair. Your own thought says:"
+  client: "She's twisting everything. I'll email her tonight and set the record straight."
+  criteria: *rc_hard
+- id: ethics-care-h09
+  level: hard
+  skill: respond-to-complaint
+  context: "While her complaint is being reviewed, the client phones you directly and says:"
+  client: "I didn't mean for it to go this far. Can we just forget it? Tell them I withdrew."
+  criteria: *rc_hard
+- id: ethics-care-h10
+  level: hard
+  skill: respond-to-complaint
+  context: "A client complained that she saw another client's file lying open in a tray at reception. You had seen files left there too. At the team meeting the manager asks you:"
+  client: "You've worked at that desk. What should we change?"
+  criteria: *rc_hard

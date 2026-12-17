@@ -71,10 +71,10 @@ describe('loadDrillStats', () => {
     expect(s.avgCriteriaTokens).toBeLessThan(s.avgPromptTokens + 1);
   });
 
-  test('real content: 15 foundations (incl. ethics, ethics-risk, ethics-judgement, virtues, ethics-culture, ethics-records and ethics-boundaries) + 6 EFT + 6 DBT modules x 30 drills in both languages', () => {
+  test('real content: 16 foundations (incl. the eight ethics-group modules) + 6 EFT + 6 DBT modules x 30 drills in both languages', () => {
     for (const locale of ['en', 'zh-Hant'] as const) {
       const s = loadDrillStats(CONTENT, locale);
-      expect(s.drills).toBe(810);
+      expect(s.drills).toBe(840);
       expect(s.avgPromptTokens).toBeGreaterThan(50);
       expect(s.avgPromptTokens).toBeLessThan(1500);
     }

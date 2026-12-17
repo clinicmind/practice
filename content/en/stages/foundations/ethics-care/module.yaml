@@ -1,0 +1,16 @@
+slug: ethics-care
+version: 1.0.0
+title: "Caring for yourself and your workplace"
+intro: "Clients rely on a therapist who is rested enough to think, and on an agency that notices when something goes wrong. This module is mostly about you, not about a client. You follow a trainee through two weeks of a placement: a week of running on empty, which ends with a client's account of being mistreated by officials; and a later week with a complaint from a client and a team meeting about what happens to clients if a therapist is suddenly away. Then you practise two skills: noticing your own depletion and asking plainly for support or a change of load, from a supervisor or a colleague; and responding to a complaint without defending yourself, whether it comes from a client in the room or through a formal procedure, and suggesting one small change that would help the next person. Looking after yourself is part of looking after your clients. When you are unsure what a complaints procedure requires, follow your agency's procedure and the licensing body's, and get advice."
+skills:
+  - ask-for-support
+  - respond-to-complaint
+reflection_prompts:
+  - id: ethics-care-r1
+    text: "What are your own early signs that you are running on empty? Think of your sleep, your patience, the small mistakes, and the way you start to talk about clients. Which of them would you notice first, and which would someone close to you notice before you do?"
+  - id: ethics-care-r2
+    text: "Draft your own self-care plan in three lines. Line one: one sign that tells you you are depleted. Line two: one thing you will do about it that week, small enough to do even when tired. Line three: the person you will tell, and what you will ask them for. Keep it somewhere you will see it in week ten."
+  - id: ethics-care-r3
+    text: "Imagine a client complains about you, fairly in part and unfairly in part. What would you feel first? What would you be tempted to do in the first hour (explain, phone them, reread or reword your notes, tell everyone)? Who would you want to talk to before doing anything?"
+  - id: ethics-care-r4
+    text: "If your supervisor were suddenly unable to work tomorrow, who at your placement would know which clients to contact, how each prefers to be contacted, and who should hear first? If nobody knows, what is one small thing you could suggest, and to whom?"
