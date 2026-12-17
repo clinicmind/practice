@@ -9,7 +9,7 @@ const EXTRAS_PORT = 4178; // fixture content, optional student extras switched o
 const GUEST_PORT = 4180; // fixture content, cloud mode (a Supabase address that is never reached): self-study and offline use
 const HANS_PORT = 4181; // real content with a test-only zh-Hans review row: the Simplified Chinese option shows
 const FEEDBACK_PORT = 4182; // fixture content, supervisor scoring and student feedback switched on, stand-in backend
-const PERSON_PORT = 4183; // real content, ethics registered (test-only), prologue and deliberate practice switched on
+const PERSON_PORT = 4183; // real content, ethics registered (test-only), prologue, deliberate practice, studio and growth switched on
 const EXTRAS_OFF_PORT = 4179; // fixture content, optional student extras, prologue, deliberate practice and studio switched off (all =false)
 
 // The app is built against the fixture content, never against the real course content.

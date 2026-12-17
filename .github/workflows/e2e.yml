@@ -5,7 +5,7 @@ name: e2e
 on:
   workflow_dispatch:
   push:
-    branches: [claude/person-centred-prologue, claude/pcp-studio]
+    branches: [claude/person-centred-prologue, claude/pcp-studio, claude/pcp-growth]
 concurrency:
   group: e2e-${{ github.ref }}
   cancel-in-progress: true
