@@ -33,6 +33,7 @@ import { InnerGamePage } from './deliberate/InnerGamePage';
 import { SupervisionPage } from './deliberate/SupervisionPage';
 import { LogPage } from './deliberate/LogPage';
 import { StudioProvider, useStudio } from './studio/StudioContext';
+import { GrowthProvider, useGrowth } from './growth/GrowthContext';
 import { ReflectPage } from './routes/ReflectPage';
 import { StagePage } from './routes/StagePage';
 import { WalkthroughPage } from './routes/WalkthroughPage';
@@ -52,6 +53,11 @@ const ReportsListPage = lazy(() => import('./routes/supervisor/ReportsListPage')
 const STUDIO_IN_BUILD: boolean = import.meta.env.VITE_PRACTICE_STUDIO !== 'false' || import.meta.env.MODE === 'test';
 const StudioIndexPage = STUDIO_IN_BUILD ? lazy(() => import('./studio/StudioIndexPage').then((m) => ({ default: m.StudioIndexPage }))) : null;
 const StudioCasePage = STUDIO_IN_BUILD ? lazy(() => import('./studio/StudioCasePage').then((m) => ({ default: m.StudioCasePage }))) : null;
+// Growth (practice map, rhythm, points, check-ins, badges): the two pages load when opened. With VITE_PRACTICE_GROWTH
+// not "true" this is a build-time `false`, so neither page is shipped.
+const GROWTH_IN_BUILD: boolean = import.meta.env.VITE_PRACTICE_GROWTH === 'true' || import.meta.env.MODE === 'test';
+const GrowthPage = GROWTH_IN_BUILD ? lazy(() => import('./growth/GrowthPage').then((m) => ({ default: m.GrowthPage }))) : null;
+const CheckInPage = GROWTH_IN_BUILD ? lazy(() => import('./growth/CheckInPage').then((m) => ({ default: m.CheckInPage }))) : null;
 const StudentPage = lazy(() => import('./routes/supervisor/StudentPage').then((m) => ({ default: m.StudentPage })));
 
 /** Old bookmarks: /m/:slug/... lived before stages existed, and all of it was foundations. */
@@ -67,7 +73,7 @@ function LegacyModuleRedirect() {
  * null/undefined for local mode, where the app behaves exactly as in phase 1.
  * `storage` is the Storage `store` writes to; it is cleared after a successful import.
  */
-export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false, feedbackEnabled = false, prologueEnabled = false, deliberateEnabled = false, studioEnabled = false, ambience }: {
+export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false, feedbackEnabled = false, prologueEnabled = false, deliberateEnabled = false, studioEnabled = false, growthEnabled = false, ambience }: {
   store: ProgressStore; wasReset?: boolean; backend?: Backend | null; storage?: Storage;
   /** Reports are hidden unless this is true: no link, and the report routes do not exist. */
   reportsEnabled?: boolean; reportsApi?: Partial<ReportsApi>;
@@ -83,6 +89,8 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
   deliberateEnabled?: boolean;
   /** The case formulation and treatment planning studio (/practice/studio). Hidden unless true: no link, no route, nothing stored. */
   studioEnabled?: boolean;
+  /** Growth: practice map, weekly rhythm, growth points, check-ins, badges, completion moments. Hidden unless true: no link, no route, nothing read or stored. */
+  growthEnabled?: boolean;
   /** The sound controller. Tests pass one with a stand-in engine; the app makes its own. */
   ambience?: AmbienceController;
 }) {
@@ -94,7 +102,9 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
             <PrologueProvider enabled={prologueEnabled} storage={storage}>
               <DeliberateProvider enabled={deliberateEnabled} storage={storage}>
                 <StudioProvider enabled={studioEnabled} storage={storage}>
-                  <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} ambience={ambience} />
+                  <GrowthProvider enabled={growthEnabled} storage={storage}>
+                    <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} ambience={ambience} />
+                  </GrowthProvider>
                 </StudioProvider>
               </DeliberateProvider>
             </PrologueProvider>
@@ -136,6 +146,7 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
   const prologue = usePrologue().enabled;
   const deliberate = useDeliberate().enabled;
   const studio = useStudio().enabled;
+  const growth = useGrowth().enabled;
   return (
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -151,6 +162,8 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
             {deliberate && <Route path="/practice/worksheets" element={<WorksheetsPage />} />}
             {studio && StudioIndexPage && <Route path="/practice/studio" element={<StudioIndexPage />} />}
             {studio && StudioCasePage && <Route path="/practice/studio/:caseId" element={<StudioCasePage />} />}
+            {growth && GrowthPage && <Route path="/practice/growth" element={<GrowthPage />} />}
+            {growth && CheckInPage && <Route path="/practice/review" element={<CheckInPage />} />}
             {deliberate && <Route path="/practice/inner-game" element={<InnerGamePage />} />}
             {deliberate && <Route path="/practice/supervision" element={<SupervisionPage />} />}
             <Route path="/s/:stage/m/:slug" element={<ModuleGate><ModulePage /></ModuleGate>} />

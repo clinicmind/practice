@@ -282,7 +282,7 @@ describe('badges', () => {
 
 describe('next step', () => {
   const mod = (slug: string, stage = 'foundations', sessions = [{ id: `${slug}-s1`, decisions: [`${slug}-d1`] }]): StepModule =>
-    ({ stage, slug, title: slug.toUpperCase(), ...facts(slug, sessions) });
+    ({ stage, title: slug.toUpperCase(), ...facts(slug, sessions) });
   const modules = [mod('ethics'), mod('intake'), mod('alliance')];
 
   test('first, the walkthrough of the first skills module (ethics stays open but is not pushed first)', () => {
@@ -344,6 +344,7 @@ describe('completion moment', () => {
     ];
     const m = levelMoment({ slug: 'alliance', level: 'easy', drills, attempts });
     expect(m.calm).toBe(false);
+    if (m.calm) return;
     expect(m.best?.response).toContain('holding all of it');
     expect(m.topCriterion).toBe('first one');
   });

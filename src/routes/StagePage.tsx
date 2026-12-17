@@ -7,11 +7,14 @@ import { DEFAULT_STAGE, modulePath } from '../stages';
 import { useStageData } from '../useStageData';
 import { NotFound } from './NotFound';
 import { ErrorBlock, lockedModuleNotice } from './ModuleGate';
+import { useGrowth } from '../growth/GrowthContext';
+import { ModuleRings } from '../growth/Rings';
 
 /** `extra` is shown under the heading (the optional student extras use it on the home page). */
 export function StagePage({ extra = null }: { extra?: ReactNode } = {}) {
   const s = useT();
   const state = useStageData();
+  const growth = useGrowth().enabled;
   const notice = (useLocation().state as { notice?: string } | null)?.notice;
   const ready = state.status === 'ready' ? state.data : undefined;
   usePageMeta(
@@ -54,6 +57,7 @@ export function StagePage({ extra = null }: { extra?: ReactNode } = {}) {
                   <Link className="module-title" to={modulePath(data.stage.stage, m.slug)}>{m.title}</Link>
                   {m.slug === nextUp && <>{' '}<span className="badge next">{s.stage.nextUp}</span></>}
                   {m.unreviewed && <>{' '}<span className="badge">{s.stage.unreviewed}</span></>}
+                  {growth && data.bundles[m.slug] && <ModuleRings drills={data.bundles[m.slug]!.drills} attempts={data.attempts} />}
                 </>
               )}
             </li>

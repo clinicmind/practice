@@ -20,12 +20,16 @@ import { useReleasedFeedback, useStudentFeedbackApi } from '../feedback/Feedback
 import { useDeliberate } from '../deliberate/DeliberateContext';
 import { AimBox } from '../deliberate/AimBox';
 import { EffortCheck } from '../deliberate/EffortCheck';
+import { useGrowth } from '../growth/GrowthContext';
+import { GrowthMoment } from '../growth/Moment';
+import { isCalmModule } from '../growth/calm';
 
 /** The card shown when a level is finished. It also rings the soft completion bell, if a soundscape is playing. */
-function LevelDone({ after = null }: { after?: ReactNode }) {
+function LevelDone({ after = null, quiet = false }: { after?: ReactNode; quiet?: boolean }) {
   const s = useT();
   const { controller } = useAmbience();
-  useEffect(() => { controller.chime(); }, [controller]);
+  // `quiet`: a calm module (ethics, virtues) with growth on gets no sound.
+  useEffect(() => { if (!quiet) controller.chime(); }, [controller, quiet]);
   return (
     <div className="card level-done">
       <Illustration name="level-complete" sizes="10rem" />
@@ -55,6 +59,7 @@ export function DrillsPage() {
   const released = useReleasedFeedback(useStudentFeedbackApi(), 0);
   // Deliberate practice: one small aim for this round (null until set; the box closes after the first question).
   const deliberate = useDeliberate().enabled;
+  const growth = useGrowth().enabled;
   const [aim, setAim] = useState<string | null>(null);
 
   const questionRef = useRef<HTMLParagraphElement>(null);
@@ -173,7 +178,13 @@ export function DrillsPage() {
           })()}
         </>
       ) : (
-        <LevelDone after={deliberate ? <EffortCheck stage={stage} module={slug} title={bundle.meta.title} level={level} aim={aim ?? ''} /> : null} />
+        <LevelDone
+          quiet={growth && isCalmModule(slug)}
+          after={<>
+            {growth && LEVELS.includes(lv) && <GrowthMoment stage={stage} slug={slug} level={lv} bundle={bundle} attempts={attempts} />}
+            {deliberate && <EffortCheck stage={stage} module={slug} title={bundle.meta.title} level={level} aim={aim ?? ''} />}
+          </>}
+        />
       )}
       <p><Link to={modulePath(stage, slug)}>{s.drillsPage.backToModule}</Link></p>
     </div>

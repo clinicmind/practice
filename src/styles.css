@@ -837,3 +837,66 @@ summary.aim-h { display: list-item; cursor: pointer; min-height: 24px; }
   .studio-print h4 { break-after: avoid; }
   .studio-print .studio-dl > div, .studio-print .studio-goals li { break-inside: avoid; }
 }
+
+/* ---------- growth (VITE_PRACTICE_GROWTH): practice map, rhythm, points, check-ins, badges, moments ---------- */
+/* Pine is progress, ochre only where the student acts, as everywhere else. No red, no counts of what is missing. */
+.growth-card h2 { margin-top: 0; }
+.growth-card h3 { margin-top: 1rem; }
+.growth-next { font-family: var(--serif); font-size: 1.1rem; }
+.growth-note { font-size: 0.88rem; }
+a.btn.growth-go { display: inline-flex; align-items: center; text-decoration: none; }
+.growth-status:empty { margin: 0; }
+
+.growth-ring { flex: none; vertical-align: middle; }
+.growth-ring .arc { stroke: var(--line); stroke-width: 4.5; }
+.growth-ring .arc.on { stroke: var(--pine); }
+.growth-ring .tick { stroke: var(--pine); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.levels .growth-ring { order: -1; align-self: center; }
+.growth-rings { display: flex; gap: 0.3rem; margin-top: 0.35rem; }
+
+.growth-weeks { list-style: none; padding: 0; margin: 0.5rem 0 1rem; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.35rem; }
+.growth-week { border: 1px solid var(--line); border-radius: 8px; background: var(--card); min-height: 2.75rem; display: flex; align-items: flex-end; justify-content: center; padding: 0.2rem 0.1rem; }
+.growth-week-date { font-size: 0.68rem; color: var(--muted); line-height: 1.2; text-align: center; }
+.growth-week.met, .growth-week.repaired, .growth-week-key.met, .growth-week-key.repaired { background: var(--pine); border-color: var(--pine); }
+.growth-week.met .growth-week-date, .growth-week.repaired .growth-week-date { color: #fff; }
+.growth-week.repaired, .growth-week-key.repaired { background: repeating-linear-gradient(135deg, var(--pine) 0 6px, #2f7469 6px 12px); }
+.growth-week.rest, .growth-week-key.rest { background: var(--pine-tint); border-color: #b9cfc8; }
+.growth-week.paused, .growth-week-key.paused { background: var(--paper); border-style: dashed; }
+.growth-week.before { background: transparent; border-style: dotted; }
+.growth-week.current { border: 2px solid var(--ochre); }
+.growth-legend { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.85rem; color: var(--muted); }
+.growth-legend li { display: flex; align-items: center; gap: 0.35rem; }
+.growth-week-key { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 3px; border: 1px solid var(--line); }
+.growth-suggest p { margin-bottom: 0.5rem; }
+.growth-suggest .btn { border-color: var(--ochre-ink); color: var(--ochre-ink); }
+
+.growth-page input[type='text'], .growth-page input[type='time'], .growth-page select { font: inherit; width: 100%; min-height: 44px; padding: 0.55rem 0.75rem; border: 1px solid #8b9794; border-radius: 10px; background: #fff; color: var(--ink); }
+.growth-reminder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1rem; }
+.growth-total { font-family: var(--serif); font-size: 1.5rem; color: var(--pine); margin-bottom: 0.5rem; }
+
+.growth-badges { list-style: none; padding: 0; margin: 0.5rem 0 1rem; display: grid; gap: 0.5rem; }
+.growth-badge { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.growth-badge-mark { flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 3px solid var(--pine); box-shadow: inset 0 0 0 3px var(--pine-tint); background: var(--pine); }
+.growth-ahead { margin: 0.5rem 0 1rem; }
+.growth-ahead summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; color: var(--pine); }
+.growth-ahead li { margin: 0.4rem 0; }
+
+.growth-pair { margin: 0.75rem 0 1rem; }
+.growth-pair-sides { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; }
+@media (min-width: 40rem) { .growth-pair-sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.growth-pair-sides h3, .growth-pair-sides h4 { margin-top: 0.5rem; }
+.growth-pair-sides > div:last-child blockquote { border-left-color: var(--pine); }
+.growth-thennow h2 { margin-top: 0; }
+
+/* Completion moments: a warm card for skills, a quiet one for ethics and virtues. */
+.level-done .growth-moment, .level-done .growth-calm { flex: 1 1 100%; }
+.level-done .growth-moment p, .level-done .growth-calm p { margin: 0 0 0.75rem; }
+.growth-moment, .growth-calm { position: relative; border-radius: 14px; padding: 1.1rem 1.25rem; }
+.growth-moment { background: var(--pine-tint); border: 1px solid #b9cfc8; overflow: hidden; }
+.growth-calm { background: var(--paper); border: 1px solid var(--line); }
+.growth-moment h2, .growth-calm h2 { margin: 0 0 0.5rem; font-size: 1.3rem; }
+.growth-quote { margin: 0.5rem 0 0.75rem; }
+.growth-quote figcaption { font-size: 0.85rem; }
+.growth-quote blockquote { border-left-color: var(--pine); margin-bottom: 0; }
+.growth-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .growth-confetti { display: none; } }

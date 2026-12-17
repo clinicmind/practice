@@ -8,6 +8,7 @@ import { modulePath } from '../stages';
 import { useStore } from '../StoreContext';
 import { FallbackNotice, useGate } from './ModuleGate';
 import { PrologueLetter } from '../prologue/PrologueLetter';
+import { ThenNowSection } from '../growth/ThenNow';
 
 function PromptForm({ moduleSlug, promptId, text, entries, onSave }: {
   moduleSlug: string; promptId: string; text: string; entries: Reflection[]; onSave: (promptId: string, value: string) => Promise<void>;
@@ -64,7 +65,7 @@ function PromptForm({ moduleSlug, promptId, text, entries, onSave }: {
 export function ReflectPage() {
   const s = useT();
   const t = s.reflect;
-  const { stage, slug, bundle } = useGate();
+  const { stage, slug, bundle, attempts } = useGate();
   const store = useStore();
   const [entries, setEntries] = useState<Reflection[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -95,6 +96,7 @@ export function ReflectPage() {
       {bundle.meta.reflection_prompts.map((p) => (
         <PromptForm key={p.id} moduleSlug={slug} promptId={p.id} text={p.text} entries={entries.filter((e) => e.promptId === p.id)} onSave={save} />
       ))}
+      <ThenNowSection slug={slug} attempts={attempts} clientOf={(id) => bundle.drills.find((d) => d.id === id)?.client} />
       <p><Link to={modulePath(stage, slug)}>{t.backToModule}</Link></p>
     </div>
   );

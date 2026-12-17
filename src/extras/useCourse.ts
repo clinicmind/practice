@@ -6,7 +6,7 @@ import { useLocale } from '../i18n';
 import { LEVELS } from '../content/schema';
 import { reviewedPrefix, unlockedLevels, unlockedModules } from '../progress/rules';
 import { stageIsOpen, useOpenStageReader } from '../progress/stageAccess';
-import type { Attempt, Reflection } from '../progress/types';
+import type { Attempt, Decision, Reflection } from '../progress/types';
 import { useGrantReader } from '../progress/unlocks';
 import { useStore } from '../StoreContext';
 
@@ -23,6 +23,8 @@ export interface CourseData {
   items: OpenItem[];
   attempts: Attempt[];
   reflections: Reflection[];
+  /** Walkthrough decisions (the growth features read them for the next step and badges). */
+  decisions: Decision[];
 }
 export type CourseState =
   | { status: 'loading' }
@@ -78,7 +80,7 @@ export function useCourse(): CourseState {
           }
         });
       }
-      if (live) setState({ status: 'ready', data: { items, attempts, reflections }, reload });
+      if (live) setState({ status: 'ready', data: { items, attempts, reflections, decisions }, reload });
     })().catch(() => live && setState({ status: 'error', reload }));
     return () => { live = false; };
   }, [store, readGrants, readOpenStages, locale, isGuest, tick, reload]);

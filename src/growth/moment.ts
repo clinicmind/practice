@@ -29,7 +29,8 @@ export function levelMoment({ slug, level, drills, attempts }: { slug: string; l
     if (!a) continue;
     effectiveCriteria(a).forEach((on, i) => { if (on) tally.set(d.criteria[i], (tally.get(d.criteria[i]) ?? 0) + 1); });
   }
+  // Only worth saying when the same criterion was met on at least two items (criteria are shared per skill and level).
   let topCriterion: string | undefined;
-  for (const [c, n] of tally) if (!topCriterion || n > tally.get(topCriterion)!) topCriterion = c;
+  for (const [c, n] of tally) if (n >= 2 && (!topCriterion || n > tally.get(topCriterion)!)) topCriterion = c;
   return { calm: false, ...(best ? { best } : {}), ...(topCriterion ? { topCriterion } : {}) };
 }

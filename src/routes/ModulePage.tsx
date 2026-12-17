@@ -10,6 +10,8 @@ import { itemMet, levelPassed } from '../progress/rules';
 import { Meter } from '../components/Meter';
 import { Illustration, LEVEL_ICONS, MODULE_ART } from '../illustrations/Illustration';
 import { modulePath } from '../stages';
+import { useGrowth } from '../growth/GrowthContext';
+import { LevelRing } from '../growth/Rings';
 import { FallbackNotice, useGate } from './ModuleGate';
 
 export function ModulePage() {
@@ -17,6 +19,7 @@ export function ModulePage() {
   const t = s.module;
   const { stage, slug, bundle, attempts, decisions, levels, unreviewed } = useGate();
   const extras = useExtrasEnabled();
+  const growth = useGrowth().enabled;
   const notice = (useLocation().state as { notice?: string } | null)?.notice;
   usePageMeta(`${bundle.meta.title} · ${s.appName}`, describeText(bundle.meta.intro));
   return (
@@ -56,7 +59,7 @@ export function ModulePage() {
             return (
               <li key={lv} className={open ? 'level-open' : 'level-locked'}>
                 <Illustration name={LEVEL_ICONS[lv]} className="level-icon" sizes="3rem" />
-                <Meter met={met} total={inLevel.length} />
+                {growth ? <LevelRing met={met} /> : <Meter met={met} total={inLevel.length} />}
                 {open ? (
                   <Link className="level-name" to={modulePath(stage, slug, 'drills', lv)}>{t.levelLine(s.levels[lv])}</Link>
                 ) : (
