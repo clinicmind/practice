@@ -30,6 +30,7 @@ import { GuidePage } from './deliberate/GuidePage';
 import { WarmupPage } from './deliberate/WarmupPage';
 import { WorksheetsPage } from './deliberate/WorksheetsPage';
 import { LogPage } from './deliberate/LogPage';
+import { StudioProvider, useStudio } from './studio/StudioContext';
 import { ReflectPage } from './routes/ReflectPage';
 import { StagePage } from './routes/StagePage';
 import { WalkthroughPage } from './routes/WalkthroughPage';
@@ -44,6 +45,9 @@ const ReportsPage = lazy(() => import('./routes/reports/ReportsPage').then((m) =
 const CohortPage = lazy(() => import('./routes/supervisor/CohortPage').then((m) => ({ default: m.CohortPage })));
 const ReportReviewPage = lazy(() => import('./routes/supervisor/ReportReviewPage').then((m) => ({ default: m.ReportReviewPage })));
 const ReportsListPage = lazy(() => import('./routes/supervisor/ReportsListPage').then((m) => ({ default: m.ReportsListPage })));
+// The case formulation studio loads when opened (its case texts load with it, in one language).
+const StudioIndexPage = lazy(() => import('./studio/StudioIndexPage').then((m) => ({ default: m.StudioIndexPage })));
+const StudioCasePage = lazy(() => import('./studio/StudioCasePage').then((m) => ({ default: m.StudioCasePage })));
 const StudentPage = lazy(() => import('./routes/supervisor/StudentPage').then((m) => ({ default: m.StudentPage })));
 
 /** Old bookmarks: /m/:slug/... lived before stages existed, and all of it was foundations. */
@@ -59,7 +63,7 @@ function LegacyModuleRedirect() {
  * null/undefined for local mode, where the app behaves exactly as in phase 1.
  * `storage` is the Storage `store` writes to; it is cleared after a successful import.
  */
-export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false, feedbackEnabled = false, prologueEnabled = false, deliberateEnabled = false, ambience }: {
+export function App({ store, wasReset, backend = null, storage = globalThis.localStorage, reportsEnabled = false, reportsApi, aiEnabled = false, aiClient, extrasEnabled = false, feedbackEnabled = false, prologueEnabled = false, deliberateEnabled = false, studioEnabled = false, ambience }: {
   store: ProgressStore; wasReset?: boolean; backend?: Backend | null; storage?: Storage;
   /** Reports are hidden unless this is true: no link, and the report routes do not exist. */
   reportsEnabled?: boolean; reportsApi?: Partial<ReportsApi>;
@@ -73,6 +77,8 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
   prologueEnabled?: boolean;
   /** Deliberate practice: an aim before a level, an effort check after it, the guide and the log. Hidden unless true. */
   deliberateEnabled?: boolean;
+  /** The case formulation and treatment planning studio (/practice/studio). Hidden unless true: no link, no route, nothing stored. */
+  studioEnabled?: boolean;
   /** The sound controller. Tests pass one with a stand-in engine; the app makes its own. */
   ambience?: AmbienceController;
 }) {
@@ -83,7 +89,9 @@ export function App({ store, wasReset, backend = null, storage = globalThis.loca
           <FeedbackProvider enabled={feedbackEnabled}>
             <PrologueProvider enabled={prologueEnabled} storage={storage}>
               <DeliberateProvider enabled={deliberateEnabled} storage={storage}>
-                <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} ambience={ambience} />
+                <StudioProvider enabled={studioEnabled} storage={storage}>
+                  <AppRoutes store={store} wasReset={wasReset} backend={backend} storage={storage} ambience={ambience} />
+                </StudioProvider>
               </DeliberateProvider>
             </PrologueProvider>
           </FeedbackProvider>
@@ -123,6 +131,7 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
   const feedback = useFeedbackEnabled() && useAuth().status === 'student';
   const prologue = usePrologue().enabled;
   const deliberate = useDeliberate().enabled;
+  const studio = useStudio().enabled;
   return (
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -136,6 +145,8 @@ function RouteTable({ store, backend, storage }: { store: ProgressStore; backend
             {deliberate && <Route path="/practice/log" element={<LogPage />} />}
             {deliberate && <Route path="/practice/warmup" element={<WarmupPage />} />}
             {deliberate && <Route path="/practice/worksheets" element={<WorksheetsPage />} />}
+            {studio && <Route path="/practice/studio" element={<StudioIndexPage />} />}
+            {studio && <Route path="/practice/studio/:caseId" element={<StudioCasePage />} />}
             <Route path="/s/:stage/m/:slug" element={<ModuleGate><ModulePage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/walkthrough/:sessionId" element={<ModuleGate><WalkthroughPage /></ModuleGate>} />
             <Route path="/s/:stage/m/:slug/drills/:level" element={<ModuleGate><LevelGate><DrillsPage /></LevelGate></ModuleGate>} />

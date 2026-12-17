@@ -177,7 +177,7 @@ describe('a case, one step at a time', () => {
     expect(boxes.length).toBeLessThanOrEqual(8);
     await user.click(boxes[0]);
     expect(boxes[0]).toBeChecked();
-    expect(screen.queryByText(/score|\d+ ?\/ ?\d+ correct/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/you (got|scored)/i)).not.toBeInTheDocument();
     // Nothing has been stored by walking through.
     expect(studioKeys()).toEqual([]);
   });

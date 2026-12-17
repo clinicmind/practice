@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import type { ZodType } from 'zod';
-import { convertDeep, createHansConverter, loadTerms, writeHansStrings, type Convert } from './zh-hans';
+import { convertDeep, createHansConverter, loadTerms, writeHansCases, writeHansStrings, type Convert } from './zh-hans';
 import {
   DrillsFileSchema,
   LEVELS,
@@ -459,6 +459,7 @@ if (isMain) {
     : '[mode] LOCAL: no Supabase build variables. The site will run without sign-in.');
   // The Simplified interface text is generated from zh-Hant.ts every time (src/i18n/zh-Hans.ts, not committed).
   writeHansStrings();
+  writeHansCases(); // the studio cases, likewise (src/studio/cases/zh-Hans.ts)
   (async () => {
     const base = {
       contentDir: resolve(process.env.CONTENT_DIR ?? 'content'),

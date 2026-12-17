@@ -11,6 +11,7 @@ import { reportsFlag, type ReportsApi } from './reports/ReportsContext';
 import { feedbackFlag } from './feedback/flag';
 import { prologueFlag } from './prologue/PrologueContext';
 import { deliberateFlag } from './deliberate/DeliberateContext';
+import { studioFlag } from './studio/StudioContext';
 import '@fontsource-variable/newsreader/wght.css';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '@fontsource/instrument-sans/400.css';
@@ -32,6 +33,8 @@ const feedbackEnabled = feedbackFlag(import.meta.env);
 const prologueEnabled = prologueFlag(import.meta.env);
 // Deliberate practice (aim, effort check, guide, log) is off unless the build sets VITE_PRACTICE_DELIBERATE=true. The production build does not.
 const deliberateEnabled = deliberateFlag(import.meta.env);
+// The case formulation and treatment planning studio is off unless the build sets VITE_PRACTICE_STUDIO=true. The production build does not.
+const studioEnabled = studioFlag(import.meta.env);
 
 async function start() {
   // End-to-end builds only: a stand-in backend, so the screens can be driven without Edge Functions.
@@ -91,7 +94,7 @@ async function start() {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <BrowserRouter>
-        <App store={store} wasReset={store.wasReset} backend={backend} reportsEnabled={reportsEnabled} reportsApi={reportsApi} aiEnabled={aiEnabled} aiClient={aiClient} extrasEnabled={extrasEnabled} feedbackEnabled={feedbackEnabled} prologueEnabled={prologueEnabled} deliberateEnabled={deliberateEnabled} />
+        <App store={store} wasReset={store.wasReset} backend={backend} reportsEnabled={reportsEnabled} reportsApi={reportsApi} aiEnabled={aiEnabled} aiClient={aiClient} extrasEnabled={extrasEnabled} feedbackEnabled={feedbackEnabled} prologueEnabled={prologueEnabled} deliberateEnabled={deliberateEnabled} studioEnabled={studioEnabled} />
       </BrowserRouter>
     </StrictMode>,
   );
