@@ -5,6 +5,7 @@ modules:
   - ethics-risk
   - ethics-judgement
   - virtues
+  - ethics-records
   - intake
   - alliance
   - assessment

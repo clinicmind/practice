@@ -1,0 +1,16 @@
+slug: ethics-records
+version: 1.0.0
+title: "Records, reports and confidentiality"
+intro: "Behind every consent form is a person deciding what happens to her own story. In this module you follow client M through two sessions in which her information travels, or stays put: a phone call from her employer asking for a report, and the day she asks to read what you have written about her. Then you practise two skills: honouring a client's informed refusal, or a change of mind, by saying plainly what follows from yes and from no without pressing; and sharing assessment results and your impressions in plain language, with their limits, inviting the client's view and saying who will read what. Consent is not a signature at the start. It is a conversation that goes on for as long as the work does. When you are unsure what the law or your agency requires, follow the agency's procedure and talk to your supervisor."
+skills:
+  - honour-refusal
+  - share-results
+reflection_prompts:
+  - id: ethics-records-r1
+    text: "Think of a time you said yes to something, a form, a test, a request from someone with more power, because no felt impossible. What would have made no possible? What does that tell you about the quick yes a client sometimes gives you?"
+  - id: ethics-records-r2
+    text: "Without writing any client details here: if a client you have seen read your notes tomorrow, which kind of sentence would you least want them to read? Is the problem the sentence, or that you have never explained it to them?"
+  - id: ethics-records-r3
+    text: "When you give someone a result, what pulls you towards jargon, quick reassurance or hurrying on? Being the one who brings bad news, not having a clear answer, or something else? What would change if you let the conversation take longer?"
+  - id: ethics-records-r4
+    text: "In a small city, who could see a client's file, a report or an appointment list at your placement? Before you need it, find out your placement's procedure for requests from employers, families and insurers, and for a client who asks to read their file. What surprised you?"
