@@ -63,7 +63,7 @@
 - **沒測**：真實 Supabase 上的 `decision_feedback` RLS（和練習回饋同一個缺口，要用 B 部分兩個測試學生確認）、Safari／真機。
 - 開關沒動：`FEEDBACK_ENABLED` 仍是 `true`（12-17 已打開）；沒改 `content/`；沒推到 `claude/modest-meitner-ttiru5`。
 
-最後一次完整測試（2026-12-15，督導評分與回饋整合後，已上線但 `FEEDBACK_ENABLED = false`）：`npm run check` 1546＋142＋106 個通過；`npm run e2e` 211 個通過、4 個跳過（需要服務金鑰）；`npm run build` 成功。0009 未套用到正式 Supabase；擁有人照 `docs/SETUP-class.md` D 部分套用並驗證後，顧問才把 `src/feedback/flag.ts` 改成 true。沒測：真實 Supabase 上的 RLS、Safari／真機、背景聲景在 iPhone。
+最後一次完整測試（2026-12-17，走讀決策點評分整合後，已上線）：`npm run check` 1654＋142＋106 個通過；`npm run e2e` 244 個通過、4 個跳過（需要服務金鑰）；`npm run build` 成功。沒測：真實 Supabase 上 `attempt_feedback`／`decision_feedback` 的 RLS（Muse M-013 用兩個測試學生驗證）、Safari／真機。
 
 **選項長度第二輪（2026-12-13，分支 `claude/length-bias-2`，未合併，等顧問審閱後合併）**：再改 65 個決策點的 workable／weak 選項（strong、`actual`、`note`、`rationale` 沒改），19 個模組升版並原地改 `content/REVIEW.md` 57 列（擁有人 2026-12-13 批准）；比值 ≥1.4 英 52→0、繁 48→0，貼切選項最長 77%→30%／74%→27%，比值平均 1.04；`npm run check` 1401＋142＋106、端到端 152＋4 跳過。細節：`docs/reviews/2026-12-13-option-length-audit-round2.md`。
 
