@@ -10,6 +10,8 @@ import { dueFor, stepText } from './HomeCard';
 import { weeklyIcs } from './ics';
 import { nextStep } from './nextStep';
 import { growthPoints } from './points';
+import { revisionsAfterFeedback } from './afterFeedback';
+import { useReleasedFeedback, useStudentFeedbackApi } from '../feedback/FeedbackContext';
 import { GOALS, weeklyRhythm, type GoalName } from './rhythm';
 import { clearGrowth, loadSeen, markSeen, saveSettings } from './storage';
 import { thenAndNow } from './thenNow';
@@ -50,7 +52,13 @@ export function GrowthPage() {
   const [weekday, setWeekday] = useState<number | undefined>();
   const [time, setTime] = useState<string | undefined>();
   const data = state.status === 'ready' ? state.data : undefined;
-  const earned = useMemo(() => (data ? earnedBadges({ attempts: data.attempts, decisions: data.decisions, reflections: data.reflections, modules: data.modules }) : []), [data]);
+  // Released supervisor feedback, read the same way the feedback page reads it. Guests and local practice have none,
+  // so they see neither the rule nor the badge (nothing to chase that they cannot reach).
+  const feedbackApi = useStudentFeedbackApi();
+  const released = useReleasedFeedback(feedbackApi);
+  const revisions = useMemo(() => (data && released.status === 'ready' ? revisionsAfterFeedback(data.attempts, released.rows) : []), [data, released]);
+  const earned = useMemo(() => (data ? earnedBadges({ attempts: data.attempts, decisions: data.decisions, reflections: data.reflections, modules: data.modules, revisions }) : []), [data, revisions]);
+  const shown = BADGES.filter((b) => feedbackApi || b !== 'used-feedback');
   useEffect(() => { if (earned.length) markSeen(storage, earned); }, [earned, storage]);
 
   if (state.status === 'loading') return <p>{s.common.loading}</p>;
@@ -62,7 +70,7 @@ export function GrowthPage() {
   const thisWeek = dayKey(weekStart(now));
   const paused = settings.paused ?? [];
   const rhythm = settings.goal ? weeklyRhythm({ activity: d.activity, goal: settings.goal, paused, now }) : undefined;
-  const points = growthPoints({ attempts: d.attempts, reflections: d.reflections });
+  const points = growthPoints({ attempts: d.attempts, reflections: d.reflections, revisions });
   const today = points.days.find((x) => x.day === dayKey(now));
   const pairs = thenAndNow(d.attempts, { limit: 3 });
   const clientOf = (id: string) => d.items.find((i) => i.drill.id === id)?.drill.client;
@@ -146,10 +154,10 @@ export function GrowthPage() {
         <h2 id="growth-points-h">{g.points.heading}</h2>
         <p className="growth-total">{g.points.total(points.total)}</p>
         <h3>{g.points.todayHeading}</h3>
-        <p>{g.points.today(today?.firstCriteria ?? 0, today?.improved ?? 0, today?.reflections ?? 0)} {today && g.points.todayPoints(today.points)}</p>
+        <p>{g.points.today(today?.firstCriteria ?? 0, today?.improved ?? 0, today?.reflections ?? 0, today?.afterFeedback ?? 0)} {today && g.points.todayPoints(today.points)}</p>
         {today?.capped && <p className="muted">{g.points.capped}</p>}
         <h3>{g.points.means}</h3>
-        <ul>{g.points.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+        <ul>{g.points.rules.map((r) => <li key={r}>{r}</li>)}{feedbackApi && <li>{g.points.feedbackRule}</li>}</ul>
         <p className="muted">{g.points.not}</p>
       </section>
 
@@ -167,10 +175,10 @@ export function GrowthPage() {
             ))}
           </ul>
         )}
-        {earned.length < BADGES.length && (
+        {earned.length < shown.length && (
           <details className="growth-ahead">
             <summary>{g.badges.ahead}</summary>
-            <ul>{BADGES.filter((b) => !earned.includes(b)).map((b) => <li key={b}><strong>{g.badges.names[b]}.</strong> {g.badges.how[b]}</li>)}</ul>
+            <ul>{shown.filter((b) => !earned.includes(b)).map((b) => <li key={b}><strong>{g.badges.names[b]}.</strong> {g.badges.how[b]}</li>)}</ul>
           </details>
         )}
       </section>

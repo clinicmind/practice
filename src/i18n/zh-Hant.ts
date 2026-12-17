@@ -1647,13 +1647,15 @@ export const zhHant: Strings = {
         '比自己上一次在同一題的作答更好：2 點。',
         '寫一則反思：2 點。',
       ] as string[],
+      feedbackRule: '督導回饋某一題之後，你用新的說法重新作答那一題：3 點。',
       not: '重複作答、答得快和倫理模組都不計點。一天練習大約 30 至 40 分鐘之後，再練習仍然對你有幫助，但不再加點，所以不必一次過做很多。',
       todayHeading: '今天',
-      today: (first: number, improved: number, reflections: number) => {
+      today: (first: number, improved: number, reflections: number, afterFeedback = 0) => {
         const parts = [
           first ? `${first} 項標準第一次達到` : '',
           improved ? `${improved} 題比上一次更好` : '',
           reflections ? `${reflections} 則反思` : '',
+          afterFeedback ? `${afterFeedback} 題按督導回饋重新作答` : '',
         ].filter(Boolean);
         return parts.length ? `今天：${parts.join('，')}。` : '今天還沒有新的進展。';
       },
@@ -1679,6 +1681,7 @@ export const zhHant: Strings = {
         'eft-attunement': '與情緒調頻',
         'dbt-validation': '在不只一個層次上認可',
         'looked-back': '回顧自己的練習',
+        'used-feedback': '用上督導的回饋',
       } as Record<string, string>,
       how: {
         'listening-first': '在「初次會談與治療架構」的基礎等級過關。',
@@ -1693,6 +1696,7 @@ export const zhHant: Strings = {
         'eft-attunement': '在「同理調頻與同理探索」的基礎等級過關。',
         'dbt-validation': '在「認可與生物社會解釋」的基礎等級過關。',
         'looked-back': '在 3 個不同的模組寫反思。',
+        'used-feedback': '督導回饋你某一題的作答之後，用自己新的說法重新作答那一題。',
       } as Record<string, string>,
     },
     thenNow: {

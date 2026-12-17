@@ -1670,13 +1670,15 @@ const enStrings = {
         'Doing better than your own last answer to an item: 2 points.',
         'Writing a reflection: 2 points.',
       ] as string[],
+      feedbackRule: 'Answering an item again, in new words, after your supervisor’s feedback on it: 3 points.',
       not: 'Repeating an answer, answering quickly and the ethics modules earn none. After about 30 to 40 minutes of practice in a day, more practice still helps you but adds no points, so there is no reason to cram.',
       todayHeading: 'Today',
-      today: (first: number, improved: number, reflections: number) => {
+      today: (first: number, improved: number, reflections: number, afterFeedback = 0) => {
         const parts = [
           first ? (first === 1 ? 'one criterion met for the first time' : `${first} criteria met for the first time`) : '',
           improved ? (improved === 1 ? 'one answer better than your last' : `${improved} answers better than your last`) : '',
           reflections ? (reflections === 1 ? 'one reflection' : `${reflections} reflections`) : '',
+          afterFeedback ? (afterFeedback === 1 ? 'one answer revised after your supervisor’s feedback' : `${afterFeedback} answers revised after your supervisor’s feedback`) : '',
         ].filter(Boolean);
         return parts.length ? `Today: ${parts.join(', ')}.` : 'Nothing new today yet.';
       },
@@ -1702,6 +1704,7 @@ const enStrings = {
         'eft-attunement': 'Attuned to emotion',
         'dbt-validation': 'Validated at more than one level',
         'looked-back': 'Looked back on your own practice',
+        'used-feedback': 'Used supervisor feedback',
       } as Record<string, string>,
       how: {
         'listening-first': 'Hold the easy level of “Intake and the therapy frame”.',
@@ -1716,6 +1719,7 @@ const enStrings = {
         'eft-attunement': 'Hold the easy level of “Attunement and empathic exploration”.',
         'dbt-validation': 'Hold the easy level of “Validation and the biosocial explanation”.',
         'looked-back': 'Write reflections in three different modules.',
+        'used-feedback': 'After your supervisor comments on an answer, answer that item again in your own new words.',
       } as Record<string, string>,
     },
     thenNow: {
