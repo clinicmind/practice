@@ -391,10 +391,9 @@
 - 成長頁有一句說明（`growth.page.measuring`），只在會記錄時顯示。
 - 督導看不到這些紀錄；擁有人用 service role 看彙總。分析時用組別層面的數字，不看個別學生。
 
-## 2026-12-18 用 Gemini API 生成圖片（先批准，後生成）
+## 2026-12-18 圖片和影片：只用 Muse 的免費工具
 
-- 擁有人 12-18 選了 Google 官方 Gemini API（不用 Google-Flow-CLI：非官方、操作他瀏覽器裡的 Flow 網頁）。
-- `scripts/gemini-media.ts` + `.github/workflows/gemini-media.yml`（只可手動執行）。`estimate` 不用金鑰、不付錢；`generate` 只對批次檔裡有 `approved: {on, maxUsd}` 的批次運行，而且估價不能超過 maxUsd。金鑰只在 GitHub Secrets 的 `GEMINI_API_KEY`，只傳給 generate 一步，放在請求標頭，不寫進網址、紀錄或報告。
-- 每張圖一個請求、不自動重試，失敗的列在 `report.json`。生成的圖只作為 workflow artifact（保留 14 天），不會直接上網站；選定後照舊用 `scripts/make-illustrations.py` 轉成 WebP。
-- 價格表 `PRICES` 只有 `gemini-3-pro-image` 和 `gemini-3.1-flash-image`（2026-12-18 讀官方價目頁）；不在表上的模型或尺寸一律拒絕。Google 的影片模型最近改了名（Veo 3.1 預覽版已停），影片要先查清楚現行模型和價錢再加。
-- 第一批：`media/gemini/batches/ethics-module-art.json`，七個倫理／美德模組各兩個版本，共 14 張，估 US$1.88。等擁有人同意清單和費用才加 `approved`。
+- 擁有人 12-18 先選了官方 Gemini API，同日改為「圖片和影片改由 Muse 做」「照常只用免費資源，不要花額外費用」。所以 Gemini 生成流程（commit 16ca298）已拿走，沒有生成過任何東西，也沒有設過金鑰。
+- 新圖片照 M-007／M-012 做法：在 `clinicmind/clinicmind` 的 `inbox/` 開任務，Muse 用免費工具做，交 base64 PNG，擁有人批准後用 `scripts/make-illustrations.py` 轉 WebP。
+- 進行中：M-014，七個倫理／美德模組圖示（ethics-boundaries、ethics-care、ethics-culture、ethics-judgement、ethics-records、ethics-risk、virtues）。收到後加進 `make-illustrations.py` 的模組清單。
+- 任何一步要付費，就停下問擁有人，不做。
