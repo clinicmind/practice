@@ -11,6 +11,7 @@ import { Mem, buildFixture, serve } from '../test/appHarness';
 import { GrowthProvider, growthFlag } from './GrowthContext';
 import { GrowthMoment } from './Moment';
 import { StudentFeedbackContext } from '../feedback/FeedbackContext';
+import { EventsContext } from '../events/EventsContext';
 import type { StudentFeedbackApi } from '../feedback/api';
 import type { FeedbackRow } from '../feedback/model';
 import { CHECKINS_KEY, GROWTH_PREFIX, MOMENTS_KEY, SETTINGS_KEY } from './storage';
@@ -287,6 +288,33 @@ describe('the growth page', () => {
     expect(screen.queryByText(g.badges.names['used-feedback'])).not.toBeInTheDocument();
   });
 
+  test('signed in: opening the page, a badge first seen and the reminder file are recorded as events, with a note saying so', async () => {
+    const user = userEvent.setup();
+    seed(Array.from({ length: 8 }, (_, i) => a(`intake-e0${i + 1}`, T, daysAgo(3))), walked('intake'));
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} }));
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const record = vi.fn();
+    const first = render(<EventsContext.Provider value={{ record }}><MemoryRouter initialEntries={['/practice/growth']}><App store={createLocalStore(storage)} storage={storage} growthEnabled /></MemoryRouter></EventsContext.Provider>);
+    await screen.findByText(g.badges.names['listening-first']);
+    expect(screen.getByText(g.page.measuring)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: g.reminder.download }));
+    const kinds = () => record.mock.calls.map((c) => c[0]);
+    expect(kinds()).toEqual(expect.arrayContaining([{ kind: 'growth_view' }, { kind: 'badge_earned', label: 'listening-first' }, { kind: 'reminder_downloaded' }]));
+    expect(kinds().filter((e) => e.kind === 'growth_view')).toHaveLength(1);
+    first.unmount();
+    record.mockClear();
+    render(<EventsContext.Provider value={{ record }}><MemoryRouter initialEntries={['/practice/growth']}><App store={createLocalStore(storage)} storage={storage} growthEnabled /></MemoryRouter></EventsContext.Provider>);
+    await screen.findByText(g.badges.names['listening-first']);
+    expect(kinds().filter((e) => e.kind === 'badge_earned')).toEqual([]); // already seen
+  });
+
+  test('guests and local practice: no note about measuring, since nothing is recorded', async () => {
+    seed([a('intake-e01', T, daysAgo(3))]);
+    mount('/practice/growth');
+    await screen.findByRole('heading', { level: 1, name: g.page.heading });
+    expect(screen.queryByText(g.page.measuring)).not.toBeInTheDocument();
+  });
+
   test('badges are "new" only the first time they are seen', async () => {
     seed(Array.from({ length: 8 }, (_, i) => a(`intake-e0${i + 1}`, T, daysAgo(3))), walked('intake'));
     const first = render(<MemoryRouter initialEntries={['/practice/growth']}><App store={createLocalStore(storage)} storage={storage} growthEnabled /></MemoryRouter>);
@@ -328,5 +356,23 @@ describe('then and now on the reflection page', () => {
     await user.click(within(tn).getByRole('button', { name: g.thenNow.save }));
     expect(within(tn).getByRole('status')).toHaveTextContent(g.thenNow.saved);
     expect(JSON.parse(storage.getItem(`${GROWTH_PREFIX}.notes.v1`)!).intake.then).toBe('I named the feeling first.');
+  });
+});
+
+describe('a completion moment, signed in', () => {
+  test('the first time a level is held, the moment is recorded once (module and level only)', async () => {
+    const user = userEvent.setup();
+    seed(Array.from({ length: 10 }, (_, i) => a(`intake-e${String(i + 1).padStart(2, '0')}`, T, daysAgo(1))), walked('intake'));
+    const record = vi.fn();
+    const view = render(<EventsContext.Provider value={{ record }}><MemoryRouter initialEntries={['/s/foundations/m/intake/drills/easy']}><App store={createLocalStore(storage)} storage={storage} growthEnabled /></MemoryRouter></EventsContext.Provider>);
+    await toEnd(user);
+    await screen.findByRole('region', { name: g.moment.levelHeading(en.levels.easy) });
+    expect(record.mock.calls.map((c) => c[0]).filter((e) => e.kind === 'moment_shown')).toEqual([{ kind: 'moment_shown', itemId: 'intake', label: 'easy' }]);
+    view.unmount();
+    record.mockClear();
+    render(<EventsContext.Provider value={{ record }}><MemoryRouter initialEntries={['/s/foundations/m/intake/drills/easy']}><App store={createLocalStore(storage)} storage={storage} growthEnabled /></MemoryRouter></EventsContext.Provider>);
+    await toEnd(user);
+    await screen.findByRole('region', { name: g.moment.levelHeading(en.levels.easy) });
+    expect(record.mock.calls.filter((c) => c[0].kind === 'moment_shown')).toEqual([]);
   });
 });

@@ -1626,6 +1626,7 @@ const enStrings = {
       lede: 'What you have been building, at your own pace. This page is for you alone: your supervisor and other students do not see it.',
       local: 'Everything on this page is worked out from your own practice, and your settings stay in this browser only.',
       loadError: 'Your growth page could not be loaded.',
+      measuring: 'To learn whether these features help students, the app notes when you open this page, earn a badge or finish a level, and how many seconds an answer took to write. It never records what you write, your goal, your plan or your check-ins, and your supervisor does not see these notes.',
       clear: 'Clear my growth settings on this device',
       cleared: 'Your goal, plan, check-in history and notes on this device are cleared. Your answers are not touched.',
     },

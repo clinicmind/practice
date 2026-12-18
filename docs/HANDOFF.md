@@ -382,3 +382,11 @@
 - 只用學生本來就看得到的已發佈回饋（`useReleasedFeedback`），不新增讀取、不新增儲存，正式資料庫不用改。
 - 成長點：`POINTS.feedback = 3`，比「比上次更好」（2）多，仍受每日上限 30 約束。
 - 新徽章 `used-feedback`「用上督導的回饋」（共 13 個）。訪客和本機練習沒有回饋，所以看不到這條規則和這個徽章。
+
+## 2026-12-18 學習成效事件（practice_events）
+
+- 擁有人 12-18 批准在正式資料庫加表。`supabase/migrations/0010_practice_events.sql` 已套用到正式資料庫（migration 名 `practice_events_0010`），並查過：RLS 開、只有 authenticated 可讀自己的列、只可插入 kind/item_id/label/value 四欄、anon 無權限、不能改不能刪、刪帳號連帶刪除。
+- 只記「何時」和「多久」：`answer_timed`（寫一個作答用了多少秒，從第一個按鍵到儲存，上限 3600）、`growth_view`、`moment_shown`、`badge_earned`、`reminder_downloaded`。**從不記錄作答內容**；目標、計畫、回訪和筆記仍只存在瀏覽器，也不記「打開回訪」，因為介面承諾回訪不改變督導看到的東西。
+- 只有登入的學生會記錄（`AuthGate` 的 `EventsContext`）；訪客、本機練習和督導都不記。寫入失敗一律安靜略過，不影響練習。
+- 成長頁有一句說明（`growth.page.measuring`），只在會記錄時顯示。
+- 督導看不到這些紀錄；擁有人用 service role 看彙總。分析時用組別層面的數字，不看個別學生。

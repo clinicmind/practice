@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRecordEvent } from '../events/EventsContext';
 import { Link } from 'react-router-dom';
 import { LEVELS, type Level, type ModuleBundle } from '../content/schema';
 import { useT } from '../i18n';
@@ -23,7 +24,8 @@ export function GrowthMoment({ stage, slug, level, bundle, attempts }: { stage: 
   const held = levelPassed(attempts, bundle.drills, level);
   // Read without writing, so React's double render in development cannot swallow the first time.
   const [fresh] = useState(() => !loadMoments(storage).includes(key));
-  useEffect(() => { if (held) markMoment(storage, key); }, [held, storage, key]);
+  const record = useRecordEvent();
+  useEffect(() => { if (held && markMoment(storage, key)) record({ kind: 'moment_shown', itemId: slug, label: level }); }, [held, storage, key, slug, level, record]);
   if (!held) return null;
   const m = levelMoment({ slug, level, drills: bundle.drills, attempts });
   if (m.calm) {

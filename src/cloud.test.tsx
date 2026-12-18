@@ -89,6 +89,26 @@ describe('cloud mode', () => {
     expect(local.getItem(STORAGE_KEY)).toBeNull();
   });
 
+  test('a signed-in student\'s save records how long the answer took, never what was written', async () => {
+    const user = userEvent.setup();
+    renderApp(DRILLS);
+    await writeAndRate(user);
+    await user.click(saveBtn());
+    await screen.findByText(en.drill.met);
+    await waitFor(() => expect(db.tables.practice_events ?? []).toHaveLength(1));
+    const row = db.tables.practice_events[0];
+    expect(row).toMatchObject({ kind: 'answer_timed', item_id: 'intake-e01' });
+    expect(typeof row.value).toBe('number');
+    expect(JSON.stringify(row)).not.toContain('hard to know');
+  });
+
+  test('a supervisor records nothing', async () => {
+    fake.profiles.set(ME, { ...STUDENT, role: 'supervisor' });
+    renderApp('/m/intake');
+    await screen.findByText('Medium');
+    expect(db.tables.practice_events ?? []).toHaveLength(0);
+  });
+
   test('progress made on one device appears on another', async () => {
     const remote = createSupabaseStore(db.client as never, ME);
     for (let i = 1; i <= 8; i++) {

@@ -12,6 +12,8 @@ import { createSupervisorApi } from '../supervisor/api';
 import { createStudentFeedbackApi } from '../feedback/api';
 import { StudentFeedbackContext, useFeedbackEnabled } from '../feedback/FeedbackContext';
 import { SupervisorApiContext } from '../supervisor/SupervisorContext';
+import { createEventsApi } from '../events/api';
+import { EventsContext } from '../events/EventsContext';
 import type { ProgressStore } from '../progress/types';
 import { NotFound } from '../routes/NotFound';
 import { StoreProvider } from '../StoreContext';
@@ -59,6 +61,11 @@ function CloudShell({ backend, profile, local, storage }: {
   const studentFeedback = useMemo(
     () => (feedbackOn && profile.role === 'student' ? createStudentFeedbackApi(backend) : null),
     [feedbackOn, backend, profile.role],
+  );
+  // Signed-in students only: when and how long, never what was written (see migration 0010).
+  const events = useMemo(
+    () => (profile.role === 'student' ? createEventsApi(backend) : null),
+    [backend, profile.role],
   );
   const hasLocal = useMemo(() => {
     try { return storage.getItem(STORAGE_KEY) !== null; } catch { return false; }
@@ -115,7 +122,9 @@ function CloudShell({ backend, profile, local, storage }: {
         <OpenStagesContext.Provider value={readOpenStages}>
           <SupervisorApiContext.Provider value={supervisorApi}>
             <StudentFeedbackContext.Provider value={studentFeedback}>
-              <Outlet />
+              <EventsContext.Provider value={events}>
+                <Outlet />
+              </EventsContext.Provider>
             </StudentFeedbackContext.Provider>
           </SupervisorApiContext.Provider>
         </OpenStagesContext.Provider>

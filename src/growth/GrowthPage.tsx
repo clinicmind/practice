@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale, useT } from '../i18n';
 import { modulePath } from '../stages';
@@ -12,6 +12,7 @@ import { nextStep } from './nextStep';
 import { growthPoints } from './points';
 import { revisionsAfterFeedback } from './afterFeedback';
 import { useReleasedFeedback, useStudentFeedbackApi } from '../feedback/FeedbackContext';
+import { useEventsRecorder, useRecordEvent } from '../events/EventsContext';
 import { GOALS, weeklyRhythm, type GoalName } from './rhythm';
 import { clearGrowth, loadSeen, markSeen, saveSettings } from './storage';
 import { thenAndNow } from './thenNow';
@@ -60,6 +61,22 @@ export function GrowthPage() {
   const earned = useMemo(() => (data ? earnedBadges({ attempts: data.attempts, decisions: data.decisions, reflections: data.reflections, modules: data.modules, revisions }) : []), [data, revisions]);
   const shown = BADGES.filter((b) => feedbackApi || b !== 'used-feedback');
   useEffect(() => { if (earned.length) markSeen(storage, earned); }, [earned, storage]);
+  // Measuring (signed-in students only; nothing for guests): the page was opened, and each badge the first time it is seen.
+  const recorder = useEventsRecorder();
+  const record = useRecordEvent();
+  const recorded = useRef(new Set<string>());
+  useEffect(() => {
+    if (recorded.current.has('view')) return;
+    recorded.current.add('view');
+    record({ kind: 'growth_view' });
+  }, [record]);
+  useEffect(() => {
+    for (const b of earned) {
+      if (seenBefore.includes(b) || recorded.current.has(b)) continue;
+      recorded.current.add(b);
+      record({ kind: 'badge_earned', label: b });
+    }
+  }, [earned, seenBefore, record]);
 
   if (state.status === 'loading') return <p>{s.common.loading}</p>;
   if (state.status === 'error') return <ErrorBlock message={g.page.loadError} onRetry={state.reload} />;
@@ -86,6 +103,7 @@ export function GrowthPage() {
     <div className="growth-page">
       <h1>{g.page.heading}</h1>
       <p className="lede">{g.page.lede}</p>
+      {recorder && <p className="muted">{g.page.measuring}</p>}
 
       <section className="card growth-card" aria-labelledby="growth-week-h">
         <h2 id="growth-week-h">{g.card.heading}</h2>
@@ -221,6 +239,7 @@ export function GrowthPage() {
           const ics = weeklyIcs({ weekday: reminder.weekday, time: t, title: g.reminder.title, description: g.reminder.description(settings.plan ?? ''), url: `${window.location.origin}/practice/growth`, now, uid: `weekly-${now.getTime()}@clinicmind-practice` });
           saveSettings(storage, { reminder: { weekday: reminder.weekday, time: t } });
           download('clinicmind-practice-weekly.ics', ics);
+          record({ kind: 'reminder_downloaded' });
           setStatus({ where: 'reminder', text: g.reminder.downloaded });
         }}>{g.reminder.download}</button>
         <Status where="reminder" status={status} />

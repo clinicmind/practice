@@ -10,6 +10,7 @@ import { MIN_CRITERIA, responseLongEnough } from '../progress/rules';
 import type { Attempt, NewAttempt } from '../progress/types';
 import { useDeliberate } from '../deliberate/DeliberateContext';
 import { PausePanel } from '../deliberate/PausePanel';
+import { useRecordEvent } from '../events/EventsContext';
 
 type Phase = 'writing' | 'rating' | 'review';
 interface Props {
@@ -44,6 +45,9 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, get
   const [saveError, setSaveError] = useState<null | 'auth' | 'other'>(null);
   const [model, setModel] = useState<Model | null>(null);
   const [modelError, setModelError] = useState(false);
+  const recordEvent = useRecordEvent();
+  // When the student started writing this answer (first keystroke), to record how long writing took; never the text.
+  const startedAt = useRef<number | null>(null);
   const [saved, setSaved] = useState<{ response: string; met: boolean; attemptId: string | null; ticks: boolean[] } | null>(null);
 
   // Keyboard users lose focus when a button unmounts; move it to the new step.
@@ -102,6 +106,8 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, get
       return;
     }
     clearDraft(drill.id);
+    if (startedAt.current !== null) recordEvent({ kind: 'answer_timed', itemId: drill.id, value: (Date.now() - startedAt.current) / 1000 });
+    startedAt.current = null;
     setSaving(false);
     setSaved({ response: text, met: wouldMeet, attemptId: savedAttempt ? savedAttempt.id : null, ticks: [...ticks] });
     setPhase('review');
@@ -152,7 +158,7 @@ export function DrillCard({ drill, contentKey, attempts, onSubmit, getModel, get
             rows={4}
             value={text}
             readOnly={phase === 'rating'}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => { if (startedAt.current === null) startedAt.current = Date.now(); setText(e.target.value); }}
           />
           {extras && LazyCriteriaPeek && phase === 'writing' && (
             <Suspense fallback={null}>
