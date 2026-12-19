@@ -147,6 +147,39 @@ describe('failures stay inside the new blocks', () => {
   });
 });
 
+describe('after your feedback', () => {
+  const LONG_A = 'It sounds like a lot has been landing on you at once this week.';
+  const LONG_B = 'You are carrying a great deal right now, and it has been hard to set any of it down.';
+  const release = (attemptId: string, daysAgo: number) => db.tables.attempt_feedback!.push({
+    id: `fb-${attemptId}`, attempt_id: attemptId, author_id: SUP, score: 2, comment: 'Fictional note', status: 'released',
+    created_at: ago(daysAgo), updated_at: ago(daysAgo), released_at: ago(daysAgo),
+  });
+  const lastId = () => String(db.tables.attempts!.at(-1)!.id);
+
+  test('with feedback switched on, shows how much released feedback was followed by a new answer', async () => {
+    addAttempt(db, { user: ALICE, item: 'intake-e01', response: LONG_A, at: ago(10) });
+    release(lastId(), 9);
+    addAttempt(db, { user: ALICE, item: 'intake-e01', response: LONG_B, at: ago(3) });
+    addAttempt(db, { user: BEA, item: 'intake-e02', response: LONG_A, at: ago(10) });
+    release(lastId(), 9);
+    renderCloud('/supervisor', fake, { feedbackEnabled: true });
+    const r = await region(t.feedbackUse.heading);
+    expect(await r.findByText(t.feedbackUse.summary(2, 1, 50))).toBeVisible();
+    expect(r.getByText(t.feedbackUse.student('Alice', 1, 1))).toBeVisible();
+    expect(r.getByText(t.feedbackUse.student('Bea', 0, 1))).toBeVisible();
+  });
+
+  test('says so when nothing was released, and is not shown at all with feedback switched off', async () => {
+    addAttempt(db, { user: ALICE, item: 'intake-e01', response: LONG_A, at: ago(2) });
+    const { unmount } = renderCloud('/supervisor', fake, { feedbackEnabled: true });
+    expect(await (await region(t.feedbackUse.heading)).findByText(t.feedbackUse.none)).toBeVisible();
+    unmount();
+    renderCloud('/supervisor', fake);
+    await screen.findByRole('region', { name: t.hardest.heading });
+    expect(screen.queryByRole('region', { name: t.feedbackUse.heading })).toBeNull();
+  });
+});
+
 describe('in Traditional Chinese', () => {
   test('the blocks and the guide use the Chinese strings', async () => {
     localStorage.setItem(LOCALE_KEY, 'zh-Hant');

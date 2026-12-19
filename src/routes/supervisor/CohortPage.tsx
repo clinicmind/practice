@@ -219,7 +219,7 @@ function CohortSection({ cohort, students, course, triage, pending }: { cohort: 
   return (
     <section aria-labelledby={`cohort-${cohort.id}`} className="card">
       <h2 id={`cohort-${cohort.id}`}>{cohort.name}</h2>
-      {students.length > 0 && <TriagePanel cohort={cohort} students={students} course={course} state={triage} closed={closed} />}
+      {students.length > 0 && <TriagePanel cohort={cohort} students={students} course={course} state={triage} closed={closed} feedback={pending.status === 'ready' ? pending.rows : null} />}
       <InviteCode code={cohort.inviteCode} />
       <p>
         <span>{t.termEnds(cohort.termEnd)}</span>

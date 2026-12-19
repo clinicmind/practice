@@ -397,3 +397,10 @@
 - 新圖片照 M-007／M-012 做法：在 `clinicmind/clinicmind` 的 `inbox/` 開任務，Muse 用免費工具做，交 base64 PNG，擁有人批准後用 `scripts/make-illustrations.py` 轉 WebP。
 - 進行中：M-014，七個倫理／美德模組圖示（ethics-boundaries、ethics-care、ethics-culture、ethics-judgement、ethics-records、ethics-risk、virtues）。收到後加進 `make-illustrations.py` 的模組清單。
 - 任何一步要付費，就停下問擁有人，不做。
+
+## 2026-12-19 督導頁「回饋之後」
+
+- 擁有人 12-19「我通過所有計劃的決定」。督導班級頁「先看這些」加一節「回饋之後」：過去 28 天督導發佈的練習回饋裏，有多少之後學生在同一題重新作答（規則和學生的「按回饋修改」成長點相同，`src/growth/afterFeedback.ts`），並列出每個學生「n 則裏 m 則」。倫理和美德題不計。
+- `src/supervisor/feedbackUse.ts`（純函式，有測試）。資料沿用 `usePending` 已讀的回饋列（`rows`），沒有新增讀取或儲存。只在回饋開關打開時顯示。
+- 用意是看回饋有沒有被用上，文字寫明「不是評學生」。
+- 七個倫理／美德模組圖示：4 張已接受，在分支 `claude/pcp-ethics-icons`；care、risk、virtues 等 Muse 重做（M-014 覆核）。擁有人看過才合併。

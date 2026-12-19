@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { isMissingTable } from '../progress/storeError';
 import type { SupervisorApi } from '../supervisor/api';
+import type { FeedbackRow } from './model';
 
 /** `pending` and `drafts` count practice responses and walkthrough answers together; `walk*` is the walkthrough part of each. */
 export type PendingCount = { pending: number; drafts: number; walkPending: number; walkDrafts: number };
-export type Pending = { status: 'off' | 'loading' | 'missing' | 'error' } | { status: 'ready'; byStudent: Map<string, PendingCount> };
+export type Pending = { status: 'off' | 'loading' | 'missing' | 'error' } | { status: 'ready'; byStudent: Map<string, PendingCount>; rows: FeedbackRow[] };
 
 /**
  * Per student: responses and walkthrough answers with no score or comment yet, and drafts not yet released. Loads after the page itself and fails on its own.
@@ -35,7 +36,7 @@ export function usePending(api: SupervisorApi, enabled: boolean, tick = 0): Pend
           else if (r.status === 'draft') { c.drafts++; c.walkDrafts++; }
           by.set(d.userId, c);
         }
-        if (live) setState({ status: 'ready', byStudent: by });
+        if (live) setState({ status: 'ready', byStudent: by, rows });
       },
       (e) => live && setState({ status: isMissingTable(e) ? 'missing' : 'error' }),
     );

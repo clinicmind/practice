@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { loadModels, loadModule } from '../../content/client';
 import type { Model, ModuleBundle } from '../../content/schema';
+import type { FeedbackRow } from '../../feedback/model';
+import { feedbackUse } from '../../supervisor/feedbackUse';
 import { useLocale, useT } from '../../i18n';
 import { type CohortInfo, type Course, type StudentSummary, type SupervisorApi } from '../../supervisor/api';
 import {
@@ -77,8 +79,10 @@ function CheckInReasonText({ reason, titles }: { reason: CheckInReason; titles: 
   return <>{t.stuck(titles[reason.slug] ?? reason.slug, s.levels[reason.level] ?? reason.level, reason.rounds)}</>;
 }
 
-export function TriagePanel({ cohort, students, course, state, closed }: {
+export function TriagePanel({ cohort, students, course, state, closed, feedback = null }: {
   cohort: CohortInfo; students: StudentSummary[]; course: Course; state: TriageState; closed: boolean;
+  /** Feedback rows once loaded, when feedback is on. Null (the block is not shown) when off, loading or failed. */
+  feedback?: FeedbackRow[] | null;
 }) {
   const s = useT();
   const t = s.supervisorTriage;
@@ -94,8 +98,9 @@ export function TriagePanel({ cohort, students, course, state, closed }: {
       hardest: hardestCriteria(mine, now),
       checkIn: closed ? [] : studentsToCheckIn(triageStudents, mine, course.bundles, now),
       picks: discussionPicks(triageStudents, mine, models, now),
+      use: feedback ? feedbackUse(mine, feedback, now) : null,
     };
-  }, [state, ids, students, course, closed]);
+  }, [state, ids, students, course, closed, feedback]);
 
   const itemSlug = useMemo(() => slugOf(course), [course]);
   const slugs = useMemo(() => {
@@ -117,7 +122,7 @@ export function TriagePanel({ cohort, students, course, state, closed }: {
     );
   }
 
-  const { hardest, checkIn, picks } = computed;
+  const { hardest, checkIn, picks, use } = computed;
   const where = (itemId: string) => {
     const slug = itemSlug.get(itemId);
     const b = slug ? bundles[slug] : undefined;
@@ -182,6 +187,28 @@ export function TriagePanel({ cohort, students, course, state, closed }: {
           </ul>
         )}
       </section>
+
+      {use && (
+        <section aria-labelledby={`${hid}-use`}>
+          <h4 id={`${hid}-use`}>{t.feedbackUse.heading}</h4>
+          <p className="muted">{t.feedbackUse.intro}</p>
+          {use.released === 0 ? (
+            <p>{t.feedbackUse.none}</p>
+          ) : (
+            <>
+              <p>{t.feedbackUse.summary(use.released, use.revised, Math.round((use.revised / use.released) * 100))}</p>
+              <ul className="triage-list">
+                {use.byStudent.map((u) => (
+                  <li key={u.userId}>
+                    <Link to={`/supervisor/students/${u.userId}`}>{t.feedbackUse.student(row(u.userId).name, u.revised, u.released)}</Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="muted">{t.feedbackUse.note}</p>
+            </>
+          )}
+        </section>
+      )}
 
       <section aria-labelledby={`${hid}-discuss`}>
         <h4 id={`${hid}-discuss`}>{t.discuss.heading}</h4>

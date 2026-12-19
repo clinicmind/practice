@@ -378,6 +378,14 @@ export const zhHant: Strings = {
         `${module}，${level}：整級的題目已做過 ${rounds} 輪，還沒通過這一級`,
       reasons: '原因：',
     },
+    feedbackUse: {
+      heading: '回饋之後',
+      intro: '過去 28 天你發佈的練習回饋裏，學生之後在同一題重新作答的有多少。這是看回饋有沒有被用上，不是評學生。倫理和美德題不計。',
+      none: '過去 28 天還沒有發佈練習回饋。',
+      summary: (released: number, revised: number, pct: number) => `${released} 則回饋裏，有 ${revised} 則之後學生重新作答（${pct}%）。`,
+      student: (name: string, revised: number, released: number) => `${name}：${released} 則裏 ${revised} 則`,
+      note: '新的作答要用不同的說法、夠長，而且達到的標準不少於被回饋的那一次，才算一次。',
+    },
     discuss: {
       heading: '值得討論的作答',
       intro: '挑幾份一起讀。這只是挑選討論材料的方法，不是排名，也沒有人在這裡被打分。',

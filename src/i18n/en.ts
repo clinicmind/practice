@@ -395,6 +395,14 @@ const enStrings = {
         `${module}, ${level}: went through every question ${rounds} times and has not passed the level yet`,
       reasons: 'Why:',
     },
+    feedbackUse: {
+      heading: 'After your feedback',
+      intro: 'Of the practice feedback you released in the last 28 days, how much a student followed by answering the same question again. It shows whether feedback is being used. It says nothing about any student. Ethics and virtues questions are left out.',
+      none: 'No practice feedback released in the last 28 days.',
+      summary: (released: number, revised: number, pct: number) => `${revised} of ${released} pieces of feedback were followed by a new answer (${pct}%).`,
+      student: (name: string, revised: number, released: number) => `${name}: ${revised} of ${released}`,
+      note: 'A new answer counts when it uses different words, is long enough, and meets at least as many criteria as the answer the feedback was on.',
+    },
     discuss: {
       heading: 'Replies worth discussing',
       intro: 'A small selection to read together. It is only a way to choose material. It is not a ranking, and nobody is scored here.',
