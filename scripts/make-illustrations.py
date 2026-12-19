@@ -28,7 +28,8 @@ THUMB_WIDTHS = [192, 384]
 
 # Module slugs (content/<lang>/stages/*/<slug>), in course order. src/illustrations/Illustration.tsx maps slug -> picture.
 MODULES = [
-    'ethics', 'intake', 'alliance', 'assessment', 'formulation', 'planning', 'intervention', 'rupture', 'termination',
+    'ethics', 'ethics-boundaries', 'ethics-care', 'ethics-culture', 'ethics-judgement', 'ethics-records', 'ethics-risk',
+    'virtues', 'intake', 'alliance', 'assessment', 'formulation', 'planning', 'intervention', 'rupture', 'termination',
     'eft-attunement', 'eft-emotion-types', 'eft-focusing', 'eft-two-chair', 'eft-empty-chair', 'eft-transformation',
     'dbt-validation', 'dbt-commitment', 'dbt-chain', 'dbt-solutions', 'dbt-dialectics', 'dbt-tib',
 ]
